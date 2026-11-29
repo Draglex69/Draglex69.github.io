@@ -2874,6 +2874,80 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
 .gf-gen svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.gf-gen:active{transform:translateY(2px)}
 .gf-sq.gf-print{animation:gfPrint .35s cubic-bezier(.3,1.6,.5,1) both}@keyframes gfPrint{from{opacity:0;transform:scale(1.8)}}
 .datebtn.calobj,.faxbtn.faxobj{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:none!important;box-shadow:none!important}
+/* the Gift Box hub: the corners hold what waits (to send, received), opening one and the history; wrapping in the middle */
+.gf-hub{position:relative;padding:4px 0 0}
+.gf-cn{position:relative;width:46px;height:46px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),rgba(0,0,0,.06) 70%),var(--paperLo);box-shadow:0 2px 0 rgba(0,0,0,.28),inset 0 0 0 1.5px rgba(60,35,5,.35)}
+.gf-cn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gf-cn:active{transform:translateY(2px)}.gf-cn.empty svg{opacity:.45}
+.gf-cn.tl,.gf-cn.tr{position:absolute;top:0}.gf-cn.tl{left:0}.gf-cn.tr{right:0}
+.gf-badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:10px;display:grid;place-items:center;color:#fff;background:#8c2a3a;box-shadow:0 0 0 2px var(--paper)}
+.gf-hub h2{padding:10px 52px 0}.gf-hero.gf-hubbox{width:118px;height:118px;margin:10px auto 6px}
+.gf-wrapbig{padding:14px 34px!important;margin:8px auto 0!important;display:block}
+.gf-hubfoot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:18px}.gf-col{display:flex;flex-direction:column;gap:10px}
+.gf-acts.gf-ends{justify-content:space-between}.gf-acts.gf-ends>:only-child{margin-right:auto}
+.px.close.gf-go{color:#2a1a0c;background:radial-gradient(circle at 35% 30%,var(--brass1),var(--brass2) 60%,var(--brass3));box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(60,35,5,.5)}
+.gf-send{display:inline-flex;align-items:center;gap:8px}.gf-send svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.gf-big3+.gf-sws,.gf-hero#gfPrev+.gf-sws{margin:6px auto 4px;justify-content:center}
+.gf-hubfoot>.px{margin:0!important}
+/* the almanac's Back: the same rounded red button as the others */
+.calendar-card .cal-back.rd{border-radius:6px;padding:9px 18px 7px;font-size:14px;letter-spacing:normal;box-shadow:0 4px 0 0 rgba(0,0,0,.4),inset 0 -3px 0 0 rgba(0,0,0,.14),inset 0 2px 0 0 rgba(255,255,255,.25)}
+.calendar-card .cal-back.rd::after{display:none}
+/* the shelf "To send": each box as a small turning box, tapped to look at it */
+.gf-rows .gf-mini{width:56px;height:50px;margin:-6px 0;padding:0;border:0;background:none;cursor:pointer;position:relative}
+.gf-rows .gf-mini svg,.gf-rows .gf-mini canvas{width:100%;height:100%;display:block}
+.gf-send svg{order:2}
+.gf-hubfoot{align-items:center}.gf-hubfoot>.px.close#gfBye{margin:0 auto!important}
+.gf-rows>li:has(.gf-mini){justify-content:flex-start;gap:4px 14px}
+/* the multiplayer window, compact: each box with its button beside it */
+.mp-row{display:flex;align-items:center;gap:10px;margin-top:3px}
+.mp-form .mp-row input{flex:0 1 210px;width:auto;min-width:0;margin-top:0}
+.mp-form .mp-row #mpCode{flex-basis:130px}
+.mp-row .px{margin:0!important;flex:none;white-space:nowrap}
+.mp-row.mp-pg{align-items:stretch;margin:5px 0 8px}.mp-row.mp-pg textarea{flex:0 1 230px;width:auto;min-width:0;height:auto;min-height:84px;margin:0}
+.mp-col{display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.px.close.mp-cam{display:grid;place-items:center;padding:5px 0}.mp-cam svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+/* Direct play: only a faint Wi-Fi sign beside the title; tapped, it lights up and the window turns to direct play */
+.wifi-sign{width:30px;height:30px;padding:3px;border:0;background:none;cursor:pointer;color:rgba(70,45,22,.32);border-radius:50%;transition:color .25s,filter .25s,transform .12s}
+.wifi-sign svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
+.wifi-sign:active{transform:scale(.9)}.wifi-sign.on{color:var(--hint);filter:drop-shadow(0 0 4px rgba(214,170,70,.7))}
+.wifi-sign:focus-visible{outline:2px dashed var(--gold);outline-offset:2px}
+/* the page code: the box as tall as its two buttons, never shorter */
+.mp-row.mp-pg{display:grid;grid-template-columns:minmax(0,230px) auto;align-items:stretch}.mp-row.mp-pg textarea{height:100%;min-height:0;box-sizing:border-box}
+.mp-form .mp-row input{flex:1 1 auto;max-width:210px}.mp-form .mp-row #mpCode{max-width:130px}
+.mp-row.mp-pg .mp-col{padding-bottom:4px}
+.mp-form>label{min-width:0}.mp-form .mp-row input{flex:1 1 0;width:0}
+/* Print a page: folded away behind a printer sign until it is wanted */
+.pg-h{display:flex;align-items:center}
+.pg-tog{width:34px;height:34px;margin-left:6px;padding:5px;border:0;border-radius:50%;cursor:pointer;color:var(--ink);background:none;transition:background .2s,transform .12s,color .2s}
+.pg-tog svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.pg-tog:active{transform:scale(.9)}.pg-tog[aria-expanded="true"]{color:var(--hint);background:rgba(214,170,70,.18)}
+.pg-tog:focus-visible{outline:2px dashed var(--gold);outline-offset:2px}
+.pg-body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s cubic-bezier(.3,.8,.3,1),opacity .3s}
+.pg-body.open{grid-template-rows:1fr;opacity:1}.pg-in{overflow:hidden;min-height:0}
+.pg-sub{margin:2px 0 6px;text-align:left}
+@media (prefers-reduced-motion:reduce){.pg-body{transition:none}}
+/* the signs of the kinds of match, at the right of their boxes; tapped, they move a little */
+.mp-mode{position:relative;padding-right:62px}
+.mp-sym{position:absolute;right:12px;top:50%;width:42px;height:42px;margin-top:-21px;color:var(--ink);opacity:.58;pointer-events:none;transition:opacity .2s}
+.mp-mode.selected .mp-sym{opacity:1}
+.mp-sym svg{width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.mp-sym g,.mp-sym path{transform-box:view-box}
+.mp-sym .bl,.mp-sym .gr,.mp-sym .rim,.sym-party g:not(.cf) path:not(.hat),.sym-party g:not(.cf) circle:not(.pom){fill:var(--paper2)}
+.mp-sym .fu,.mp-sym .in{stroke-width:.7;opacity:.55}.mp-sym .iii{stroke-width:1.6;stroke-linecap:butt}.mp-sym .ser{stroke-width:1.1}
+.mp-sym .gd,.mp-sym .pm,.mp-sym .rb,.mp-sym .hat,.mp-sym .pom{fill:var(--gold)}
+.mp-sym .spk{opacity:0}.sym-party .cf circle{fill:currentColor;stroke:none}
+.sym-duel .sw1,.sym-duel .sw2{transform-origin:16px 14px}
+.sym-duel.play .sw1{animation:mpSw1 .6s cubic-bezier(.3,1.5,.5,1)}.sym-duel.play .sw2{animation:mpSw2 .6s cubic-bezier(.3,1.5,.5,1)}.sym-duel.play .spk{animation:mpSpk .6s ease-out}
+@keyframes mpSw1{28%{transform:rotate(-20deg)}58%{transform:rotate(6deg)}}
+@keyframes mpSw2{28%{transform:rotate(20deg)}58%{transform:rotate(-6deg)}}
+@keyframes mpSpk{0%,45%{opacity:0;transform:translateY(3px)}60%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-2px)}}
+.sym-bo3 .md{transform-origin:16px 1.4px}.sym-bo3.play .md{animation:mpMd .9s ease-in-out}
+@keyframes mpMd{20%{transform:rotate(13deg)}45%{transform:rotate(-9deg)}70%{transform:rotate(5deg)}88%{transform:rotate(-2deg)}}
+.sym-party .cf{transform-origin:16px 16px}
+.sym-party.play .p1{animation:mpHop .5s ease-out}.sym-party.play .p2{animation:mpHop .5s ease-out .1s}.sym-party.play .p3{animation:mpHop .5s ease-out .2s}.sym-party.play .cf{animation:mpCf .75s cubic-bezier(.2,1.4,.5,1)}
+@keyframes mpHop{40%{transform:translateY(-3px)}}
+@keyframes mpCf{0%{transform:scale(.4);opacity:0}45%{transform:scale(1.15) translateY(-1px);opacity:1}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.mp-sym *{animation:none!important}}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -6825,7 +6899,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.75 · built 2026-11-29 13:21 UTC';
+const NINES_BUILD='1.0.76 · built 2026-11-29 15:46 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -10375,7 +10449,7 @@ function normaliseSave(d){
   /* the Gift Box: the boxes opened and sealed (a box opens only once), the spare copies, and the cards of the gifts received */
   n.gift={opened:{},sent:{},spare:{},got:[],wait:{}};{const g=obj(d.gift),bid=/^[a-z0-9]{8,16}$/;
     for(const [k,t] of Object.entries(obj(g.opened)).slice(0,5000))if(bid.test(k)&&+t>0)n.gift.opened[k]=+t;
-    for(const [k,x] of Object.entries(obj(g.sent)).slice(0,2000))if(bid.test(k)&&x&&+x.at>0&&typeof x.code==='string'&&x.code.length<12000&&/^NG[123]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(x.code)){n.gift.sent[k]={at:+x.at,n:Math.max(0,Math.min(9999,x.n|0)),code:x.code,m:String(x.m||'').slice(0,600),w:Number.isInteger(x.w)?x.w:-1};const pg=gPgClean(x.p);if(pg)n.gift.sent[k].p=pg}
+    for(const [k,x] of Object.entries(obj(g.sent)).slice(0,2000))if(bid.test(k)&&x&&+x.at>0&&typeof x.code==='string'&&x.code.length<12000&&/^NG[123]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(x.code)){n.gift.sent[k]={at:+x.at,n:Math.max(0,Math.min(9999,x.n|0)),code:x.code,m:String(x.m||'').slice(0,600),w:Number.isInteger(x.w)?x.w:-1};if(x.out===0)n.gift.sent[k].out=0;const pg=gPgClean(x.p);if(pg)n.gift.sent[k].p=pg}
     for(const [k,w] of Object.entries(obj(g.wait)).slice(0,100))if(bid.test(k)&&w&&typeof w.code==='string'&&w.code.length<16000&&/^NG[23]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(w.code))n.gift.wait[k]={code:w.code};
     for(const [k,c] of Object.entries(obj(g.spare)).slice(0,400))if(/^[opc]:[A-Za-z0-9_-]{1,30}$/.test(k)&&(c|0)>0)n.gift.spare[k]=Math.min(999,c|0);
     for(const r of (Array.isArray(g.got)?g.got:[]).slice(0,200))if(r&&bid.test(r.id||'')&&+r.at>0&&Array.isArray(r.items))n.gift.got.push({id:r.id,from:String(r.from||'').replace(/[|<>"&]/g,'').slice(0,18)||'A friend',at:+r.at,opened:+r.opened||0,items:r.items.slice(0,80).filter(i=>Array.isArray(i)&&/^[sfopc]$/.test(i[0])&&/^[A-Za-z0-9_-]{1,30}$/.test(i[1]||'')).map(i=>[i[0],i[1],Math.max(1,Math.min(99,i[2]|0))]),msg:String(r.msg||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,'').slice(0,600),w:Number.isInteger(r.w)?r.w:-1,...(gPgClean(r.pg)?{pg:gPgClean(r.pg)}:{})})}
@@ -10789,7 +10863,7 @@ $('#optPengu').addEventListener('change',e=>{S.pengu=e.target.checked;const ps=p
 $('#optPlLife').addEventListener('change',e=>{S.pllife=e.target.checked;document.querySelectorAll('.plush-card .pl-life').forEach(b=>b.hidden=!S.pllife);sfx.toggle();save()});
 $('#optPlHearts').addEventListener('change',e=>{S.plhearts=e.target.checked;document.querySelectorAll('.plush-card .pl-bond').forEach(b=>b.hidden=!S.plhearts);sfx.toggle();save()});
 /* the leaving buttons (Back, Close, Later, Not yet, Cancel, Done...) wear the wine red; the quote pages and the Save page keep their own look */
-(()=>{const WORD=/^\s*(Back\b|Close\b|Later\b|Not yet\b|Not now\b|Cancel\b|Done\b|No, thanks|Keep it for later|Return to\b)/i,OUT='#verso,.vctl,.endpaper,#savePage,.savestate,.backcover';
+(()=>{const WORD=/^\s*(Back\b|Close\b|Later\b|Not yet\b|Not now\b|Cancel\b|Done\b|No, thanks|Keep it for later|Send later\b|Return to\b)/i,OUT='#verso,.vctl,.endpaper,#savePage,.savestate,.backcover';
   const mark=r=>{(r.matches?.('button.close,a.close')?[r]:[]).concat([...(r.querySelectorAll?.('button.close,a.close')||[])]).forEach(b=>{if(b.classList.contains('rd')||b.closest(OUT))return;
     const t=(b.textContent||'').trim();if(WORD.test(t)||(!t&&WORD.test(b.getAttribute('aria-label')||''))||b.matches('[data-ra="later"],[data-shut],[data-back],[data-pad-close]'))b.classList.add('rd')})};
   new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)mark(n)}).observe(document.body,{childList:true,subtree:true});mark(document.body)})();
@@ -12633,16 +12707,27 @@ async function mpGiveUp(){const r=MP.room;if(r?.status==='playing'){try{await Ne
 const faxUi=()=>S.mpUi==='fax';   /* the window by default; the fax machine is a prototype, chosen in Design */
 const FAX_SCREEN=/id="mp(Create|Join|Start|Go|Resume|View|Leave|Later|CancelInvite|CancelJoin|HostDirect)"/;   /* only the multiplayer screens come out of the fax; the other windows that share this frame stay windows */
 function mpDialog(html,cls=''){if(faxUi()&&FAX_SCREEN.test(html))return faxDialog(html,cls);document.querySelectorAll('.veil').forEach(v=>v.remove());const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="toc paper mp-card ${cls}" role="dialog" aria-label="Multiplayer">${html}</div>`;document.body.appendChild(v);MP.overlay=v;v.addEventListener('click',e=>{if(e.target===v){v.remove();MP.overlay=null}});return v}
+/* a sign for each kind of match, at the right of its box: crossed swords, a medal with a Roman three, a party of three under confetti */
+const MP_SWORD='<path class="bl" d="M16 .4 17.35 3.6V21H14.65V3.6Z"/><path class="fu" d="M16 4.6V19.4"/><rect class="gd" x="11.3" y="21" width="9.4" height="2.1" rx="1.05"/><rect class="gr" x="15" y="23.1" width="2" height="4.6"/><circle class="pm" cx="16" cy="29" r="1.5"/>';
+const MP_SYM={
+duel:`<svg viewBox="0 0 32 32"><g class="sw1"><g transform="rotate(-45 16 14)">${MP_SWORD}</g></g><g class="sw2"><g transform="rotate(45 16 14)">${MP_SWORD}</g></g><path class="spk" d="M16 2.6v3.2M12.4 4l1.3 2.4M19.6 4l-1.3 2.4"/></svg>`,
+bo3:`<svg viewBox="0 0 32 32"><g class="md"><path class="rb" d="M9.8 1.4h4.4l3.6 9-3.9 1.7zM22.2 1.4h-4.4l-3.6 9 3.9 1.7z"/><circle class="rim" cx="16" cy="20.4" r="9.6"/><circle class="in" cx="16" cy="20.4" r="7.3"/><path class="iii" d="M12.8 17v6.8M16 17v6.8M19.2 17v6.8"/><path class="ser" d="M11.3 16.7h9.4M11.3 24.1h9.4"/></g></svg>`,
+party:`<svg viewBox="0 0 32 32"><g class="p1"><path d="M1.4 29v-1.7a5.4 5.4 0 0 1 10.8 0V29z"/><circle cx="6.8" cy="18.2" r="2.9"/></g><g class="p3"><path d="M19.8 29v-1.7a5.4 5.4 0 0 1 10.8 0V29z"/><circle cx="25.2" cy="18.2" r="2.9"/></g><g class="p2"><path d="M8.3 29v-2a7.7 7.7 0 0 1 15.4 0v2z"/><path class="hat" d="M13 13.2 16.6 5.2 19.4 13.6z"/><circle cx="16" cy="15.6" r="3.7"/><circle class="pom" cx="16.7" cy="4.7" r=".9"/></g><g class="cf"><circle cx="4.6" cy="9.4" r=".9"/><circle cx="27.6" cy="10.2" r=".9"/><circle cx="10.6" cy="4" r=".9"/><circle cx="23.4" cy="4.6" r=".9"/><path d="M7.2 12.6l1.6-1.2M24.4 13.2l-1.4-1.4M1.6 14l1.6.6M29 6l-1 1.5M7.4 6.4l-.4 1.8M21 8.8l.9-1.5"/></g></svg>`};
 function mpSetup(){
-  if(faxUi()){if(!devOn)MP.direct=false;if(window.NINES_APP&&!window.NINES_API)MP.direct=true;faxSetup();return}
+  const wifiOK=(devOn&&!window.NINES_APP)||!!window.NINES_API;   /* direct play: the developer's web book, or an app with a server (an app without one has direct play only) */
+  if(faxUi()){if(!wifiOK)MP.direct=false;if(window.NINES_APP&&!window.NINES_API)MP.direct=true;faxSetup();return}
   const name=(S.owner||'Player').replace(/[<>"]/g,'').slice(0,18),party=MP.choice==='party';
-  if(!devOn)MP.direct=false;if(window.NINES_APP&&!window.NINES_API)MP.direct=true;   /* a Play app built without a server address has direct play only */
-  const v=mpDialog(`<div class="mp-title"><h2>Multiplayer</h2><button type="button" class="wifi-toggle ${MP.direct?'on':''}" id="mpWifi" ${(devOn&&!window.NINES_APP)||window.NINES_API?'':'hidden'} aria-pressed="${!!MP.direct}" aria-label="Direct play over Wi-Fi" title="Direct play (same Wi-Fi, no internet)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/><path d="M17 3l4 4-4 4M3 17l4 4 4-4" opacity=".7"/></svg></button></div><p class="mp-status" id="mpVia">${MP.direct?'Direct play: two phones on the same Wi-Fi, no internet needed. One hosts, the other joins by scanning a code.':'Create a room, then send its four-character code to another player.'}</p><div class="mp-modes">${[['duel','Duel','One puzzle. Boxes damage your rival.'],['bo3','Best of Three',S.bo3hud==='sword'?'Three sheets. Push the sword to their heart.':'Three sheets. Push the bomb to your opponent.'],['party','Party','2–4 players. Print as many sheets as time allows.']].map(([id,t,d])=>`<button class="mp-mode ${MP.choice===id?'selected':''}" data-mode="${id}"><b>${t}</b><span>${d}</span></button>`).join('')}</div><div class="mp-form"><label>Your name<input id="mpName" maxlength="18" value="${name}" autocomplete="nickname"></label><label id="mpMinutes" ${party?'':'hidden'}>Match length<select id="mpTime"><option value="3" ${MP.minutes!==5&&MP.minutes!==10?'selected':''}>3 minutes</option><option value="5" ${MP.minutes===5?'selected':''}>5 minutes</option><option value="10" ${MP.minutes===10?'selected':''}>10 minutes</option></select></label></div>${MP.direct?`<div class="mp-actions"><button class="px close" id="mpHostDirect">Host a match</button><button class="px close" id="mpJoinDirect">Join a match</button></div>`:`<div class="mp-actions"><button class="px close" id="mpCreate">Create room</button></div><div class="mp-form"><label>Or join with a room code<input id="mpCode" maxlength="4" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" placeholder="AB12" style="text-align:center;letter-spacing:.28em;text-transform:uppercase"></label></div><div class="mp-actions"><button class="px close" id="mpJoin">Join room</button></div>`}<div class="fax-print"><h3 class="lib-h">Print a page<b></b><em>from another player’s code</em></h3><label class="paste-label">Paste the page code (NP-PAGE.…)<textarea class="savecode" id="pgPaste" spellcheck="false" placeholder="NP-PAGE.…"></textarea></label><div class="mp-actions"><button type="button" class="px close" id="pgUse">Print it</button><button type="button" class="px close" id="pgScan">Scan with camera</button></div><video id="pgVideo" playsinline muted hidden></video></div><p class="mp-status mp-error" id="mpError" aria-live="polite"></p><p class="privacy-link"><button type="button" class="linkish" data-privacy>What your friends and the server see</button></p><div class="mp-foot"><button class="px close" id="mpClose">Back</button></div>`);
+  if(!wifiOK)MP.direct=false;if(window.NINES_APP&&!window.NINES_API)MP.direct=true;   /* a Play app built without a server address has direct play only */
+  const v=mpDialog(`<div class="mp-title"><h2>Multiplayer</h2><button type="button" class="wifi-sign${MP.direct?' on':''}" id="mpWifi" ${wifiOK?'':'hidden'} aria-pressed="${!!MP.direct}" aria-label="Wi-Fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.5 8.5 0 0 1 12 0M9 16.4a4 4 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.5" fill="currentColor" stroke="none"/></svg></button></div><p class="mp-status" id="mpVia">${MP.direct?'Direct play: two phones on the same Wi-Fi, no internet needed. One hosts, the other joins by scanning a code.':'Create a room, then send its four-character code to another player.'}</p><div class="mp-modes">${[['duel','Duel','One puzzle. Boxes damage your rival.'],['bo3','Best of Three',S.bo3hud==='sword'?'Three sheets. Push the sword to their heart.':'Three sheets. Push the bomb to your opponent.'],['party','Party','2–4 players. Print as many sheets as time allows.']].map(([id,t,d])=>`<button class="mp-mode ${MP.choice===id?'selected':''}" data-mode="${id}"><b>${t}</b><span>${d}</span><i class="mp-sym sym-${id}" aria-hidden="true">${MP_SYM[id]}</i></button>`).join('')}</div><div class="mp-form"><label>Your name<span class="mp-row"><input id="mpName" maxlength="18" value="${name}" autocomplete="nickname">${MP.direct?'':'<button type="button" class="px close" id="mpCreate">Create room</button>'}</span></label><label id="mpMinutes" ${party?'':'hidden'}>Match length<select id="mpTime"><option value="3" ${MP.minutes!==5&&MP.minutes!==10?'selected':''}>3 minutes</option><option value="5" ${MP.minutes===5?'selected':''}>5 minutes</option><option value="10" ${MP.minutes===10?'selected':''}>10 minutes</option></select></label></div>${MP.direct?`<div class="mp-actions"><button class="px close" id="mpHostDirect">Host a match</button><button class="px close" id="mpJoinDirect">Join a match</button></div>`:`<div class="mp-form"><label>Or join with a room code<span class="mp-row"><input id="mpCode" maxlength="4" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" placeholder="AB12" style="text-align:center;letter-spacing:.28em;text-transform:uppercase"><button type="button" class="px close" id="mpJoin">Join room</button></span></label></div>`}<div class="fax-print"><h3 class="lib-h pg-h">Print a page<button type="button" class="pg-tog" id="pgTog" aria-expanded="false" aria-controls="pgBody" aria-label="Print a page from another player’s code" title="Print a page from another player’s code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9"/><path d="M6 17H4.5A1.5 1.5 0 0 1 3 15.5v-5A1.5 1.5 0 0 1 4.5 9h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H18"/><path d="M7 14h10v6.5H7z"/><path d="M9.5 16.5h5M9.5 18.5h3"/><circle cx="17.6" cy="11.7" r=".8" fill="currentColor" stroke="none"/></svg></button><b></b></h3><div class="pg-body" id="pgBody" inert><div class="pg-in"><label class="paste-label">Paste the page code (NP-PAGE.…)<span class="mp-row mp-pg"><textarea class="savecode" id="pgPaste" spellcheck="false" placeholder="NP-PAGE.…"></textarea><span class="mp-col"><button type="button" class="px close mp-cam" id="pgScan" aria-label="Scan with the camera" title="Scan with the camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.6l1.6-2.2h5.6L16.4 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button type="button" class="px close" id="pgUse">Print it</button></span></span></label><video id="pgVideo" playsinline muted hidden></video></div></div></div><p class="mp-status mp-error" id="mpError" aria-live="polite"></p><p class="privacy-link"><button type="button" class="linkish" data-privacy>What your friends and the server see</button></p><div class="mp-foot"><button class="px close" id="mpClose">Back</button></div>`);
   const printPage=code=>{try{const rec=readPageCode(code);const id=addPage(rec,'received');try{faxPrint(rec.grid,rec.title)}catch(e){}sfx.stamp();$('#faxBtn').classList.add('printing');setTimeout(()=>$('#faxBtn').classList.remove('printing'),800);v.remove();MP.overlay=null;toast(`“${rec.title}” from ${rec.by} is on the Pages shelf.`);switchBlock(id)}catch(e){v.querySelector('#mpError').textContent=e.message}};
+  v.querySelector('#pgTog').onclick=()=>{const t=v.querySelector('#pgTog'),b=v.querySelector('#pgBody'),open=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',open);b.classList.toggle('open',open);b.inert=!open;sfx.tick();
+    if(open)setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'}),reduced?0:280);else{stopScan();v.querySelector('#pgVideo').hidden=true}};   /* the page section folds out of its printer sign, and back */
   v.querySelector('#pgUse').onclick=()=>printPage(v.querySelector('#pgPaste').value);
   v.querySelector('#pgScan').onclick=()=>{v.querySelector('#mpError').textContent='Point the camera at the page code.';scanQR(v.querySelector('#pgVideo'),printPage,m=>{v.querySelector('#mpError').textContent=m},/^NP-PAGE\./)};
-  v.querySelector('#mpWifi').onclick=()=>{if(!Direct.supported()){v.querySelector('#mpError').textContent=window.claude?'Direct play needs the installed app; it cannot run inside Claude.':'This browser cannot make direct connections.';return}MP.direct=!MP.direct;sfx.toggle();mpSetup()};
-  v.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{MP.choice=b.dataset.mode;MP.minutes=+v.querySelector('#mpTime').value;mpSetup()}));
+  v.querySelector('#mpWifi').onclick=()=>{if(!Direct.supported()){const m=window.claude?'Direct play needs the installed app; it cannot run inside Claude.':'This browser cannot make direct connections.';v.querySelector('#mpError').textContent=m;toast(m);return}MP.direct=!MP.direct;sfx.toggle();mpSetup();toast(MP.direct?'Direct play is on: same Wi-Fi, no internet needed.':'Direct play is off: rooms over the internet.')};
+  v.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{MP.choice=b.dataset.mode;MP.minutes=+v.querySelector('#mpTime').value;   /* chosen in place, so its sign can move */
+    v.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('selected',x===b));v.querySelector('#mpMinutes').hidden=MP.choice!=='party';
+    const sy=b.querySelector('.mp-sym');if(sy&&!reduced){sy.classList.remove('play');void sy.offsetWidth;sy.classList.add('play')}sfx.tick?.()}));
   if(MP.direct){v.querySelector('#mpHostDirect').onclick=()=>mpDirectHost(v);v.querySelector('#mpJoinDirect').onclick=()=>mpDirectJoin(v);v.querySelector('#mpClose').onclick=()=>{v.remove();MP.overlay=null};return}
   Net.useNet();Net.pick().then(k=>{const el=v.querySelector('#mpVia');if(el&&k==='room'&&!MP.direct)el.textContent='Create a room and read its four-character code to the other player. They open this same book from your shared link, tap the fax, and join with the code.'});v.querySelector('#mpClose').onclick=()=>{v.remove();MP.overlay=null};v.querySelector('#mpCreate').onclick=()=>mpCreate(v);v.querySelector('#mpJoin').onclick=()=>mpJoin(v);v.querySelector('#mpCode').addEventListener('keydown',e=>{if(e.key==='Enter')mpJoin(v)});
 }
@@ -12890,7 +12975,7 @@ function giftSeal(picks,{msg='',diff=1,pg=null,look=null,seed=null}={}){const it
   if(!items.length&&!msg&&!hasPg)return null;
   const z=generatedPuzzle(seed!=null?seed>>>0:(Math.random()*4294967296)>>>0,diff),box={id:gNewId(),from:gName(faxName())||'A friend',at:Date.now(),items,msg,diff,puz:z.puz};
   if(msg)box.code=giftCode2(box,z.sol);else{box.pg=hasPg?page:{g:'',s:[],f:0};box.look={...gLook(look),c:hasPg?1:0};box.code=giftCode3(box,z.sol)}
-  items.forEach(i=>giftTake(i.t,i.id,i.n));if(hasPg)page.s.forEach(x=>{stk().owned[x[0]]--});const g=gs();g.sent[box.id]={at:box.at,n:items.reduce((s,i)=>s+i.n,0),code:box.code,m:msg,w:diff,...(hasPg?{p:page}:{})};
+  items.forEach(i=>giftTake(i.t,i.id,i.n));if(hasPg)page.s.forEach(x=>{stk().owned[x[0]]--});const g=gs();g.sent[box.id]={at:box.at,n:items.reduce((s,i)=>s+i.n,0),code:box.code,m:msg,w:diff,out:0,...(hasPg?{p:page}:{})};   /* out:0 until it has been sent: it waits under "To send" */
   applyCommode();save();return box}
 /* open: only a box this book has neither opened nor sealed itself; a wrapped one only once its puzzle is solved here */
 function giftOpenBox(box){const g=gs();if(!box||g.opened[box.id]||g.sent[box.id])return null;
@@ -13040,20 +13125,42 @@ function gfFlipPage(flip,toBack,frontHTML,backHTML,done){const w=flip.clientWidt
     if(x<1)requestAnimationFrame(step);else{F.remove();flip.classList.remove('flipping');done()}};
   requestAnimationFrame(step)}
 const gfWrapName=d=>CH[d]?.[0]||'';
+/* the Gift Box: wrapping in the middle; boxes to send (top left), boxes received (top right), opening one by its code and the history of what was wrapped (bottom left) */
+const GF_ICO={
+  out:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11h12v9h-12z"/><path d="M2.5 8h14v3h-14zM9.5 8v12"/><path d="M9.5 8C7.5 4.5 4.5 5 5.5 7c.7 1 3 1 4 1zM9.5 8c2-3.5 5-3 4-1-.7 1-3 1-4 1z"/><path d="M16 4.5h5.5M18.5 1.8l3 2.7-3 2.7"/></svg>',
+  got:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13.5h5l1.5 2.5h5l1.5-2.5h5v7H3z"/><path d="M3 13.5 6 6h12l3 7.5"/><path d="M12 1.5v8M9 6.8l3 3 3-3"/></svg>',
+  ask:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15v9h-15z"/><path d="M12 12v9"/><path d="M3.6 9.2 17.4 4.6l1 3.1L4.6 12.3z"/><path d="M10.5 7.2C8 4.5 5 5.4 6.3 7.3c.8.9 3.1.4 4.2-.1zM10.5 7.2c1.4-3.4 4.4-3.6 3.8-1.4-.5 1.1-2.8 1.3-3.8 1.4z"/></svg>',
+  hist:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 13.5A8 8 0 1 0 6.3 6.3"/><path d="M3.2 3.6v4.6h4.6"/><path d="M12 7.5V12l3.2 2"/></svg>',
+  share:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>'};
+const gfCorner=(id,ico,label,n,cls)=>`<button type="button" class="gf-cn ${cls}${n?'':' none'}" id="${id}" aria-label="${label}${n?` (${n})`:''}" title="${label}">${GF_ICO[ico]}${n?`<b class="gf-badge">${n>99?'99+':n}</b>`:''}</button>`;
+const gfUnsent=g=>Object.entries(g.sent).filter(([,s])=>s.out===0).sort((a,b)=>b[1].at-a[1].at);
+const gfBoxOf=(id,s)=>{const box=giftRead(s.code);return box&&!box.err?{...box,msg:s.m||'',items:[]}:null};
 function giftHome(){giftBtnPaint();
-  const g=gs(),sent=Object.entries(g.sent).sort((a,b)=>b[1].at-a[1].at),got=g.got.slice(0,12),spare=Object.entries(g.spare).filter(([,n])=>n>0),wait=Object.keys(g.wait).map(giftWaitBox).filter(Boolean);
-  const v=giftDialog(`<h2>The Gift Box</h2><div class="gf-hero">${giftArt()}</div>
-    <p class="gf-lead">Wrap things from your commode, or just a card, in a puzzle for a friend; or open a box that was sent to you.</p>
-    <div class="gf-acts"><button type="button" class="px close" id="gfWrap">Wrap a gift</button><button type="button" class="px close" id="gfAsk">Open a gift</button></div>
-    ${wait.length?`<h3 class="gf-h">Still wrapped</h3><ul class="gf-rows">${wait.map(b=>`<li><span>From ${escH(b.from)} · a ${gfWrapName(b.diff).toLowerCase()} puzzle</span><button type="button" class="linkish" data-gfgo="${b.id}">${S.daily?.['gift:'+b.id]?.d?'Untie the ribbon':'Go on with the puzzle'}</button></li>`).join('')}</ul>`:''}
-    ${got.length?`<h3 class="gf-h">Received</h3><ul class="gf-rows">${got.map((r,x)=>`<li class="gf-got"><span>From ${escH(r.from)} · sealed ${giftDate(r.at)}${r.msg||r.pg?` <button type="button" class="linkish" data-gfread="${x}">Read the card</button>`:''}</span>${r.items.length?`<ul class="gf-things">${gfThings(r.items)}</ul>`:''}</li>`).join('')}</ul>`:''}
-    ${sent.length?`<h3 class="gf-h">Wrapped by you</h3><ul class="gf-rows">${sent.slice(0,8).map(([id,s])=>`<li><span>${giftDate(s.at)} · ${s.n?`${s.n} thing${s.n>1?'s':''}`:'a card'}</span><button type="button" class="linkish" data-gfshow="${id}">Show the link</button></li>`).join('')}</ul>`:''}
-    ${spare.length?`<h3 class="gf-h">Spare copies</h3><ul class="gf-things">${gfThings(spare.map(([k,n])=>[k[0],k.slice(2),n]))}</ul><p class="gf-note">Things you were given twice. They can be wrapped and given on.</p>`:''}
-    <div class="gf-acts"><button type="button" class="px close" id="gfBye">Close</button></div>`);
+  const g=gs(),later=gfUnsent(g),sent=Object.entries(g.sent).filter(([,s])=>s.out!==0),wait=Object.keys(g.wait).map(giftWaitBox).filter(Boolean),got=g.got.length+wait.length;
+  const v=giftDialog(`<div class="gf-hub">${gfCorner('gfGot','got','Received',wait.length||'',(got?'':'empty ')+'tl')}${gfCorner('gfLater','out','To send',later.length,'tr')}
+    <h2>The Gift Box</h2><div class="gf-hero gf-hubbox">${giftArt()}</div>
+    <p class="gf-lead">Wrap things from your commode, or just a card, in a puzzle for a friend.</p>
+    <button type="button" class="px close gf-wrapbig" id="gfWrap">Wrap a gift</button>
+    <div class="gf-hubfoot">${gfCorner('gfHist','hist','Wrapped by you','',sent.length?'':'empty')}<button type="button" class="px close" id="gfBye">Close</button>${gfCorner('gfAsk','ask','Open a gift','','')}</div></div>`);
   v.querySelector('#gfWrap').onclick=()=>{GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};giftPack()};v.querySelector('#gfAsk').onclick=()=>giftAsk();v.querySelector('#gfBye').onclick=()=>v.remove();
-  v.querySelectorAll('[data-gfshow]').forEach(b=>b.onclick=()=>{const s=g.sent[b.dataset.gfshow];const box=giftRead(s.code);if(box&&!box.err)giftSealed({...box,msg:s.m||'',items:[],again:true})});
+  v.querySelector('#gfLater').onclick=()=>giftShelf('later');v.querySelector('#gfGot').onclick=()=>giftShelf('got');v.querySelector('#gfHist').onclick=()=>giftShelf('hist')}
+/* the three shelves behind the corners */
+function giftShelf(k){const g=gs();let body='';
+  if(k==='later'){const L=gfUnsent(g);body=`<h2>To send</h2><p class="gf-lead">${L.length?'Wrapped, and waiting to be sent.':'Nothing is waiting to be sent. A box kept for later waits here.'}</p>
+    ${L.length?`<ul class="gf-rows">${L.map(([id,s])=>`<li><span>${giftDate(s.at)} · ${s.n?`${s.n} thing${s.n>1?'s':''}`:'a card'}</span><button type="button" class="gf-mini" data-gfview="${id}" aria-label="Look at it" title="Look at it">${giftArt(gfBoxOf(id,s)?.look)}</button></li>`).join('')}</ul>`:''}`}
+  else if(k==='hist'){const L=Object.entries(g.sent).filter(([,s])=>s.out!==0).sort((a,b)=>b[1].at-a[1].at);body=`<h2>Wrapped by you</h2>${L.length?`<ul class="gf-rows">${L.slice(0,30).map(([id,s])=>`<li><span>${giftDate(s.at)} · ${s.n?`${s.n} thing${s.n>1?'s':''}`:'a card'}</span><button type="button" class="linkish" data-gfshow="${id}">Look at it</button></li>`).join('')}</ul>`:'<p class="gf-lead">Nothing sent yet.</p>'}`}
+  else{const got=g.got.slice(0,12),spare=Object.entries(g.spare).filter(([,n])=>n>0),wait=Object.keys(g.wait).map(giftWaitBox).filter(Boolean);
+    body=`<h2>Received</h2>${!got.length&&!wait.length&&!spare.length?'<p class="gf-lead">No gift has come yet.</p>':''}
+    ${wait.length?`<h3 class="gf-h">Still wrapped</h3><ul class="gf-rows">${wait.map(b=>`<li><span>From ${escH(b.from)} · a ${gfWrapName(b.diff).toLowerCase()} puzzle</span><button type="button" class="linkish" data-gfgo="${b.id}">${S.daily?.['gift:'+b.id]?.d?'Untie the ribbon':'Go on with the puzzle'}</button></li>`).join('')}</ul>`:''}
+    ${got.length?`<h3 class="gf-h">Opened</h3><ul class="gf-rows">${got.map((r,x)=>`<li class="gf-got"><span>From ${escH(r.from)} · sealed ${giftDate(r.at)}${r.msg||r.pg?` <button type="button" class="linkish" data-gfread="${x}">Read the card</button>`:''}</span>${r.items.length?`<ul class="gf-things">${gfThings(r.items)}</ul>`:''}</li>`).join('')}</ul>`:''}
+    ${spare.length?`<h3 class="gf-h">Spare copies</h3><ul class="gf-things">${gfThings(spare.map(([k,n])=>[k[0],k.slice(2),n]))}</ul><p class="gf-note">Things you were given twice. They can be wrapped and given on.</p>`:''}`}
+  const v=giftDialog(`${body}<div class="gf-acts gf-ends"><button type="button" class="px close" id="gfBack">Back</button></div>`);
+  v.querySelector('#gfBack').onclick=()=>giftHome();
+  v.querySelectorAll('.gf-mini').forEach((b,i)=>{if(i<8){const box=gfBoxOf(b.dataset.gfview,g.sent[b.dataset.gfview]);if(box?.look)Gift3D.mount(b,box.look,{still:true})}});   /* a few small boxes in 3D (each one is a drawing surface of its own) */
+  v.querySelectorAll('[data-gfview]').forEach(b=>b.onclick=()=>{const id=b.dataset.gfview,box=gfBoxOf(id,g.sent[id]);if(box)giftSealed(box,{from:'later'})});
+  v.querySelectorAll('[data-gfshow]').forEach(b=>b.onclick=()=>{const id=b.dataset.gfshow,box=gfBoxOf(id,g.sent[id]);if(box)giftSealed({...box,again:true},{from:'hist'})});
   v.querySelectorAll('[data-gfgo]').forEach(b=>b.onclick=()=>{const x=giftWaitBox(b.dataset.gfgo);if(x)giftPreview(x)});
-  v.querySelectorAll('[data-gfread]').forEach(b=>b.onclick=()=>{const r=got[+b.dataset.gfread];const q=giftDialog(`<h2>From ${escH(r.from)}</h2>${gfCard(r.msg,r.from,r.pg)}<p class="gf-note">Sealed ${giftDate(r.at)}${r.opened?`, unwrapped ${giftDate(r.opened)}`:''}.</p><div class="gf-acts"><button type="button" class="px close" id="gfBack">Back</button></div>`);q.querySelector('#gfBack').onclick=()=>giftHome()})}
+  v.querySelectorAll('[data-gfread]').forEach(b=>b.onclick=()=>{const r=g.got[+b.dataset.gfread];const q=giftDialog(`<h2>From ${escH(r.from)}</h2>${gfCard(r.msg,r.from,r.pg)}<p class="gf-note">Sealed ${giftDate(r.at)}${r.opened?`, unwrapped ${giftDate(r.opened)}`:''}.</p><div class="gf-acts gf-ends"><button type="button" class="px close" id="gfBack">Back</button></div>`);q.querySelector('#gfBack').onclick=()=>giftShelf('got')})}
 /* wrapping, in three steps: what goes in, the card and the puzzle, the seal. GIFT_DRAFT keeps the box while one goes back and forth */
 let GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};
 function giftPack(){const stock=giftStock(),pick=GIFT_DRAFT.pick,keyOf=(t,id)=>t+':'+id;
@@ -13077,11 +13184,8 @@ function giftCardStep(){const D=GIFT_DRAFT;D.look=D.look||{p:2,r:2};if(D.diff===
     <p class="gf-count" id="gfCount" aria-live="polite"></p>
     <div class="gf-tools" id="gfTools"${D.side?'':' hidden'}><h3 class="gf-h">The writing</h3><div class="gf-fonts" role="radiogroup" aria-label="The writing">${GIFT_FONTS.map((x,i)=>`<button type="button" class="gf-font gf-f${i}${i===gFont(P.f)?' on':''}" role="radio" aria-checked="${i===gFont(P.f)}" data-font="${i}">${x[0]}</button>`).join('')}</div>
     <h3 class="gf-h">Stickers</h3><div class="gf-tray" id="gfTray"></div></div>
-    <h3 class="gf-h">The wrapping</h3><div class="gf-wrapping"><div class="gf-hero gf-prev" id="gfPrev">${giftArt(D.look)}</div><div class="gf-sws">
-      <div class="gf-swr" role="radiogroup" aria-label="Wrapping paper"><span>Paper</span>${GIFT_PAPERS.map((x,i)=>`<button type="button" class="gf-sw gpat-${i}${i===D.look.p?' on':''}" role="radio" aria-checked="${i===D.look.p}" data-paper="${i}" aria-label="${x[0]} paper" title="${x[0]}"></button>`).join('')}</div>
-      <div class="gf-swr" role="radiogroup" aria-label="Ribbon"><span>Ribbon</span>${GIFT_RIBBONS.map((x,i)=>`<button type="button" class="gf-sw rib${i===D.look.r?' on':''}" role="radio" aria-checked="${i===D.look.r}" data-rib="${i}" style="--sw:${x[1]}" aria-label="${x[0]} ribbon" title="${x[0]}"></button>`).join('')}</div></div></div>
     <p class="gf-err" id="gfErr" role="alert"></p>
-    <div class="gf-acts"><button type="button" class="px close" id="gfSeal">Seal the box</button><button type="button" class="px close" id="gfBack">Back</button></div>`);
+    <div class="gf-acts gf-ends"><button type="button" class="px close" id="gfBack">Back</button><button type="button" class="px close gf-go" id="gfSeal">Wrap the box</button></div>`);
   /* the front: the very puzzle the box will be wrapped in */
   const front=v.querySelector('#gfFront'),flip=v.querySelector('#gfFlip'),pen=v.querySelector('#gfPen');
   /* the page is empty until the puzzle is printed on it; a new difficulty empties it again */
@@ -13116,10 +13220,6 @@ function giftCardStep(){const D=GIFT_DRAFT;D.look=D.look||{p:2,r:2};if(D.diff===
   tray.addEventListener('click',e=>{const b=e.target.closest('[data-gstk]');if(!b||b.disabled)return;const id=b.dataset.gstk;if(left(id)<1||P.s.length>=GIFT_STK)return;
     let best=null,far=-1;for(let k=0;k<12;k++){const x=Math.round(18+Math.random()*64),y=Math.round(22+Math.random()*60),d=Math.min(99,...P.s.map(q=>Math.hypot(q[1]-x,q[2]-y)));if(d>far){far=d;best=[x,y]}}   /* somewhere clear of the stickers already on */
     P.s.push([id,best[0],best[1],Math.round(Math.random()*20-10)]);sel=P.s.length-1;sfx.stamp?.();paint()});
-  /* the wrapping: paper and ribbon, seen on the box as it turns */
-  const prev=()=>{const el=v.querySelector('#gfPrev');el.innerHTML=giftArt(D.look);Gift3D.mount(el,{...D.look,c:1})};prev();
-  v.querySelectorAll('[data-paper],[data-rib]').forEach(b=>b.onclick=()=>{if(b.dataset.paper!=null)D.look.p=+b.dataset.paper;else D.look.r=+b.dataset.rib;
-    v.querySelectorAll('[data-paper]').forEach(x=>{const on=+x.dataset.paper===D.look.p;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});v.querySelectorAll('[data-rib]').forEach(x=>{const on=+x.dataset.rib===D.look.r;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick();prev()});
   v.querySelectorAll('[data-dif]').forEach(b=>b.onclick=()=>{D.diff=+b.dataset.dif;v.querySelectorAll('[data-dif]').forEach(x=>{const on=+x.dataset.dif===D.diff;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick();if(D.seed!=null){D.seed=null;paintFront();genUi()}});
   /* the pen: the page turns over (in facets, like a stiff sheet), and the writing things come out */
   sideUi();pen.onclick=()=>{if(flip.classList.contains('flipping'))return;const to=!D.side;if(!to)ta?.blur();sfx.leaf?.('lift');
@@ -13127,29 +13227,37 @@ function giftCardStep(){const D=GIFT_DRAFT;D.look=D.look||{p:2,r:2};if(D.diff===
   const bye=()=>{};
   v.querySelector('#gfBack').onclick=()=>{bye();giftPack()};
   v.querySelector('#gfSeal').onclick=()=>{if(!n&&!P.g.trim()&&!P.s.length){v.querySelector('#gfErr').textContent='The box is empty: put something in it, or write on the page.';return}if(D.seed==null){v.querySelector('#gfErr').textContent='Print the puzzle on the page first.';if(D.side)pen.click();return}bye();giftConfirm()}}
-function giftConfirm(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c])=>[k[0],k.slice(2),c]),pg=gPgClean(D.pg);
-  const q=giftDialog(`<h2>Seal the box?</h2><div class="gf-hero gf-big3">${giftArt(D.look)}</div>${list.length?`<ul class="gf-things">${gfThings(list)}</ul>`:'<p class="gf-lead">Just a card.</p>'}${pg?gfPage(pg,gName(faxName())||'you'):''}
-    <p class="gf-lead">From ${escH(gName(faxName())||'you')}, sealed today, wrapped in a ${gfWrapName(D.diff).toLowerCase()} puzzle.${list.length?' These leave your commode for good, and a sealed box cannot be undone.':' A sealed box cannot be undone.'}</p>
-    <div class="gf-acts"><button type="button" class="px close" id="gfYes">Seal it</button><button type="button" class="px close" id="gfNo">Not yet</button></div>`);
-  Gift3D.mount(q.querySelector('.gf-hero'),{...D.look,c:pg?1:0});
+/* wrapping the box: the paper and the ribbon, seen on the box as it turns; then it is wrapped for good */
+function giftWrapStep(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c])=>[k[0],k.slice(2),c]),pg=gPgClean(D.pg);D.look=D.look||{p:2,r:2};
+  const q=giftDialog(`<h2>Wrap the box</h2><div class="gf-hero gf-big3" id="gfPrev">${giftArt(D.look)}</div>
+    <div class="gf-sws">
+      <div class="gf-swr" role="radiogroup" aria-label="Wrapping paper"><span>Paper</span>${GIFT_PAPERS.map((x,i)=>`<button type="button" class="gf-sw gpat-${i}${i===D.look.p?' on':''}" role="radio" aria-checked="${i===D.look.p}" data-paper="${i}" aria-label="${x[0]} paper" title="${x[0]}"></button>`).join('')}</div>
+      <div class="gf-swr" role="radiogroup" aria-label="Ribbon"><span>Ribbon</span>${GIFT_RIBBONS.map((x,i)=>`<button type="button" class="gf-sw rib${i===D.look.r?' on':''}" role="radio" aria-checked="${i===D.look.r}" data-rib="${i}" style="--sw:${x[1]}" aria-label="${x[0]} ribbon" title="${x[0]}"></button>`).join('')}</div></div>
+    ${list.length?`<ul class="gf-things">${gfThings(list)}</ul>`:'<p class="gf-lead">Just a card.</p>'}
+    <p class="gf-lead">From ${escH(gName(faxName())||'you')}, wrapped in a ${gfWrapName(D.diff).toLowerCase()} puzzle.${list.length?' These leave your commode for good once the box is wrapped.':''}</p>
+    <div class="gf-acts gf-ends"><button type="button" class="px close" id="gfNo">Back</button><button type="button" class="px close gf-go" id="gfYes">Wrap it</button></div>`);
+  const prev=()=>Gift3D.mount(q.querySelector('#gfPrev'),{...D.look,c:pg?1:0});prev();
+  q.querySelectorAll('[data-paper],[data-rib]').forEach(b=>b.onclick=()=>{if(b.dataset.paper!=null)D.look.p=+b.dataset.paper;else D.look.r=+b.dataset.rib;
+    q.querySelectorAll('[data-paper]').forEach(x=>{const on=+x.dataset.paper===D.look.p;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});q.querySelectorAll('[data-rib]').forEach(x=>{const on=+x.dataset.rib===D.look.r;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick();
+    const el=q.querySelector('#gfPrev');el.innerHTML=giftArt(D.look);prev()});
   q.querySelector('#gfNo').onclick=()=>giftCardStep();
   q.querySelector('#gfYes').onclick=()=>{const b=q.querySelector('#gfYes');b.disabled=true;b.textContent='Wrapping…';
-    setTimeout(()=>{const box=giftSeal(Object.entries(D.pick).map(([k,c])=>({t:k[0],id:k.slice(2),n:c})),{pg,diff:D.diff,look:D.look,seed:D.seed});if(!box){giftHome();return}GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};sfx.stamp?.();giftSealed(box)},30)}}
-/* the sealed box: its link and its code */
-function giftSealed(box){const link=giftLink(box.code);
-  const v=giftDialog(`<h2>${box.again?'Your gift box':'Sealed'}</h2><div class="gf-hero gf-big3">${giftArt(box.look)}</div>
+    setTimeout(()=>{const box=giftSeal(Object.entries(D.pick).map(([k,c])=>({t:k[0],id:k.slice(2),n:c})),{pg,diff:D.diff,look:D.look,seed:D.seed});if(!box){giftHome();return}GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};sfx.stamp?.();giftSealed(box,{from:'new'})},30)}}
+const giftConfirm=giftWrapStep;
+/* the wrapped box: one Send, to the phone's own share sheet (WhatsApp, a message, or copying it from there); or keep it for later */
+function giftSealed(box,{from='new'}={}){const link=giftLink(box.code),sent=gs().sent[box.id],out=!sent||sent.out!==0;
+  const v=giftDialog(`<h2>${from==='new'?'Wrapped':'Your gift box'}</h2><div class="gf-hero gf-big3">${giftArt(box.look)}</div>
     <p class="gf-tag">From <b>${escH(box.from)}</b><br>sealed ${giftDate(box.at)} · box ${escH(box.id.slice(0,4).toUpperCase())}${box.wrapped||box.puz?`<br>wrapped in a ${gfWrapName(box.diff).toLowerCase()} puzzle`:''}</p>
-    <p class="gf-lead">Send the link. Whoever opens it first in their book solves the puzzle to untie the ribbon, and it waits as long as the link does.</p>
-    <div class="gf-acts"><button type="button" class="px close" id="gfSend">Send the link</button><button type="button" class="px close" id="gfCopy">Copy the code</button></div>
-    <textarea class="gf-code" readonly rows="3" aria-label="The code of the box" id="gfCodeOut">${escH(box.code)}</textarea>
-    <p class="gf-note" id="gfSaid">Or send the code on its own: it can be pasted into Open a gift.</p>
-    <div class="gf-acts"><button type="button" class="px close" id="gfDone">Done</button></div>`);Gift3D.mount(v.querySelector('.gf-hero'),box.look);
+    <p class="gf-lead">${out?'Sent. It can be sent again, if the first message went astray: only one book can open it.':'Whoever opens it first in their book solves the puzzle to untie the ribbon.'}</p>
+    <p class="gf-note" id="gfSaid" aria-live="polite"></p>
+    <div class="gf-acts gf-ends"><button type="button" class="px close" id="gfDone">${out?'Back':'Send later'}</button><button type="button" class="px close gf-go gf-send" id="gfSend">${GF_ICO.share}<span>${out?'Send again':'Send the gift'}</span></button></div>`);Gift3D.mount(v.querySelector('.gf-hero'),box.look);
   const say=t=>{v.querySelector('#gfSaid').textContent=t};
+  const done=()=>{const s=gs().sent[box.id];if(s&&s.out===0){delete s.out;save()}sfx.tick();
+    v.querySelector('#gfDone').textContent='Back';v.querySelector('#gfSend span').textContent='Send again'};
   v.querySelector('#gfSend').onclick=async()=>{const text='A gift for you in The Book of Nines, wrapped in a puzzle. Tap the link to open it.';
-    try{if(navigator.share&&!window.claude){await navigator.share({title:'The Book of Nines',text,url:link});return}}catch(e){if(e&&e.name==='AbortError')return}
-    try{await navigator.clipboard.writeText(text+' '+link);say('The link is copied. Paste it into any message.');sfx.tick()}catch(e){say(link)}};
-  v.querySelector('#gfCopy').onclick=async()=>{try{await navigator.clipboard.writeText(box.code);say('The code is copied.');sfx.tick()}catch(e){v.querySelector('#gfCodeOut').select();say('Select the code and copy it.')}};
-  v.querySelector('#gfDone').onclick=()=>v.remove()}
+    try{if(navigator.share&&!window.claude){await navigator.share({title:'The Book of Nines',text,url:link});done();return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(text+' '+link);say('The link is copied. Paste it into any message.');done()}catch(e){say(link)}};
+  v.querySelector('#gfDone').onclick=()=>{const s=gs().sent[box.id];if(s&&s.out===0)v.remove();else if(from==='new')v.remove();else if(from==='later')giftHome();else giftShelf(from)}}
 /* opening: paste a code or a link, or arrive by a link */
 function giftAsk(msg){const v=giftDialog(`<h2>Open a gift</h2><div class="gf-hero">${giftArt()}</div><p class="gf-lead">Paste the code, or the whole link, of a gift box.</p>
     <textarea class="gf-code" rows="3" id="gfIn" placeholder="NG2.…" aria-label="The code of a gift box" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
@@ -13663,7 +13771,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 
 /* ================= boot ================= */
 function start(data){
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,startGiftPuzzle,giftFromPage,giftCardStep,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,startGiftPuzzle,giftFromPage,giftCardStep,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
