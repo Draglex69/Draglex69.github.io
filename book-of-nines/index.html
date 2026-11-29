@@ -1383,7 +1383,7 @@ body.immersed .app{padding:0;height:100dvh}body.immersed .stage{position:fixed;i
 .daily-motif{position:absolute;right:12px;top:43px;width:34px;height:34px;pointer-events:none;color:var(--hint);opacity:.32}.daily-motif svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.puzzle.daily-winter{--paper:#e6eef0;--paper2:#d4e0e2;--hint:#416f86}.puzzle.daily-spring{--paper:#edf0d5;--paper2:#dce2bd;--hint:#56764b}.puzzle.daily-summer{--paper:#f3e4b9;--paper2:#e8d197;--hint:#a75a26}.puzzle.daily-autumn{--paper:#eddbc0;--paper2:#ddc49e;--hint:#984f2e}.puzzle.daily-valentine{--paper:#f2d9d5;--paper2:#e5c1bf;--hint:#a23446}.puzzle.daily-halloween{--paper:#e7d3b4;--paper2:#d6b88d;--hint:#7b3c16}.puzzle.daily-christmas{--paper:#e3ead7;--paper2:#cbd8bd;--hint:#315c48}
 [data-dark="1"] .puzzle.daily-winter{--paper:#1f2a30;--paper2:#28363f;--paperLo:#44565f;--hint:#8ec3d8}[data-dark="1"] .puzzle.daily-spring{--paper:#232a1c;--paper2:#2d3624;--paperLo:#4a553d;--hint:#a3c58a}[data-dark="1"] .puzzle.daily-summer{--paper:#2e2616;--paper2:#3a2f1c;--paperLo:#5c4c30;--hint:#e3a860}[data-dark="1"] .puzzle.daily-autumn{--paper:#2c2119;--paper2:#382a20;--paperLo:#5a4636;--hint:#dd8b5c}[data-dark="1"] .puzzle.daily-valentine{--paper:#2e1c20;--paper2:#3a2429;--paperLo:#5e3d44;--hint:#e58a9a}[data-dark="1"] .puzzle.daily-halloween{--paper:#281d12;--paper2:#352618;--paperLo:#5a4330;--hint:#e09a4a}[data-dark="1"] .puzzle.daily-christmas{--paper:#1d2a22;--paper2:#26352c;--paperLo:#425548;--hint:#8fd0a8}
 [data-dark="1"] .daily-page::before{border-top-color:rgba(233,224,200,.35)}
-.daily-page{padding-top:22px;clip-path:polygon(0 8px,3% 3px,6% 8px,9% 2px,12% 7px,15% 3px,18% 8px,21% 2px,24% 7px,27% 3px,30% 8px,33% 2px,36% 7px,39% 3px,42% 8px,45% 2px,48% 7px,51% 3px,54% 8px,57% 2px,60% 7px,63% 3px,66% 8px,69% 2px,72% 7px,75% 3px,78% 8px,81% 2px,84% 7px,87% 3px,90% 8px,93% 2px,96% 7px,100% 3px,100% 100%,0 100%)}.daily-page::before{content:"";position:absolute;z-index:5;left:5px;right:5px;top:10px;border-top:2px dotted rgba(50,35,20,.36);pointer-events:none}.daily-page .head{margin-top:-7px}.daily-page .daily-motif{top:48px}.daily-page>.magnify{translate:0 7px}.tear-sheet{position:fixed;z-index:90;margin:0;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 14px 12px rgba(0,0,0,.35))}.tear-under{position:absolute;inset:0;z-index:0;pointer-events:none}.magnify.model{width:44px;height:44px;right:4px;bottom:4px;border:0;background:transparent;box-shadow:none;overflow:visible}.magnify.model .zsign{left:8px;top:5px;z-index:3;color:#3b260d;text-shadow:0 1px #fff}.mag3d{position:absolute;inset:0;transform:rotate(-8deg);filter:drop-shadow(2px 3px 2px rgba(0,0,0,.34));transition:transform .18s ease}.mag3d .lens{position:absolute;left:1px;top:1px;width:26px;height:26px;border-radius:50%;border:3px solid #b88a35;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.92),rgba(184,226,229,.42) 38%,rgba(68,125,132,.32) 72%);box-shadow:inset 0 0 0 1.5px #f6dc8c,inset -3px -4px 6px rgba(38,71,74,.28),0 0 0 1px #61451d}.mag3d .lens::after{content:"";position:absolute;left:4px;top:3px;width:9px;height:4px;border-radius:50%;background:rgba(255,255,255,.62);transform:rotate(-28deg)}.mag3d .handle{position:absolute;left:22px;top:22px;width:8px;height:20px;border-radius:3px;background:linear-gradient(90deg,#3b2113,#ba7b42 42%,#6b3b20 72%,#321b10);box-shadow:0 0 0 1px #3a210f,inset 1px 0 rgba(255,220,160,.3);transform:rotate(-45deg);transform-origin:50% 0}.magnify.model:hover .mag3d{transform:translateY(-2px) rotate(-3deg)}.mag-choice{display:flex;gap:8px}.mag-choice button{flex:1;padding:7px;border:1px solid var(--paperLo);border-radius:5px;background:var(--paper2);font:600 12px var(--deco)}.mag-choice button.selected{outline:2px solid var(--hint);background:var(--gold)}.mag-choice.wrap{flex-wrap:wrap}.mag-choice.wrap button{flex:1 1 30%}
+.daily-page{padding-top:22px;clip-path:polygon(0 8px,3% 3px,6% 8px,9% 2px,12% 7px,15% 3px,18% 8px,21% 2px,24% 7px,27% 3px,30% 8px,33% 2px,36% 7px,39% 3px,42% 8px,45% 2px,48% 7px,51% 3px,54% 8px,57% 2px,60% 7px,63% 3px,66% 8px,69% 2px,72% 7px,75% 3px,78% 8px,81% 2px,84% 7px,87% 3px,90% 8px,93% 2px,96% 7px,100% 3px,calc(100% + 11px) 3px,calc(100% + 11px) calc(100% + 11px),0 calc(100% + 11px))}.daily-page::before{content:"";position:absolute;z-index:5;left:5px;right:5px;top:10px;border-top:2px dotted rgba(50,35,20,.36);pointer-events:none}.daily-page .head{margin-top:-7px}.daily-page .daily-motif{top:48px}.daily-page>.magnify{translate:0 7px}.tear-sheet{position:fixed;z-index:90;margin:0;pointer-events:none;transform-origin:50% 0;filter:drop-shadow(0 14px 12px rgba(0,0,0,.35))}.tear-under{position:absolute;inset:0;z-index:0;pointer-events:none}.magnify.model{width:44px;height:44px;right:4px;bottom:4px;border:0;background:transparent;box-shadow:none;overflow:visible}.magnify.model .zsign{left:8px;top:5px;z-index:3;color:#3b260d;text-shadow:0 1px #fff}.mag3d{position:absolute;inset:0;transform:rotate(-8deg);filter:drop-shadow(2px 3px 2px rgba(0,0,0,.34));transition:transform .18s ease}.mag3d .lens{position:absolute;left:1px;top:1px;width:26px;height:26px;border-radius:50%;border:3px solid #b88a35;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.92),rgba(184,226,229,.42) 38%,rgba(68,125,132,.32) 72%);box-shadow:inset 0 0 0 1.5px #f6dc8c,inset -3px -4px 6px rgba(38,71,74,.28),0 0 0 1px #61451d}.mag3d .lens::after{content:"";position:absolute;left:4px;top:3px;width:9px;height:4px;border-radius:50%;background:rgba(255,255,255,.62);transform:rotate(-28deg)}.mag3d .handle{position:absolute;left:22px;top:22px;width:8px;height:20px;border-radius:3px;background:linear-gradient(90deg,#3b2113,#ba7b42 42%,#6b3b20 72%,#321b10);box-shadow:0 0 0 1px #3a210f,inset 1px 0 rgba(255,220,160,.3);transform:rotate(-45deg);transform-origin:50% 0}.magnify.model:hover .mag3d{transform:translateY(-2px) rotate(-3deg)}.mag-choice{display:flex;gap:8px}.mag-choice button{flex:1;padding:7px;border:1px solid var(--paperLo);border-radius:5px;background:var(--paper2);font:600 12px var(--deco)}.mag-choice button.selected{outline:2px solid var(--hint);background:var(--gold)}.mag-choice.wrap{flex-wrap:wrap}.mag-choice.wrap button{flex:1 1 30%}
 .shop .dept{margin:14px 0 6px;padding:6px 10px;font:700 12px var(--deco);letter-spacing:.22em;text-transform:uppercase;color:#fff3d6;background:var(--tool);border-radius:3px;text-align:center}.shop .item .blurb{font:italic 10.5px/1.25 var(--fell);opacity:.8;text-align:center;margin-top:2px}.shop .item.owned .buy{background:var(--paper2);color:var(--ink)}
 .daynight{margin-top:8px}.daynight button{display:flex;align-items:center;justify-content:center;gap:6px}.daynight svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.daynight button.selected svg{fill:currentColor;fill-opacity:.25}
 .match-hud{position:fixed;z-index:38;left:50%;top:max(5px,env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(560px,calc(100% - 152px));min-height:40px;padding:5px 10px;border:1px solid var(--brass2);border-radius:7px;background:rgba(38,26,16,.94);color:#fff3d6;box-shadow:0 3px 10px rgba(0,0,0,.35);font:12px var(--deco);text-align:center;pointer-events:none}.match-hud:empty{display:none}.hud-row{display:flex;align-items:center;justify-content:space-between;gap:8px}.player-score{white-space:nowrap}.player-score.me{color:var(--gold)}.heart-meter{display:inline-flex;gap:4px;margin-left:5px;vertical-align:middle}.mheart{position:relative;color:#e65b4f;font-size:17px;line-height:1;text-shadow:0 1px 0 #000}.mheart.empty{color:#6c5547}.mheart.hit{animation:hearthit .45s ease-out}.mheart .ticks{position:absolute;left:1px;right:1px;bottom:-4px;display:flex;gap:1px}.mheart .ticks i{height:2px;flex:1;background:#f5b3a8}.mheart .ticks i.off{background:transparent}@keyframes hearthit{35%{transform:scale(1.5) rotate(-10deg);color:#fff}70%{transform:scale(.8) rotate(8deg)}}
@@ -2757,6 +2757,89 @@ body .board[data-cover="frost"] .cf{background-image:radial-gradient(40% 30% at 
 .puzzle.daily-gift{--paper:#f6e9e4;--paper2:#fbf3ef;--paperLo:#dcb8ad;--hint:#b3262e;background-image:repeating-linear-gradient(135deg,rgba(179,38,46,.05) 0 14px,transparent 14px 28px,rgba(31,106,71,.05) 28px 42px,transparent 42px 56px)}
 [data-dark="1"] .puzzle.daily-gift{--paper:#2e1e20;--paper2:#38262a;--paperLo:#5a3c40;--hint:#e58a8f}
 .turn.gift-untie:disabled{opacity:.6;cursor:default}
+/* the card page of a gift box: an empty grid to write in, a letter to a square, with stickers on it */
+.gf-pgbox{position:relative;margin:8px auto 0;width:min(100%,380px)}
+.gf-pg{position:relative;margin:10px auto;width:min(100%,380px);aspect-ratio:5/6;box-sizing:border-box;padding:4% 6% 6%;background:var(--paper);color:var(--ink);border:1px solid var(--paperLo);border-radius:3px;box-shadow:0 3px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.18);text-align:left;container-type:inline-size;user-select:none;-webkit-user-select:none;touch-action:none}
+.gf-pgbox .gf-pg{margin:0 auto}
+.gf-pgh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:0 0 3%;margin:0 0 4%;border-bottom:1px solid var(--paperLo);font:600 4.2cqw/1.2 var(--title);letter-spacing:.18em;text-transform:uppercase}
+.gf-pgh i{font:italic 4.4cqw var(--fell);letter-spacing:0;text-transform:none;opacity:.8}
+.gf-pgw{position:relative;width:100%;aspect-ratio:1;box-sizing:border-box;border:2.5px solid var(--ink)}
+.gf-pgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr)}
+.gf-sq{display:grid;place-items:center;min-width:0;min-height:0;border-right:1px solid var(--paperLo);border-bottom:1px solid var(--paperLo);}
+.gf-sq.c2,.gf-sq.c5{border-right:2px solid var(--ink)}.gf-sq.c8{border-right:0}.gf-sq.r2,.gf-sq.r5{border-bottom:2px solid var(--ink)}.gf-sq.r8{border-bottom:0}
+.gf-pst{position:absolute;inset:0;pointer-events:none}
+.gf-st{position:absolute;width:17%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--rot,0deg));filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.gf-st svg{width:100%;height:100%;display:block}.gf-st.tapebit{width:40%;aspect-ratio:5/1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.gf-txt{position:absolute;inset:0;box-sizing:border-box;margin:0;width:100%;height:100%;padding:3% 4%;border:0;outline:0;background:transparent;color:var(--pen);white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;overflow:hidden;resize:none;text-align:left;-webkit-appearance:none;appearance:none;border-radius:0}
+textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-action:manipulation}textarea.gf-txt:focus{background:color-mix(in srgb,var(--sel) 30%,transparent)}textarea.gf-txt::placeholder{color:var(--pen);opacity:.38}
+.gf-f0{font:italic 5.6cqw/1.32 "IM Fell English",var(--fell)}.gf-f1{font:700 6.8cqw/1.12 "Caveat",var(--fell)}.gf-f2{font:600 6.1cqw/1.24 "Dancing Script",var(--fell)}
+.gf-fonts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.gf-font{min-width:84px;padding:6px 14px;border:1.5px solid var(--paperLo);border-radius:999px;background:var(--paper2);color:var(--ink);cursor:pointer;font-size:22px;line-height:1.1}.gf-font.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--gild)}
+.gf-pg.live .gf-st{pointer-events:auto;cursor:grab;touch-action:none}.gf-pg.live .gf-st.sel{outline:2px dashed var(--gild);outline-offset:3px;border-radius:4px}
+.gf-stx{position:absolute;right:-12px;top:-12px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--paper);font:700 16px/24px var(--fell);cursor:pointer;transform:rotate(calc(-1*var(--rot,0deg)))}
+.gf-tray{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 8px;justify-content:flex-start}
+.gf-tray button{position:relative;flex:0 0 auto;width:52px;height:52px;padding:5px;border:1.5px solid var(--paperLo);border-radius:8px;background:var(--paper2);cursor:pointer}
+.gf-tray button svg{width:100%;height:100%;display:block}.gf-tray button .washi{display:block;width:100%;height:30%;margin-top:35%}
+.gf-tray button b{position:absolute;right:2px;bottom:0;font:600 11px var(--fell)}.gf-tray button:disabled{opacity:.4;cursor:default}
+/* the gift box in 3D, and the choice of wrapping */
+.gf-hero.gf-big3{width:min(220px,62vw);height:min(190px,54vw);position:relative}
+.gf-hero.gf-3dh::after{content:"";position:absolute;left:18%;right:18%;bottom:4%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);z-index:0}
+.gf-hero.gf-3dh{position:relative}.gf-hero canvas.gf-3d{position:relative;z-index:1;width:100%;height:100%;display:block}
+.gf-wrapping{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.gf-hero.gf-prev{width:132px;height:118px;margin:0}
+.gf-sws{display:grid;gap:10px}.gf-swr{display:flex;align-items:center;gap:10px}.gf-swr>span{min-width:52px;text-align:right;font:italic 16px var(--fell)}
+.gf-sw{width:36px;height:36px;padding:0;border-radius:50%;border:2px solid var(--paperLo);background:var(--sw);cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.gf-sw.rib{border-radius:8px;background:linear-gradient(90deg,transparent 38%,var(--sw) 38% 62%,transparent 62%),linear-gradient(0deg,transparent 38%,var(--sw) 38% 62%,transparent 62%),var(--paper2)}
+.gf-sw.on{border-color:var(--ink);box-shadow:0 0 0 3px var(--gild)}
+/* the puzzle round a box is printed on its wrapping paper */
+.gpat-0{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='%232f7a4b'%3E%3Cpath d='M8 3l5 17H3z'/%3E%3Cpath d='M24 19l5 17H19z'/%3E%3Cpath d='M24 -13l5 17H19z'/%3E%3C/g%3E%3C/svg%3E") 0 0/16px 16px,#f3eee4}
+.gpat-1{background:radial-gradient(circle,#e2b448 0 3px,transparent 3.5px) 0 0/18px 18px,radial-gradient(circle,#e2b448 0 3px,transparent 3.5px) 9px 9px/18px 18px,#b0272f}
+.gpat-2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg stroke='%23f0f6ff' stroke-width='2.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M32 12v40M14.7 22l34.6 20M14.7 42l34.6-20M28 17l4 4 4-4M28 47l4-4 4 4M17 26l5 1-1 5M47 38l-5-1 1-5M17 38l5-1-1-5M47 26l-5 1 1 5'/%3E%3C/g%3E%3C/svg%3E") center/30px 30px,#2b4f9a}
+/* the puzzle round a box is printed on its wrapping paper, faintly */
+.puzzle.daily-gift.gp-0{--paper:#f7f3ea;--paper2:#fbf8f1;--paperLo:#dccfae;--hint:#a87b1f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg opacity='.13' fill='%232f7a4b'%3E%3Cpath d='M8 3l5 17H3z'/%3E%3Cpath d='M24 19l5 17H19z'/%3E%3Cpath d='M24 -13l5 17H19z'/%3E%3C/g%3E%3C/svg%3E");background-size:44px 44px}
+.puzzle.daily-gift.gp-1{--paper:#f6e6e4;--paper2:#fbf1ef;--paperLo:#ddb0ab;--hint:#b0272f;background-image:radial-gradient(circle,rgba(200,150,40,.22) 0 3px,transparent 3.5px),radial-gradient(circle,rgba(200,150,40,.22) 0 3px,transparent 3.5px);background-size:40px 40px;background-position:0 0,20px 20px}
+.puzzle.daily-gift.gp-2{--paper:#e8edf7;--paper2:#f2f5fb;--paperLo:#aab9da;--hint:#2b4f9a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg opacity='.15' stroke='%232b4f9a' stroke-width='2.2' stroke-linecap='round' fill='none'%3E%3Cpath d='M32 12v40M14.7 22l34.6 20M14.7 42l34.6-20M28 17l4 4 4-4M28 47l4-4 4 4M17 26l5 1-1 5M47 38l-5-1 1-5M17 38l5-1-1-5M47 26l-5 1 1 5'/%3E%3C/g%3E%3C/svg%3E");background-size:84px 84px}
+[data-dark="1"] .puzzle.daily-gift.gp-0{--paper:#2a261d;--paper2:#322d22;--paperLo:#5a4f36;--hint:#e3c071}
+[data-dark="1"] .puzzle.daily-gift.gp-1{--paper:#2e1e20;--paper2:#38262a;--paperLo:#5a3c40;--hint:#e58a8f}
+[data-dark="1"] .puzzle.daily-gift.gp-2{--paper:#1c2232;--paper2:#232a3d;--paperLo:#3d4a6c;--hint:#8fa8e3}
+/* opening: the lid comes off, the things jump out, then the list and the card show */
+.gf-jump{position:absolute;left:50%;top:38%;width:46px;height:46px;margin:-23px 0 0 -23px;z-index:2;pointer-events:none;animation:gfJump 1.5s cubic-bezier(.25,.6,.4,1) both;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.gf-jump svg,.gf-jump canvas,.gf-jump img{width:100%;height:100%;display:block}
+@keyframes gfJump{0%{transform:translate(0,20px) scale(.2);opacity:0}15%{opacity:1}45%{transform:translate(calc(var(--dx)*.6),var(--dy)) scale(1) rotate(calc(var(--dx)*.3deg))}80%{transform:translate(var(--dx),calc(var(--dy)*.35)) scale(.95);opacity:1}100%{transform:translate(var(--dx),40px) scale(.7);opacity:0}}
+.gf-veil .gf-big .gf-th,.gf-veil .gf-pg{transition:opacity .5s,transform .5s}.gf-opening .gf-big .gf-th,.gf-opening .gf-pg{opacity:0;transform:translateY(-8px)}
+@media (prefers-reduced-motion:reduce){.gf-jump{display:none}}
+
+/* the page foot keeps only the page number: no "clues" or "to fill" text, so the turning links sit in the middle of the gap between the grid and the page edge */
+#fClues,#fLeft{display:none!important}
+.turn.ico:not(.back){display:flex;align-items:center;gap:4px}
+.turn .tico.pgf{width:22px;height:22px}
+.turn .tico.rgt{width:13px;height:10px;stroke-width:1.7}
+.turn.ico .arr{animation-name:nudge}
+
+/* the leaving buttons in wine red (set by the little script that marks them .rd) */
+.close.rd{background:linear-gradient(180deg,#8c2a3a 0%,#6e1a28 55%,#55121e 100%)!important;color:#f6e3d2!important;border-color:#3e0c15!important;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.close.rd:hover{filter:brightness(1.08)}.close.rd .spr{filter:brightness(0) invert(.92) sepia(.2)}
+.turn.ico,.turn.back.ico{bottom:8px}
+.adv-list{margin:6px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 10px}.adv-list b{display:inline-block;min-width:1.6em}
+.adv-list li[data-advd]{cursor:pointer;display:flex;align-items:center;gap:4px}.adv-mini{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;overflow:hidden}.adv-mini svg{width:100%;height:100%}.adv-mini .style-swatch{width:70%;height:90%}.adv-mini .scene-swatch{display:block;width:100%;height:100%;background-size:cover;border-radius:3px}
+.gz-door[data-advd]{cursor:pointer}
+.gz-advview{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(20,10,5,.72)}
+.gz-advcard{width:min(86%,320px);padding:18px 16px 16px;border-radius:12px;background:linear-gradient(180deg,#f6ecd6,#e9d9b6);box-shadow:0 10px 30px rgba(0,0,0,.5);text-align:center;color:#3a2614;display:grid;gap:8px;justify-items:center}
+.adv-showpic{width:190px;height:190px;display:grid;place-items:center}.adv-showpic svg{width:100%;height:100%}.adv-showpic .adv-coin,.adv-showpic .adv-orn{display:grid;place-items:center;width:100%;height:100%}.adv-showpic .adv-coin svg{width:80%;height:80%}.adv-showpic .adv-sw{width:62%;height:90%;border-radius:3px 8px 8px 3px}.adv-showpic .adv-sc{display:block;width:100%;height:100%;border-radius:6px;background-size:cover;background-position:center}
+.adv-showpic{height:230px;margin-bottom:8px}.gz-advcard h3{margin:6px 0 0}
+.turn .tico.pgf{width:24px;height:24px}
+
+/* the calendar button is a little calendar object (like the gift box), no brass tile */
+.datebtn.calobj{background:none;box-shadow:none;border:0;padding:0;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.datebtn.calobj svg{width:50px;height:50px;margin:-25px 0 0 -25px;fill:none;stroke:none;overflow:visible;transition:transform .15s cubic-bezier(.3,1.6,.5,1)}
+.datebtn.calobj:hover svg,.datebtn.calobj:focus-visible svg{transform:translateY(-1px) scale(1.05) rotate(-3deg)}.datebtn.calobj:active svg{transform:translateY(2px)}
+.date-mini .calt{font-family:var(--deco);font-weight:700}
+.datebtn.calobj svg{pointer-events:auto}
+
+/* the fax button is a little fax machine object, no brass tile */
+.faxbtn.faxobj{background:none;box-shadow:none;border:0;padding:0;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.faxbtn.faxobj svg{width:50px;height:50px;fill:none;stroke:none;overflow:visible;transition:transform .15s cubic-bezier(.3,1.6,.5,1);pointer-events:auto}
+.faxbtn.faxobj:hover svg,.faxbtn.faxobj:focus-visible svg{transform:translateY(-1px) scale(1.05) rotate(3deg)}.faxbtn.faxobj:active svg{transform:translateY(2px)}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -2859,8 +2942,8 @@ body .board[data-cover="frost"] .cf{background-image:radial-gradient(40% 30% at 
   </div>
  </div>
  <div class="match-hud" id="matchHud" aria-live="polite"></div>
- <button class="cu datebtn" id="dateBtn" aria-label="Daily puzzle calendar" title="Puzzle of the day"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="rings" d="M15 4v6M33 4v6"/><rect x="6" y="8" width="36" height="35" rx="4"/><path class="band" d="M6 20v-8a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v8Z"/></svg><span class="date-mini" id="dateMini"></span></button>
- <button class="cu faxbtn" id="faxBtn" aria-label="Multiplayer" title="Multiplayer"><svg viewBox="0 0 40 34" aria-hidden="true"><path d="M11 13V3h18v10M8 13h24a4 4 0 0 1 4 4v10H4V17a4 4 0 0 1 4-4Z"/><path d="M9 21h22v10H9zM13 7h14M13 10h9M29 17h2M25 17h2"/><path d="M30 3c2 1 3 2 4 4M32 0c3 1 5 3 6 6"/></svg></button>
+ <button class="cu datebtn calobj" id="dateBtn" aria-label="Daily puzzle calendar" title="Puzzle of the day"></button>
+ <button class="cu faxbtn faxobj" id="faxBtn" aria-label="Multiplayer" title="Multiplayer"></button>
  <button class="tvbtn" id="tvBtn" aria-label="Television: watch a channel" title="Television"><svg viewBox="0 0 58 56" aria-hidden="true"><defs><linearGradient id="tvwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8744a"/><stop offset="1" stop-color="#5a3a22"/></linearGradient></defs><path class="ant" d="M24 14 14 3M34 14 44 3"/><circle class="tip" cx="14" cy="3" r="2"/><circle class="tip" cx="44" cy="3" r="2"/><rect class="body" x="4" y="13" width="50" height="36" rx="7"/><rect class="screen" x="9" y="18" width="30" height="26" rx="6"/><ellipse class="glow" cx="24" cy="31" rx="11" ry="9"/><circle class="knob" cx="46.5" cy="24" r="3.2"/><circle class="knob" cx="46.5" cy="34" r="3.2"/><path class="leg" d="M43 42h6M43 45h6"/><path class="leg" d="M14 49v4M44 49v4"/></svg></button>
  <button class="sproutbtn" id="sproutBtn" aria-label="Growth: stretch goals and contact" title="Growth" hidden><svg viewBox="0 0 40 44" aria-hidden="true"><path class="stem" d="M20 42V24"/><path class="leaf" d="M20 30c-1-8-7-12-14-12 0 8 5 13 14 12Z"/><path class="leaf" d="M20 25c1-8 7-12 14-12 0 8-5 13-14 12Z"/><path class="soil" d="M8 42h24"/></svg></button>
  <button class="vasebtn" id="vaseBtn" aria-label="Flowers in a vase" title="Flowers" hidden><canvas width="120" height="144" aria-hidden="true"></canvas></button>
@@ -2909,6 +2992,8 @@ body .board[data-cover="frost"] .cf{background-image:radial-gradient(40% 30% at 
    <div class="sgrp"><b>Page turning</b><div class="mag-choice turn-choice" id="turnChoice"><button type="button" data-turn="classic">Classic</button><button type="button" data-turn="curl">Page curl</button><button type="button" data-turn="bend">Soft bend</button><button type="button" data-turn="ear">Dog-ear peek</button><button type="button" data-turn="heavy">Heavy page</button><button type="button" data-turn="lite">Light heavy</button><button type="button" data-turn="riffle">Riffle</button></div><p class="pid-note" id="turnNote"></p></div>
    <div class="sgrp"><b>Book shape</b><div class="mag-choice" id="shapeChoice"><button type="button" data-shape="auto">Fit the screen</button><button type="button" data-shape="phone">Tall</button><button type="button" data-shape="tablet">Wide</button></div></div>
    <div class="sgrp"><b>Typography</b><div class="mag-choice type-profiles" id="typeProfiles"></div><button class="namebtn" id="typeBtn" type="button">Open the type case</button><p class="pid-note">Choose a type profile, or open the type case to change any lettering: it sits beside the game, and a tap on any lettering opens its setting. Save your own profiles there.</p></div>
+   <div class="sgrp"><b>Calendar button</b><div class="mag-choice" id="calIconChoice"><button type="button" data-calicon="pad">Tear-off pad</button><button type="button" data-calicon="wall">Wall calendar</button><button type="button" data-calicon="stand">Flip stand</button></div></div>
+   <div class="sgrp"><b>Fax button</b><div class="mag-choice" id="faxIconChoice"><button type="button" data-faxicon="brass">Brass &amp; wood</button><button type="button" data-faxicon="desk">Desk fax</button><button type="button" data-faxicon="bake">Bakelite</button></div></div>
    <div class="sgrp"><b>Multiplayer</b><div class="mag-choice" id="mpUiChoice"><button type="button" data-mpui="window">Window</button><button type="button" data-mpui="fax">Fax machine (prototype)</button></div></div>
    <div class="sgrp"><b>Best of three</b><div class="mag-choice" id="bo3Choice"><button type="button" data-bo3="bomb">Bomb</button><button type="button" data-bo3="sword">Sword &amp; hearts</button></div></div>
    <div class="sgrp"><b>Marks</b><div class="row" id="glyphs"></div><span class="nm" id="nm-marks"></span></div>
@@ -2917,7 +3002,7 @@ body .board[data-cover="frost"] .cf{background-image:radial-gradient(40% 30% at 
    <div class="sgrp"><b>Notes</b><div class="row" id="scales"></div><span class="nm" id="nm-scale"></span></div>
    <div class="sgrp"><b>Instrument</b><div class="row" id="uis"></div><span class="nm" id="nm-ui"></span><div id="woodRow"><b class="b2">Wood</b><div class="row" id="woods"></div></div></div>
    <div class="sgrp"><b>Show</b>
-     <label class="tog"><input type="checkbox" id="optFoot"><span class="sl"></span>Clues and squares left on the page</label>
+     <label class="tog" hidden><input type="checkbox" id="optFoot"><span class="sl"></span>Clues and squares left on the page</label>
      <label class="tog"><input type="checkbox" id="optLeft"><span class="sl"></span>How many of each number are left</label>
      <label class="tog"><input type="checkbox" id="optLoad"><span class="sl"></span>Show the animated pen loading screen</label>
      <label class="tog"><input type="checkbox" id="optLost"><span class="sl"></span>Stamp LOST on dead pages (while playing and once finished)</label>
@@ -3659,7 +3744,7 @@ const CAST=[
   spots:{forehead:1,ears:-1,cheeks:-1,chin:0,belly:-2,back:1,paws:-2},
   spotLines:{love:['...fine. keep going.'],like:['...acceptable.','hmph. ok. there.','...5 seconds. no more.'],meh:['...tolerated.','hmph.'],no:['dont.','...hands off.','HSSSS!'],hate:['*nip* i said NO.','dont touch me!'],
    belly_hate:['the belly is a TRAP.','HSSSS!! never the belly.'],paws_hate:['*nip* paws are off limits.','HSSSS! not the paws.'],back_like:['...there. ok. that is the spot. dont tell anyone.'],back_love:['...there. dont stop. dont tell anyone.']}},
- {id:'cloud',name:'Cloud',model:'Cloud',tag:'Sweet, sleepy and very soft',price:800,startBond:30,
+ {id:'cloud',name:'Cloud',model:'Cloud',tag:'Sweet, sleepy and very soft',price:1000,startBond:30,
   pal:{O:'#3a2f3f',F:'#fff2e2',D:'#f1d9c0',P:'#ffb3c6',B:'#fffaf2',E:'#3a2f3f'},acc:'bow',
   voice:{w:'sine',f:920,syl:.07,g:.12,gl:.28},
   lines:{adopt:['hi hi!! u my fren now?'],poke:['*yawn* hi!','hehe, secwet.'],hug:['i love u so so much!!','*nuzzle* hehe'],
@@ -3680,7 +3765,7 @@ const CAST=[
   spots:{forehead:1,ears:0,cheeks:0,chin:1,belly:0,back:2,paws:-1},act:{love:'flap',like:'flap'},quiet:1,
   spotLines:{love:['...acceptable. peep.','...do not stop. peep.'],like:['...peep.'],meh:['...'],no:['...not the flippers.','...no. peep.'],hate:['no.'],
    back_love:['...between the wings. yes. peep.'],ears_meh:['...i have no ears. peep.']}},
- {id:'awa',name:'Awa',model:'Awa',tag:'Royal, scrappy and ready to scrap',price:900,startBond:25,smirk:1,
+ {id:'awa',name:'Awa',model:'Awa',tag:'Royal, scrappy and ready to scrap',price:3000,startBond:25,smirk:1,
   pal:{O:'#12121a',F:'#44445c',D:'#62627f',P:'#d98aa8',B:'#5a5a76',E:'#ffd34d'},acc:'tiara',
   voice:{w:'triangle',f:470,syl:.09,g:.1,gl:.22,lp:2400},
   lines:{adopt:['Bonjour! I live here now.'],poke:["Mm? I'm up.",'Ça va... ça va?'],hug:["Okay, okay... you're my favorite.",'Jërëjëf!','*rumbly purr*'],
@@ -3692,7 +3777,7 @@ const CAST=[
   spotLines:{love:['Mm, okay, that is nice.','*rumbly purr* ...royal approval.'],like:['Mm, fine. Carry on.','*rumbly purr*'],meh:['Hm. If you must.'],no:['Ay! Watch the paws!','Non. Not there.'],hate:['Gotcha! Wrestling match!','Hah! Tackled ya.'],
    chin_love:['Under the chin. A princess has standards.','Mm... yes. There. Waaw.'],belly_hate:['Belly? Bold. Wrestling match!','Hah! Belly trap! Tackled ya.']}}
 
- ,{id:'barnaby',name:'Barnaby',tag:'A gentleman bear. Never without his hat.',price:650,startBond:5,kind:'bear',
+ ,{id:'barnaby',name:'Barnaby',tag:'A gentleman bear. Never without his hat.',price:1200,startBond:5,kind:'bear',
   pal:{O:'#3a2416',F:'#9c6b43',D:'#7a4f2f',P:'#e8a49a',B:'#e2c19a',E:'#1a1210',H:'#1b1b22'},
   voice:{w:'triangle',f:300,syl:.1,g:.1,gl:.1,lp:1600},
   lines:{adopt:['How do you do?'],poke:['I say!','Goodness.','Quite.'],hug:['Oh! How very kind.','Splendid.','*tips hat*'],
@@ -6706,7 +6791,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.73 · built 2026-11-28 16:47 UTC';
+const NINES_BUILD='1.0.74 · built 2026-11-29 10:30 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -7793,7 +7878,7 @@ function showSolved(anim,reward){nlog('page',`solved: ${S.block||'nines'} page $
   else if(!G.failed)showArt(anim,anim&&reward?`+${reward} coins${G.blind?' · quiet page':G.clean?' · clean page':''}`:'');
   else if(anim){const cap=document.createElement('div');cap.className='px-cap dead';cap.innerHTML='<b>A dead page</b><i>no picture, no reward. A heart sticker brings it back to life.</i>';$('#gridwrap').appendChild(cap);setTimeout(()=>{cap.classList.add('out');setTimeout(()=>cap.remove(),700)},6000)}
   const b=document.createElement('button');b.className='px turn';
-  b.innerHTML=`<span class="arr"><svg class="tico go" viewBox="0 0 46 18" aria-hidden="true"><path d="M4 9H35M4 9 1 5.2M4 9 1 12.8M9 9 6 5.2M9 9 6 12.8M14 9 11 5.2M14 9 11 12.8"/><path class="hd" d="M45 9 33 3.4v11.2Z"/></svg></span>`;b.setAttribute('aria-label','Turn to page '+(S.page+1));b.className='turn ico';
+  b.innerHTML='<svg class="tico pgf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2h12.25l3.3 3.3V20a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M17.45 2c-.5 2.1.6 3.3 3.3 3.3"/><path d="M6.2 6.2h11.6v11.6H6.2z"/><path stroke-width="1" d="M10.07 6.2v11.6M13.93 6.2v11.6M6.2 10.07h11.6M6.2 13.93h11.6"/></svg><svg class="tico rgt arr" viewBox="0 0 20 14" aria-hidden="true"><path d="M2 7h15M12 2l5 5-5 5"/></svg>';b.setAttribute('aria-label','Turn to page '+(S.page+1));b.className='turn ico';
   b.addEventListener('click',e=>{e.stopPropagation();flipTo(S.page+1)});
   if(anim){b.style.visibility='hidden';setTimeout(()=>{b.style.visibility=''},1400)}   /* cleared, not 'visible': it must still hide with its page behind either cover */
   if(isVol(block().id)||S.page<block().pages)pageEl.appendChild(b);
@@ -8741,13 +8826,14 @@ function gzPages(){const L=shopCat(),by=Object.fromEntries(L.map(it=>[it.key,it]
   /* this December: the Advent doors (what is behind them stays behind them) */
   {const now=new Date(relToday()*864e5),dec=now.getUTCMonth()===11,dd=now.getUTCDate(),yr=now.getUTCFullYear(),   /* the December of this year: the one coming, or the one now */
      open=d=>!!S.advent?.[`${yr}-12-${String(d).padStart(2,'0')}`],n=Array.from({length:24},(_,i)=>i+1).filter(open).length;
-   const doors=Array.from({length:24},(_,i)=>{const d=i+1;return`<i class="gz-door ${d%2?'r':'g'}${open(d)?' open':''}${dec&&d===dd?' today':''}"><span>${d}</span></i>`}).join('');
+   const doors=Array.from({length:24},(_,i)=>{const d=i+1;return`<i class="gz-door ${d%2?'r':'g'}${open(d)?' open':''}${dec&&d===dd?' today':''}"${devOn?` data-advd="${d}" role="button" tabindex="0" aria-label="Door ${d}: see what is behind it"`:''}><span>${d}</span></i>`}).join('');
    const when=dec&&dd<=24?`Today’s is door ${dd}.${n?` This book has opened ${n} of them.`:''}`:dec?`The doors are shut until next December.${n?` This book opened ${n} of the twenty-four.`:''}`:`The first door opens on ${new Date(Date.UTC(yr,11,1)).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})}.`;
    P.push(page('gz-adv',`${head('This December','The Advent doors','1 to 24 Dec')}<div class="gz-doors" aria-hidden="true">${doors}</div>
     <div class="gz-cols"><p class="gz-drop">From the first of December to Christmas Eve, the almanac’s first twenty-four days are little doors.</p>
     <p><b>The key.</b> A door opens only when its day’s page is solved, while the page can still be played. A page that is lost keeps its door shut.</p>
     <p><b>Behind them.</b> Something for every day, and on Christmas Eve something for the whole winter. None of it is ever sold in this shop.</p></div>
-    <p class="gz-aside">${when}</p>`,2))}
+    <p class="gz-aside">${when}</p>`,2))
+   if(devOn)P.push(page('gz-advdev-pg',`${head('Developer only','Behind the doors','1 to 24 Dec')}<ol class="adv-list gz-advdev">${Array.from({length:24},(_,i)=>`<li data-advd="${i+1}" role="button" tabindex="0"><span class="adv-mini">${adventInfo(ADVENT[i+1]).mini}</span><b>${i+1}</b> ${escH(adventInfo(ADVENT[i+1]).name)}</li>`).join('')}</ol><p class="gz-aside">Tap a door or an entry to see the prize big. Where a prize is already owned, the door gives 30 coins instead. Players never see this page.</p>`,'2b'))}
   /* the Christmas shelf: seven things that are in the shop only from December to Epiphany */
   {const X=XMAS_KEYS();P.push(page('gz-items gz-xmas',head('Only in winter','Christmas shelf','1 Dec to 6 Jan')+`<div class="gz-grid">${X.map(([k])=>item(0,k)).join('')}</div>
     <p class="gz-aside">In the shop through December, gone after Epiphany. What is bought stays, and wraps well in a gift box.</p>`,3))}
@@ -8970,7 +9056,7 @@ function qtPages(){const P=[],page=(cls,body,no)=>`<section class="gz-page tu-pa
   return P}
 $('#qtBtn')?.addEventListener('click',e=>{e.stopPropagation();gzOpen('qt')});
 
-gzEl.addEventListener('click',e=>{if(e.target.closest('[data-gzclose]')){gzClose();return}if(e.target.closest('[data-tut-play]')){tutPlay();return}const dt=e.target.closest('[data-dc-tell]');if(dt){discTell(dt.dataset.dcTell);return}const g=e.target.closest('[data-gzgo]');if(g)gzGo(+g.dataset.gzgo)});
+gzEl.addEventListener('click',e=>{if(devOn){const dv=e.target.closest('[data-advd]');if(dv){advPeek(+dv.dataset.advd);return}if(e.target.closest('[data-advx]')){gzEl.querySelector('.gz-advview')?.remove();return}}if(e.target.closest('[data-gzclose]')){gzClose();return}if(e.target.closest('[data-tut-play]')){tutPlay();return}const dt=e.target.closest('[data-dc-tell]');if(dt){discTell(dt.dataset.dcTell);return}const g=e.target.closest('[data-gzgo]');if(g)gzGo(+g.dataset.gzgo)});
 addEventListener('keydown',e=>{if(gzEl.hidden)return;if(GZX.el){GZX.key(e);return}if((e.key==='Enter'||e.key===' ')&&document.activeElement?.matches?.('[data-gzi]')){gzxOpen(document.activeElement.dataset.gzi,document.activeElement);e.preventDefault();return}if(e.key==='Escape'){gzClose();e.preventDefault()}else if(e.key==='ArrowRight'){gzGo(1);e.preventDefault()}else if(e.key==='ArrowLeft'){gzGo(-1);e.preventDefault()}},true);
 addEventListener('resize',()=>{if(gzEl.hidden||GZ.T)return;const at=GZ.at,two=GZ.two,first=GZ.spreads[at]?.find(x=>x!=null)??0;gzSize();if(two!==GZ.two)GZ.at=Math.max(0,GZ.spreads.findIndex(sp=>sp.includes(first)));gzShow()});
 /* ================= the Book Itself: the owner's name, and the certificate =================
@@ -9325,7 +9411,7 @@ function tutPlay(){gzClose();const id=addPage({title:'Practice: First Steps',by:
 {let on=false,sx=0,sy=0,e0=null,T=null,vs=[];
  const pt=e=>{const r=gzR.getBoundingClientRect(),k=r.width/(gzR.offsetWidth||1)||1;return{x:(e.clientX-r.left)/k,y:(e.clientY-r.top)/k}};
  const vel=()=>{const b=vs[vs.length-1];if(!b||performance.now()-b[0]>90)return 0;let a=vs[0];for(const v of vs)if(b[0]-v[0]<=110){a=v;break}return b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0]):0};
- gzBook.addEventListener('pointerdown',e=>{if(GZ.T||e.target.closest('button'))return;on=true;sx=e.clientX;sy=e.clientY;e0=e;vs=[[performance.now(),e.clientX]];try{gzBook.setPointerCapture(e.pointerId)}catch(x){}});
+ gzBook.addEventListener('pointerdown',e=>{if(GZ.T||e.target.closest('button,[data-advd]'))return;on=true;sx=e.clientX;sy=e.clientY;e0=e;vs=[[performance.now(),e.clientX]];try{gzBook.setPointerCapture(e.pointerId)}catch(x){}});
  gzBook.addEventListener('pointermove',e=>{if(!on)return;vs.push([performance.now(),e.clientX]);if(vs.length>8)vs.shift();const dx=e.clientX-sx,dy=e.clientY-sy;
    if(!T){if(reduced||Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.3)return;T=gzTurnOpen(dx<0,gzStyle());if(!T){on=false;return}TURN_ENG[T.style].grab(T,pt(e0));sfx.leaf('lift')}else T.moved=true;
    TURN_ENG[T.style].move(T,pt(e),performance.now())});
@@ -10188,7 +10274,7 @@ function normaliseSave(d){
   const top=(d.block||'nines')===n.block?d:obj(obj(d.shelf).nines),lim=PAGE_LIMIT(n.block);if(top!==d)delete n.shelf.nines;
   n.nv=2;n.page=Number.isInteger(+top.page)&&(+top.page>0||(isVol(n.block)&&+top.page===0))?Math.min(lim,+top.page):1;n.maxPage=Number.isInteger(+top.maxPage)?Math.max(n.page,Math.min(lim+1,+top.maxPage)):n.page;
   for(const k of ['showFoot','showLeft','loading','leather','p3','qtab','plhearts','pllife','plspots','pengu','sndbtn','fsbtn','flowers','radio','sprout','wide','savePage'])if(typeof d[k]==='boolean')n[k]=d[k];
-  if(d.mediaAsked)n.mediaAsked=1;n.rw={};for(const k of Object.keys(d.rw&&typeof d.rw==='object'?d.rw:{}))if(/^\d{1,2}$/.test(k))n.rw[k]=1;if(d.vinPos==='in'||d.vinPos==='side')n.vinPos=d.vinPos;if(d.handGrid===true)n.handGrid=true;if(d.vinOn===1)n.vinOn=1;if(d.ripped&&Number.isInteger(+d.ripped.d)&&d.ripped.s&&typeof d.ripped.s==='object'&&!Array.isArray(d.ripped.s)){n.ripped={d:+d.ripped.d,s:{}};for(const [k,v] of Object.entries(d.ripped.s).slice(0,80))if(/^[a-z0-9:]{1,40}$/i.test(k)&&Number.isInteger(v)&&v>=0&&v<WALL_ART.length)n.ripped.s[k]=v}if(d.shopMotion===1)n.shopMotion=1;if(d.type&&typeof d.type==='object')n.type=typeClean(d.type);if(Array.isArray(d.typeP)){n.typeP=d.typeP.filter(p=>p&&typeof p.n==='string'&&p.t&&typeof p.t==='object').slice(0,12).map(p=>({n:p.n.slice(0,28),t:typeClean(p.t)}));if(!n.typeP.length)delete n.typeP}if(d.typeUI&&typeof d.typeUI==='object'){n.typeUI={};if(/^[tblrf]$/.test(d.typeUI.d))n.typeUI.d=d.typeUI.d;for(const k of ['sv','sh','x','y','w','h'])if(Number.isFinite(+d.typeUI[k])&&d.typeUI[k]!==null)n.typeUI[k]=Math.round(+d.typeUI[k]*10)/10;if(d.typeUI.m)n.typeUI.m=1}if(d.mig43)n.mig43=1;if(d.mig48)n.mig48=1;if(d.mig55)n.mig55=1;if(d.odo4)n.odo4=1;if(d.gzShop)n.gzShop=1;if(d.itself&&Number.isFinite(+d.itself.at))n.itself={at:+d.itself.at};if(d.itselfSaid)n.itselfSaid=1;if(Number.isFinite(+d.named)&&d.named)n.named=+d.named;if(d.tutOwn)n.tutOwn=1;if(d.gzOwn)n.gzOwn=1;if(d.giltSaid)n.giltSaid=1;if(d.odo4On===0)n.odo4On=0;if(Number.isFinite(+d.coinPeak)&&d.coinPeak!==null)n.coinPeak=Math.max(0,Math.min(1e9,+d.coinPeak|0));if(Number.isFinite(d.relKnown))n.relKnown=Math.max(0,Math.min(999,d.relKnown|0));if(Number.isFinite(d.relT0))n.relT0=d.relT0|0;if(d.relSeen&&typeof d.relSeen==='object'){n.relSeen={};for(const [k,v] of Object.entries(d.relSeen))if(/^[a-z]+:[\w-]+$/.test(k)&&Number.isFinite(v))n.relSeen[k]=v|0}if(Array.isArray(d.relNews))n.relNews=d.relNews.filter(k=>typeof k==='string').slice(0,40);if(d.imprint==='blind')n.imprint='blind';{const r=d.rate;if(r&&typeof r==='object'){if(r.st==='done')n.rate={st:'done',how:['go','did','later'].includes(r.how)?r.how:'did'};else if(r.st==='later')n.rate={st:'later',n:Math.min(2,Math.max(1,r.n|0)),at:Math.max(0,+r.at||0)}}}{const D=d.disc,ok=new Set(DISC.map(x=>x.id)),o={f:{},t:{}};if(D&&typeof D==='object'){for(const[k,v]of Object.entries(D.f&&typeof D.f==='object'?D.f:{}))if(ok.has(k)&&Number.isFinite(+v)&&+v>0)o.f[k]=+v;for(const k of Object.keys(D.t&&typeof D.t==='object'?D.t:{}))if(ok.has(k))o.t[k]=1}n.disc=o}if(/^(classic|curl|bend|ear|heavy|lite|riffle)$/.test(d.turn))n.turn=d.turn;if(d.koiMsg===1)n.koiMsg=1;if(d.selDay&&Number.isInteger(+d.selDay.d)&&Array.isArray(d.selDay.k))n.selDay={d:+d.selDay.d,k:d.selDay.k.filter(k=>typeof k==='string'&&k.length<60).slice(0,6)};if(d.mpUi==='fax')n.mpUi='fax';if(/^(fine|burl|knotty|oak|weathered)$/.test(d.cmTex||''))n.cmTex=d.cmTex;if(d.vin3d===1)n.vin3d=1;if(d.pxStyle==='chalk'||d.pxStyle==='pastel')n.pxStyle=d.pxStyle;if(typeof d.nameFont==='string'&&/^[a-z]{2,12}$/.test(d.nameFont))n.nameFont=d.nameFont;if(Number.isFinite(+d.nameInk)&&d.nameInk!==null)n.nameInk=Math.max(0,Math.min(100,Math.round(+d.nameInk)));if(d.mbAlpha!==undefined&&d.mbAlpha!==null&&Number.isFinite(+d.mbAlpha))n.mbAlpha=Math.max(0,Math.min(100,Math.round(+d.mbAlpha)));
+  if(d.mediaAsked)n.mediaAsked=1;n.rw={};for(const k of Object.keys(d.rw&&typeof d.rw==='object'?d.rw:{}))if(/^\d{1,2}$/.test(k))n.rw[k]=1;if(d.vinPos==='in'||d.vinPos==='side')n.vinPos=d.vinPos;if(d.handGrid===true)n.handGrid=true;if(d.vinOn===1)n.vinOn=1;if(d.ripped&&Number.isInteger(+d.ripped.d)&&d.ripped.s&&typeof d.ripped.s==='object'&&!Array.isArray(d.ripped.s)){n.ripped={d:+d.ripped.d,s:{}};for(const [k,v] of Object.entries(d.ripped.s).slice(0,80))if(/^[a-z0-9:]{1,40}$/i.test(k)&&Number.isInteger(v)&&v>=0&&v<WALL_ART.length)n.ripped.s[k]=v}if(d.shopMotion===1)n.shopMotion=1;if(d.type&&typeof d.type==='object')n.type=typeClean(d.type);if(Array.isArray(d.typeP)){n.typeP=d.typeP.filter(p=>p&&typeof p.n==='string'&&p.t&&typeof p.t==='object').slice(0,12).map(p=>({n:p.n.slice(0,28),t:typeClean(p.t)}));if(!n.typeP.length)delete n.typeP}if(d.typeUI&&typeof d.typeUI==='object'){n.typeUI={};if(/^[tblrf]$/.test(d.typeUI.d))n.typeUI.d=d.typeUI.d;for(const k of ['sv','sh','x','y','w','h'])if(Number.isFinite(+d.typeUI[k])&&d.typeUI[k]!==null)n.typeUI[k]=Math.round(+d.typeUI[k]*10)/10;if(d.typeUI.m)n.typeUI.m=1}if(d.mig43)n.mig43=1;if(d.mig48)n.mig48=1;if(d.mig55)n.mig55=1;if(d.odo4)n.odo4=1;if(d.gzShop)n.gzShop=1;if(d.itself&&Number.isFinite(+d.itself.at))n.itself={at:+d.itself.at};if(d.itselfSaid)n.itselfSaid=1;if(Number.isFinite(+d.named)&&d.named)n.named=+d.named;if(d.tutOwn)n.tutOwn=1;if(d.gzOwn)n.gzOwn=1;if(d.giltSaid)n.giltSaid=1;if(d.odo4On===0)n.odo4On=0;if(Number.isFinite(+d.coinPeak)&&d.coinPeak!==null)n.coinPeak=Math.max(0,Math.min(1e9,+d.coinPeak|0));if(Number.isFinite(d.relKnown))n.relKnown=Math.max(0,Math.min(999,d.relKnown|0));if(Number.isFinite(d.relT0))n.relT0=d.relT0|0;if(d.relSeen&&typeof d.relSeen==='object'){n.relSeen={};for(const [k,v] of Object.entries(d.relSeen))if(/^[a-z]+:[\w-]+$/.test(k)&&Number.isFinite(v))n.relSeen[k]=v|0}if(Array.isArray(d.relNews))n.relNews=d.relNews.filter(k=>typeof k==='string').slice(0,40);if(d.imprint==='blind')n.imprint='blind';{const r=d.rate;if(r&&typeof r==='object'){if(r.st==='done')n.rate={st:'done',how:['go','did','later'].includes(r.how)?r.how:'did'};else if(r.st==='later')n.rate={st:'later',n:Math.min(2,Math.max(1,r.n|0)),at:Math.max(0,+r.at||0)}}}{const D=d.disc,ok=new Set(DISC.map(x=>x.id)),o={f:{},t:{}};if(D&&typeof D==='object'){for(const[k,v]of Object.entries(D.f&&typeof D.f==='object'?D.f:{}))if(ok.has(k)&&Number.isFinite(+v)&&+v>0)o.f[k]=+v;for(const k of Object.keys(D.t&&typeof D.t==='object'?D.t:{}))if(ok.has(k))o.t[k]=1}n.disc=o}if(/^(classic|curl|bend|ear|heavy|lite|riffle)$/.test(d.turn))n.turn=d.turn;if(d.koiMsg===1)n.koiMsg=1;if(d.selDay&&Number.isInteger(+d.selDay.d)&&Array.isArray(d.selDay.k))n.selDay={d:+d.selDay.d,k:d.selDay.k.filter(k=>typeof k==='string'&&k.length<60).slice(0,6)};if(d.mpUi==='fax')n.mpUi='fax';if(d.calIcon==='wall'||d.calIcon==='stand')n.calIcon=d.calIcon;if(d.faxIcon==='desk'||d.faxIcon==='bake')n.faxIcon=d.faxIcon;if(/^(fine|burl|knotty|oak|weathered)$/.test(d.cmTex||''))n.cmTex=d.cmTex;if(d.vin3d===1)n.vin3d=1;if(d.pxStyle==='chalk'||d.pxStyle==='pastel')n.pxStyle=d.pxStyle;if(typeof d.nameFont==='string'&&/^[a-z]{2,12}$/.test(d.nameFont))n.nameFont=d.nameFont;if(Number.isFinite(+d.nameInk)&&d.nameInk!==null)n.nameInk=Math.max(0,Math.min(100,Math.round(+d.nameInk)));if(d.mbAlpha!==undefined&&d.mbAlpha!==null&&Number.isFinite(+d.mbAlpha))n.mbAlpha=Math.max(0,Math.min(100,Math.round(+d.mbAlpha)));
   n.flora={fl:{},vz:{},cur:null,arr:{},seed:{}};{const f=obj(d.flora),fid=Flora.FLOWERS.map(x=>x.id),vid=Flora.VASES.map(x=>x.id);
     for(const [id,c] of Object.entries(obj(f.fl)))if(fid.includes(id)&&Number.isInteger(+c)&&+c>0)n.flora.fl[id]=Math.min(999,+c);
     for(const id of Object.keys(obj(f.vz)))if(vid.includes(id))n.flora.vz[id]=1;
@@ -10250,10 +10336,10 @@ function normaliseSave(d){
   /* the Gift Box: the boxes opened and sealed (a box opens only once), the spare copies, and the cards of the gifts received */
   n.gift={opened:{},sent:{},spare:{},got:[],wait:{}};{const g=obj(d.gift),bid=/^[a-z0-9]{8,16}$/;
     for(const [k,t] of Object.entries(obj(g.opened)).slice(0,5000))if(bid.test(k)&&+t>0)n.gift.opened[k]=+t;
-    for(const [k,x] of Object.entries(obj(g.sent)).slice(0,2000))if(bid.test(k)&&x&&+x.at>0&&typeof x.code==='string'&&x.code.length<12000&&/^NG[12]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(x.code))n.gift.sent[k]={at:+x.at,n:Math.max(0,Math.min(9999,x.n|0)),code:x.code,m:String(x.m||'').slice(0,600),w:Number.isInteger(x.w)?x.w:-1};
-    for(const [k,w] of Object.entries(obj(g.wait)).slice(0,100))if(bid.test(k)&&w&&typeof w.code==='string'&&w.code.length<16000&&/^NG2\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(w.code))n.gift.wait[k]={code:w.code};
+    for(const [k,x] of Object.entries(obj(g.sent)).slice(0,2000))if(bid.test(k)&&x&&+x.at>0&&typeof x.code==='string'&&x.code.length<12000&&/^NG[123]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(x.code)){n.gift.sent[k]={at:+x.at,n:Math.max(0,Math.min(9999,x.n|0)),code:x.code,m:String(x.m||'').slice(0,600),w:Number.isInteger(x.w)?x.w:-1};const pg=gPgClean(x.p);if(pg)n.gift.sent[k].p=pg}
+    for(const [k,w] of Object.entries(obj(g.wait)).slice(0,100))if(bid.test(k)&&w&&typeof w.code==='string'&&w.code.length<16000&&/^NG[23]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(w.code))n.gift.wait[k]={code:w.code};
     for(const [k,c] of Object.entries(obj(g.spare)).slice(0,400))if(/^[opc]:[A-Za-z0-9_-]{1,30}$/.test(k)&&(c|0)>0)n.gift.spare[k]=Math.min(999,c|0);
-    for(const r of (Array.isArray(g.got)?g.got:[]).slice(0,200))if(r&&bid.test(r.id||'')&&+r.at>0&&Array.isArray(r.items))n.gift.got.push({id:r.id,from:String(r.from||'').replace(/[|<>"&]/g,'').slice(0,18)||'A friend',at:+r.at,opened:+r.opened||0,items:r.items.slice(0,80).filter(i=>Array.isArray(i)&&/^[sfopc]$/.test(i[0])&&/^[A-Za-z0-9_-]{1,30}$/.test(i[1]||'')).map(i=>[i[0],i[1],Math.max(1,Math.min(99,i[2]|0))]),msg:String(r.msg||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,'').slice(0,600),w:Number.isInteger(r.w)?r.w:-1})}
+    for(const r of (Array.isArray(g.got)?g.got:[]).slice(0,200))if(r&&bid.test(r.id||'')&&+r.at>0&&Array.isArray(r.items))n.gift.got.push({id:r.id,from:String(r.from||'').replace(/[|<>"&]/g,'').slice(0,18)||'A friend',at:+r.at,opened:+r.opened||0,items:r.items.slice(0,80).filter(i=>Array.isArray(i)&&/^[sfopc]$/.test(i[0])&&/^[A-Za-z0-9_-]{1,30}$/.test(i[1]||'')).map(i=>[i[0],i[1],Math.max(1,Math.min(99,i[2]|0))]),msg:String(r.msg||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,'').slice(0,600),w:Number.isInteger(r.w)?r.w:-1,...(gPgClean(r.pg)?{pg:gPgClean(r.pg)}:{})})}
   n.orn={own:{},off:{}};{const o=obj(d.orn);for(const id of Object.keys(obj(o.own)))if(Commode.ORN[id]&&!Commode.ORN[id].free)n.orn.own[id]=1;for(const id of Object.keys(obj(o.off)))if(Commode.ORN[id])n.orn.off[id]=1;
     let k=0;for(const id of Object.keys(Commode.ORN))if((Commode.ORN[id].free||n.orn.own[id])&&!n.orn.off[id]&&++k>ORN_TOP)n.orn.off[id]=1}   /* the top holds four */
   n.adsOn=d.adsOn===1?1:0;   /* with No ads bought: 1 = the player switched the ads back on */
@@ -10650,6 +10736,11 @@ $('#optGzShop')?.addEventListener('change',e=>{S.gzShop=e.target.checked?1:0;if(
 $('#optPengu').addEventListener('change',e=>{S.pengu=e.target.checked;const ps=plushState();if(S.pengu&&ps.own.pengu!=null&&!plushIds(ps).some(x=>x!=='pengu'))ps.cur='pengu';applyPengu();sfx.toggle();save()});
 $('#optPlLife').addEventListener('change',e=>{S.pllife=e.target.checked;document.querySelectorAll('.plush-card .pl-life').forEach(b=>b.hidden=!S.pllife);sfx.toggle();save()});
 $('#optPlHearts').addEventListener('change',e=>{S.plhearts=e.target.checked;document.querySelectorAll('.plush-card .pl-bond').forEach(b=>b.hidden=!S.plhearts);sfx.toggle();save()});
+/* the leaving buttons (Back, Close, Later, Not yet, Cancel, Done...) wear the wine red; the quote pages and the Save page keep their own look */
+(()=>{const WORD=/^\s*(Back\b|Close\b|Later\b|Not yet\b|Not now\b|Cancel\b|Done\b|No, thanks|Keep it for later|Return to\b)/i,OUT='#verso,.vctl,.endpaper,#savePage,.savestate,.backcover';
+  const mark=r=>{(r.matches?.('button.close,a.close')?[r]:[]).concat([...(r.querySelectorAll?.('button.close,a.close')||[])]).forEach(b=>{if(b.classList.contains('rd')||b.closest(OUT))return;
+    const t=(b.textContent||'').trim();if(WORD.test(t)||(!t&&WORD.test(b.getAttribute('aria-label')||''))||b.matches('[data-ra="later"],[data-shut],[data-back],[data-pad-close]'))b.classList.add('rd')})};
+  new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)mark(n)}).observe(document.body,{childList:true,subtree:true});mark(document.body)})();
 $('#optFoot').addEventListener('change',e=>{S.showFoot=e.target.checked;applyShow();sfx.toggle();save()});
 $('#optLeft').addEventListener('change',e=>{S.showLeft=e.target.checked;applyShow();sfx.toggle();save()});
 $('#optLoad').addEventListener('change',e=>{S.loading=e.target.checked;sfx.toggle();save()});
@@ -12148,7 +12239,7 @@ function moonPhase(key){const[y,m,d]=key.split('-').map(Number);const t=Date.UTC
 function moonMark(key){const{age}=moonPhase(key),half=29.530589/2,q=29.530589/4;const near=(x,c)=>Math.abs(x-c)<.5||Math.abs(x-c-29.530589)<.5;if(near(age,0))return{id:'new',label:'New moon'};if(near(age,q))return{id:'first',label:'First quarter'};if(near(age,half))return{id:'full',label:'Full moon'};if(near(age,3*q))return{id:'last',label:'Last quarter'};return null}
 function moonSVG(id){const m={new:'<circle cx="12" cy="12" r="8" fill="none"/>',full:'<circle cx="12" cy="12" r="8"/>',first:'<path d="M12 4a8 8 0 0 1 0 16Z"/><circle cx="12" cy="12" r="8" fill="none"/>',last:'<path d="M12 4a8 8 0 0 0 0 16Z"/><circle cx="12" cy="12" r="8" fill="none"/>'};return`<svg viewBox="0 0 24 24" class="moon ${id}">${m[id]}</svg>`}
 function dailyInfo(key){
-  if(giftKey(key)){const b=giftWaitBox(key.slice(5));return{key,title:b?'A gift from '+b.from:'A gift',diff:b?b.diff:1,season:'winter',motif:'gift',cls:'gift',seed:parseInt(gSum(key),36)>>>0,event:false,eventName:''}}   /* the puzzle round a gift box */
+  if(giftKey(key)){const b=giftWaitBox(key.slice(5));return{key,title:b?'A gift from '+b.from:'A gift',diff:b?b.diff:1,season:'winter',motif:'gift',cls:'gift gp-'+(b?gLook(b.look).p:2),seed:parseInt(gSum(key),36)>>>0,event:false,eventName:''}}   /* the puzzle round a gift box */
   const[y,m,d]=key.split('-').map(Number),season=seasonOf(m,d),seed=parseInt(codeHash('almanac:'+key),16),rnd=mulberry(seed);let event=null;
   const events={'01-01':['New Year · The First Light','star'],'02-14':["Valentine’s · The Heart’s Arithmetic",'heart'],'03-17':['St. Patrick’s · The Clover Proof','leaf'],'04-01':['April Fools · The Crooked Nine','star'],'04-22':['Earth Day · The Living Grid','leaf'],'05-01':['May Day · The Garland Page','leaf'],'06-21':['Midsummer · The Solstice Cipher','sun'],'07-04':['Independence Day · The Star Spangled Nine','star'],'10-31':['Halloween · The Pumpkin Cipher','pumpkin'],'12-24':['Christmas Eve · The Silent Grid','tree'],'12-25':['Christmas · Bells in the Snow','tree'],'12-31':['New Year’s Eve · The Last Bell','star']};
   if(events[key.slice(5)]){const[title,motif]=events[key.slice(5)];event={title,motif}}
@@ -12213,6 +12304,11 @@ function adventInfo(g){
   if(g.o){const o=Commode.ORN[g.o];return{name:o.name,art:`<span class="adv-orn">${Commode.ornSvg(g.o)}</span>`,mini:Commode.ornSvg(g.o),to:'#libBtn',note:'an ornament, now on the Commode Shelf'}}
   if(g.y){const st=STYLES.find(x=>x.id===g.y);return{name:st.name,art:`<span class="style-swatch ${g.y} adv-sw"></span>`,mini:`<span class="style-swatch ${g.y}"></span>`,to:'#libBtn',note:'a cover, now in your Styles drawer'}}
   if(g.sc)return{name:'Snowfall',art:`<span class="scene-swatch adv-sc" style="background-image:url(${sceneSwatch(g.sc)})"></span>`,mini:`<span class="scene-swatch" style="background-image:url(${sceneSwatch(g.sc)})"></span>`,to:'#libBtn',note:'a scene behind the book, now in your Styles drawer'}}
+/* developer only: the prize behind a door, drawn big, from the catalogue */
+function advPeek(d){const g=ADVENT[d];if(!g)return;const f=adventInfo(g);gzEl.querySelector('.gz-advview')?.remove();
+  const v=document.createElement('div');v.className='gz-advview';
+  v.innerHTML=`<div class="gz-advcard adv-gift"><small>Door ${d}</small><div class="adv-showpic">${f.art}</div><h3>${escH(f.name)}</h3><p>${escH(f.note||'coins for the purse')}</p><button type="button" class="px close" data-advx>Close</button></div>`;
+  gzEl.appendChild(v);sfx.toggle?.()}
 function adventGive(g){
   if(g.c){S.coins+=g.c;return}
   if(g.s){const k=stk();k.owned[g.s]=(k.owned[g.s]||0)+1;return}
@@ -12258,8 +12354,30 @@ function openCalendar(preferred=null){
     const info=dailyInfo(calSelected),age=dayAge(calSelected),locked=age<0||age>3,mm=S.moon!==false?moonMark(calSelected):null;h+=`<div class="daily-detail">${locked?`<h3 class="sealed">${info.event?escH(info.eventName):'A sealed page'}</h3><p>${shortDate(calSelected)} · ${info.season}${mm?' · '+mm.label:''}${age<0?' · opens on the day':' · no longer playable'}</p>`:`<h3>${info.title}</h3><p>${shortDate(calSelected)} · ${CH[info.diff][0]} · ${info.season}${mm?' · '+mm.label:''}</p>`}${adventDay(calSelected)&&S.advent?.[calSelected]?`<p class="adv-note">Door ${adventDay(calSelected)}: ${escH(adventInfo(typeof S.advent[calSelected]==='object'?S.advent[calSelected]:adventGiftOf(adventDay(calSelected))).name)}</p>`:''}<button class="px close play" data-play ${locked?'disabled':''}>${S.daily?.[calSelected]?.d?'Revisit page':'Open daily page'}</button></div>`;v.querySelector('.cal-body').innerHTML=h};
   renderCal();v.addEventListener('click',e=>{const mb=e.target.closest('[data-month]');if(mb){calView=new Date(calView.getFullYear(),calView.getMonth()+ +mb.dataset.month,1);renderCal();return}const db=e.target.closest('[data-day]');if(db){calSelected=db.dataset.day;renderCal();return}if(e.target.closest('[data-play]')){startDaily(calSelected);return}if(e.target===v||e.target.closest('.close')&&!e.target.closest('[data-play]')){lift();if(playMode==='daily')leaveDaily(false)}});
 }
-function updateDateIcon(){const d=midDate();$('#dateMini').innerHTML=`<span>${d.toLocaleDateString(undefined,{month:'short'}).replace(/\.$/,'').toUpperCase()}</span><b>${String(d.getDate()).padStart(2,'0')}</b>`;$('#dateBtn').setAttribute('aria-label',`Daily puzzle calendar. Today is ${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}`)}
-$('#dateBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openCalendar()});updateDateIcon();setInterval(updateDateIcon,60000);
+/* the calendar button, a little calendar of its own: a tear-off pad by default; a wall calendar or a brass flip stand in Design */
+const calIcon=()=>S.calIcon==='wall'||S.calIcon==='stand'?S.calIcon:'pad';
+function calIconSvg(kind,m,dd,dt){const F='stroke="none" font-weight="700" text-anchor="middle"',O='stroke="#2a1a0c"';
+  if(kind==='wall'){const y=dt.getFullYear(),mo=dt.getMonth(),first=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate(),rows=Math.ceil((first+days)/7),sy=19.6/rows,today=dt.getDate();let cells='';
+    for(let n=1;n<=days;n++){const k=first+n-1,c=k%7,r=Math.floor(k/7),x=9.2+c*4.35,yy=23.2+r*sy;cells+=n===today?`<circle stroke="none" cx="${x+1.15}" cy="${(yy+.9).toFixed(2)}" r="2.2" fill="#b0272f"/>`:`<rect stroke="none" x="${x}" y="${yy.toFixed(2)}" width="2.3" height="${Math.min(2,sy-1).toFixed(2)}" rx=".4" fill="${c===6?'#b0272f':'#8a6a3a'}" opacity="${c===6?.75:.8}"/>`}
+    return`<svg class="date-mini" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2.6 13 10M24 2.6 35 10" ${O} stroke-width="1.1" fill="none"/><circle cx="24" cy="2.6" r="1.6" fill="#c9973f" ${O} stroke-width=".8"/>
+<rect class="calbox" x="6" y="9.4" width="36" height="35.6" rx="2.6" fill="#fbf3df" ${O} stroke-width="1.3"/><path class="calband" d="M6 12a2.6 2.6 0 0 1 2.6-2.6h30.8A2.6 2.6 0 0 1 42 12v8.6H6z" fill="#2f6b4a" ${O} stroke-width="1.3"/>
+${[10,15,20,25,30,35].map(x=>`<circle cx="${x+1}" cy="9.6" r="1.25" fill="#c9973f" ${O} stroke-width=".6"/>`).join('')}<text class="calt calm" x="16" y="18.4" font-size="6.6" letter-spacing=".7" fill="#f6dd9a" ${F}>${m}</text><text class="calt cald" x="33.2" y="19" font-size="8.6" fill="#fbf3df" ${F}>${dd}</text>${cells}</svg>`}
+  if(kind==='stand')return`<svg class="date-mini" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="calBr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc96"/><stop offset=".55" stop-color="#c9973f"/><stop offset="1" stop-color="#7f5418"/></linearGradient><linearGradient id="calWd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a24"/><stop offset="1" stop-color="#3f2410"/></linearGradient></defs>
+<path d="M4.5 44.6 8 39.4h32l3.5 5.2z" fill="url(#calWd)" ${O} stroke-width="1.2" stroke-linejoin="round"/><path class="calbox" d="M8 40V8.6a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4V40z" fill="url(#calBr)" ${O} stroke-width="1.3"/><path d="M14 4.6 24 1.6 34 4.6" fill="none" ${O} stroke-width="1.1"/>
+<rect class="calband" x="11.2" y="8" width="25.6" height="9.2" rx="1.4" fill="#2f6b4a" ${O} stroke-width="1"/><text class="calt calm" x="24" y="15.1" font-size="6.8" letter-spacing=".9" fill="#f6dd9a" ${F}>${m}</text>
+<rect x="11.2" y="19.2" width="25.6" height="17.8" rx="1.6" fill="#fbf3df" ${O} stroke-width="1"/><path d="M11.2 27.8h25.6" ${O} stroke-width=".9"/><path d="M11.2 28.7h25.6" stroke="#fff" stroke-width=".5" opacity=".7"/>
+<rect x="9.6" y="26.6" width="1.6" height="2.6" rx=".5" fill="#3a2614"/><rect x="36.8" y="26.6" width="1.6" height="2.6" rx=".5" fill="#3a2614"/><text class="calt cald" x="24" y="33.6" font-size="13.5" fill="#2a1a0c" ${F}>${dd}</text></svg>`;
+  return`<svg class="date-mini" viewBox="0 0 48 48" aria-hidden="true"><rect x="8.2" y="12.4" width="36" height="32.6" rx="3" fill="#cdb98e" ${O} stroke-width="1.1"/><rect x="6.6" y="11.2" width="36" height="32.6" rx="3" fill="#e6d8b8" ${O} stroke-width="1.1"/>
+<path class="calbox" d="M8 9.6h30a3 3 0 0 1 3 3v24.6l-6.4 6.4H8a3 3 0 0 1-3-3V12.6a3 3 0 0 1 3-3z" fill="#fbf3df" ${O} stroke-width="1.3"/><path d="M41 37.2l-6.4 6.4v-4.2a2.2 2.2 0 0 1 2.2-2.2z" fill="#d9c69c" ${O} stroke-width="1.1" stroke-linejoin="round"/>
+<path class="calband" d="M5 12.6a3 3 0 0 1 3-3h30a3 3 0 0 1 3 3V20H5z" fill="#b0272f" ${O} stroke-width="1.3"/><path d="M6.5 18.6h33" stroke="#7a1a20" stroke-width=".8"/>
+<rect x="12.2" y="4.6" width="3.6" height="9" rx="1.8" fill="#3a2614"/><rect x="12.9" y="5.4" width="1.1" height="4.4" rx=".55" fill="#c9973f"/><rect x="30.2" y="4.6" width="3.6" height="9" rx="1.8" fill="#3a2614"/><rect x="30.9" y="5.4" width="1.1" height="4.4" rx=".55" fill="#c9973f"/>
+<text class="calt calm" x="23" y="17.4" font-size="7" letter-spacing=".9" fill="#f6dd9a" ${F}>${m}</text><text class="calt cald" x="22.4" y="36.4" font-size="15.5" fill="#2a1a0c" ${F}>${dd}</text></svg>`}
+function updateDateIcon(){const d=midDate(),m=d.toLocaleDateString(undefined,{month:'short'}).replace(/\.$/,'').toUpperCase().slice(0,4),dd=String(d.getDate()).padStart(2,'0'),k=calIcon()+'|'+m+dd+'|'+d.getMonth();
+  const b=$('#dateBtn');if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=calIconSvg(calIcon(),m.replace(/[<>&"]/g,''),dd,d)}
+  b.setAttribute('aria-label',`Daily puzzle calendar. Today is ${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}`)}
+function applyCalIcon(){document.querySelectorAll('#calIconChoice button').forEach(b=>b.classList.toggle('selected',b.dataset.calicon===calIcon()));updateDateIcon()}
+$('#calIconChoice').addEventListener('click',e=>{const b=e.target.closest('[data-calicon]');if(!b)return;S.calIcon=b.dataset.calicon==='pad'?undefined:b.dataset.calicon;applyCalIcon();sfx.toggle();save()});
+$('#dateBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openCalendar()});applyCalIcon();setInterval(updateDateIcon,60000);
 
 /* ================= wireless fax multiplayer ================= */
 const MP={room:null,playerId:null,localPage:0,pages:[],poll:0,clock:0,overlay:null,choice:'duel',loaded:'',offset:0,hit:new Set(),result:false,busy:false};
@@ -12678,30 +12796,49 @@ function giftItems(str){const items=[],seen=new Set();let newer=false;if(!str)re
   return newer?{err:'newer'}:{items}}
 const gMsg=s=>String(s||'').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,GIFT_MSG);
 const GIFT_MSG=500;
+/* the card is a page of the book: an empty grid written in, a letter to a square (81), with stickers stuck on it (up to 12) */
+var GIFT_TXT=300,GIFT_STK=12,GIFT_FONTS=[['Book','book'],['Hand','hand'],['Script','script']];   /* var and function: the save loader reads pages before this part of the script has run */
+/* the writing on the page: free text lying over the grid (lines allowed), up to 300 letters */
+function gGrid(s){return String(s||'').replace(/[\u{10000}-\u{10FFFF}\u200d\ufe0f]/gu,'').replace(/\r\n?/g,'\n').replace(/\t/g,' ').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g,'').replace(/\n{3,}/g,'\n\n').slice(0,300).replace(/\s+$/,'')}
+function gFont(f){f=f|0;return f>=0&&f<=2?f:0}
+function gStkOk(x){return Array.isArray(x)&&/^[A-Za-z0-9_-]{1,30}$/.test(x[0]||'')&&x[1]!==''&&x[2]!==''&&isFinite(x[1])&&isFinite(x[2])}
+function gStkFix(x){return[x[0],Math.max(2,Math.min(98,Math.round(+x[1]))),Math.max(2,Math.min(98,Math.round(+x[2]))),Math.max(-180,Math.min(180,Math.round(+x[3]||0)))]}
+function gPgClean(pg){if(!pg||typeof pg!=='object')return null;const g=gGrid(pg.g),st=(Array.isArray(pg.s)?pg.s:[]).filter(gStkOk).slice(0,12).map(gStkFix);return g.trim()||st.length?{g,s:st,f:gFont(pg.f)}:null}
+/* the stickers on the page, as in a code: 'w-flake:50:44:-5;star:20:70:0' */
+const gStkStr=st=>st.map(x=>x.join(':')).join(';');
+const gStkRead=str=>str?str.split(';').map(e=>e.split(':')).filter(gStkOk).slice(0,GIFT_STK).map(gStkFix).filter(x=>STK.some(t=>t.id===x[0])):[];
 /* the lock: what is inside and the card are mixed with a stream drawn from the puzzle's solution, so they can be read only once it is solved */
 const gStream=(sol,id)=>mulberry(parseInt(gSum(sol.join('')+'|'+id),36)>>>0);
 function gLock(text,sol,id){const r=gStream(sol,id),b=new TextEncoder().encode('ok|'+text);for(let i=0;i<b.length;i++)b[i]^=(r()*256)|0;return btoa(Array.from(b,c=>String.fromCharCode(c)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function gOpen(lock,sol,id){try{const s=lock.replace(/-/g,'+').replace(/_/g,'/'),pad=s+'='.repeat((4-s.length%4)%4),b=Uint8Array.from(atob(pad),c=>c.charCodeAt(0)),r=gStream(sol,id);for(let i=0;i<b.length;i++)b[i]^=(r()*256)|0;const t=new TextDecoder('utf-8',{fatal:true}).decode(b);return t.startsWith('ok|')?t.slice(3):null}catch(e){return null}}
 /* reads a code, or a whole link or message with one in it. NG1: an open box (the first gift boxes). NG2: a box wrapped in a puzzle,
    {id,from,at,diff,puz,sol,lock}: its contents are read by giftUnlock once the puzzle is solved. {err:'newer'} for what this book does not know; otherwise null */
-function giftRead(raw){const RX=/NG([12])\.([A-Za-z0-9_-]{8,12000})\.([a-z0-9]{7})(?![A-Za-z0-9_-])/,txt=String(raw||''),m=RX.exec(txt)||RX.exec(txt.replace(/\s+/g,''));if(!m)return null;   /* as pasted, or (a code a message program broke across lines) with the breaks taken out */
+function giftRead(raw){const RX=/NG([123])\.([A-Za-z0-9_-]{8,12000})\.([a-z0-9]{7})(?![A-Za-z0-9_-])/,txt=String(raw||''),m=RX.exec(txt)||RX.exec(txt.replace(/\s+/g,''));if(!m)return null;   /* as pasted, or (a code a message program broke across lines) with the breaks taken out */
   let p;try{p=gUn64(m[2])}catch(e){return null}if(gSum(p)!==m[3])return null;
   const a=p.split('|'),code='NG'+m[1]+'.'+m[2]+'.'+m[3];if(!/^[a-z0-9]{8,16}$/.test(a[0]||''))return null;const at=parseInt(a[2],36);if(!(at>0&&at<4e12))return null;const from=gName(a[1])||'A friend';
   if(m[1]==='1'){if(a.length!==4)return null;const r=giftItems(a[3]);if(!r)return null;if(r.err)return r;if(!r.items.length)return null;return{id:a[0],from,at,items:r.items,code}}
-  if(a.length!==6||!/^[0-5]$/.test(a[3])||!/^[0-9]{81}$/.test(a[4])||!/^[A-Za-z0-9_-]{4,4000}$/.test(a[5]))return null;
+  if(a.length!==(m[1]==='3'?7:6)||m[1]==='3'&&!/^[0-2][0-2][01]$/.test(a[6])||!/^[0-5]$/.test(a[3])||!/^[0-9]{81}$/.test(a[4])||!/^[A-Za-z0-9_-]{4,4000}$/.test(a[5]))return null;
   const puz=[...a[4]].map(Number);if(puz.filter(Boolean).length<17)return null;const z=solve(puz.slice(),2);if(z.count!==1)return null;
-  return{id:a[0],from,at,diff:+a[3],puz,sol:z.sol,lock:a[5],wrapped:true,code}}
+  return{id:a[0],from,at,diff:+a[3],puz,sol:z.sol,lock:a[5],wrapped:true,v:+m[1],look:m[1]==='3'?gLook({p:+a[6][0],r:+a[6][1],c:+a[6][2]}):gLook(null),code}}
 /* what is inside a wrapped box, once its puzzle is solved: {items,msg}, {err:'newer'}, or null */
 function giftUnlock(box){if(!box?.wrapped)return box?{items:box.items,msg:''}:null;const t=gOpen(box.lock,box.sol,box.id);if(t==null)return null;const k=t.indexOf('|');if(k<0)return null;
-  const r=giftItems(t.slice(0,k));if(!r)return null;if(r.err)return r;return{items:r.items,msg:gMsg(t.slice(k+1))}}
+  const r=giftItems(t.slice(0,k));if(!r)return null;if(r.err)return r;
+  if(box.v===3){const rest=t.slice(k+1),m3=/^([0-2])\|([^|]*)\|/.exec(rest);if(!m3)return null;const pg={g:gGrid(rest.slice(m3[0].length)),s:gStkRead(m3[2]),f:+m3[1]};return{items:r.items,msg:'',pg:pg.g.trim()||pg.s.length?pg:null}}
+  return{items:r.items,msg:gMsg(t.slice(k+1))}}
 function giftCode2(box,sol){const lock=gLock(box.items.map(i=>i.t+':'+i.id+':'+i.n).join(',')+'|'+box.msg,sol,box.id),p=[box.id,box.from,box.at.toString(36),box.diff,box.puz.join(''),lock].join('|');return'NG2.'+gB64(p)+'.'+gSum(p)}
+/* NG3: the card is a page (its squares and its stickers) */
+function giftCode3(box,sol){const lock=gLock(box.items.map(i=>i.t+':'+i.id+':'+i.n).join(',')+'|'+gFont(box.pg?.f)+'|'+gStkStr(box.pg?.s||[])+'|'+(box.pg?.g||''),sol,box.id),p=[box.id,box.from,box.at.toString(36),box.diff,box.puz.join(''),lock,''+box.look.p+box.look.r+box.look.c].join('|');return'NG3.'+gB64(p)+'.'+gSum(p)}
 const giftLink=code=>INVITE_BASE+'gift/#'+code;
 /* seal: a fresh puzzle of the chosen difficulty is made and wrapped round it; the things leave the commode, and the box is remembered as sent
    (so its link can be shown again; it cannot be unsealed). A box may hold only a card. */
-function giftSeal(picks,{msg='',diff=1}={}){const items=(picks||[]).filter(p=>p.n>0&&giftInfo(p.t,p.id)&&p.n<=giftHave(p.t,p.id)).map(p=>({t:p.t,id:p.id,n:Math.min(99,p.n)}));msg=gMsg(msg);diff=Math.max(0,Math.min(5,diff|0));
-  if(!items.length&&!msg)return null;
-  const z=generatedPuzzle((Math.random()*4294967296)>>>0,diff),box={id:gNewId(),from:gName(faxName())||'A friend',at:Date.now(),items,msg,diff,puz:z.puz};box.code=giftCode2(box,z.sol);
-  items.forEach(i=>giftTake(i.t,i.id,i.n));const g=gs();g.sent[box.id]={at:box.at,n:items.reduce((s,i)=>s+i.n,0),code:box.code,m:msg,w:diff};
+function giftSeal(picks,{msg='',diff=1,pg=null,look=null}={}){const items=(picks||[]).filter(p=>p.n>0&&giftInfo(p.t,p.id)&&p.n<=giftHave(p.t,p.id)).map(p=>({t:p.t,id:p.id,n:Math.min(99,p.n)}));diff=Math.max(0,Math.min(5,diff|0));
+  /* the page: its writing, and the stickers on it that are still in the drawer (each one leaves the drawer with the box) */
+  const own={...stk().owned};items.forEach(i=>{if(i.t==='s')own[i.id]-=i.n});const page=pg?{g:gGrid(pg.g),f:gFont(pg.f),s:(Array.isArray(pg.s)?pg.s:[]).filter(gStkOk).map(gStkFix).filter(x=>STK.some(t=>t.id===x[0])&&!STK.find(t=>t.id===x[0]).page&&own[x[0]]>0&&own[x[0]]--).slice(0,GIFT_STK)}:null;
+  const hasPg=page&&(page.g.trim()||page.s.length);msg=hasPg?'':gMsg(msg);
+  if(!items.length&&!msg&&!hasPg)return null;
+  const z=generatedPuzzle((Math.random()*4294967296)>>>0,diff),box={id:gNewId(),from:gName(faxName())||'A friend',at:Date.now(),items,msg,diff,puz:z.puz};
+  if(msg)box.code=giftCode2(box,z.sol);else{box.pg=hasPg?page:{g:'',s:[],f:0};box.look={...gLook(look),c:hasPg?1:0};box.code=giftCode3(box,z.sol)}
+  items.forEach(i=>giftTake(i.t,i.id,i.n));if(hasPg)page.s.forEach(x=>{stk().owned[x[0]]--});const g=gs();g.sent[box.id]={at:box.at,n:items.reduce((s,i)=>s+i.n,0),code:box.code,m:msg,w:diff,...(hasPg?{p:page}:{})};
   applyCommode();save();return box}
 /* open: only a box this book has neither opened nor sealed itself; a wrapped one only once its puzzle is solved here */
 function giftOpenBox(box){const g=gs();if(!box||g.opened[box.id]||g.sent[box.id])return null;
@@ -12709,19 +12846,116 @@ function giftOpenBox(box){const g=gs();if(!box||g.opened[box.id]||g.sent[box.id]
   const u=giftUnlock(box);if(!u||u.err)return u&&u.err?u:null;
   const res=u.items.map(i=>({...i,extra:giftGive(i.t,i.id,i.n)}));
   g.opened[box.id]=Date.now();delete g.wait[box.id];
-  g.got.unshift({id:box.id,from:box.from,at:box.at,opened:g.opened[box.id],items:u.items.map(i=>[i.t,i.id,i.n]),msg:u.msg,w:box.wrapped?box.diff:-1});if(g.got.length>200)g.got.length=200;
-  applyStyle();applyCommode();renderPlushIcon();save();res.msg=u.msg;return res}
+  g.got.unshift({id:box.id,from:box.from,at:box.at,opened:g.opened[box.id],items:u.items.map(i=>[i.t,i.id,i.n]),msg:u.msg,w:box.wrapped?box.diff:-1,...(u.pg?{pg:u.pg}:{})});if(g.got.length>200)g.got.length=200;
+  applyStyle();applyCommode();renderPlushIcon();save();res.msg=u.msg;res.pg=u.pg||null;return res}
 /* a wrapped box being solved: kept (its code) until it is unwrapped, so it can be gone on with from the Gift Box */
 const giftKey=k=>typeof k==='string'&&k.startsWith('gift:');
 const giftWaitBox=id=>{const w=gs().wait[id];const b=w&&giftRead(w.code);return b&&!b.err&&b.wrapped?b:null};
 /* its look: a box with a ribbon; red and green in December */
 const giftXmas=()=>(window.__giftMonth??new Date().getMonth())===11;
-const giftArt=()=>`<svg class="gfbox${giftXmas()?' xmas':''}" viewBox="0 0 52 52" aria-hidden="true"><rect class="gb-b" x="8" y="25" width="36" height="23" rx="2"/><path class="gb-g" d="M8 33h36M8 40h36"/><rect class="gb-l" x="5" y="17" width="42" height="10" rx="2"/><rect class="gb-r" x="23" y="17" width="6" height="31"/><path class="gb-r" d="M26 17C21 5 9 6 12 13c2.6 4 10 4 14 4zM26 17c5-12 17-11 14-4-2.6 4-10 4-14 4z"/><path class="gb-d" d="M26 17C22 10 16 9 15 12M26 17c4-7 10-8 11-5"/></svg>`;
+const GIFT_PAPERS=[['White','#f3eee4'],['Red','#b0272f'],['Blue','#2b4f9a']],GIFT_RIBBONS=[['Green','#58b678'],['Red','#dd4049'],['Gold','#e8b84a']];
+const gLook=l=>({p:l&&l.p>=0&&l.p<=2?l.p|0:2,r:l&&l.r>=0&&l.r<=2?l.r|0:2,c:l&&l.c?1:0});
+/* each paper has a pattern of its own: white with green triangles, red with gold dots, blue with big snowflakes. Drawn once into a
+   256px tile (it repeats), used on the 3D box; the puzzle page and the swatches have the same in CSS (.gpat-N) */
+function giftPaperTile(p){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=GIFT_PAPERS[p][1];g.fillRect(0,0,256,256);
+  const wrap=(x,y,f)=>{for(const dx of[-256,0,256])for(const dy of[-256,0,256])f(x+dx,y+dy)};
+  const dots=(col,soft)=>{g.fillStyle=col;for(let y=0;y<4;y++)for(let x=0;x<4;x++)wrap(x*64+(y%2)*32+16,y*64+16,(a,b)=>{g.beginPath();g.arc(a,b,8,0,7);g.fill()});
+    g.fillStyle=soft;for(let y=0;y<4;y++)for(let x=0;x<4;x++)wrap(x*64+(y%2)*32+48,y*64+48,(a,b)=>{g.beginPath();g.arc(a,b,3,0,7);g.fill()})};
+  if(p===0){/* rows of little green triangles, tall and narrow (the base is the short side) */for(let y=0;y<4;y++)for(let x=0;x<4;x++)wrap(x*64+(y%2)*32+16,y*64+12,(a,b)=>{g.fillStyle=(x+y)%3?'#2f7a4b':'#3f9a5e';g.beginPath();g.moveTo(a,b-2);g.lineTo(a+13,b+42);g.lineTo(a-13,b+42);g.closePath();g.fill()})}
+  else if(p===1)dots('#e2b448','rgba(226,180,72,.55)');
+  else{g.strokeStyle='rgba(240,246,255,.92)';g.lineCap='round';
+    const flake=(x,y,r)=>wrap(x,y,(a,b)=>{g.lineWidth=r/6;for(let i=0;i<6;i++){const t=i*Math.PI/3,cx=Math.cos(t),sy=Math.sin(t);g.beginPath();g.moveTo(a,b);g.lineTo(a+cx*r,b+sy*r);g.stroke();
+      for(const m of[.45,.72]){const bx=a+cx*r*m,by=b+sy*r*m;for(const sd of[-1,1]){const u=t+sd*.75;g.beginPath();g.moveTo(bx,by);g.lineTo(bx+Math.cos(u)*r*.3,by+Math.sin(u)*r*.3);g.stroke()}}}});
+    flake(64,64,40);flake(192,192,40);g.fillStyle='rgba(240,246,255,.7)';[[192,56],[64,196],[128,128],[20,140],[236,100]].forEach(([x,y])=>wrap(x,y,(a,b)=>{g.beginPath();g.arc(a,b,3.5,0,7);g.fill()}))}
+  return c}
+/* the gift box in 3D, low-poly, shaped after the Palace gift box (a box 4:5 high, a shallow lid with a little overhang, open inside):
+   the paper with its pattern, the ribbon and a bow in the sender's colours, the card tucked under the ribbon when there is one.
+   No library: a few hundred flat-shaded triangles in WebGL. With o.open the lid pops off and o.onOpen() is told when. */
+const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),mixW=(c,k)=>c.map(v=>v+(1-v)*k),mixK=(c,k)=>c.map(v=>v*(1-k));
+  const rotY=a=>{const c=Math.cos(a),s=Math.sin(a);return v=>[v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c]},rotZ=a=>{const c=Math.cos(a),s=Math.sin(a);return v=>[v[0]*c-v[1]*s,v[0]*s+v[1]*c,v[2]]},
+    mv=(x,y,z)=>v=>[v[0]+x,v[1]+y,v[2]+z],chain=(...f)=>v=>f.reduce((a,g)=>g(a),v);
+  const W=.5,H=.8,IN=.015,LO=.78,LT=.95,OH=.54,RW=.07,E=.008;   /* half width, body height, wall, lid from/to, lid half width, ribbon half width */
+  function geo(look){const B=[],L=[],P=hex(GIFT_PAPERS[look.p][1]),R=hex(GIFT_RIBBONS[look.r][1]),Rd=mixK(R,.12),Ins=mixK(P,look.p===0?.28:.45),Card=[.97,.92,.81],Ink=[.42,.28,.2];
+    let T=B;const tri=(a,b,c,col,t=0)=>T.push([a,b,c,col,t]),quad=(a,b,c,d,col,t)=>{tri(a,b,c,col,t);tri(a,c,d,col,t)};
+    const box=(x0,y0,z0,x1,y1,z1,col,f=v=>v,t=0,skip='')=>{const q=(x,y,z)=>f([x,y,z]),p=[q(x0,y0,z0),q(x1,y0,z0),q(x1,y1,z0),q(x0,y1,z0),q(x0,y0,z1),q(x1,y0,z1),q(x1,y1,z1),q(x0,y1,z1)];
+      [[0,3,2,1,'z'],[4,5,6,7,'Z'],[0,4,7,3,'x'],[1,2,6,5,'X'],[3,7,6,2,'Y'],[0,1,5,4,'y']].forEach(k=>{if(!skip.includes(k[4]))quad(p[k[0]],p[k[1]],p[k[2]],p[k[3]],k[4]==='y'&&col.under?col.under:col,k[4]==='y'&&col.under?0:t)})};
+    /* the body: open at the top, with its inside showing when the lid is off */
+    T=B;box(-W,0,-W,W,H,W,[1,1,1],v=>v,1,'Y');const i=W-IN;
+    quad([-i,H,-i],[i,H,-i],[i,.02,-i],[-i,.02,-i],Ins);quad([-i,H,i],[-i,.02,i],[i,.02,i],[i,H,i],Ins);quad([-i,H,-i],[-i,.02,-i],[-i,.02,i],[-i,H,i],Ins);quad([i,H,-i],[i,H,i],[i,.02,i],[i,.02,-i],Ins);
+    quad([-i,.02,-i],[i,.02,-i],[i,.02,i],[-i,.02,i],mixK(Ins,.15));
+    quad([-W,H,-W],[W,H,-W],[i,H,-i],[-i,H,-i],P);quad([W,H,-W],[W,H,W],[i,H,i],[i,H,-i],P);quad([W,H,W],[-W,H,W],[-i,H,i],[i,H,i],P);quad([-W,H,W],[-W,H,-W],[-i,H,-i],[-i,H,i],P);
+    /* the ribbon round the body, in strips on its outside (it goes under, as on a real box; the inside stays clear) */
+    const h=H-.002;box(W,0,-RW,W+E,h,RW,R);box(-W-E,0,-RW,-W,h,RW,R);box(-W-E,-E,-RW,W+E,0,RW,R);
+    box(-RW,0,W,RW,h,W+E,Rd);box(-RW,0,-W-E,RW,h,-W,Rd);box(-RW,-E-.002,-W-E,RW,-.002,W+E,Rd);
+    /* the lid, with the rest of the ribbon, the bow and the card: it comes off as one */
+    T=L;const lidCol=Object.assign([1.05,1.05,1.05],{under:mixK(Ins,-.1)});box(-OH,LO,-OH,OH,LT,OH,lidCol,v=>v,1);
+    box(-OH-E,LO+.001,-RW,OH+E,LT+E,RW,R,v=>v,0,'y');box(-RW,LO+.001,-OH-E,RW,LT+E+.002,OH+E,Rd,v=>v,0,'y');
+    if(look.c){const f=chain(rotY(.42),mv(-.2,LT+.0015,.21));box(-.19,0,-.13,.19,.006,.13,Card,f);
+      [-.06,-.01,.04].forEach((z,k)=>box(-.13,.006,z-.007,k===2?.02:.13,.0075,z+.007,Ink,f))}
+    const top=LT+E+.002;box(-.07,top,-.085,.07,top+.075,.085,Rd);
+    [-1,1].forEach(sd=>{const f=chain(rotY(sd*.55+Math.PI/2),mv(0,top+.004,0));box(.03,0,-.055,.36,.012,.055,R,f);
+      const tip=chain(rotY(sd*.55+Math.PI/2),mv(0,top+.004,0));quad(tip([.36,.012,-.055]),tip([.42,.012,-.055]),tip([.38,.012,0]),tip([.36,.012,0]),R);quad(tip([.36,.012,0]),tip([.38,.012,0]),tip([.42,.012,.055]),tip([.36,.012,.055]),R);   /* swallow-tail ends */
+      const fz=chain(v=>[v[0]*sd,v[1],v[2]],rotZ(sd*.32),rotY(sd*-.3),mv(0,top+.03,0)),N=10,rx=.19,ry=.115,w=.06,t=.02,pts=[];
+      for(let k=0;k<=N;k++){const a=Math.PI+k/N*Math.PI*2,c=Math.cos(a),sn=Math.sin(a),d=[c,sn*rx/ry],dl=Math.hypot(d[0],d[1]);pts.push({x:rx+rx*c,y:ry+ry*sn,dx:d[0]/dl,dy:d[1]/dl})}
+      for(let k=0;k<N;k++){const A=pts[k],C=pts[k+1],o=(q,m,z)=>fz([q.x+q.dx*m,q.y+q.dy*m,z]);
+        quad(o(A,t,-w),o(C,t,-w),o(C,t,w),o(A,t,w),R);quad(o(A,-t,-w),o(A,-t,w),o(C,-t,w),o(C,-t,-w),Rd);quad(o(A,-t,-w),o(C,-t,-w),o(C,t,-w),o(A,t,-w),R);quad(o(A,-t,w),o(A,t,w),o(C,t,w),o(C,-t,w),R)}});
+    /* flat arrays; a papered face gets planar texture coordinates from the axis it faces */
+    const pack=T0=>{const n=T0.length,pos=new Float32Array(n*9),col=new Float32Array(n*9),uv=new Float32Array(n*9);
+      T0.forEach(([a,b,c,cl,t],k)=>{const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],nx=Math.abs(uy*vz-uz*vy),ny=Math.abs(uz*vx-ux*vz),nz=Math.abs(ux*vy-uy*vx);
+        [a,b,c].forEach((q,j)=>{const o=(k*3+j)*3;pos.set(q,o);col.set(cl,o);const S=2.6;uv.set(nx>=ny&&nx>=nz?[q[2]*S,q[1]*S,t]:ny>=nz?[q[0]*S,q[2]*S,t]:[q[0]*S,q[1]*S,t],o)})});return{pos,col,uv,n:n*3}};
+    return{body:pack(B),lid:pack(L)}}
+  const VS=`attribute vec3 p;attribute vec3 c;attribute vec3 u;uniform mat4 MV;uniform mat4 Pm;varying vec3 vp;varying vec3 vc;varying vec3 vu;void main(){vec4 e=MV*vec4(p,1.0);vp=e.xyz;vc=c;vu=u;gl_Position=Pm*e;}`;
+  const FS=`#extension GL_OES_standard_derivatives : enable
+    precision mediump float;varying vec3 vp;varying vec3 vc;varying vec3 vu;uniform vec3 L;uniform sampler2D tx;
+    void main(){vec3 n=normalize(cross(dFdx(vp),dFdy(vp)));float dl=dot(n,L);float v=dl>.55?1.05:dl>.18?.92:dl>-.2?.78:.64;
+      vec3 base=vu.z>.5?texture2D(tx,vu.xy).rgb*vc:vc;float r1=1.0-abs(n.z);gl_FragColor=vec4(min(base*v,vec3(1.0))+vec3(.914,.769,.416)*r1*r1*.1,1.0);}`;
+  function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let x=0;for(let k=0;k<4;k++)x+=a[k*4+j]*b[i*4+k];o[i*4+j]=x}return o}
+  const persp=(f,asp,n,fa)=>{const t=1/Math.tan(f/2);return new Float32Array([t/asp,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0])};
+  const ry4=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])},rx4=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])},
+    rz4=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1])},tr4=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);
+  const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
+  function mount(el,look,o={}){if(!el)return false;look=gLook(look);const cv=document.createElement('canvas');let gl=null;
+    try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});if(gl&&!gl.getExtension('OES_standard_derivatives'))gl=null}catch(e){gl=null}
+    if(!gl){if(o.open&&o.onOpen)setTimeout(o.onOpen,reduced?0:500);return false}
+    const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return gl.getShaderParameter(x,gl.COMPILE_STATUS)?x:null},vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);
+    const pr=vs&&fs&&gl.createProgram();if(pr){gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr)}
+    if(!pr||!gl.getProgramParameter(pr,gl.LINK_STATUS)){if(o.open&&o.onOpen)setTimeout(o.onOpen,0);return false}
+    gl.useProgram(pr);const G=geo(look),attr=['p','c','u'].map(n=>gl.getAttribLocation(pr,n));
+    const mk=g=>['pos','col','uv'].map(k=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,g[k],gl.STATIC_DRAW);return b}),bufs={body:mk(G.body),lid:mk(G.lid)};
+    const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,giftPaperTile(look.p));gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+    attr.forEach(l=>gl.enableVertexAttribArray(l));gl.enable(gl.DEPTH_TEST);
+    const uMV=gl.getUniformLocation(pr,'MV'),uP=gl.getUniformLocation(pr,'Pm');gl.uniform1i(gl.getUniformLocation(pr,'tx'),0);gl.uniform3fv(gl.getUniformLocation(pr,'L'),(()=>{const l=[-.45,.75,.5],k=Math.hypot(...l);return l.map(v=>v/k)})());
+    cv.className='gf-3d';cv.setAttribute('role','img');cv.setAttribute('aria-label',`A gift box in ${GIFT_PAPERS[look.p][0].toLowerCase()} paper with a ${GIFT_RIBBONS[look.r][0].toLowerCase()} ribbon${look.c?', a card tucked under the ribbon':''}${o.open?', its lid coming off':''}`);
+    el.innerHTML='';el.appendChild(cv);el.classList.add('gf-3dh');
+    const still=(reduced||o.still)&&!o.open,t0=performance.now();let told=false;
+    const draw=now=>{if(!cv.isConnected){gl.getExtension('WEBGL_lose_context')?.loseContext();return}
+      const k=Math.min(2,devicePixelRatio||1),w=Math.round(el.clientWidth*k),h=Math.round(el.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
+      gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      let t=(now-t0)/1000;if(reduced&&o.open)t=9;
+      /* opening: a shake, the lid pops up and tips off backwards, then the box keeps turning slowly */
+      const shake=o.open&&t<.55?Math.sin(t*38)*.05*(1-t/.55):0,pop=o.open?ease((t-.5)/.55):0,a=(o.angle??-.55)+(still?0:o.open?.35+Math.max(0,t-1.1)*.25:t*.55),bob=still||o.open?0:Math.sin(t*1.7)*.015;
+      if(o.open&&!told&&t>.78){told=true;o.onOpen&&o.onOpen()}
+      const base=mul(tr4(0,-.06+bob,o.open?-3.7:-3.25),mul(rx4(.46),mul(tr4(0,o.open?-.62:-.52,0),mul(ry4(a),rz4(shake)))));
+      gl.uniformMatrix4fv(uP,false,persp(.62,cv.width/(cv.height||1),.1,12));
+      const lidM=pop?mul(base,mul(tr4(0,LO+Math.sin(pop*Math.PI)*.28+pop*.04,-OH-pop*.06),mul(rx4(-pop*2.45),tr4(0,-LO,OH)))):base;   /* hinged at the back: it tips over and comes to rest behind */
+      for(const [part,M] of [['body',base],['lid',lidM]]){const b=bufs[part];b.forEach((x,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,x);gl.vertexAttribPointer(attr[j],3,gl.FLOAT,false,0,0)});gl.uniformMatrix4fv(uMV,false,M);gl.drawArrays(gl.TRIANGLES,0,G[part].n)}
+      if(!still&&!(reduced&&o.open))requestAnimationFrame(draw)};
+    requestAnimationFrame(draw);return true}
+  return{mount,geo}})();
+const giftArt=(look)=>`<svg class="gfbox${giftXmas()&&!look?' xmas':''}" viewBox="0 0 52 52" aria-hidden="true"${look?` style="--bx:${GIFT_PAPERS[gLook(look).p][1]};--lid:${GIFT_PAPERS[gLook(look).p][1]};--rb:${GIFT_RIBBONS[gLook(look).r][1]}"`:''}><rect class="gb-b" x="8" y="25" width="36" height="23" rx="2"/><path class="gb-g" d="M8 33h36M8 40h36"/><rect class="gb-l" x="5" y="17" width="42" height="10" rx="2"/><rect class="gb-r" x="23" y="17" width="6" height="31"/><path class="gb-r" d="M26 17C21 5 9 6 12 13c2.6 4 10 4 14 4zM26 17c5-12 17-11 14-4-2.6 4-10 4-14 4z"/><path class="gb-d" d="M26 17C22 10 16 9 15 12M26 17c4-7 10-8 11-5"/></svg>`;
 const giftBtnPaint=()=>{const b=$('#giftBtn');if(b){const k=giftXmas()?'x':'n';if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=giftArt()}}};
 function giftDialog(html){closePops();document.querySelectorAll('.veil').forEach(v=>v.remove());const v=document.createElement('div');v.className='veil gf-veil';
   v.innerHTML=`<div class="toc paper gf-card" role="dialog" aria-label="The Gift Box">${html}</div>`;document.body.appendChild(v);v.addEventListener('click',e=>{if(e.target===v)v.remove()});return v}
 const gfThings=(items,extra)=>items.map((i,x)=>{const I=giftInfo(i[0]||i.t,i[1]||i.id);if(!I)return'';const n=i[2]??i.n;return`<li class="gf-th${extra?.[x]?' gf-sp':''}"><span class="gf-art">${I.art()}</span><b>${escH(I.name)}</b>${n>1?`<i>×${n}</i>`:''}${extra?.[x]?'<i class="gf-s">spare</i>':''}</li>`}).join('');
-const gfCard=(msg,from)=>msg?`<div class="gf-letter"><p>${escH(msg)}</p><i>${escH(from)}</i></div>`:'';
+const gfCard=(msg,from,pg)=>pg?gfPage(pg,from):msg?`<div class="gf-letter"><p>${escH(msg)}</p><i>${escH(from)}</i></div>`:'';
+/* the card page: an empty grid with what was written in it, a letter to a square, and the stickers on top */
+const gfStk=(x,i,live)=>{const st=STK.find(t=>t.id===x[0]);return st?`<div class="gf-st${st.tape?' tapebit':''}${live&&i===live.sel?' sel':''}" data-gs="${i}" style="left:${x[1]}%;top:${x[2]}%;--rot:${x[3]}deg">${stickSVG(st)}${live&&i===live.sel?'<button type="button" class="gf-stx" aria-label="Peel it off">×</button>':''}</div>`:''};
+function gfPage(pg,from,live){const f=gFont(pg?.f),t=pg?.g||'';
+  return`<div class="gf-pg${live?' live':''}" ${live?'id="gfPg"':''}><div class="gf-pgh"><span>${live?'Your page':'A page for you'}</span>${from?`<i>${escH(from)}</i>`:''}</div>
+    <div class="gf-pgw"><div class="gf-pgrid" aria-hidden="true">${[...Array(81)].map((_,i)=>`<span class="gf-sq c${i%9} r${(i/9)|0}"></span>`).join('')}</div>
+    ${live?`<textarea class="gf-txt gf-f${f}" id="gfMsg" maxlength="${GIFT_TXT}" aria-label="The card: what is written on the page" autocomplete="off" placeholder="Merry Christmas! …">${escH(t)}</textarea>`:`<div class="gf-txt gf-f${f}">${escH(t)}</div>`}</div>
+    <div class="gf-pst">${(pg?.s||[]).map((x,i)=>gfStk(x,i,live)).join('')}</div></div>`}
 const gfWrapName=d=>CH[d]?.[0]||'';
 function giftHome(){giftBtnPaint();
   const g=gs(),sent=Object.entries(g.sent).sort((a,b)=>b[1].at-a[1].at),got=g.got.slice(0,12),spare=Object.entries(g.spare).filter(([,n])=>n>0),wait=Object.keys(g.wait).map(giftWaitBox).filter(Boolean);
@@ -12729,16 +12963,16 @@ function giftHome(){giftBtnPaint();
     <p class="gf-lead">Wrap things from your commode, or just a card, in a puzzle for a friend; or open a box that was sent to you.</p>
     <div class="gf-acts"><button type="button" class="px close" id="gfWrap">Wrap a gift</button><button type="button" class="px close" id="gfAsk">Open a gift</button></div>
     ${wait.length?`<h3 class="gf-h">Still wrapped</h3><ul class="gf-rows">${wait.map(b=>`<li><span>From ${escH(b.from)} · a ${gfWrapName(b.diff).toLowerCase()} puzzle</span><button type="button" class="linkish" data-gfgo="${b.id}">${S.daily?.['gift:'+b.id]?.d?'Untie the ribbon':'Go on with the puzzle'}</button></li>`).join('')}</ul>`:''}
-    ${got.length?`<h3 class="gf-h">Received</h3><ul class="gf-rows">${got.map((r,x)=>`<li class="gf-got"><span>From ${escH(r.from)} · sealed ${giftDate(r.at)}${r.msg?` <button type="button" class="linkish" data-gfread="${x}">Read the card</button>`:''}</span>${r.items.length?`<ul class="gf-things">${gfThings(r.items)}</ul>`:''}</li>`).join('')}</ul>`:''}
+    ${got.length?`<h3 class="gf-h">Received</h3><ul class="gf-rows">${got.map((r,x)=>`<li class="gf-got"><span>From ${escH(r.from)} · sealed ${giftDate(r.at)}${r.msg||r.pg?` <button type="button" class="linkish" data-gfread="${x}">Read the card</button>`:''}</span>${r.items.length?`<ul class="gf-things">${gfThings(r.items)}</ul>`:''}</li>`).join('')}</ul>`:''}
     ${sent.length?`<h3 class="gf-h">Wrapped by you</h3><ul class="gf-rows">${sent.slice(0,8).map(([id,s])=>`<li><span>${giftDate(s.at)} · ${s.n?`${s.n} thing${s.n>1?'s':''}`:'a card'}</span><button type="button" class="linkish" data-gfshow="${id}">Show the link</button></li>`).join('')}</ul>`:''}
     ${spare.length?`<h3 class="gf-h">Spare copies</h3><ul class="gf-things">${gfThings(spare.map(([k,n])=>[k[0],k.slice(2),n]))}</ul><p class="gf-note">Things you were given twice. They can be wrapped and given on.</p>`:''}
     <div class="gf-acts"><button type="button" class="px close" id="gfBye">Close</button></div>`);
-  v.querySelector('#gfWrap').onclick=()=>{GIFT_DRAFT={pick:{},msg:'',diff:1};giftPack()};v.querySelector('#gfAsk').onclick=()=>giftAsk();v.querySelector('#gfBye').onclick=()=>v.remove();
+  v.querySelector('#gfWrap').onclick=()=>{GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};giftPack()};v.querySelector('#gfAsk').onclick=()=>giftAsk();v.querySelector('#gfBye').onclick=()=>v.remove();
   v.querySelectorAll('[data-gfshow]').forEach(b=>b.onclick=()=>{const s=g.sent[b.dataset.gfshow];const box=giftRead(s.code);if(box&&!box.err)giftSealed({...box,msg:s.m||'',items:[],again:true})});
   v.querySelectorAll('[data-gfgo]').forEach(b=>b.onclick=()=>{const x=giftWaitBox(b.dataset.gfgo);if(x)giftPreview(x)});
-  v.querySelectorAll('[data-gfread]').forEach(b=>b.onclick=()=>{const r=got[+b.dataset.gfread];const q=giftDialog(`<h2>From ${escH(r.from)}</h2>${gfCard(r.msg,r.from)}<p class="gf-note">Sealed ${giftDate(r.at)}${r.opened?`, unwrapped ${giftDate(r.opened)}`:''}.</p><div class="gf-acts"><button type="button" class="px close" id="gfBack">Back</button></div>`);q.querySelector('#gfBack').onclick=()=>giftHome()})}
+  v.querySelectorAll('[data-gfread]').forEach(b=>b.onclick=()=>{const r=got[+b.dataset.gfread];const q=giftDialog(`<h2>From ${escH(r.from)}</h2>${gfCard(r.msg,r.from,r.pg)}<p class="gf-note">Sealed ${giftDate(r.at)}${r.opened?`, unwrapped ${giftDate(r.opened)}`:''}.</p><div class="gf-acts"><button type="button" class="px close" id="gfBack">Back</button></div>`);q.querySelector('#gfBack').onclick=()=>giftHome()})}
 /* wrapping, in three steps: what goes in, the card and the puzzle, the seal. GIFT_DRAFT keeps the box while one goes back and forth */
-let GIFT_DRAFT={pick:{},msg:'',diff:1};
+let GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};
 function giftPack(){const stock=giftStock(),pick=GIFT_DRAFT.pick,keyOf=(t,id)=>t+':'+id;
   for(const k of Object.keys(pick)){const [t,id]=[k[0],k.slice(2)];if(!(pick[k]>0)||pick[k]>giftHave(t,id))delete pick[k]}
   const v=giftDialog(`<h2>Wrap a gift</h2><p class="gf-lead">${stock.length?'Tap what should go in the box. It leaves your commode for good once the box is sealed. A box may also hold just a card.':'Your commode has nothing to give yet, but a box may hold just a card.'}</p>
@@ -12750,32 +12984,68 @@ function giftPack(){const stock=giftStock(),pick=GIFT_DRAFT.pick,keyOf=(t,id)=>t
     v.querySelector('#gfSum').textContent=n?`${n} thing${n>1?'s':''} in the box`:'Nothing in the box yet: it can still carry a card.'};paint();
   v.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),s=e.target.closest('[data-sub]');if(a){const k=a.dataset.add;if((pick[k]||0)<have(k)){pick[k]=(pick[k]||0)+1;sfx.tick();paint()}}else if(s){const k=s.dataset.sub;if(pick[k]){pick[k]--;if(!pick[k])delete pick[k];sfx.tick();paint()}}});
   v.querySelector('#gfBack').onclick=()=>giftHome();v.querySelector('#gfNext').onclick=()=>giftCardStep()}
-function giftCardStep(){const D=GIFT_DRAFT,n=Object.values(D.pick).reduce((s,c)=>s+c,0);
-  const v=giftDialog(`<h2>The card</h2><p class="gf-lead">Write a few lines, if you like. They are read only once the puzzle round the box is solved.</p>
-    <textarea class="gf-msg" id="gfMsg" rows="6" maxlength="${GIFT_MSG}" aria-label="The card: a message to go in the box" placeholder="Merry Christmas! …">${escH(D.msg)}</textarea><p class="gf-count" id="gfCount" aria-live="polite"></p>
-    <h3 class="gf-h">The puzzle round it</h3><div class="gf-diffs" role="radiogroup" aria-label="How hard the puzzle is">${CH.map((c,i)=>`<button type="button" class="gf-dif${i===D.diff?' on':''}" role="radio" aria-checked="${i===D.diff}" data-dif="${i}">${c[0]}</button>`).join('')}</div>
+function giftCardStep(){const D=GIFT_DRAFT;D.look=D.look||{p:2,r:2};if(D.diff===2)D.diff=1;const n=Object.values(D.pick).reduce((s,c)=>s+c,0);D.pg=D.pg||{g:'',s:[],f:0};const P=D.pg;let sel=-1;
+  const left=id=>(stk().owned[id]||0)-(D.pick['s:'+id]||0)-P.s.filter(x=>x[0]===id).length;
+  const v=giftDialog(`<h2>The card</h2><p class="gf-lead">A page of the book, for you to write on, in the hand you like. Stickers from your drawer can go on it too. It is read only once the puzzle round the box is solved.</p>
+    <div class="gf-pgbox" id="gfPgBox"></div>
+    <p class="gf-count" id="gfCount" aria-live="polite"></p>
+    <h3 class="gf-h">The writing</h3><div class="gf-fonts" role="radiogroup" aria-label="The writing">${GIFT_FONTS.map((x,i)=>`<button type="button" class="gf-font gf-f${i}${i===gFont(P.f)?' on':''}" role="radio" aria-checked="${i===gFont(P.f)}" data-font="${i}">${x[0]}</button>`).join('')}</div>
+    <h3 class="gf-h">Stickers</h3><div class="gf-tray" id="gfTray"></div>
+    <h3 class="gf-h">The wrapping</h3><div class="gf-wrapping"><div class="gf-hero gf-prev" id="gfPrev">${giftArt(D.look)}</div><div class="gf-sws">
+      <div class="gf-swr" role="radiogroup" aria-label="Wrapping paper"><span>Paper</span>${GIFT_PAPERS.map((x,i)=>`<button type="button" class="gf-sw gpat-${i}${i===D.look.p?' on':''}" role="radio" aria-checked="${i===D.look.p}" data-paper="${i}" aria-label="${x[0]} paper" title="${x[0]}"></button>`).join('')}</div>
+      <div class="gf-swr" role="radiogroup" aria-label="Ribbon"><span>Ribbon</span>${GIFT_RIBBONS.map((x,i)=>`<button type="button" class="gf-sw rib${i===D.look.r?' on':''}" role="radio" aria-checked="${i===D.look.r}" data-rib="${i}" style="--sw:${x[1]}" aria-label="${x[0]} ribbon" title="${x[0]}"></button>`).join('')}</div></div></div>
+    <h3 class="gf-h">The puzzle round it</h3><div class="gf-diffs" role="radiogroup" aria-label="How hard the puzzle is">${CH.map((c,i)=>i===2?'':`<button type="button" class="gf-dif${i===D.diff?' on':''}" role="radio" aria-checked="${i===D.diff}" data-dif="${i}">${c[0]}</button>`).join('')}</div>
     <p class="gf-err" id="gfErr" role="alert"></p>
     <div class="gf-acts"><button type="button" class="px close" id="gfSeal">Seal the box</button><button type="button" class="px close" id="gfBack">Back</button></div>`);
-  const ta=v.querySelector('#gfMsg'),cnt=()=>{D.msg=ta.value.slice(0,GIFT_MSG);v.querySelector('#gfCount').textContent=`${GIFT_MSG-D.msg.length} letters left`};cnt();ta.addEventListener('input',cnt);
+  const box=v.querySelector('#gfPgBox'),tray=v.querySelector('#gfTray');let ta=null,last='';
+  const letters=()=>{P.g=gGrid(ta.value);v.querySelector('#gfCount').textContent=`${GIFT_TXT-ta.value.length} letters left`};
+  /* the writing stays within the grid: what would run past its foot is not taken */
+  const fits=()=>ta.scrollHeight<=ta.clientHeight+2;
+  const hook=()=>{ta=box.querySelector('#gfMsg');last=ta.value;ta.addEventListener('input',()=>{if(!fits()){const c=Math.max(0,ta.selectionStart-(ta.value.length-last.length));ta.value=last;ta.setSelectionRange(c,c);v.querySelector('#gfErr').textContent='The page is full.';}else{last=ta.value;v.querySelector('#gfErr').textContent=''}letters()})};
+  const paint=()=>{box.innerHTML=gfPage(P,'',{sel});hook();letters();
+    const own=Object.entries(stk().owned).filter(([id,c])=>c>0&&STK.some(t=>t.id===id&&!t.page));
+    tray.innerHTML=own.length?own.map(([id])=>{const st=STK.find(t=>t.id===id),c=left(id);return`<button type="button" data-gstk="${id}" ${c<1||P.s.length>=GIFT_STK?'disabled':''} title="${escH(st.name)}" aria-label="${escH(st.name)}: stick one on the page, ${c} left">${stickSVG(st)}<b>${c}</b></button>`}).join(''):'<p class="gf-note">Your sticker drawer is empty. Stickers come from the shop.</p>'};
+  const paintStk=()=>{const l=box.querySelector('.gf-pst');if(l)l.innerHTML=P.s.map((x,i)=>gfStk(x,i,{sel})).join('')};   /* the stickers alone: the squares stay put under the finger */
+  for(let i=P.s.length-1;i>=0;i--)if(left(P.s[i][0])<0)P.s.splice(i,1);   /* stickers since packed into the box itself */
+  paint();
+  /* the hand: three ways of writing; the friend sees the page in the same one. A hand that would not fit the page is not taken */
+  v.querySelectorAll('[data-font]').forEach(b=>b.onclick=()=>{const was=gFont(P.f),f=+b.dataset.font;ta.classList.remove('gf-f'+was);ta.classList.add('gf-f'+f);if(!fits()){ta.classList.remove('gf-f'+f);ta.classList.add('gf-f'+was);v.querySelector('#gfErr').textContent='The writing would not fit the page in that hand.';return}
+    P.f=f;v.querySelector('#gfErr').textContent='';v.querySelectorAll('[data-font]').forEach(x=>{const on=+x.dataset.font===f;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick()});
+  /* the stickers: tap one in the tray to stick it on, drag it about, tap it and × to peel it off */
+  let drag=null;
+  box.addEventListener('pointerdown',e=>{const x=e.target.closest('.gf-stx');if(x){e.preventDefault();P.s.splice(sel,1);sel=-1;sfx.erase?.();paint();return}
+    const el=e.target.closest('.gf-st');if(el){e.preventDefault();const i=+el.dataset.gs;if(sel!==i){sel=i;paintStk()}const r=box.querySelector('.gf-pg').getBoundingClientRect();drag={i,r,id:e.pointerId};try{box.setPointerCapture(e.pointerId)}catch(z){}return}
+    if(sel>=0){sel=-1;paintStk()}});
+  box.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const p=P.s[drag.i];if(!p)return;p[1]=Math.max(2,Math.min(98,Math.round((e.clientX-drag.r.left)/drag.r.width*100)));p[2]=Math.max(2,Math.min(98,Math.round((e.clientY-drag.r.top)/drag.r.height*100)));const el=box.querySelector(`[data-gs="${drag.i}"]`);if(el){el.style.left=p[1]+'%';el.style.top=p[2]+'%'}});
+  const up=e=>{if(drag&&e.pointerId===drag.id)drag=null};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  tray.addEventListener('click',e=>{const b=e.target.closest('[data-gstk]');if(!b||b.disabled)return;const id=b.dataset.gstk;if(left(id)<1||P.s.length>=GIFT_STK)return;
+    let best=null,far=-1;for(let k=0;k<12;k++){const x=Math.round(18+Math.random()*64),y=Math.round(22+Math.random()*60),d=Math.min(99,...P.s.map(q=>Math.hypot(q[1]-x,q[2]-y)));if(d>far){far=d;best=[x,y]}}   /* somewhere clear of the stickers already on */
+    P.s.push([id,best[0],best[1],Math.round(Math.random()*20-10)]);sel=P.s.length-1;sfx.stamp?.();paint()});
+  /* the wrapping: paper and ribbon, seen on the box as it turns */
+  const prev=()=>{const el=v.querySelector('#gfPrev');el.innerHTML=giftArt(D.look);Gift3D.mount(el,{...D.look,c:1})};prev();
+  v.querySelectorAll('[data-paper],[data-rib]').forEach(b=>b.onclick=()=>{if(b.dataset.paper!=null)D.look.p=+b.dataset.paper;else D.look.r=+b.dataset.rib;
+    v.querySelectorAll('[data-paper]').forEach(x=>{const on=+x.dataset.paper===D.look.p;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});v.querySelectorAll('[data-rib]').forEach(x=>{const on=+x.dataset.rib===D.look.r;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick();prev()});
   v.querySelectorAll('[data-dif]').forEach(b=>b.onclick=()=>{D.diff=+b.dataset.dif;v.querySelectorAll('[data-dif]').forEach(x=>{const on=+x.dataset.dif===D.diff;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick()});
-  v.querySelector('#gfBack').onclick=()=>giftPack();
-  v.querySelector('#gfSeal').onclick=()=>{if(!n&&!gMsg(D.msg)){v.querySelector('#gfErr').textContent='The box is empty: put something in it, or write the card.';return}giftConfirm()}}
-function giftConfirm(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c])=>[k[0],k.slice(2),c]),msg=gMsg(D.msg);
-  const q=giftDialog(`<h2>Seal the box?</h2><div class="gf-hero">${giftArt()}</div>${list.length?`<ul class="gf-things">${gfThings(list)}</ul>`:'<p class="gf-lead">Just a card.</p>'}${msg?gfCard(msg,gName(faxName())||'you'):''}
+  const bye=()=>{};
+  v.querySelector('#gfBack').onclick=()=>{bye();giftPack()};
+  v.querySelector('#gfSeal').onclick=()=>{if(!n&&!P.g.trim()&&!P.s.length){v.querySelector('#gfErr').textContent='The box is empty: put something in it, or write on the page.';return}bye();giftConfirm()}}
+function giftConfirm(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c])=>[k[0],k.slice(2),c]),pg=gPgClean(D.pg);
+  const q=giftDialog(`<h2>Seal the box?</h2><div class="gf-hero gf-big3">${giftArt(D.look)}</div>${list.length?`<ul class="gf-things">${gfThings(list)}</ul>`:'<p class="gf-lead">Just a card.</p>'}${pg?gfPage(pg,gName(faxName())||'you'):''}
     <p class="gf-lead">From ${escH(gName(faxName())||'you')}, sealed today, wrapped in a ${gfWrapName(D.diff).toLowerCase()} puzzle.${list.length?' These leave your commode for good, and a sealed box cannot be undone.':' A sealed box cannot be undone.'}</p>
     <div class="gf-acts"><button type="button" class="px close" id="gfYes">Seal it</button><button type="button" class="px close" id="gfNo">Not yet</button></div>`);
+  Gift3D.mount(q.querySelector('.gf-hero'),{...D.look,c:pg?1:0});
   q.querySelector('#gfNo').onclick=()=>giftCardStep();
   q.querySelector('#gfYes').onclick=()=>{const b=q.querySelector('#gfYes');b.disabled=true;b.textContent='Wrapping…';
-    setTimeout(()=>{const box=giftSeal(Object.entries(D.pick).map(([k,c])=>({t:k[0],id:k.slice(2),n:c})),{msg,diff:D.diff});if(!box){giftHome();return}GIFT_DRAFT={pick:{},msg:'',diff:1};sfx.stamp?.();giftSealed(box)},30)}}
+    setTimeout(()=>{const box=giftSeal(Object.entries(D.pick).map(([k,c])=>({t:k[0],id:k.slice(2),n:c})),{pg,diff:D.diff,look:D.look});if(!box){giftHome();return}GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};sfx.stamp?.();giftSealed(box)},30)}}
 /* the sealed box: its link and its code */
 function giftSealed(box){const link=giftLink(box.code);
-  const v=giftDialog(`<h2>${box.again?'Your gift box':'Sealed'}</h2><div class="gf-hero">${giftArt()}</div>
+  const v=giftDialog(`<h2>${box.again?'Your gift box':'Sealed'}</h2><div class="gf-hero gf-big3">${giftArt(box.look)}</div>
     <p class="gf-tag">From <b>${escH(box.from)}</b><br>sealed ${giftDate(box.at)} · box ${escH(box.id.slice(0,4).toUpperCase())}${box.wrapped||box.puz?`<br>wrapped in a ${gfWrapName(box.diff).toLowerCase()} puzzle`:''}</p>
     <p class="gf-lead">Send the link. Whoever opens it first in their book solves the puzzle to untie the ribbon, and it waits as long as the link does.</p>
     <div class="gf-acts"><button type="button" class="px close" id="gfSend">Send the link</button><button type="button" class="px close" id="gfCopy">Copy the code</button></div>
     <textarea class="gf-code" readonly rows="3" aria-label="The code of the box" id="gfCodeOut">${escH(box.code)}</textarea>
     <p class="gf-note" id="gfSaid">Or send the code on its own: it can be pasted into Open a gift.</p>
-    <div class="gf-acts"><button type="button" class="px close" id="gfDone">Done</button></div>`);
+    <div class="gf-acts"><button type="button" class="px close" id="gfDone">Done</button></div>`);Gift3D.mount(v.querySelector('.gf-hero'),box.look);
   const say=t=>{v.querySelector('#gfSaid').textContent=t};
   v.querySelector('#gfSend').onclick=async()=>{const text='A gift for you in The Book of Nines, wrapped in a puzzle. Tap the link to open it.';
     try{if(navigator.share&&!window.claude){await navigator.share({title:'The Book of Nines',text,url:link});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -12790,17 +13060,23 @@ function giftAsk(msg){const v=giftDialog(`<h2>Open a gift</h2><div class="gf-her
   const go=()=>{const raw=v.querySelector('#gfIn').value,b=giftRead(raw);v.querySelector('#gfErr').textContent=!raw.trim()?'Paste a code first.':!b?'That is not the code of a gift box. Check that all of it was copied.':b.err?'This box holds something from a newer Book of Nines. Update the app and try again.':'';if(b&&!b.err)giftPreview(b)};
   v.querySelector('#gfLook').onclick=go;v.querySelector('#gfBack').onclick=()=>giftHome();setTimeout(()=>v.querySelector('#gfIn')?.focus(),80)}
 function giftPreview(box){const g=gs(),mine=!!g.sent[box.id],done=g.opened[box.id],key='gift:'+box.id,pr=S.daily?.[key],solved=!!pr?.d;
-  const v=giftDialog(`<h2>A gift box</h2><div class="gf-hero">${giftArt()}</div><p class="gf-tag">From <b>${escH(box.from)}</b><br>sealed ${giftDate(box.at)}${box.wrapped?`<br>wrapped in a ${gfWrapName(box.diff).toLowerCase()} puzzle`:''}</p>
+  const v=giftDialog(`<h2>A gift box</h2><div class="gf-hero gf-big3">${giftArt(box.look)}</div><p class="gf-tag">From <b>${escH(box.from)}</b><br>sealed ${giftDate(box.at)}${box.wrapped?`<br>wrapped in a ${gfWrapName(box.diff).toLowerCase()} puzzle`:''}</p>
     ${done?`<p class="gf-lead">You opened this box on ${giftDate(done)}. A box opens only once.</p>`:mine?`<p class="gf-lead">This is a box you sealed yourself. It is for someone else to open.</p>`:box.wrapped?`<p class="gf-lead">${solved?'The puzzle is solved: the ribbon can be untied.':pr?'You have begun the puzzle round it. Solve it to untie the ribbon.':'Solve the puzzle round it to untie the ribbon and see what is inside.'}</p>`:`<p class="gf-lead">Untie the ribbon to see what is inside. It will go into your commode.</p>`}
-    <div class="gf-acts">${done||mine?'':box.wrapped&&!solved?`<button type="button" class="px close" id="gfPlay">${pr?'Go on with the puzzle':'Begin the puzzle'}</button>`:'<button type="button" class="px close" id="gfUntie">Untie the ribbon</button>'}<button type="button" class="px close" id="gfBack">${done||mine?'Back':'Later'}</button></div>`);
+    <div class="gf-acts">${done||mine?'':box.wrapped&&!solved?`<button type="button" class="px close" id="gfPlay">${pr?'Go on with the puzzle':'Begin the puzzle'}</button>`:'<button type="button" class="px close" id="gfUntie">Untie the ribbon</button>'}<button type="button" class="px close" id="gfBack">${done||mine?'Back':'Later'}</button></div>`);Gift3D.mount(v.querySelector('.gf-hero'),box.look);
   if(box.wrapped&&!done&&!mine){g.wait[box.id]={code:box.code};save()}   /* kept, so it can be found again in the Gift Box */
   v.querySelector('#gfBack').onclick=()=>{if(done||mine)giftHome();else v.remove()};
   v.querySelector('#gfPlay')?.addEventListener('click',()=>startGiftPuzzle(box.id));
   v.querySelector('#gfUntie')?.addEventListener('click',()=>giftUntie(box))}
 function giftUntie(box){const res=giftOpenBox(box);if(res&&res.err){giftAsk('This box holds something from a newer Book of Nines. Update the app, and the box will be waiting for you here.');return}if(!res){giftPreview(box);return}giftReveal(box,res)}
 function giftReveal(box,res){sfx.tada?.();const sp=res.filter(r=>r.extra);
-  const v=giftDialog(`<h2>From ${escH(box.from)}</h2><div class="gf-hero gf-open">${giftArt()}</div>${gfCard(res.msg,box.from)}${res.length?`<ul class="gf-things gf-big">${gfThings(res,res.map(r=>r.extra))}</ul>`:''}
-    <p class="gf-note">${res.length?`${sp.length?'What you already had is kept as a spare copy, in your Gift Box. ':''}Everything else is in your commode now.`:''}${res.msg?' The card is kept in your Gift Box.':''}</p><div class="gf-acts"><button type="button" class="px close" id="gfDone">Thank you</button></div>`);
+  const v=giftDialog(`<h2>From ${escH(box.from)}</h2><div class="gf-hero gf-big3 gf-open" id="gfOpenBox">${giftArt(box.look)}</div>${gfCard(res.msg,box.from,res.pg)}${res.length?`<ul class="gf-things gf-big">${gfThings(res,res.map(r=>r.extra))}</ul>`:''}
+    <p class="gf-note">${res.length?`${sp.length?'What you already had is kept as a spare copy, in your Gift Box. ':''}Everything else is in your commode now.`:''}${res.msg||res.pg?' The card is kept in your Gift Box.':''}</p><div class="gf-acts"><button type="button" class="px close" id="gfDone">Thank you</button></div>`);
+  /* the lid pops off, and what was inside jumps out of the box (then waits in the list below) */
+  const hero=v.querySelector('#gfOpenBox');v.classList.add('gf-opening');
+  const jump=()=>{v.classList.remove('gf-opening');if(!hero.isConnected)return;res.slice(0,8).forEach((r,k)=>{const I=giftInfo(r.t,r.id);if(!I)return;const j=document.createElement('span');j.className='gf-jump';j.innerHTML=I.art();
+      const side=k%2?1:-1;j.style.setProperty('--dx',`${side*(50+((k*37)%60))}px`);j.style.setProperty('--dy',`${-120-((k*23)%50)}px`);j.style.animationDelay=`${k*90}ms`;hero.appendChild(j);setTimeout(()=>j.remove(),1700+k*90)});
+    if(res.length)sfx.tick()};
+  const ok3=Gift3D.mount(hero,{...gLook(box.look),c:0},{open:true,onOpen:jump});if(!ok3)setTimeout(jump,reduced?0:300);
   v.querySelector('#gfDone').onclick=()=>v.remove()}
 /* the puzzle round a box is a page of its own, on wrapping paper, played like a daily page (its progress is kept as S.daily['gift:<id>']) */
 function startGiftPuzzle(id){const box=giftWaitBox(id);if(!box)return;if(playMode==='multi'){toast('Leave the multiplayer match before unwrapping a gift.');return}
@@ -12847,6 +13123,11 @@ function historyFromMatch(){const r=MP.room;if(!r||r.status==='lobby'||MP.logged
   for(let k=0;k<n;k++){const pr=MP.pages[k];if(!pr&&k>0)continue;const z=multiPuzzle(k);recordHistory({mode:r.mode,who,whoId,code:r.code==='WIFI'?'':r.code,grid:z.puz.map(x=>x||'.').join(''),done:!!(pr&&pr.done),sheet:k+1})}}
 function mpResult(){historyFromMatch();const r=MP.room;if(!r)return;const winner=r.players.find(p=>p.id===r.winner),text=r.winner==='draw'?'The match is a draw.':winner?.id===MP.playerId?'You win the match!':`${escH(winner?.name||'Your opponent')} wins the match.`;const v=mpDialog(`<h2>Match complete</h2><p class="mp-status" style="font:700 20px var(--title)">${text}</p><div class="lobby-players">${r.players.map(p=>`<div class="lobby-player"><span>${escH(p.name)}</span><b>${r.mode==='duel'?`${p.hearts} hearts`:r.mode==='bo3'?`${p.solves} sheets`:`${p.score} solved`}</b></div>`).join('')}</div><div class="mp-actions"><button class="px close" id="mpView">View final page</button><button class="px close" id="mpDone">Return to book</button></div>`);v.querySelector('#mpView').onclick=()=>{v.remove();MP.overlay=null};v.querySelector('#mpDone').onclick=()=>{leaveMatch();loadPage((S.page??1),true);v.remove();MP.overlay=null}}
 function leaveMatch(){historyFromMatch();stopScan();Net.leave();Net.useNet();MP.sess=(MP.sess||0)+1;MP.polling=false;MP.away=false;MP.seen='';MP.lastDig='';clearInterval(MP.poll);clearInterval(MP.clock);MP.room=null;MP.playerId=null;MP.pages=[];MP.loaded='';MP.result=false;MP.overlay=null;$('#matchHud').innerHTML='';mpRemember();faxBadge()}
+/* the fax button, a little fax machine: brass and wood by default; a desk fax or a Bakelite one in Design */
+const FAX_ART={"brass": "<svg class=\"faxart\" viewBox=\"0 0 48 48\" stroke=\"none\" aria-hidden=\"true\">\n<defs><linearGradient id=\"fxwA\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8a5328\"/><stop offset=\"1\" stop-color=\"#4a2a12\"/></linearGradient><linearGradient id=\"fxbA\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f3dc96\"/><stop offset=\".6\" stop-color=\"#c9973f\"/><stop offset=\"1\" stop-color=\"#8a5a1c\"/></linearGradient></defs>\n<path d=\"M14 21V4.5h17.5l3 3V21\" fill=\"#fbf3df\" stroke=\"#2a1a0c\" stroke-width=\"1.2\"/><path d=\"M31.5 4.5v3h3\" fill=\"none\" stroke=\"#2a1a0c\" stroke-width=\"1\"/>\n<path d=\"M17.5 9h11M17.5 12h11M17.5 15h7\" stroke=\"#8a6a3a\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>\n<rect x=\"9\" y=\"17.5\" width=\"30\" height=\"6.4\" rx=\"3.2\" fill=\"#fbf3df\" stroke=\"#2a1a0c\" stroke-width=\"1.2\"/><rect x=\"6.6\" y=\"17\" width=\"4\" height=\"7.4\" rx=\"1.4\" fill=\"url(#fxbA)\" stroke=\"#2a1a0c\" stroke-width=\"1\"/><rect x=\"37.4\" y=\"17\" width=\"4\" height=\"7.4\" rx=\"1.4\" fill=\"url(#fxbA)\" stroke=\"#2a1a0c\" stroke-width=\"1\"/>\n<path d=\"M5 25.4h38l1.4 4H3.6z\" fill=\"url(#fxbA)\" stroke=\"#2a1a0c\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n<rect x=\"3.6\" y=\"29.4\" width=\"40.8\" height=\"13.6\" rx=\"2\" fill=\"url(#fxwA)\" stroke=\"#2a1a0c\" stroke-width=\"1.3\"/>\n<path d=\"M7.5 33h14M7.5 35.6h14M7.5 38.2h14\" stroke=\"#c9973f\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<circle cx=\"32.5\" cy=\"36.2\" r=\"4.4\" fill=\"url(#fxbA)\" stroke=\"#2a1a0c\" stroke-width=\"1.1\"/><circle cx=\"32.5\" cy=\"36.2\" r=\"1.5\" fill=\"#2a1a0c\"/><path d=\"M32.5 32.5v2\" stroke=\"#2a1a0c\" stroke-width=\"1\"/>\n<circle cx=\"40.6\" cy=\"33\" r=\"1.1\" fill=\"#d84a3a\" stroke=\"none\"/>\n<path d=\"M6 43v2.4M42 43v2.4\" stroke=\"#2a1a0c\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "desk": "<svg class=\"faxart\" viewBox=\"0 0 48 48\" stroke=\"none\" aria-hidden=\"true\">\n<path d=\"M17 20V3.5h16v16.5\" fill=\"#fbf3df\" stroke=\"#2a1a0c\" stroke-width=\"1.2\"/><path d=\"M20 8h10M20 11h10M20 14h6\" stroke=\"#8a6a3a\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>\n<path d=\"M4 25a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v15a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z\" fill=\"#efe4c8\" stroke=\"#2a1a0c\" stroke-width=\"1.3\"/>\n<path d=\"M14 20h22v3.4H14z\" fill=\"#3a2614\"/>\n<path d=\"M5.4 26c-1.6 4 -1.6 10 0 14.6h7.2c1-1.4 1-3.2 0-4.6H10c-.6-1.6-.6-3.8 0-5.4h2.6c1-1.4 1-3.2 0-4.6z\" fill=\"#2f6b4a\" stroke=\"#2a1a0c\" stroke-width=\"1.1\" stroke-linejoin=\"round\"/>\n<rect x=\"17\" y=\"26.4\" width=\"11\" height=\"4.6\" rx=\"1\" fill=\"#2a3a2a\" stroke=\"#2a1a0c\" stroke-width=\".9\"/><path d=\"M19 28.7h5\" stroke=\"#9fe0a0\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<rect x=\"31.0\" y=\"25.6\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"34.6\" y=\"25.6\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"38.2\" y=\"25.6\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"31.0\" y=\"29.2\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"34.6\" y=\"29.2\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"38.2\" y=\"29.2\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"31.0\" y=\"32.8\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"34.6\" y=\"32.8\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"38.2\" y=\"32.8\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/>\n<path d=\"M17 35h11M17 38h11\" stroke=\"#b8a77f\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><circle cx=\"40.8\" cy=\"38.8\" r=\"1.1\" fill=\"#d84a3a\"/></svg>", "bake": "<svg class=\"faxart\" viewBox=\"0 0 48 48\" stroke=\"none\" aria-hidden=\"true\">\n<defs><linearGradient id=\"fxkC\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#4a3a32\"/><stop offset=\".5\" stop-color=\"#231a16\"/><stop offset=\"1\" stop-color=\"#120c0a\"/></linearGradient></defs>\n<path d=\"M13 22V6c0-1.6 1.2-2.6 2.6-2.6H31c1.6 0 2.4 1.2 2.4 2.4V22\" fill=\"#fbf3df\" stroke=\"#2a1a0c\" stroke-width=\"1.2\"/>\n<path d=\"M16.5 8.5h13M16.5 11.5h13M16.5 14.5h8\" stroke=\"#8a6a3a\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>\n<path d=\"M3.5 30c0-5 3-9 8-9h25c5 0 8 4 8 9v9a4 4 0 0 1-4 4h-33a4 4 0 0 1-4-4z\" fill=\"url(#fxkC)\" stroke=\"#2a1a0c\" stroke-width=\"1.3\"/>\n<path d=\"M11 21.6h26\" stroke=\"#e9c46a\" stroke-width=\"1.3\"/><path d=\"M5.6 31h36.8\" stroke=\"#e9c46a\" stroke-width=\"1\" opacity=\".9\"/>\n<path d=\"M14 24.4h20\" stroke=\"#0a0605\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n<rect x=\"8.5\" y=\"34\" width=\"13\" height=\"5\" rx=\"1\" fill=\"#e9c46a\" opacity=\".85\"/><path d=\"M10.5 36.5h9\" stroke=\"#3a2614\" stroke-width=\".9\"/>\n<circle cx=\"34.5\" cy=\"36.6\" r=\"2.6\" fill=\"#e9c46a\" stroke=\"#2a1a0c\" stroke-width=\".8\"/><circle cx=\"40\" cy=\"36.6\" r=\"1.2\" fill=\"#d84a3a\"/>\n<path d=\"M9 9.6c-2.2 1.4-3.2 3.2-3.4 5.4M6.4 6.6c-3.4 2-5 4.8-5.2 8\" stroke=\"#e9c46a\" stroke-width=\"1.3\" stroke-linecap=\"round\" fill=\"none\"/></svg>"};
+const faxIcon=()=>S.faxIcon==='desk'||S.faxIcon==='bake'?S.faxIcon:'brass';
+function applyFaxIcon(){const b=$('#faxBtn');if(b.dataset.k!==faxIcon()){b.dataset.k=faxIcon();b.innerHTML=FAX_ART[faxIcon()]}document.querySelectorAll('#faxIconChoice button').forEach(x=>x.classList.toggle('selected',x.dataset.faxicon===faxIcon()))}
+$('#faxIconChoice').addEventListener('click',e=>{const b=e.target.closest('[data-faxicon]');if(!b)return;S.faxIcon=b.dataset.faxicon==='brass'?undefined:b.dataset.faxicon;applyFaxIcon();sfx.toggle();save()});applyFaxIcon();
 $('#faxBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openMultiplayer()});
 /* the privacy policy, the same text as public/privacy.html (both built from privacy.html) */
 function openPrivacy(){const v=mpDialog(`<div class="privacy">${$('#privacyText').innerHTML}</div><div class="mp-actions"><button class="px close" id="pvClose">Back</button></div>`,'privacy-card');v.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});v.querySelector('#pvClose').onclick=()=>{v.remove();MP.overlay=null};v.querySelector('.privacy-card')?.scrollTo?.(0,0)}
@@ -13135,11 +13416,12 @@ function openTV(){
     v.dataset.busy='1';sfx.tick();show.hidden=false;show.innerHTML=`<b>CH ${n}</b><small>${CHANNELS[n-1].n} · broadcast in progress…</small><div class="bar"><i id="tvBar"></i></div>`;
     await tvBuzz(v);   /* the set changes channel with a buzz and a burst of snow */
     await tvZoom(v,1);   /* then into the set, then the programme */
-    let paid=false,was=S.coins;
+    let paid=false,thanks=false,was=S.coins;
     try{await NinesAds.play(n,f=>{const bar=v.querySelector('#tvBar');if(bar)bar.style.width=(f*100)+'%'});tvCounted();was=S.coins;S.coins+=TV_COINS;save();paid=true;   /* kept at once; the counter shows it after the presentation */
-      if(v.isConnected&&!v.dataset.off){show.innerHTML=`<b>CH ${n}</b><small>Thanks for watching ${CHANNELS[n-1].n}.</small>`;v.querySelector('#tvLeft').innerHTML=tvLeft()?tvLeftText():TV_ENOUGH}}
+      thanks=true}
     catch(e){nlog('tv',`channel ${n}: interrupted (${e.message})`);show.innerHTML=`<b>CH ${n}</b><small>The broadcast was interrupted.</small>`}
     if(v.isConnected){await tvSeen();await tvZoom(v,-1)}else{nlog('tv','the set was closed during the broadcast');v._zoom?.remove()}   /* and back out of it, once the page is in view again */
+    if(thanks&&v.isConnected&&!v.dataset.off){show.innerHTML=`<b>CH ${n}</b><small>Thanks for watching ${CHANNELS[n-1].n}.</small>`;v.querySelector('#tvLeft').innerHTML=tvLeft()?tvLeftText():TV_ENOUGH}   /* said once the room is steady, so nothing shifts while it zooms out */
     tvUnzoom(v);   /* whatever the timing on the phone, the room is back at its own size before the coins come */
     if(paid)await tvCoins(v,n,was);
     delete v.dataset.busy;tvTimer=setTimeout(()=>{if(show.isConnected)show.hidden=true},2200);
@@ -13165,7 +13447,8 @@ function tvUnzoom(v){const tf=getComputedStyle(v).transform;v._zin?.cancel();v._
 function tvZoom(v,dir){return new Promise(ok=>{
   /* the whole room is scaled about the screen's centre, so the set itself grows until its glass is all there is */
   const scr=v.querySelector('#tvScreen'),card=v;if(!scr||reduced){ok();return}
-  const r=dir>0?scr.getBoundingClientRect():v._zr,W=innerWidth,H=innerHeight;if(!r){ok();return}if(dir>0)v._zr=r;
+  if(dir<0&&v._zin){v._zin.cancel();v._zin=null}   /* the phone's window may have changed size while the ad ran: measure the set afresh, from the room at rest, in the same frame */
+  const r=scr.getBoundingClientRect(),W=innerWidth,H=innerHeight;if(!r||!r.width){ok();return}v._zr=r;card.style.willChange='transform';
   const k=Math.max(W/r.width,H/r.height)*1.06,cx=r.left+r.width/2,cy=r.top+r.height/2;
   card.style.transformOrigin=`${cx}px ${cy}px`;
   let snow=v._zoom;if(!snow){snow=document.createElement('div');snow.className='tv-zoom';snow.innerHTML='<i class="tz-snow"></i><i class="tz-lines"></i><i class="tz-roll"></i>';document.body.appendChild(snow);v._zoom=snow}
@@ -13178,7 +13461,7 @@ function tvZoom(v,dir){return new Promise(ok=>{
   for(let i=0;i<=30;i++){const t=i/30,e=dir>0?ez(t):1-ez(t);   /* out the same way it went in: the glass first, then the whole set drawing back */fr.push({transform:`translate(${(W/2-cx)*e}px,${(H/2-cy)*e}px) scale(${Math.pow(k,e)})`})}
   const a=card.animate(fr,{duration:T,easing:'linear',fill:'forwards'});if(dir>0)v._zin=a;else v._zout=a;nlog('tv',`zoom ${dir>0?'in':'out'} (x${k.toFixed(2)}, ${T} ms, page ${document.hidden?'hidden':'visible'})`);
   snow.animate(dir>0?[{opacity:0},{opacity:0,offset:.7},{opacity:1}]:[{opacity:1},{opacity:1,offset:.12},{opacity:0,offset:.45},{opacity:0}],{duration:T,fill:'forwards'});   /* the set is seen growing first; the snow only at the glass */
-  a.onfinish=()=>{nlog('tv',`zoom ${dir>0?'in':'out'} finished`);if(dir<0){v._zin?.cancel();v._zin=null;a.cancel();v._zout=null;card.style.transformOrigin='';snow.remove();v._zoom=null}
+  a.onfinish=()=>{nlog('tv',`zoom ${dir>0?'in':'out'} finished`);if(dir<0){v._zin?.cancel();v._zin=null;a.cancel();v._zout=null;card.style.transformOrigin='';card.style.willChange='';snow.remove();v._zoom=null}
     else if(!NA('showRewarded')||adsOff())snow.animate([{opacity:1},{opacity:.12}],{duration:400,fill:'forwards'});   /* no real ad to cover it: the programme shows through the snow */
     ok()}})}
 const TV_ENOUGH='<b>Don’t watch too much television.</b> The channels pay again tomorrow.';
@@ -13282,7 +13565,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 
 /* ================= boot ================= */
 function start(data){
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,startGiftPuzzle,giftFromPage,giftCardStep,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,gs},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,startGiftPuzzle,giftFromPage,giftCardStep,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
