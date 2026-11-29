@@ -2814,7 +2814,7 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
 .turn.ico:not(.back){display:flex;align-items:center;gap:4px}
 .turn .tico.pgf{width:22px;height:22px}
 .turn .tico.rgt{width:13px;height:10px;stroke-width:1.7}
-.turn.ico .arr{animation-name:nudge}
+.turn.ico:not(.back) .arr{animation-name:nudge}
 
 /* the leaving buttons in wine red (set by the little script that marks them .rd) */
 .close.rd{background:linear-gradient(180deg,#8c2a3a 0%,#6e1a28 55%,#55121e 100%)!important;color:#f6e3d2!important;border-color:#3e0c15!important;text-shadow:0 1px 0 rgba(0,0,0,.4)}
@@ -2840,6 +2840,40 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
 .faxbtn.faxobj{background:none;box-shadow:none;border:0;padding:0;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
 .faxbtn.faxobj svg{width:50px;height:50px;fill:none;stroke:none;overflow:visible;transition:transform .15s cubic-bezier(.3,1.6,.5,1);pointer-events:auto}
 .faxbtn.faxobj:hover svg,.faxbtn.faxobj:focus-visible svg{transform:translateY(-1px) scale(1.05) rotate(3deg)}.faxbtn.faxobj:active svg{transform:translateY(2px)}
+.gf-hero canvas.gf-3d.gf-turn{cursor:grab;touch-action:pan-y}.gf-hero canvas.gf-3d.gf-turn:active{cursor:grabbing}
+.turn .tico.pgf{width:19px;height:19px}
+/* the shop window comes in from the right and goes back out to the right */
+.veil.shop-veil>.toc.shop{animation:shopIn .42s cubic-bezier(.2,.85,.25,1) both}
+@keyframes shopIn{from{transform:translateX(calc(50vw + 260px))}}
+.shop-leave{position:fixed;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none;background:rgba(8,5,12,.72);animation:shopVeilOut .3s ease-in forwards;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-bottom,0px))}
+.shop-leave>.toc.shop{animation:shopOut .3s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes shopOut{to{transform:translateX(calc(50vw + 260px))}}@keyframes shopVeilOut{to{background:rgba(8,5,12,0)}}
+@media (prefers-reduced-motion:reduce){.veil.shop-veil>.toc.shop,.shop-leave>.toc.shop{animation:none}}
+/* the gift page: puzzle on the front, the card on its back, turned over by the pen */
+.gf-flip{position:relative;display:grid;width:min(100%,380px);margin:10px auto 0;perspective:2200px}
+.gf-flip>.gf-face{grid-area:1/1;min-width:0;transition:none}.gf-flip .gf-pg{margin:0 auto;width:100%}
+.gf-flip>.gf-back{visibility:hidden}.gf-flip.on-back>.gf-back{visibility:visible}.gf-flip.on-back>.gf-front{visibility:hidden}
+.gf-flip.flipping>.gf-face{visibility:hidden}
+.gf-flipper{position:absolute;left:0;top:0;width:100%;height:100%;transform-style:preserve-3d;pointer-events:none;z-index:3}
+.gf-fs{position:absolute;top:0;transform-style:preserve-3d;transform-origin:0 50%}
+.gf-fa,.gf-fb{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}.gf-fb{transform:rotateY(180deg)}
+.gf-fin{position:absolute;top:0}.gf-fin .gf-pg{margin:0;width:100%;height:100%;box-shadow:none}
+.gf-fsh{position:absolute;inset:0;background:#3a2412;opacity:0;pointer-events:none}
+.gf-pen{position:absolute;right:-10px;bottom:-12px;z-index:4;width:46px;height:46px;padding:9px;border-radius:50%;border:0;cursor:pointer;color:#2a1a0c;background:radial-gradient(circle at 35% 30%,var(--brass1),var(--brass2) 60%,var(--brass3));box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(60,35,5,.5)}
+.gf-pen svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gf-pen:active{transform:translateY(2px)}.gf-flip.flipping .gf-pen{opacity:0}
+.gf-pz .gf-sq{color:var(--ink);font-size:6.2cqw;line-height:1}
+.gf-flip+.gf-count{margin-top:16px}
+/* the card looks like the quote pages: old paper, the grid only a ghost under the writing */
+.gf-pg{background-color:var(--paper);background-image:radial-gradient(40% 28% at 15% 88%,rgba(150,100,40,.14),transparent 70%),radial-gradient(30% 22% at 88% 10%,rgba(150,100,40,.12),transparent 70%),radial-gradient(140% 120% at 50% 50%,transparent 62%,rgba(110,70,20,.22)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border-color:rgba(90,60,20,.35)}
+.gf-pg:not(.gf-pz) .gf-pgw{border-color:rgba(58,36,18,.16)}.gf-pg:not(.gf-pz) .gf-sq{border-color:rgba(58,36,18,.08)!important}.gf-pg:not(.gf-pz) .gf-sq.c2,.gf-pg:not(.gf-pz) .gf-sq.c5{border-right-color:rgba(58,36,18,.16)!important}.gf-pg:not(.gf-pz) .gf-sq.r2,.gf-pg:not(.gf-pz) .gf-sq.r5{border-bottom-color:rgba(58,36,18,.16)!important}
+.gf-pg:not(.gf-pz) .gf-pgh{justify-content:center;border-bottom:0;color:#8a6a4a;font-size:3.6cqw;letter-spacing:.3em}.gf-pg:not(.gf-pz) .gf-pgh i{color:var(--ink)}
+.gf-pztools{display:grid;gap:10px;justify-items:center;margin-top:16px}.gf-pztools[hidden]{display:none}
+.gf-gen{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;border:0;border-radius:999px;cursor:pointer;color:#2a1a0c;font:600 15px/1 var(--deco);letter-spacing:.04em;background:radial-gradient(circle at 35% 30%,var(--brass1),var(--brass2) 60%,var(--brass3));box-shadow:0 3px 0 rgba(0,0,0,.4),inset 0 0 0 1.5px rgba(60,35,5,.5)}
+.gf-gen svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.gf-gen:active{transform:translateY(2px)}
+.gf-sq.gf-print{animation:gfPrint .35s cubic-bezier(.3,1.6,.5,1) both}@keyframes gfPrint{from{opacity:0;transform:scale(1.8)}}
+.datebtn.calobj,.faxbtn.faxobj{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:none!important;box-shadow:none!important}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -6791,7 +6825,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.74 · built 2026-11-29 10:30 UTC';
+const NINES_BUILD='1.0.75 · built 2026-11-29 13:21 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -7036,7 +7070,8 @@ function load(){let raw=null,d=null;try{raw=localStorage.getItem(KEY)}catch(e){}
   try{const n=normaliseSave(d);if(!d.mig23)n.mig23=0;if(!d.mig24)n.mig24=0;Object.assign(S,n)}
   catch(e){keepAside()}}
 let saveT=0;
-const put=()=>{try{stash();if((S.coins|0)>(S.coinPeak|0))S.coinPeak=S.coins|0;localStorage.setItem(KEY,JSON.stringify(S));saveFailed=false}catch(e){if(!saveFailed){saveFailed=true;setTimeout(()=>toast('The book could not be saved on this phone (its storage may be full).'+(S.savePage?' Keep a save code from the Binder’s Record.':'')),0)}}};
+let binding=false;   /* set while the window reloads into a bound record (or one written by another window): nothing may be saved over it */
+const put=()=>{if(binding)return;try{stash();if((S.coins|0)>(S.coinPeak|0))S.coinPeak=S.coins|0;localStorage.setItem(KEY,JSON.stringify(S));saveFailed=false}catch(e){if(!saveFailed){saveFailed=true;setTimeout(()=>toast('The book could not be saved on this phone (its storage may be full).'+(S.savePage?' Keep a save code from the Binder’s Record.':'')),0)}}};
 function save(){clearTimeout(saveT);saveT=setTimeout(put,150)}
 function saveNow(){clearTimeout(saveT);put()}
 addEventListener('pagehide',saveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
@@ -7883,8 +7918,9 @@ function showSolved(anim,reward){nlog('page',`solved: ${S.block||'nines'} page $
   if(anim){b.style.visibility='hidden';setTimeout(()=>{b.style.visibility=''},1400)}   /* cleared, not 'visible': it must still hide with its page behind either cover */
   if(isVol(block().id)||S.page<block().pages)pageEl.appendChild(b);
   /* a solved sheet of Volume I offers to turn straight over to the quote on its back */
-  if(versoOK()&&S.page<=NP){const q=document.createElement('button');q.className='turn back ico';q.innerHTML='<svg class="tico lft arr" viewBox="0 0 20 14" aria-hidden="true"><path d="M18 7H3M8 2 3 7l5 5"/></svg><svg class="tico scroll" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h11a2 2 0 0 1 2 2v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h11v1a1.6 1.6 0 0 0 3 0V6"/><path d="M7 4a2 2 0 0 0-2 2v10"/><path d="M9 9h7M9 12.5h5"/></svg>';q.setAttribute('aria-label',`Turn page ${S.page} over and read the quote on its back`);
+  if(versoOK()&&S.page<=NP){const q=document.createElement('button');q.className='turn back ico';q.innerHTML='<svg class="tico lft arr" viewBox="0 0 20 14" aria-hidden="true"><path d="M18 7H3M8 2 3 7l5 5"/></svg><svg class="tico scroll" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7.5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v1H10"/><path d="M10 8.5v-1a1.5 1.5 0 0 0-3 0V16"/><path d="M17 8.5v8.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h11v1a1.5 1.5 0 0 0 3 0"/><path d="M10 11.5h4.5M10 14h3.5"/></svg>';q.setAttribute('aria-label',`Turn page ${S.page} over and read the quote on its back`);
     q.addEventListener('click',e=>{e.stopPropagation();openVerso()});if(anim){q.style.visibility='hidden';setTimeout(()=>{q.style.visibility=''},1400)}pageEl.appendChild(q)}
+  {const ph=`-${Math.round(performance.now()%1800)}ms`;pageEl.querySelectorAll('.turn .arr').forEach(x=>x.style.animationDelay=ph)}   /* the two arrows nudge in step, outwards */
   if(anim&&!reduced&&!G.failed)sparks();
 }
 function sparks(){
@@ -9601,7 +9637,9 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();if(!adsOff())a
   shopCat();const news=releaseOn?(S.relNews||[]).map(shopItem).filter(it=>it&&!it.hid):[];
   if(news.length){S.relNews=[];save();setTimeout(()=>toast('New in the shop: '+news.map(it=>it.name).join(', ')+'.',4200),door?1500:700)}
   let cur=tabs().some(t=>t[0]===tab)?tab:news.length?'new':'offer',view='shelf';
-  const v=document.createElement('div');v.className='veil';{const rm=v.remove.bind(v);v.remove=()=>{if(!v.isConnected)return;rm();ShopTunes.stop(.9);storeDoor();posterAds.close();shopRepaint=null}}
+  const v=document.createElement('div');v.className='veil shop-veil';{const rm=v.remove.bind(v);v.remove=()=>{if(!v.isConnected||v.classList.contains('shop-leave'))return;ShopTunes.stop(.9);storeDoor();posterAds.close();shopRepaint=null;
+    /* the shop window slides back out to the right; it stops being a .veil at once, so nothing waits on it */
+    if(reduced){rm();return}v.classList.remove('veil');v.classList.add('shop-leave');setTimeout(rm,300)}}
   if(shopTuneNow()!=='off'){const t=shopTuneNow();ShopTunes.play(t,{delay:door?1.1:.9,fade:1.6,...shopTuneOpts(t)})}   /* the music comes up once the bell has rung */
   v.innerHTML=`<div class="toc shop" role="dialog" aria-label="Bookstore"><div class="awning" aria-hidden="true"></div><h2>Bookstore</h2><p class="slogan">More than just Books!</p>
     <div class="shop-tabs" data-tabstrip><b class="padhint" data-tabstep="-1" aria-hidden="true"></b><div class="tabs-row" role="tablist"></div><b class="padhint" data-tabstep="1" aria-hidden="true"></b></div>
@@ -10186,7 +10224,7 @@ function storeDoor(){const b=$('#shopBtn');b.classList.remove('door-open');void 
 document.addEventListener('keydown',e=>{if(/^(Tab|Arrow)/.test(e.key))document.body.classList.add('kbd')},true);
 document.addEventListener('pointerdown',()=>document.body.classList.remove('kbd'),true);
 document.addEventListener('click',e=>{if(e.detail>0){const b=e.target.closest&&e.target.closest('button');if(b&&document.activeElement===b)b.blur()}},true);
-$('#shopBtn').addEventListener('click',e=>{e.stopPropagation();if(entering||document.querySelector('.toc.shop'))return;storeDoor();entering=setTimeout(()=>{entering=0;openShop('',true)},reduced?0:200)});
+$('#shopBtn').addEventListener('click',e=>{e.stopPropagation();if(entering||document.querySelector('.veil .toc.shop'))return;storeDoor();entering=setTimeout(()=>{entering=0;openShop('',true)},reduced?0:200)});
 
 /* page 0 waits at the front of Volume I and opens once all ninety-nine pages are solved */
 const zeroOpen=()=>{if(!isVol(block().id))return false;for(let p=1;p<=NP;p++)if(!S.solved[p])return false;return true};
@@ -10240,7 +10278,8 @@ function makeSaveCode(){
   return`NINES2-${payload}-${codeSeal(payload)}`;
 }
 function readSaveCode(code){
-  const m=String(code).replace(/\s/g,'').match(/^NINES([12])-([A-Za-z0-9_-]+)-([0-9a-f]{8}|[0-9a-f]{16})$/i);
+  /* the code may come with words around it (a share sheet, a note): only the record itself is read */
+  const m=String(code).replace(/\s/g,'').match(/NINES([12])-([A-Za-z0-9_-]+)-([0-9a-f]{16}|[0-9a-f]{8})(?![0-9a-z_-])/i);
   if(!m)throw new Error('That is not a complete Book of Nines save code.');
   const old=m[1]==='1';
   if(old?codeHash(m[2])!==m[3].toUpperCase():codeSeal(m[2])!==m[3].toUpperCase())throw new Error(old||m[3].length!==16?'The code is damaged or has a typo. Please check it and try again.':'This record does not match its seal: it was changed after it was made, so it cannot be bound. Copy it again from the book it came from.');
@@ -10357,11 +10396,24 @@ function normaliseSave(d){
 }
 const backCover=$('#backCover'),copyArea=$('#saveCopyCode'),loadArea=$('#saveLoadCode'),saveStatus=backCover.querySelector('.save-status');
 let atBack=false,saveFlipping=false;
+/* binding a record: it is written to the phone first and the book is opened again from it, the same way it opens every day,
+   so every setting it carries (type, shape, buttons...) takes hold at once and nothing from the book it replaces can be saved over it.
+   Inside Claude the page cannot be reopened, so there it is put in place as it is. */
+function bindRecord(incoming){
+  if(window.claude){applySaveState(incoming);return}
+  let ok=false;try{localStorage.setItem(KEY,JSON.stringify(incoming));ok=localStorage.getItem(KEY)===JSON.stringify(incoming)}catch(e){}
+  if(!ok){applySaveState(incoming);return}
+  binding=true;try{sessionStorage.setItem('nines.bound','1')}catch(e){}
+  saveStatus.classList.remove('err');saveStatus.textContent='Bound. The book opens again from the record…';setTimeout(()=>location.reload(),350)}
+/* the same book open in a second window (the installed app and a browser tab): when the other one binds a record or saves,
+   this one opens again from it instead of later saving its older book over it */
+addEventListener('storage',e=>{if(e.key!==KEY||e.storageArea!==localStorage||e.newValue==null||binding)return;let d=null;try{d=JSON.parse(e.newValue)}catch(x){return}
+  if(document.hidden){binding=true;location.reload()}else if(d&&d.owner!==S.owner||d&&(d.coins|0)!==(S.coins|0)&&Math.abs((d.coins|0)-(S.coins|0))>50){binding=true;toast('This book was changed in another window. Opening it again…');setTimeout(()=>location.reload(),900)}});
 function applySaveState(incoming){
   dropFront();S=incoming;G.puz=null;playMode='book';dailyKey=null;currentTheme=null;$('#matchHud').innerHTML='';opened=false;bookGen++;closePops();if(stickering)endEdit();atBack=false;saveFlipping=false;
   backCover.getAnimations().forEach(a=>a.cancel());backCover.hidden=true;toyHide();board.classList.remove('at-end');{const tc=$('.tcell');tc.classList.remove('folded');tc.getAnimations().forEach(a=>a.cancel())}
   coverEl.getAnimations().forEach(a=>a.cancel());coverEl.hidden=false;coverEl.style.opacity='';coverEl.style.transform='';void coverEl.offsetWidth;board.classList.add('shut');board.classList.remove('opening','placing','stickering');$('#openHint').hidden=false;$('#placebar').hidden=true;
-  root.dataset.pal=S.pal;applyDark();applyShape();applyBo3();applyStyle();applyStore();applyCommode();applyBell();applyTune();applyPay();applyRcpt();applyPengu();applyMediaPanel();if(typeof applyTV==='function')applyTV();setScaleNotes(S.scale);fit();loadPage(S.page);renderStickers();renderOwner();applyShow();applyMagnifier();applyPlushMode();applyCorners();applyFlowers();applyPad();sizeBG();
+  root.dataset.pal=S.pal;applyDark();applyShape();applyBo3();applyStyle();applyStore();applyCommode();applyBell();applyTune();applyPay();applyRcpt();applyPengu();applyMediaPanel();if(typeof applyTV==='function')applyTV();setScaleNotes(S.scale);fit();loadPage(S.page);renderStickers();renderOwner();applyShow();applyMagnifier();applyPlushMode();applyCorners();applyFlowers();applyPad();applyCalIcon();applyFaxIcon();sizeBG();
   try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}toast('Save state loaded. Your book is ready.');
 }
 /* the credits always fit one page: the whole colophon shrinks a little on a short screen instead of scrolling */
@@ -10428,7 +10480,7 @@ backCover.addEventListener('click',async e=>{
     saveStatus.classList.remove('err');saveStatus.textContent=ok?'Code copied. Keep it somewhere safe.':'The code is selected; copy it manually.';return;
   }
   if(e.target.closest('[data-load]')){
-    try{const incoming=readSaveCode(loadArea.value);applySaveState(incoming)}catch(err){saveStatus.classList.add('err');saveStatus.textContent=err.message}return;
+    try{const incoming=readSaveCode(loadArea.value);bindRecord(incoming)}catch(err){saveStatus.classList.add('err');saveStatus.textContent=err.message;toast(err.message)}return;
   }
   if(e.target.closest('.close'))closeSave();
 });
@@ -12831,12 +12883,12 @@ function giftCode3(box,sol){const lock=gLock(box.items.map(i=>i.t+':'+i.id+':'+i
 const giftLink=code=>INVITE_BASE+'gift/#'+code;
 /* seal: a fresh puzzle of the chosen difficulty is made and wrapped round it; the things leave the commode, and the box is remembered as sent
    (so its link can be shown again; it cannot be unsealed). A box may hold only a card. */
-function giftSeal(picks,{msg='',diff=1,pg=null,look=null}={}){const items=(picks||[]).filter(p=>p.n>0&&giftInfo(p.t,p.id)&&p.n<=giftHave(p.t,p.id)).map(p=>({t:p.t,id:p.id,n:Math.min(99,p.n)}));diff=Math.max(0,Math.min(5,diff|0));
+function giftSeal(picks,{msg='',diff=1,pg=null,look=null,seed=null}={}){const items=(picks||[]).filter(p=>p.n>0&&giftInfo(p.t,p.id)&&p.n<=giftHave(p.t,p.id)).map(p=>({t:p.t,id:p.id,n:Math.min(99,p.n)}));diff=Math.max(0,Math.min(5,diff|0));
   /* the page: its writing, and the stickers on it that are still in the drawer (each one leaves the drawer with the box) */
   const own={...stk().owned};items.forEach(i=>{if(i.t==='s')own[i.id]-=i.n});const page=pg?{g:gGrid(pg.g),f:gFont(pg.f),s:(Array.isArray(pg.s)?pg.s:[]).filter(gStkOk).map(gStkFix).filter(x=>STK.some(t=>t.id===x[0])&&!STK.find(t=>t.id===x[0]).page&&own[x[0]]>0&&own[x[0]]--).slice(0,GIFT_STK)}:null;
   const hasPg=page&&(page.g.trim()||page.s.length);msg=hasPg?'':gMsg(msg);
   if(!items.length&&!msg&&!hasPg)return null;
-  const z=generatedPuzzle((Math.random()*4294967296)>>>0,diff),box={id:gNewId(),from:gName(faxName())||'A friend',at:Date.now(),items,msg,diff,puz:z.puz};
+  const z=generatedPuzzle(seed!=null?seed>>>0:(Math.random()*4294967296)>>>0,diff),box={id:gNewId(),from:gName(faxName())||'A friend',at:Date.now(),items,msg,diff,puz:z.puz};
   if(msg)box.code=giftCode2(box,z.sol);else{box.pg=hasPg?page:{g:'',s:[],f:0};box.look={...gLook(look),c:hasPg?1:0};box.code=giftCode3(box,z.sol)}
   items.forEach(i=>giftTake(i.t,i.id,i.n));if(hasPg)page.s.forEach(x=>{stk().owned[x[0]]--});const g=gs();g.sent[box.id]={at:box.at,n:items.reduce((s,i)=>s+i.n,0),code:box.code,m:msg,w:diff,...(hasPg?{p:page}:{})};
   applyCommode();save();return box}
@@ -12900,14 +12952,19 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
       for(let k=0;k<N;k++){const A=pts[k],C=pts[k+1],o=(q,m,z)=>fz([q.x+q.dx*m,q.y+q.dy*m,z]);
         quad(o(A,t,-w),o(C,t,-w),o(C,t,w),o(A,t,w),R);quad(o(A,-t,-w),o(A,-t,w),o(C,-t,w),o(C,-t,-w),Rd);quad(o(A,-t,-w),o(C,-t,-w),o(C,t,-w),o(A,t,-w),R);quad(o(A,-t,w),o(A,t,w),o(C,t,w),o(C,-t,w),R)}});
     /* flat arrays; a papered face gets planar texture coordinates from the axis it faces */
-    const pack=T0=>{const n=T0.length,pos=new Float32Array(n*9),col=new Float32Array(n*9),uv=new Float32Array(n*9);
-      T0.forEach(([a,b,c,cl,t],k)=>{const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],nx=Math.abs(uy*vz-uz*vy),ny=Math.abs(uz*vx-ux*vz),nz=Math.abs(ux*vy-uy*vx);
-        [a,b,c].forEach((q,j)=>{const o=(k*3+j)*3;pos.set(q,o);col.set(cl,o);const S=2.6;uv.set(nx>=ny&&nx>=nz?[q[2]*S,q[1]*S,t]:ny>=nz?[q[0]*S,q[2]*S,t]:[q[0]*S,q[1]*S,t],o)})});return{pos,col,uv,n:n*3}};
+    const pack=T0=>{const n=T0.length,pos=new Float32Array(n*9),col=new Float32Array(n*9),uv=new Float32Array(n*9),nrm=new Float32Array(n*9);
+      T0.forEach(([a,b,c,cl,t],k)=>{const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],cx=uy*vz-uz*vy,cy=uz*vx-ux*vz,cz=ux*vy-uy*vx,cl2=Math.hypot(cx,cy,cz)||1,nx=Math.abs(cx),ny=Math.abs(cy),nz=Math.abs(cz);
+        [a,b,c].forEach((q,j)=>{const o=(k*3+j)*3;pos.set(q,o);col.set(cl,o);nrm.set([cx/cl2,cy/cl2,cz/cl2],o);const S=2.6;uv.set(nx>=ny&&nx>=nz?[q[2]*S,q[1]*S,t]:ny>=nz?[q[0]*S,q[2]*S,t]:[q[0]*S,q[1]*S,t],o)})});return{pos,col,uv,nrm,n:n*3}};
     return{body:pack(B),lid:pack(L)}}
-  const VS=`attribute vec3 p;attribute vec3 c;attribute vec3 u;uniform mat4 MV;uniform mat4 Pm;varying vec3 vp;varying vec3 vc;varying vec3 vu;void main(){vec4 e=MV*vec4(p,1.0);vp=e.xyz;vc=c;vu=u;gl_Position=Pm*e;}`;
-  const FS=`#extension GL_OES_standard_derivatives : enable
-    precision mediump float;varying vec3 vp;varying vec3 vc;varying vec3 vu;uniform vec3 L;uniform sampler2D tx;
-    void main(){vec3 n=normalize(cross(dFdx(vp),dFdy(vp)));float dl=dot(n,L);float v=dl>.55?1.05:dl>.18?.92:dl>-.2?.78:.64;
+  /* each face carries its own normal: phones' graphics chips work the fragment shader at low precision, where normals worked out from screen derivatives come out as nothing (drawn white) */
+  const VS=`attribute vec3 p;attribute vec3 c;attribute vec3 u;attribute vec3 q;uniform mat4 MV;uniform mat4 Pm;varying vec3 vp;varying vec3 vc;varying vec3 vu;varying vec3 vn;void main(){vec4 e=MV*vec4(p,1.0);vp=e.xyz;vc=c;vu=u;vn=(MV*vec4(q,0.0)).xyz;gl_Position=Pm*e;}`;
+  const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
+    precision mediump float;
+    #endif
+    varying vec3 vp;varying vec3 vc;varying vec3 vu;varying vec3 vn;uniform vec3 L;uniform sampler2D tx;
+    void main(){vec3 n=vn;float nl=length(n);n=nl>1e-4?n/nl:vec3(0.0,0.0,1.0);if(dot(n,vp)>0.0)n=-n;float dl=dot(n,L);float v=dl>.55?1.05:dl>.18?.92:dl>-.2?.78:.64;
       vec3 base=vu.z>.5?texture2D(tx,vu.xy).rgb*vc:vc;float r1=1.0-abs(n.z);gl_FragColor=vec4(min(base*v,vec3(1.0))+vec3(.914,.769,.416)*r1*r1*.1,1.0);}`;
   function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let x=0;for(let k=0;k<4;k++)x+=a[k*4+j]*b[i*4+k];o[i*4+j]=x}return o}
   const persp=(f,asp,n,fa)=>{const t=1/Math.tan(f/2);return new Float32Array([t/asp,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0])};
@@ -12915,32 +12972,41 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
     rz4=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1])},tr4=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]);
   const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
   function mount(el,look,o={}){if(!el)return false;look=gLook(look);const cv=document.createElement('canvas');let gl=null;
-    try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,preserveDrawingBuffer:true});if(gl&&!gl.getExtension('OES_standard_derivatives'))gl=null}catch(e){gl=null}
+    try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,depth:true,preserveDrawingBuffer:true})}catch(e){gl=null}
     if(!gl){if(o.open&&o.onOpen)setTimeout(o.onOpen,reduced?0:500);return false}
     const sh=(t,src)=>{const x=gl.createShader(t);gl.shaderSource(x,src);gl.compileShader(x);return gl.getShaderParameter(x,gl.COMPILE_STATUS)?x:null},vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);
     const pr=vs&&fs&&gl.createProgram();if(pr){gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr)}
     if(!pr||!gl.getProgramParameter(pr,gl.LINK_STATUS)){if(o.open&&o.onOpen)setTimeout(o.onOpen,0);return false}
-    gl.useProgram(pr);const G=geo(look),attr=['p','c','u'].map(n=>gl.getAttribLocation(pr,n));
-    const mk=g=>['pos','col','uv'].map(k=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,g[k],gl.STATIC_DRAW);return b}),bufs={body:mk(G.body),lid:mk(G.lid)};
+    gl.useProgram(pr);const G=geo(look),attr=['p','c','u','q'].map(n=>gl.getAttribLocation(pr,n));
+    const mk=g=>['pos','col','uv','nrm'].map(k=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,g[k],gl.STATIC_DRAW);return b}),bufs={body:mk(G.body),lid:mk(G.lid)};
     const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,giftPaperTile(look.p));gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
     attr.forEach(l=>gl.enableVertexAttribArray(l));gl.enable(gl.DEPTH_TEST);
     const uMV=gl.getUniformLocation(pr,'MV'),uP=gl.getUniformLocation(pr,'Pm');gl.uniform1i(gl.getUniformLocation(pr,'tx'),0);gl.uniform3fv(gl.getUniformLocation(pr,'L'),(()=>{const l=[-.45,.75,.5],k=Math.hypot(...l);return l.map(v=>v/k)})());
     cv.className='gf-3d';cv.setAttribute('role','img');cv.setAttribute('aria-label',`A gift box in ${GIFT_PAPERS[look.p][0].toLowerCase()} paper with a ${GIFT_RIBBONS[look.r][0].toLowerCase()} ribbon${look.c?', a card tucked under the ribbon':''}${o.open?', its lid coming off':''}`);
     el.innerHTML='';el.appendChild(cv);el.classList.add('gf-3dh');
-    const still=(reduced||o.still)&&!o.open,t0=performance.now();let told=false;
-    const draw=now=>{if(!cv.isConnected){gl.getExtension('WEBGL_lose_context')?.loseContext();return}
+    const still=(reduced||o.still)&&!o.open,t0=performance.now();let told=false,running=false;
+    /* it can be handled: a sideways drag turns it (with a little swing after), a tap gives it a shake */
+    const U={yaw:0,vel:0,drag:null,shook:-9};
+    const kick=()=>{if(!running){running=true;requestAnimationFrame(draw)}};
+    if(!o.open){cv.classList.add('gf-turn');cv.addEventListener('pointerdown',e=>{U.drag={x:e.clientX,y:e.clientY,t:performance.now(),lx:e.clientX,lt:performance.now(),moved:false};U.vel=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}kick()});
+      cv.addEventListener('pointermove',e=>{const d=U.drag;if(!d)return;const dx=e.clientX-d.lx,now=performance.now();if(Math.abs(e.clientX-d.x)>6)d.moved=true;U.yaw+=dx*.013;U.vel=dx*.013/Math.max(8,now-d.lt)*16;d.lx=e.clientX;d.lt=now;kick()});
+      const up=e=>{const d=U.drag;U.drag=null;if(!d)return;if(!d.moved&&performance.now()-d.t<350){U.shook=(performance.now()-t0)/1000;try{sfx.thud()}catch(x){}try{navigator.vibrate?.(12)}catch(x){}}kick()};
+      cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{U.drag=null})}
+    const draw=now=>{running=true;if(!cv.isConnected){gl.getExtension('WEBGL_lose_context')?.loseContext();return}
       const k=Math.min(2,devicePixelRatio||1),w=Math.round(el.clientWidth*k),h=Math.round(el.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
       gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       let t=(now-t0)/1000;if(reduced&&o.open)t=9;
       /* opening: a shake, the lid pops up and tips off backwards, then the box keeps turning slowly */
-      const shake=o.open&&t<.55?Math.sin(t*38)*.05*(1-t/.55):0,pop=o.open?ease((t-.5)/.55):0,a=(o.angle??-.55)+(still?0:o.open?.35+Math.max(0,t-1.1)*.25:t*.55),bob=still||o.open?0:Math.sin(t*1.7)*.015;
+      if(!U.drag&&Math.abs(U.vel)>.0005){U.yaw+=U.vel;U.vel*=.93}else if(!U.drag)U.vel=0;
+      const ts=t-U.shook,tap=ts>=0&&ts<.5?Math.sin(ts*40)*.07*(1-ts/.5):0,hop=ts>=0&&ts<.5?Math.sin(ts/.5*Math.PI)*.06:0;
+      const shake=(o.open&&t<.55?Math.sin(t*38)*.05*(1-t/.55):0)+tap,pop=o.open?ease((t-.5)/.55):0,a=(o.angle??-.55)+U.yaw+(still?0:o.open?.35+Math.max(0,t-1.1)*.25:t*.55),bob=(still||o.open?0:Math.sin(t*1.7)*.015)+hop;
       if(o.open&&!told&&t>.78){told=true;o.onOpen&&o.onOpen()}
       const base=mul(tr4(0,-.06+bob,o.open?-3.7:-3.25),mul(rx4(.46),mul(tr4(0,o.open?-.62:-.52,0),mul(ry4(a),rz4(shake)))));
       gl.uniformMatrix4fv(uP,false,persp(.62,cv.width/(cv.height||1),.1,12));
       const lidM=pop?mul(base,mul(tr4(0,LO+Math.sin(pop*Math.PI)*.28+pop*.04,-OH-pop*.06),mul(rx4(-pop*2.45),tr4(0,-LO,OH)))):base;   /* hinged at the back: it tips over and comes to rest behind */
       for(const [part,M] of [['body',base],['lid',lidM]]){const b=bufs[part];b.forEach((x,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,x);gl.vertexAttribPointer(attr[j],3,gl.FLOAT,false,0,0)});gl.uniformMatrix4fv(uMV,false,M);gl.drawArrays(gl.TRIANGLES,0,G[part].n)}
-      if(!still&&!(reduced&&o.open))requestAnimationFrame(draw)};
+      if((!still&&!(reduced&&o.open))||U.drag||Math.abs(U.vel)>.0005||t-U.shook<.5)requestAnimationFrame(draw);else running=false};
     requestAnimationFrame(draw);return true}
   return{mount,geo}})();
 const giftArt=(look)=>`<svg class="gfbox${giftXmas()&&!look?' xmas':''}" viewBox="0 0 52 52" aria-hidden="true"${look?` style="--bx:${GIFT_PAPERS[gLook(look).p][1]};--lid:${GIFT_PAPERS[gLook(look).p][1]};--rb:${GIFT_RIBBONS[gLook(look).r][1]}"`:''}><rect class="gb-b" x="8" y="25" width="36" height="23" rx="2"/><path class="gb-g" d="M8 33h36M8 40h36"/><rect class="gb-l" x="5" y="17" width="42" height="10" rx="2"/><rect class="gb-r" x="23" y="17" width="6" height="31"/><path class="gb-r" d="M26 17C21 5 9 6 12 13c2.6 4 10 4 14 4zM26 17c5-12 17-11 14-4-2.6 4-10 4-14 4z"/><path class="gb-d" d="M26 17C22 10 16 9 15 12M26 17c4-7 10-8 11-5"/></svg>`;
@@ -12956,6 +13022,23 @@ function gfPage(pg,from,live){const f=gFont(pg?.f),t=pg?.g||'';
     <div class="gf-pgw"><div class="gf-pgrid" aria-hidden="true">${[...Array(81)].map((_,i)=>`<span class="gf-sq c${i%9} r${(i/9)|0}"></span>`).join('')}</div>
     ${live?`<textarea class="gf-txt gf-f${f}" id="gfMsg" maxlength="${GIFT_TXT}" aria-label="The card: what is written on the page" autocomplete="off" placeholder="Merry Christmas! …">${escH(t)}</textarea>`:`<div class="gf-txt gf-f${f}">${escH(t)}</div>`}</div>
     <div class="gf-pst">${(pg?.s||[]).map((x,i)=>gfStk(x,i,live)).join('')}</div></div>`}
+/* the front of the gift page: the puzzle the box is wrapped in, as it will be printed */
+const gfPuzPage=(puz,diff)=>`<div class="gf-pg gf-pz"><div class="gf-pgh"><span>A gift puzzle</span><i>${escH(CH[diff]?.[0]||'')}</i></div>
+    <div class="gf-pgw"><div class="gf-pgrid" aria-label="The puzzle round the box" role="img">${puz.map((x,i)=>`<span class="gf-sq c${i%9} r${(i/9)|0}">${x||''}</span>`).join('')}</div></div></div>`;
+/* the page turns over like a stiff sheet: a chain of strips, each bending a little after the one before (low-poly), hinged on the left and carried across so it lands in place */
+function gfFlipPage(flip,toBack,frontHTML,backHTML,done){const w=flip.clientWidth,h=flip.clientHeight;
+  if(reduced||!w||!h){done();return}
+  const K=9,sw=w/K,fromH=toBack?frontHTML:backHTML,toH=toBack?backHTML:frontHTML,F=document.createElement('div');F.className='gf-flipper';F.setAttribute('aria-hidden','true');
+  let parent=F;const strips=[];
+  for(let k=0;k<K;k++){const st=document.createElement('div');st.className='gf-fs';st.style.cssText=`left:${k?sw:0}px;width:${sw}px;height:${h}px`;
+    st.innerHTML=`<div class="gf-fa"><div class="gf-fin" style="width:${w}px;height:${h}px;left:${-k*sw}px">${fromH}</div><i class="gf-fsh"></i></div><div class="gf-fb"><div class="gf-fin" style="width:${w}px;height:${h}px;left:${-(w-(k+1)*sw)}px">${toH}</div><i class="gf-fsh"></i></div>`;
+    parent.appendChild(st);strips.push(st);parent=st}
+  flip.classList.add('flipping');flip.appendChild(F);const t0=performance.now(),D=720,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const step=now=>{const x=Math.min(1,(now-t0)/D),p=ease(x),bend=Math.sin(p*Math.PI)*9;
+    strips.forEach((st,k)=>{st.style.transform=k?`rotateY(${bend}deg)`:`translateX(${p*w}px) rotateY(${-180*p}deg)`;
+      const tot=-180*p+bend*k,sh=Math.abs(Math.sin(tot*Math.PI/180))*.42;st.querySelectorAll(':scope>.gf-fa>.gf-fsh,:scope>.gf-fb>.gf-fsh').forEach(e=>e.style.opacity=sh.toFixed(3))});
+    if(x<1)requestAnimationFrame(step);else{F.remove();flip.classList.remove('flipping');done()}};
+  requestAnimationFrame(step)}
 const gfWrapName=d=>CH[d]?.[0]||'';
 function giftHome(){giftBtnPaint();
   const g=gs(),sent=Object.entries(g.sent).sort((a,b)=>b[1].at-a[1].at),got=g.got.slice(0,12),spare=Object.entries(g.spare).filter(([,n])=>n>0),wait=Object.keys(g.wait).map(giftWaitBox).filter(Boolean);
@@ -12986,17 +13069,29 @@ function giftPack(){const stock=giftStock(),pick=GIFT_DRAFT.pick,keyOf=(t,id)=>t
   v.querySelector('#gfBack').onclick=()=>giftHome();v.querySelector('#gfNext').onclick=()=>giftCardStep()}
 function giftCardStep(){const D=GIFT_DRAFT;D.look=D.look||{p:2,r:2};if(D.diff===2)D.diff=1;const n=Object.values(D.pick).reduce((s,c)=>s+c,0);D.pg=D.pg||{g:'',s:[],f:0};const P=D.pg;let sel=-1;
   const left=id=>(stk().owned[id]||0)-(D.pick['s:'+id]||0)-P.s.filter(x=>x[0]===id).length;
-  const v=giftDialog(`<h2>The card</h2><p class="gf-lead">A page of the book, for you to write on, in the hand you like. Stickers from your drawer can go on it too. It is read only once the puzzle round the box is solved.</p>
-    <div class="gf-pgbox" id="gfPgBox"></div>
+  const v=giftDialog(`<h2>The puzzle</h2><p class="gf-lead">The box is wrapped in a puzzle: choose how hard, then print it on the page. The pen turns the page over, if you would like to write on its back too.</p>
+    <div class="gf-flip${D.side?' on-back':''}" id="gfFlip"><div class="gf-face gf-front" id="gfFront"></div><div class="gf-face gf-back gf-pgbox" id="gfPgBox"></div>
+      <button type="button" class="gf-pen" id="gfPen"></button></div>
+    <div class="gf-pztools" id="gfPzTools"${D.side?' hidden':''}><div class="gf-diffs" role="radiogroup" aria-label="How hard the puzzle is">${CH.map((c,i)=>i===2?'':`<button type="button" class="gf-dif${i===D.diff?' on':''}" role="radio" aria-checked="${i===D.diff}" data-dif="${i}">${c[0]}</button>`).join('')}</div>
+      <button type="button" class="gf-gen" id="gfGen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 15 9"/><path d="m13.5 7.5 3 3"/><path d="M17 2.5v3M15.5 4h3M20.5 8v2.4M19.3 9.2h2.4M9 3.5v2M8 4.5h2"/></svg><span>Print the puzzle</span></button></div>
     <p class="gf-count" id="gfCount" aria-live="polite"></p>
-    <h3 class="gf-h">The writing</h3><div class="gf-fonts" role="radiogroup" aria-label="The writing">${GIFT_FONTS.map((x,i)=>`<button type="button" class="gf-font gf-f${i}${i===gFont(P.f)?' on':''}" role="radio" aria-checked="${i===gFont(P.f)}" data-font="${i}">${x[0]}</button>`).join('')}</div>
-    <h3 class="gf-h">Stickers</h3><div class="gf-tray" id="gfTray"></div>
+    <div class="gf-tools" id="gfTools"${D.side?'':' hidden'}><h3 class="gf-h">The writing</h3><div class="gf-fonts" role="radiogroup" aria-label="The writing">${GIFT_FONTS.map((x,i)=>`<button type="button" class="gf-font gf-f${i}${i===gFont(P.f)?' on':''}" role="radio" aria-checked="${i===gFont(P.f)}" data-font="${i}">${x[0]}</button>`).join('')}</div>
+    <h3 class="gf-h">Stickers</h3><div class="gf-tray" id="gfTray"></div></div>
     <h3 class="gf-h">The wrapping</h3><div class="gf-wrapping"><div class="gf-hero gf-prev" id="gfPrev">${giftArt(D.look)}</div><div class="gf-sws">
       <div class="gf-swr" role="radiogroup" aria-label="Wrapping paper"><span>Paper</span>${GIFT_PAPERS.map((x,i)=>`<button type="button" class="gf-sw gpat-${i}${i===D.look.p?' on':''}" role="radio" aria-checked="${i===D.look.p}" data-paper="${i}" aria-label="${x[0]} paper" title="${x[0]}"></button>`).join('')}</div>
       <div class="gf-swr" role="radiogroup" aria-label="Ribbon"><span>Ribbon</span>${GIFT_RIBBONS.map((x,i)=>`<button type="button" class="gf-sw rib${i===D.look.r?' on':''}" role="radio" aria-checked="${i===D.look.r}" data-rib="${i}" style="--sw:${x[1]}" aria-label="${x[0]} ribbon" title="${x[0]}"></button>`).join('')}</div></div></div>
-    <h3 class="gf-h">The puzzle round it</h3><div class="gf-diffs" role="radiogroup" aria-label="How hard the puzzle is">${CH.map((c,i)=>i===2?'':`<button type="button" class="gf-dif${i===D.diff?' on':''}" role="radio" aria-checked="${i===D.diff}" data-dif="${i}">${c[0]}</button>`).join('')}</div>
     <p class="gf-err" id="gfErr" role="alert"></p>
     <div class="gf-acts"><button type="button" class="px close" id="gfSeal">Seal the box</button><button type="button" class="px close" id="gfBack">Back</button></div>`);
+  /* the front: the very puzzle the box will be wrapped in */
+  const front=v.querySelector('#gfFront'),flip=v.querySelector('#gfFlip'),pen=v.querySelector('#gfPen');
+  /* the page is empty until the puzzle is printed on it; a new difficulty empties it again */
+  const paintFront=(print)=>{front.innerHTML=gfPuzPage(D.seed==null?new Array(81).fill(0):generatedPuzzle(D.seed,D.diff).puz,D.diff);if(print&&!reduced)front.querySelectorAll('.gf-sq').forEach((e,i)=>{if(e.textContent)e.style.animationDelay=`${(i%9+(i/9|0))*28}ms`,e.classList.add('gf-print')})};paintFront();
+  const genUi=()=>{const g=v.querySelector('#gfGen');g.querySelector('span').textContent=D.seed==null?'Print the puzzle':'Print another';g.classList.toggle('done',D.seed!=null)};genUi();
+  v.querySelector('#gfGen').onclick=()=>{D.seed=(Math.random()*4294967296)>>>0;paintFront(true);genUi();v.querySelector('#gfErr').textContent='';sfx.stamp?.()};
+  const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L16.6 4a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14.8 5.8l3.4 3.4M5.2 15.4l3.4 3.4"/><path d="M4 20h7" opacity=".6"/></svg>',
+    GRD='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path stroke-width="1.1" d="M9.33 4v16M14.67 4v16M4 9.33h16M4 14.67h16"/></svg>';
+  const sideUi=()=>{pen.innerHTML=D.side?GRD:PEN;pen.setAttribute('aria-label',D.side?'Turn back to the puzzle':'Turn the page over and write on its back');pen.title=D.side?'The puzzle':'Write on the back';
+    v.querySelector('#gfTools').hidden=!D.side;v.querySelector('#gfCount').hidden=!D.side;v.querySelector('#gfPzTools').hidden=!!D.side};
   const box=v.querySelector('#gfPgBox'),tray=v.querySelector('#gfTray');let ta=null,last='';
   const letters=()=>{P.g=gGrid(ta.value);v.querySelector('#gfCount').textContent=`${GIFT_TXT-ta.value.length} letters left`};
   /* the writing stays within the grid: what would run past its foot is not taken */
@@ -13025,10 +13120,13 @@ function giftCardStep(){const D=GIFT_DRAFT;D.look=D.look||{p:2,r:2};if(D.diff===
   const prev=()=>{const el=v.querySelector('#gfPrev');el.innerHTML=giftArt(D.look);Gift3D.mount(el,{...D.look,c:1})};prev();
   v.querySelectorAll('[data-paper],[data-rib]').forEach(b=>b.onclick=()=>{if(b.dataset.paper!=null)D.look.p=+b.dataset.paper;else D.look.r=+b.dataset.rib;
     v.querySelectorAll('[data-paper]').forEach(x=>{const on=+x.dataset.paper===D.look.p;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});v.querySelectorAll('[data-rib]').forEach(x=>{const on=+x.dataset.rib===D.look.r;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick();prev()});
-  v.querySelectorAll('[data-dif]').forEach(b=>b.onclick=()=>{D.diff=+b.dataset.dif;v.querySelectorAll('[data-dif]').forEach(x=>{const on=+x.dataset.dif===D.diff;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick()});
+  v.querySelectorAll('[data-dif]').forEach(b=>b.onclick=()=>{D.diff=+b.dataset.dif;v.querySelectorAll('[data-dif]').forEach(x=>{const on=+x.dataset.dif===D.diff;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick();if(D.seed!=null){D.seed=null;paintFront();genUi()}});
+  /* the pen: the page turns over (in facets, like a stiff sheet), and the writing things come out */
+  sideUi();pen.onclick=()=>{if(flip.classList.contains('flipping'))return;const to=!D.side;if(!to)ta?.blur();sfx.leaf?.('lift');
+    gfFlipPage(flip,to,front.innerHTML,gfPage(P,''),()=>{D.side=to?1:0;flip.classList.toggle('on-back',!!D.side);sideUi();if(D.side)setTimeout(()=>ta?.focus({preventScroll:true}),60)})};
   const bye=()=>{};
   v.querySelector('#gfBack').onclick=()=>{bye();giftPack()};
-  v.querySelector('#gfSeal').onclick=()=>{if(!n&&!P.g.trim()&&!P.s.length){v.querySelector('#gfErr').textContent='The box is empty: put something in it, or write on the page.';return}bye();giftConfirm()}}
+  v.querySelector('#gfSeal').onclick=()=>{if(!n&&!P.g.trim()&&!P.s.length){v.querySelector('#gfErr').textContent='The box is empty: put something in it, or write on the page.';return}if(D.seed==null){v.querySelector('#gfErr').textContent='Print the puzzle on the page first.';if(D.side)pen.click();return}bye();giftConfirm()}}
 function giftConfirm(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c])=>[k[0],k.slice(2),c]),pg=gPgClean(D.pg);
   const q=giftDialog(`<h2>Seal the box?</h2><div class="gf-hero gf-big3">${giftArt(D.look)}</div>${list.length?`<ul class="gf-things">${gfThings(list)}</ul>`:'<p class="gf-lead">Just a card.</p>'}${pg?gfPage(pg,gName(faxName())||'you'):''}
     <p class="gf-lead">From ${escH(gName(faxName())||'you')}, sealed today, wrapped in a ${gfWrapName(D.diff).toLowerCase()} puzzle.${list.length?' These leave your commode for good, and a sealed box cannot be undone.':' A sealed box cannot be undone.'}</p>
@@ -13036,7 +13134,7 @@ function giftConfirm(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c]
   Gift3D.mount(q.querySelector('.gf-hero'),{...D.look,c:pg?1:0});
   q.querySelector('#gfNo').onclick=()=>giftCardStep();
   q.querySelector('#gfYes').onclick=()=>{const b=q.querySelector('#gfYes');b.disabled=true;b.textContent='Wrapping…';
-    setTimeout(()=>{const box=giftSeal(Object.entries(D.pick).map(([k,c])=>({t:k[0],id:k.slice(2),n:c})),{pg,diff:D.diff,look:D.look});if(!box){giftHome();return}GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};sfx.stamp?.();giftSealed(box)},30)}}
+    setTimeout(()=>{const box=giftSeal(Object.entries(D.pick).map(([k,c])=>({t:k[0],id:k.slice(2),n:c})),{pg,diff:D.diff,look:D.look,seed:D.seed});if(!box){giftHome();return}GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};sfx.stamp?.();giftSealed(box)},30)}}
 /* the sealed box: its link and its code */
 function giftSealed(box){const link=giftLink(box.code);
   const v=giftDialog(`<h2>${box.again?'Your gift box':'Sealed'}</h2><div class="gf-hero gf-big3">${giftArt(box.look)}</div>
@@ -13567,7 +13665,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 function start(data){
   if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,startGiftPuzzle,giftFromPage,giftCardStep,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
-  load();if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
+  load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
   if(!S.mig23){S.pal=2;S.ui='press';S.mig23=1}
   /* 1.0.43: the house style is the new look. What a player had set in the type case before is kept as a profile of their own. */
@@ -13591,7 +13689,7 @@ function start(data){
   if(data&&data.opened){opened=true;board.classList.remove('shut');coverEl.hidden=true;$('#openHint').hidden=true}
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(sizeBG,150)});
   fit();
-  applyDark();applyShape();applyBo3();applyStyle();applyStore();applyCommode();applyBell();applyTune();applyPay();applyRcpt();applyPengu();applyMediaPanel();if(typeof applyTV==='function')applyTV();loadPage((S.page??1));renderStickers();renderOwner();applyShow();applyMagnifier();applyPlushMode();applyCorners();applyFlowers();applyPad();mpRestore();
+  applyDark();applyShape();applyBo3();applyStyle();applyStore();applyCommode();applyBell();applyTune();applyPay();applyRcpt();applyPengu();applyMediaPanel();if(typeof applyTV==='function')applyTV();loadPage((S.page??1));renderStickers();renderOwner();applyShow();applyMagnifier();applyPlushMode();applyCorners();applyFlowers();applyPad();applyCalIcon();applyFaxIcon();mpRestore();
   sizeBG();requestAnimationFrame(loop);
   requestAnimationFrame(fit);
 }
