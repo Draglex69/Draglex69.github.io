@@ -13,9 +13,9 @@
 <meta property="og:title" content="The Book of Nines — An Interactive Sudoku Codex">
 <meta property="og:description" content="Ninety-nine handcrafted puzzles. Daily pages. Multiplayer duels.">
 
-<meta property="og:url" content="https://draglex69.github.io/book-of-nines/">
-<meta property="og:image" content="https://draglex69.github.io/book-of-nines/social-preview.png">
-<meta property="og:image:secure_url" content="https://draglex69.github.io/book-of-nines/social-preview.png">
+<meta property="og:url" content="https://bookofnines.com/">
+<meta property="og:image" content="https://bookofnines.com/social-preview.png">
+<meta property="og:image:secure_url" content="https://bookofnines.com/social-preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Book of Nines — An Interactive Sudoku Codex">
 <meta name="twitter:description" content="Ninety-nine handcrafted puzzles. Daily pages. Multiplayer duels.">
-<meta name="twitter:image" content="https://draglex69.github.io/book-of-nines/social-preview.png">
+<meta name="twitter:image" content="https://bookofnines.com/social-preview.png">
 <meta name="twitter:image:alt" content="The Book of Nines beside an illuminated parchment Sudoku page, framed in walnut and brass.">
 <meta name="theme-color" content="#17110c">
 <link rel="manifest" href="manifest.webmanifest">
@@ -3019,8 +3019,8 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
 
 /* ===== the gift: the taller carton, the Sudoku machine, the letter ===== */
 .gf-boxwell{width:118px;height:142px;margin:-26px 0 -6px}
-.gf-qm{position:absolute;inset:1%;width:98%;height:98%;fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.82;pointer-events:none;transition:opacity .25s,transform .3s;animation:gfQm 2.6s ease-in-out infinite}
-.gf-qm circle{fill:var(--ink);stroke:none}.gf-qm.gone{opacity:0;transform:scale(1.25) rotate(8deg)}
+.gf-qm{position:absolute;inset:1%;width:98%;height:98%;fill:var(--ink);opacity:.82;pointer-events:none;transition:opacity .25s,transform .3s;animation:gfQm 2.6s ease-in-out infinite}
+.gf-qm.gone{opacity:0;transform:scale(1.25) rotate(8deg)}
 @keyframes gfQm{50%{transform:translateY(-2.5%) rotate(-2deg)}}
 .gf-gen2{display:inline-flex;align-items:center;gap:8px}.gf-cog{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9}
 .gf-gen2.rolling .gf-cog{animation:gfCog .9s linear infinite}@keyframes gfCog{to{transform:rotate(360deg)}}
@@ -3029,7 +3029,7 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
 .gf-reel>b{display:grid;place-items:center;height:100%;font-weight:inherit}
 @keyframes gfReel{from{transform:translateY(calc(var(--k)*-100%))}to{transform:none}}
 .gf-pgrid.roll .gf-sq:not(.landed) .gf-reel{filter:blur(.6px)}
-.gf-sq.landed{animation:gfLand .28s cubic-bezier(.3,1.7,.5,1)}@keyframes gfLand{from{transform:translateY(14%)}}
+.gf-num{display:block;font-style:normal}.gf-sq.landed .gf-num{animation:gfLand .28s cubic-bezier(.3,1.7,.5,1)}@keyframes gfLand{from{transform:translateY(22%)}}   /* the number settles; the square and its lines stay put */
 .gf-pg.gf-won .gf-pgw{animation:gfWon .7s ease-out}@keyframes gfWon{0%{box-shadow:0 0 0 0 rgba(233,196,106,.95)}100%{box-shadow:0 0 0 14px rgba(233,196,106,0)}}
 .gf-letter3{position:relative;width:min(252px,70vw,35dvh);height:min(150px,42vw,21dvh);margin:-2px auto -4px}
 .gf-veil #gfPrev.gf-big3{max-height:25dvh}
@@ -3040,6 +3040,20 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
 .gf-letter3.flat .gf-l3d{display:none}.gf-letter3.flat .gf-tol{display:block}
 .gf-letter3.flat .gf-to{position:static;opacity:1;flex:1;width:0;height:auto;border-bottom:1.5px dotted #4a2f1e;color:inherit;padding:2px 4px}
 @media (prefers-reduced-motion:reduce){.gf-qm,.gf-gen2.rolling .gf-cog{animation:none}}
+
+/* ===== the stash catalogue, and real models in the close-up ===== */
+.st-ico{display:grid;place-items:center;width:100%;height:100%}.st-ico>svg{position:static!important;inset:auto!important;margin:0!important;width:72%!important;height:72%!important;overflow:visible}
+.st-sword .bl{fill:#dfe6ee;stroke:#2a1a0c;stroke-width:.9}.st-sword .fu{stroke:#8a98a8;stroke-width:.9;fill:none}.st-sword .gd,.st-sword .pm{fill:#e2b448;stroke:#2a1a0c;stroke-width:.9}.st-sword .gr{fill:#7a2a22;stroke:#2a1a0c;stroke-width:.9}
+.st-sw{align-self:flex-start;margin-top:.8cqw;padding:.9cqw 2.4cqw;border:.3cqw solid var(--gz-gold);border-radius:99px;background:#fffaf0;color:inherit;cursor:pointer}
+.st-sw.on{background:var(--gz-red);border-color:var(--gz-red);color:#fff8ea}
+.gzx .st-sw{padding:6px 14px;border-width:1.5px;margin:0}
+.st-cover .gz-mast h2{white-space:nowrap}.st-how{padding:0 9cqw;display:grid;gap:3cqw;align-content:center;flex:1}.st-how p{margin:0}
+.st-pg .gz-grid{grid-template-rows:repeat(4,minmax(0,1fr))}
+.gzx .obj.plush.x3d{width:calc(var(--s) * var(--zm) * 1.12);height:calc(var(--s) * var(--zm) * 1.12)}
+.st-it .gz-tx b{white-space:normal}.st-pg .gz-pic,.st-cover .gz-pic{overflow:hidden}
+.gz-xmas .gz-grid{grid-template-rows:repeat(5,1fr);gap:1.6cqw 4cqw}.gz-xmas .gz-pic{width:13cqw;height:13cqw}.gz-xmas .gz-it{grid-template-columns:13cqw minmax(0,1fr);padding-bottom:1cqw}
+.st-row{display:flex;align-items:center;gap:1.6cqw;margin-top:.6cqw}.st-row .st-sw{margin:0;padding:.7cqw 2cqw;white-space:nowrap}.st-it .gz-tx>i{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st-row .gz-when{white-space:nowrap}
+.gz-xmas .gz-tx>i{display:none}.gz-xmas .gz-grid{gap:1.1cqw 4cqw}.gz-xmas .gz-pic{width:12cqw;height:12cqw}.gz-xmas .gz-it{grid-template-columns:12cqw minmax(0,1fr);padding-bottom:.8cqw}.gz-xmas .gz-tx b{font-size:3.4cqw}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -3183,6 +3197,7 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
  <div class="popv setp" id="pop-set" hidden>
    <div class="sgrp" id="logGrp"><b>Diagnostics</b><button class="namebtn" id="logBtn" type="button">Cut the log</button><p class="pid-note" id="logNote"></p></div>
    <div class="sgrp" id="calGrp"><b>Shop calendar</b><button class="namebtn" id="gzBtn" type="button">Open the shop catalogue</button><p class="pid-note">What comes into the shop, in which order and when, as a magazine to leaf through.</p></div>
+   <div class="sgrp" id="stashGrp"><b>The stash</b><button class="namebtn" id="stashBtn" type="button">Open the stash catalogue</button><p class="pid-note">What has been taken out of the game, and looks not in use: to look at, and to switch on again.</p></div>
    <div class="sgrp" id="toyGrp"><b>Inside the instrument</b><div class="row wrap" id="toyChoice"><button class="namebtn" data-toy="" type="button">Nothing</button><button class="namebtn" data-toy="perch" type="button">The reckoning fish</button><button class="namebtn" data-toy="seahorse" type="button">The thinking star</button></div><p class="pid-note">A prototype: what shows where the instrument was, while the save page is open.</p></div>
    <div class="sgrp" id="discGrp"><b>Discoveries</b><button class="namebtn" id="discBtn" type="button">Open the Book of Discoveries</button><p class="pid-note">A prototype, not in the shop: the hidden things of the game, each with a riddle, and the answer for whoever asks.</p></div>
    <div class="sgrp" id="qtGrp"><b>Quotations</b><button class="namebtn" id="qtBtn" type="button">Open the Book of Quotations</button><p class="pid-note">Every line from the backs of the pages, all three volumes, each beside its little picture: an overview to look over, and later to replace with a selection of your own.</p></div>
@@ -3192,14 +3207,14 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
    <div class="sgrp"><b>Page turning</b><div class="mag-choice turn-choice" id="turnChoice"><button type="button" data-turn="classic">Classic</button><button type="button" data-turn="curl">Page curl</button><button type="button" data-turn="bend">Soft bend</button><button type="button" data-turn="ear">Dog-ear peek</button><button type="button" data-turn="heavy">Heavy page</button><button type="button" data-turn="lite">Light heavy</button><button type="button" data-turn="riffle">Riffle</button></div><p class="pid-note" id="turnNote"></p></div>
    <div class="sgrp"><b>Book shape</b><div class="mag-choice" id="shapeChoice"><button type="button" data-shape="auto">Fit the screen</button><button type="button" data-shape="phone">Tall</button><button type="button" data-shape="tablet">Wide</button></div></div>
    <div class="sgrp"><b>Typography</b><div class="mag-choice type-profiles" id="typeProfiles"></div><button class="namebtn" id="typeBtn" type="button">Open the type case</button><p class="pid-note">Choose a type profile, or open the type case to change any lettering: it sits beside the game, and a tap on any lettering opens its setting. Save your own profiles there.</p></div>
-   <div class="sgrp"><b>Calendar button</b><div class="mag-choice" id="calIconChoice"><button type="button" data-calicon="pad">Tear-off pad</button><button type="button" data-calicon="wall">Wall calendar</button><button type="button" data-calicon="stand">Flip stand</button></div></div>
-   <div class="sgrp"><b>Nutcracker doll</b><p class="pid-note">Captain Krakatuk as she is now, or as the soldier first carved.</p><div class="mag-choice" id="nutChoice"><button type="button" data-nut="lady">The lady</button><button type="button" data-nut="soldier">The first soldier</button></div></div>
-   <div class="sgrp"><b>Fax button</b><div class="mag-choice" id="faxIconChoice"><button type="button" data-faxicon="brass">Brass &amp; wood</button><button type="button" data-faxicon="desk">Desk fax</button><button type="button" data-faxicon="bake">Bakelite</button></div></div>
-   <div class="sgrp"><b>Multiplayer</b><div class="mag-choice" id="mpUiChoice"><button type="button" data-mpui="window">Window</button><button type="button" data-mpui="fax">Fax machine (prototype)</button></div></div>
-   <div class="sgrp"><b>Best of three</b><div class="mag-choice" id="bo3Choice"><button type="button" data-bo3="bomb">Bomb</button><button type="button" data-bo3="sword">Sword &amp; hearts</button></div></div>
+   <div class="sgrp in-stash" hidden><b>Calendar button</b><div class="mag-choice" id="calIconChoice"><button type="button" data-calicon="pad">Tear-off pad</button><button type="button" data-calicon="wall">Wall calendar</button><button type="button" data-calicon="stand">Flip stand</button></div></div>
+   <div class="sgrp in-stash" hidden><b>Nutcracker doll</b><p class="pid-note">Captain Krakatuk as she is now, or as the soldier first carved.</p><div class="mag-choice" id="nutChoice"><button type="button" data-nut="lady">The lady</button><button type="button" data-nut="soldier">The first soldier</button></div></div>
+   <div class="sgrp in-stash" hidden><b>Fax button</b><div class="mag-choice" id="faxIconChoice"><button type="button" data-faxicon="brass">Brass &amp; wood</button><button type="button" data-faxicon="desk">Desk fax</button><button type="button" data-faxicon="bake">Bakelite</button></div></div>
+   <div class="sgrp in-stash" hidden><b>Multiplayer</b><div class="mag-choice" id="mpUiChoice"><button type="button" data-mpui="window">Window</button><button type="button" data-mpui="fax">Fax machine (prototype)</button></div></div>
+   <div class="sgrp in-stash" hidden><b>Best of three</b><div class="mag-choice" id="bo3Choice"><button type="button" data-bo3="bomb">Bomb</button><button type="button" data-bo3="sword">Sword &amp; hearts</button></div></div>
    <div class="sgrp"><b>Marks</b><div class="row" id="glyphs"></div><span class="nm" id="nm-marks"></span></div>
    <div class="sgrp"><b>Scene</b><div class="row wrap" id="scenes"></div><span class="nm" id="nm-scene"></span></div>
-   <div class="sgrp" id="draftScenes"><b>Patchwork (drafts)</b><p class="pid-note">Five patchwork scenes on trial. Tap one to try it behind the book; each has a day and a night version.</p><div id="draftRows"></div></div>
+   <div class="sgrp in-stash" id="draftScenes" hidden><b>Patchwork (drafts)</b><p class="pid-note">Five patchwork scenes on trial. Tap one to try it behind the book; each has a day and a night version.</p><div id="draftRows"></div></div>
    <div class="sgrp"><b>Notes</b><div class="row" id="scales"></div><span class="nm" id="nm-scale"></span></div>
    <div class="sgrp"><b>Instrument</b><div class="row" id="uis"></div><span class="nm" id="nm-ui"></span><div id="woodRow"><b class="b2">Wood</b><div class="row" id="woods"></div></div></div>
    <div class="sgrp"><b>Show</b>
@@ -3270,7 +3285,7 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
 <li>the room code, and your moves: boxes completed, sheets solved, or giving up.</li>
 </ul>
 <p>The other players in the room see your book's name, its player ID and your progress in the match. Nobody else does.</p>
-<p><b>The Google Play app and the website</b> (draglex69.github.io/book-of-nines) use our multiplayer server for matches with a room code, so players of both can meet in one room. It runs on Cloudflare (Cloudflare, Inc., under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>); data may be processed in Cloudflare's data centres worldwide. It keeps a room only as long as the match needs it: an unstarted room for 3 days, a match for 14 days after its last move, a finished match for 3 days. Then it is deleted. To deliver the data, the server also sees your internet (IP) address. It uses the address only to stop one address from opening too many rooms: it is kept in memory, scrambled (hashed), for at most 10 minutes, and never written down. Our hosting provider may keep its own technical logs under its own policy.</p>
+<p><b>The Google Play app and the website</b> (bookofnines.com) use our multiplayer server for matches with a room code, so players of both can meet in one room. It runs on Cloudflare (Cloudflare, Inc., under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>); data may be processed in Cloudflare's data centres worldwide. It keeps a room only as long as the match needs it: an unstarted room for 3 days, a match for 14 days after its last move, a finished match for 3 days. Then it is deleted. To deliver the data, the server also sees your internet (IP) address. It uses the address only to stop one address from opening too many rooms: it is kept in memory, scrambled (hashed), for at most 10 minutes, and never written down. Our hosting provider may keep its own technical logs under its own policy.</p>
 <p><b>The version on claude.ai</b> runs matches through Claude's own room feature, under <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a>.</p>
 <p><b>Direct play over Wi-Fi</b> connects the two devices to each other. To find the way, each device asks a public address service run by Google (stun.l.google.com), which sees your IP address.</p>
 <p>We use this data only to run the match you asked for (GDPR Article 6(1)(b)) and to protect the service from abuse (Article 6(1)(f)).</p>
@@ -4967,7 +4982,8 @@ function Mesh(){const T=[];const tri=(a,b,c,col,e=0)=>T.push([a,b,c,col,e]),quad
 const WHORLS=[[.64,.84,9,.11],[.86,.77,8,.10],[1.08,.68,8,.09],[1.29,.58,7,.08],[1.49,.48,7,.065],[1.67,.38,6,.055],[1.83,.28,5,.045],[1.96,.19,5,.03]];   /* each: height on the trunk, length of its boughs, how many, how far they droop */
 const TOP=2.2;
 const BOUGHS=(()=>{const B=[];WHORLS.forEach(([y,R,n,dr],w)=>{for(let k=0;k<n;k++){const a=(k+(w%2?.5:0))/n*TAU+w*.37,len=R*(k%2?.94:1);B.push({a,y,R:len,dr,w,k,tip:[len*Math.cos(a),y-dr,len*Math.sin(a)]})}});return B})();
-function treeMesh(){const m=Mesh(),G=[hex('#2f7d4f'),hex('#256a42'),hex('#3a8f5b'),hex('#1f5a38'),hex('#4aa06a')],POT=hex('#b3262c'),WOOD=hex('#6b4426');
+function treeMesh(){const m=Mesh(),G=[hex('#184a32'),hex('#123c28'),hex('#1f5a3c'),hex('#0d2e1f'),hex('#28684a')],   /* dark fir, as it stands in the square at night */
+  POT=hex('#b3262c'),WOOD=hex('#6b4426');
   m.lathe([[.0,.0],[.27,.0],[.35,.36],[.38,.36],[.38,.44],[.33,.44],[.0,.42]],8,(s,k)=>k===3?lt(POT,.16):k===5||k===0?hex('#3a2416'):s%2?POT:dk(POT,.12));
   m.lathe([[.085,.42],[.07,.7],[.045,1.5],[.02,2.0]],6,(s)=>s%2?WOOD:dk(WOOD,.18));
   /* one spray of needles: a ridge from p to q, its two wings falling away to the sides */
@@ -4983,9 +4999,16 @@ function treeMesh(){const m=Mesh(),G=[hex('#2f7d4f'),hex('#256a42'),hex('#3a8f5b
   /* the leader at the very top, with a ruff of short sprays */
   m.lathe([[.11,1.98],[.0,TOP]],6,(s)=>G[s%2?0:2]);for(let k=0;k<5;k++){const a=k/5*TAU+.2;spray([0,2.06,0],[Math.cos(a)*.15,2.0,Math.sin(a)*.15],.06,G[2],G[0],dk(G[3],.2))}
   return m.pack()}
-/* the lights sit along the boughs (a string wound from bough to bough); things hang from the tips */
-const LIGHTS=(()=>{const L=[],COL=['#ffd97a','#ff6b5e','#ffe9b0','#7ec8ff','#ffd97a','#8fe38f','#ffb3d0'];BOUGHS.forEach((b,i)=>{const t=i%2?.62:.82,d=[Math.cos(b.a),Math.sin(b.a)];
-    L.push({p:[d[0]*b.R*t,b.y+.05-(b.dr+.05)*t+.035,d[1]*b.R*t],c:hex(COL[i%COL.length]),ph:i*1.7})});L.push({p:[0,2.1,.07],c:hex(COL[2]),ph:1});return L})();
+/* the lights: one colour, warm white, in many small points. A chain goes round each whorl from bough to bough, sagging between them,
+   tier under tier, as on the tree in the square; a few more run out along the boughs. Three sets of them, so they can glimmer in turn */
+const LIGHTS=(()=>{const L=[];WHORLS.forEach(([y,R,n,dr],w)=>{const B=BOUGHS.filter(b=>b.w===w),at=(b,t)=>{const d=[Math.cos(b.a),Math.sin(b.a)];return[d[0]*b.R*t,b.y+.05-(b.dr+.05)*t+.03,d[1]*b.R*t]};
+    B.forEach((b,k)=>{const c=B[(k+1)%B.length],p=at(b,.97),q=at(c,.97),m=w<2?7:w<4?6:w<6?5:3,sag=Math.min(.085,Math.hypot(q[0]-p[0],q[2]-p[2])*.24);
+      for(let i=0;i<m;i++){const t=i/m,r0=Math.hypot(p[0],p[2]),r1=Math.hypot(q[0],q[2]);let a0=Math.atan2(p[2],p[0]),a1=Math.atan2(q[2],q[0]);if(a1<a0)a1+=TAU;const a=a0+(a1-a0)*t,r=(r0+(r1-r0)*t)*(1.02-.05*Math.sin(t*Math.PI));
+        L.push([r*Math.cos(a),p[1]+(q[1]-p[1])*t-sag*4*t*(1-t),r*Math.sin(a)])}
+      if(w<5)L.push(at(b,.6))})});
+  L.push([0,2.08,.06],[.05,2.0,-.04],[-.05,1.94,.03]);return L})();
+const WARM=[1,.92,.7],lightsBuf=(g,on)=>bufOf('lts'+g+(on?1:0),()=>{const m=Mesh(),c=on?WARM:[.3,.34,.32];LIGHTS.forEach((p,i)=>{if(i%3===g)m.ball(p,.02,4,2,c,{e:on?1:0})});return m.pack()}),
+  haloBuf=g=>bufOf('lth'+g,()=>{const m=Mesh();LIGHTS.forEach((p,i)=>{if(i%3===g)m.ball(p,.04,6,3,[1,.86,.5],{e:1})});return m.pack()});   /* a soft glow round each light */
 const SLOTS=(()=>{const S=BOUGHS.map(b=>({p:[b.tip[0]*.97,b.tip[1]-.012,b.tip[2]*.97],a:b.a,tier:b.w}));
   /* the order things take when simply tapped: from the front and spread over the whorls, so the first few already look placed */
   const front=s=>-Math.cos(s.a-Math.PI/2-.35),by=WHORLS.map((_,i)=>S.filter(s=>s.tier===i).sort((a,b)=>front(a)-front(b))),order=[];for(let r=0;r<9;r++)for(const i of [1,3,5,0,2,4,6,7])if(by[i][r])order.push(by[i][r]);return order})();
@@ -5056,7 +5079,7 @@ function texOf(src){let t=TEX.get(src);if(t)return t.ok?t.tex:null;t={ok:false};
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);t.ok=true;ART.clear();onLoad&&onLoad()};
   im.src=src;return null}
 function begin(w,h){const {gl,cv}=GL;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
-const FOV=.44,baseOf=pose=>mul(tr4(0,-1.24+(pose.hop||0),-6.6),mul(rx4(.2),mul(ry4(pose.yaw??-.35),rz4(pose.shake||0))));
+const FOV=.44,baseOf=pose=>mul(tr4(0,-1.24+(pose.hop||0),-6.6),mul(rx4(.2+(pose.pitch||0)),mul(ry4(pose.yaw??-.35),rz4(pose.shake||0))));
 /* where each hanging place is on the picture (px of a w x h canvas), and whether it is on the side turned to you */
 function spots(pose,w,h){pose=pose||{};const M=baseOf(pose),P=persp(FOV,w/h,.1,30),ap=(m,v)=>[m[0]*v[0]+m[4]*v[1]+m[8]*v[2]+m[12]*v[3],m[1]*v[0]+m[5]*v[1]+m[9]*v[2]+m[13]*v[3],m[2]*v[0]+m[6]*v[1]+m[10]*v[2]+m[14]*v[3],m[3]*v[0]+m[7]*v[1]+m[11]*v[2]+m[15]*v[3]];
   return SLOTS.map((s,i)=>{const e=ap(M,[s.p[0],s.p[1]-.1,s.p[2],1]),c=ap(P,e),t=ap(M,[0,s.p[1],0,1]);return{slot:i,x:(c[0]/c[3]*.5+.5)*w,y:(1-(c[1]/c[3]*.5+.5))*h,front:e[2]>t[2]-.12,z:e[2]}})}
@@ -5065,17 +5088,18 @@ function renderTree(st,pose,w,h){if(!gl0())return null;const {gl}=GL;begin(w,h);
   gl.uniformMatrix4fv(GL.Pm,false,persp(FOV,w/h,.1,30));
   const base=baseOf(pose);
   drawBuf(bufOf('tree',treeMesh),base);
-  for(const l of LIGHTS){const g=on?(pose.still?.42:.2+.3*(0.5+0.5*Math.sin(t*2.6+l.ph))):0;drawBuf(lightBuf(on?l.c:[.32,.36,.34]),mul(base,tr4(...l.p)),g)}
+  const tw=g=>pose.still?.8:.55+.45*(0.5+0.5*Math.sin(t*2.1+g*2.1));for(let g=0;g<3;g++)drawBuf(lightsBuf(g,on),base,on?.45:0);
   /* things swing a little on their hooks when the tree is shaken or turned */
   const sw=(k)=>sh*2.2+(pose.swing||0)*Math.sin(t*5+k);
   for(const [id,slot] of Object.entries(st.on||{})){const h=HANG[id],s=SLOTS[slot];if(!h||h.top||!s)continue;drawBuf(bufOf('h:'+id,()=>hangMesh(id)),mul(base,mul(tr4(...s.p),mul(ry4(-s.a+Math.PI/2),mul(rz4(sw(slot)),sc4(.72))))))}
   if(st.star)drawBuf(bufOf('h:xstar',()=>hangMesh('xstar')),mul(base,mul(tr4(0,TOP-.03,0),ry4(-yaw+0))),on?.25:0);
   for(const [p,slot] of Object.entries(st.pl||{})){const s=SLOTS[slot],src=st.plushSrc&&st.plushSrc(p),tx=src&&texOf(src);if(!s||!tx)continue;gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);
     drawBuf(quadBuf(),mul(base,mul(tr4(s.p[0]*1.04,s.p[1]+.05,s.p[2]*1.04),mul(ry4(-yaw),rz4(sw(slot)*.8)))),0,1)}
+  if(on)for(let g=0;g<3;g++)drawBuf(haloBuf(g),base,.45,0,.13*tw(g));
   return GL.cv}
 /* one hanging thing on its own, standing for its portrait */
 function renderOne(id,pose,w,h){if(!gl0()||!HANG[id])return null;begin(w,h);pose=pose||{};const b=bufOf('h:'+id,()=>hangMesh(id)),cy=(b.lo[1]+b.hi[1])/2,cx=(b.lo[0]+b.hi[0])/2,size=Math.max(b.hi[1]-b.lo[1],(b.hi[0]-b.lo[0])*h/w)*1.12,f=.4,d=size/2/Math.tan(f/2);
-  GL.gl.uniformMatrix4fv(GL.Pm,false,persp(f,w/h,.05,20));drawBuf(b,mul(tr4(0,0,-d),mul(rx4(.12),mul(ry4(pose.yaw??-.5),mul(rz4(pose.shake||0),tr4(-cx,-cy,0))))),id==='xstar'?.2:0);return GL.cv}
+  GL.gl.uniformMatrix4fv(GL.Pm,false,persp(f,w/h,.05,20));drawBuf(b,mul(tr4(0,0,-d),mul(rx4(.12+(pose.pitch||0)),mul(ry4(pose.yaw??-.5),mul(rz4(pose.shake||0),tr4(-cx,-cy,0))))),id==='xstar'?.2:0);return GL.cv}
 const ART=new Map();
 const snap=(src,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(src,0,0);return c.toDataURL('image/png')};
 /* ---- other Christmas things, each a model of its own ---- */
@@ -5138,6 +5162,46 @@ const OBJ={
     m.lathe([[.37,.68],[.37,.72],[.3,.72],[.31,1.2],[0,1.2]],8,(s,k)=>k===0?GD:k===3?(s%2?BL:lt(BL,.1)):BL,{rot:Math.PI/8});m.lathe([[.315,.76],[.318,.84]],8,GD,{rot:Math.PI/8});
     m.tri([0,.86,.31],[-.07,1.0,.3],[.07,1.0,.3],GD);m.ball([0,.93,.315],.03,5,3,RUBYC);m.lathe([[.04,1.2],[.07,1.3],[0,1.38]],6,(s)=>s%2?RED:lt(RED,.15));
     return m.pack()},
+  /* the gingerbread house: baked walls on a slab of snow, a roof of thick icing with drips along its eaves, sweets on the gable,
+     a red sugar door between two candy canes, two lit windows, gumdrops at the corners and a chimney (its smoke is drawn apart: OBJ.puff) */
+  house(){const m=Mesh(),GB=hex('#b9763a'),GB2=hex('#a5652e'),GB3=hex('#8f5424'),IC=hex('#fffaf2'),IC2=hex('#e9eef6'),RD=hex('#c8323e'),GN=hex('#2f8a5a'),YL=hex('#ffd84a'),WIN=hex('#ffd977'),
+      W=.42,D=.32,Y0=.07,Y1=.56,RY=1.0,EX=.56,OZ=.4,T=.07;
+    box(m,-.66,0,-.5,.66,Y0,.5,(k)=>k===4?IC:IC2);m.lathe([[.0,Y0+.035],[.5,Y0],[.0,Y0]],8,(s)=>s%2?IC:IC2,{f:v=>[v[0]*1.2,v[1],v[2]*.86]});   /* the snow it stands in */
+    box(m,-W,Y0,-D,W,Y1,D,(k)=>k===1?GB:k===0?GB3:GB2);
+    for(const z of [D,-D]){m.tri([-W,Y1,z],[W,Y1,z],[0,RY-.05,z],z>0?GB:GB3)}
+    /* the roof: two slabs of icing, a ridge, and drips hanging from the eaves */
+    for(const sd of [-1,1]){const a=[0,RY,0],e=[sd*EX,Y1-.06,0],nx=sd*(RY-(Y1-.06)),ny=EX,nl=Math.hypot(nx,ny),n=[nx/nl*T,ny/nl*T];
+      const p=(q,z,up)=>[q[0]+(up?n[0]:0),q[1]+(up?n[1]:0),z];
+      m.quad(p(a,OZ,1),p(e,OZ,1),p(e,-OZ,1),p(a,-OZ,1),sd>0?IC2:IC);m.quad(p(a,OZ,0),p(a,-OZ,0),p(e,-OZ,0),p(e,OZ,0),GB3);
+      for(const z of [OZ,-OZ])m.quad(p(a,z,0),p(e,z,0),p(e,z,1),p(a,z,1),IC);m.quad(p(e,OZ,0),p(e,-OZ,0),p(e,-OZ,1),p(e,OZ,1),IC2);
+      for(let k=0;k<5;k++){const z0=-OZ+k*OZ*2/5,z1=z0+OZ*2/5;m.tri(p(e,z0,0),p(e,z1,0),[e[0]-sd*.02,e[1]-.085-(k%2)*.03,(z0+z1)/2],IC)}
+      for(let k=0;k<4;k++){const t0=.14+k*.21,t1=t0+.2,q=t=>[a[0]+(e[0]-a[0])*t,a[1]+(e[1]-a[1])*t,OZ+.001];m.tri(q(t0),q(t1),[q((t0+t1)/2)[0],q((t0+t1)/2)[1]-.075,OZ-.01],IC)}}
+    box(m,-.04,RY-.02,-OZ-.01,.04,RY+T+.02,OZ+.01,IC);
+    /* sweets on the gable, a zigzag of icing under it, a heart over the door */
+    [[0,.84,RD],[-.12,.72,GN],[.12,.72,YL],[-.24,.61,YL],[0,.61,RD],[.24,.61,GN]].forEach(([x,y,c])=>m.ball([x,y,D+.004],.038,6,3,c));
+    for(let k=0;k<8;k++){const x0=-W+.02+k*(W*2-.04)/8,x1=x0+(W*2-.04)/8;m.tri([x0,Y1-.005,D+.004],[x1,Y1-.005,D+.004],[(x0+x1)/2,Y1-.06,D+.004],IC)}
+    m.tri([-.05,.455,D+.006],[.05,.455,D+.006],[0,.395,D+.006],IC);m.ball([-.026,.46,D+.004],.028,6,3,IC);m.ball([.026,.46,D+.004],.028,6,3,IC);
+    /* the door, its frame of icing, a gold knob */
+    box(m,-.105,Y0,D,.105,.33,D+.012,IC);
+    {const N=6;for(let k=0;k<N;k++){const a0=Math.PI*k/N,a1=Math.PI*(k+1)/N,r=.105,r2=.082;m.tri([0,.33,D+.012],[Math.cos(a0)*r,.33+Math.sin(a0)*r,D+.012],[Math.cos(a1)*r,.33+Math.sin(a1)*r,D+.012],IC);m.tri([0,.33,D+.024],[Math.cos(a0)*r2,.33+Math.sin(a0)*r2,D+.024],[Math.cos(a1)*r2,.33+Math.sin(a1)*r2,D+.024],k%2?RD:dk(RD,.08))}}
+    box(m,-.082,Y0,D+.012,.082,.33,D+.024,(k)=>k===1?RD:dk(RD,.15));m.ball([.045,.21,D+.026],.016,5,3,GOLD);
+    /* two round windows, lit from inside, with a cross of icing */
+    for(const sd of [-1,1]){const cx=sd*.27,cy=.33,N=8;for(let k=0;k<N;k++){const a0=k/N*TAU+.39,a1=(k+1)/N*TAU+.39,P=(r,a,z)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r,z];
+        m.tri([cx,cy,D+.004],P(.092,a0,D+.004),P(.092,a1,D+.004),IC);m.tri([cx,cy,D+.008],P(.07,a0,D+.008),P(.07,a1,D+.008),WIN,.75)}
+      box(m,cx-.008,cy-.07,D+.008,cx+.008,cy+.07,D+.014,IC);box(m,cx-.07,cy-.008,D+.008,cx+.07,cy+.008,D+.014,IC)}
+    /* candy canes by the door, gumdrops at the corners */
+    for(const sd of [-1,1]){const x=sd*.15;for(let k=0;k<6;k++)box(m,x-.019,Y0+k*.042,D+.03,x+.019,Y0+(k+1)*.042,D+.068,k%2?IC:RD);
+      for(let k=0;k<3;k++){const a0=k/3*Math.PI*.6,a1=(k+1)/3*Math.PI*.6,c=[x-sd*.045,Y0+.252],r=.045,P=a=>[c[0]+sd*Math.cos(a)*r,c[1]+Math.sin(a)*r];const A=P(a0),B=P(a1);box(m,Math.min(A[0],B[0])-.012,Math.min(A[1],B[1])-.004,D+.03,Math.max(A[0],B[0])+.012,Math.max(A[1],B[1])+.02,D+.068,k%2?RD:IC)}}
+    [[-.5,.3,GN],[.5,.3,RD],[-.52,-.2,RD],[.52,-.18,YL]].forEach(([x,z,c])=>m.lathe([[.07,Y0],[.06,Y0+.05],[.03,Y0+.085],[0,Y0+.09]],6,(s)=>s%2?c:dk(c,.12),{f:v=>[v[0]+x,v[1],v[2]+z]}));
+    /* the back gable has its sweets too, and each side wall a small lit window with shutters of icing */
+    [[0,.84,GN],[-.12,.72,YL],[.12,.72,RD]].forEach(([x,y,c])=>m.ball([x,y,-D-.004],.038,6,3,c));
+    for(let k=0;k<8;k++){const x0=-W+.02+k*(W*2-.04)/8,x1=x0+(W*2-.04)/8;m.tri([x0,Y1-.005,-D-.004],[x1,Y1-.005,-D-.004],[(x0+x1)/2,Y1-.06,-D-.004],IC)}
+    box(m,-.1,.22,-D-.012,.1,.4,-D,(k)=>k===0?WIN:IC,v=>v,.6);box(m,-.008,.22,-D-.016,.008,.4,-D-.012,IC);box(m,-.1,.302,-D-.016,.1,.318,-D-.012,IC);
+    for(const sd of [-1,1]){const x=sd*W;box(m,Math.min(x,x+sd*.012),.24,-.09,Math.max(x,x+sd*.012),.42,.09,(k)=>k===(sd>0?3:2)?WIN:IC,v=>v,.6);box(m,Math.min(x+sd*.012,x+sd*.018),.24,-.008,Math.max(x+sd*.012,x+sd*.018),.42,.008,IC);box(m,Math.min(x+sd*.012,x+sd*.018),.322,-.09,Math.max(x+sd*.012,x+sd*.018),.338,.09,IC)}
+    /* the chimney, capped with snow */
+    box(m,.2,.66,-.13,.36,1.1,.03,(k)=>k===1?GB:k===3?GB2:GB3);box(m,.18,1.1,-.15,.38,1.16,.05,(k)=>k===4?IC:IC2);
+    return m.pack()},
+  puff(){const m=Mesh();m.ball([0,0,0],.06,6,4,(s,k)=>k<2?[1,1,1]:s%2?[.93,.94,.97]:[.86,.88,.93]);return m.pack()},
   /* the nutcracker as she is now: a lady officer of the same regiment. The shako, the red coat and the lever jaw are the nutcracker's;
      the long chestnut hair down her back, the coat's skirt and the painted face are her own */
   lady(eyes,mouth){const m=Mesh(),BL=BLACK,WH=WHITE,GD=GOLD,j=mouth?-.055:0,COAT=RED,HAIR=hex('#7d4120'),HL=lt(HAIR,.2),HD=dk(HAIR,.22),PINK=hex('#f29c96'),LIP=hex('#c2283a'),IRIS=hex('#3f8f6a'),R8=Math.PI/8,
@@ -5193,8 +5257,13 @@ function renderObj(parts,pose,w,h,frame){if(!gl0())return null;begin(w,h);pose=p
   for(const P of parts)drawBuf(bufOf(P.key,P.make),P.M?mul(base,P.M):base,P.glow||0,0,P.al??1);return GL.cv}
 const candleParts=(left,lit)=>{const q=Math.max(0,Math.min(12,Math.round(left*12)));return[{key:`candle:${q}:${lit?1:0}`,make:()=>OBJ.candle(q/12,lit),glow:lit?.5:0}]};
 const SIMPLE={hat:{parts:()=>[{key:'hat',make:OBJ.hat}],cy:.33,size:1.34,asp:1.2,yaw:-.25},key:{parts:()=>[{key:'key',make:OBJ.key,glow:.12}],cy:-.02,size:1.3,asp:.9,yaw:-.18,roll:-.55},
-  globe:{parts:()=>[{key:'gbase',make:OBJ.globeBase},{key:'gscene',make:OBJ.globeScene,glow:.2},{key:'gglass',make:OBJ.globeGlass,al:.2}],cy:.6,size:1.5,asp:.9,yaw:-.4}};
+  globe:{parts:()=>[{key:'gbase',make:OBJ.globeBase},{key:'gscene',make:OBJ.globeScene,glow:.2},{key:'gglass',make:OBJ.globeGlass,al:.2}],cy:.6,size:1.5,asp:.9,yaw:-.4},
+  house:{parts:t=>[{key:'house',make:OBJ.house,glow:.25},...puffs(t)],cy:.64,size:1.9,asp:1.02,yaw:-.42}};
+/* the smoke: a few puffs that rise from the chimney, swell and thin out. t: seconds since it began (null: none; 'idle': it smokes gently all the time) */
+function puffs(t){if(t==null)return[];const out=[],N=5;for(let i=0;i<N;i++){const u=t==='idle'?null:(t-i*.22)/1.5,v=u==null?((performance.now()/2600+i/N)%1):u;if(v<0||v>1)continue;
+    out.push({key:'puff',make:OBJ.puff,al:Math.min(1,(1-v)*1.2)*.8*Math.min(1,v*8),M:mul(tr4(.28+Math.sin(v*4+i*1.7)*.05+v*.1,1.2+v*.62,-.05+Math.cos(v*3+i)*.03),sc4(.7+v*1.5))})}return out}
 function objArt(kind,arg){const k='obj:'+kind+':'+JSON.stringify(arg||0);if(ART.has(k))return ART.get(k);let cv,W,H;
+  if(kind==='house'){W=420;H=420;cv=renderObj(SIMPLE.house.parts(null),{yaw:SIMPLE.house.yaw},W,H,{cy:.56,size:1.36})}else
   if(kind==='candle'){W=270;H=400;cv=renderObj(candleParts(arg.left,arg.lit),{yaw:-.5},W,H,{cy:.4,size:1.0})}
   else{const S0=SIMPLE[kind];H=360;W=Math.round(H*S0.asp);cv=renderObj(S0.parts(),{yaw:S0.yaw,shake:S0.roll||0},W,H,{cy:S0.cy,size:S0.size})}
   const u=cv?snap(cv,W,H):flatURL('ball','#c8283a');ART.set(k,u);return u}
@@ -5223,8 +5292,16 @@ const TREE_W=420,TREE_H=640;
 const stateKey=st=>JSON.stringify([st.on||{},Object.keys(st.pl||{}).map(p=>[p,st.pl[p],!!(st.plushSrc&&texOf(st.plushSrc(p)))]),!!st.star,st.lights!==false]);
 function treeArt(st){st=st||{};const k='tree:'+stateKey(st);if(ART.has(k))return ART.get(k);const cv=renderTree(st,{still:1},TREE_W,TREE_H),u=cv?snap(cv,TREE_W,TREE_H):flatURL('tree');ART.set(k,u);return u}
 function draw(cv,st,pose){const src=renderTree(st,pose,cv.width,cv.height),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);if(src)g.drawImage(src,0,0);return !!src}
+/* any of these things, live, in a 2D canvas, turned as the hand turns it (pose: yaw, pitch, t in seconds; smoke: seconds since the chimney began to smoke) */
+function live(cv,key,pose){if(!gl0())return false;const p=pose||{},w=cv.width,h=cv.height,yaw=p.yaw||0,pitch=p.pitch||0;let src=null;
+  if(key==='xtree')src=renderTree(p.state||{},{yaw:-.35+yaw,pitch,t:p.t||0},w,h);
+  else if(HANG[key])src=renderOne(key,{yaw:-.5+yaw,pitch},w,h);
+  else if(key==='xcandle')src=renderObj(candleParts(p.left??1,p.lit??1),{yaw:-.5+yaw,pitch},w,h,{cy:.4,size:1.05*Math.max(1,h/w*.72)});
+  else{const k={xkey:'key',snowglobe:'globe',xhouse:'house',hat:'hat'}[key],S0=k&&SIMPLE[k];if(!S0)return false;src=renderObj(S0.parts(k==='house'?(p.smoke??'idle'):0),{yaw:S0.yaw+yaw,pitch,shake:S0.roll||0},w,h,{cy:S0.cy,size:S0.size*1.08*Math.max(1,S0.asp)})}
+  const g=cv.getContext('2d');g.clearRect(0,0,w,h);if(src)g.drawImage(src,0,0);return !!src}
+const LIVE=key=>key==='xtree'||!!HANG[key]||['xcandle','xkey','snowglobe','xhouse','hat'].includes(key);
 function drawOne(cv,id,pose){const src=renderOne(id,pose,cv.width,cv.height),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);if(src)g.drawImage(src,0,0);return !!src}
-return{HANG,BALLS,SLOTS:SLOTS.length,art,treeArt,draw,drawOne,spots,objArt,drawGlobe,drawDoll,hatCanvas,ok:()=>!!gl0(),state:null,candle:null,look:null,set onLoad(f){onLoad=f},_slots:SLOTS,_lights:LIGHTS}})();   /* state: set by the game, how the tree is decorated just now */
+return{HANG,BALLS,SLOTS:SLOTS.length,art,treeArt,draw,drawOne,live,isLive:k=>LIVE(k)&&!!gl0(),spots,objArt,drawGlobe,drawDoll,hatCanvas,ok:()=>!!gl0(),state:null,candle:null,look:null,set onLoad(f){onLoad=f},_slots:SLOTS,_lights:LIGHTS}})();   /* state: set by the game, how the tree is decorated just now */
 /* the tree and its hangings are ornaments of the commode like the others; their pictures are taken from the models (the tree's: as it is decorated) */
 (()=>{if(typeof Commode==='undefined')return;const O=Commode.ORN,pic=(u,w,h)=>`<image href="${u}" x="${30-w/2}" y="${64-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
   const T=O.xtree;if(T){delete T.svg;Object.assign(T,{name:'Christmas tree',w:78,tall:118,blurb:'A little fir in a red pot, its lights already on. It comes bare, to be decorated: glass balls, bells, a star, even a plushie.'});
@@ -5240,6 +5317,8 @@ return{HANG,BALLS,SLOTS:SLOTS.length,art,treeArt,draw,drawOne,spots,objArt,drawG
   O.xkey={name:'Golden key',adv:1,w:36,blurb:'A key from a Christmas story. It opens one locked door of the almanac, once: a day gone by, or one still to come. It came from behind an Advent door.'};
   Object.defineProperty(O.xkey,'svg',{enumerable:true,get(){return pic(Xmas.objArt('key'),36,42)}});
   if(O.snowglobe){delete O.snowglobe.svg;Object.assign(O.snowglobe,{w:46,blurb:'A cottage, a fir and a snowman under glass. Turn it over and the snow falls. It came from behind an Advent door.'});Object.defineProperty(O.snowglobe,'svg',{enumerable:true,get(){return pic(Xmas.objArt('globe'),46,51)}})}
+  if(O.xhouse){delete O.xhouse.svg;Object.assign(O.xhouse,{w:58,tall:66,blurb:'Baked walls, a roof of icing and a red sugar door, in a drift of snow. Tap it and the chimney smokes.'});
+    Object.defineProperty(O.xhouse,'svg',{enumerable:true,get(){return pic(Xmas.objArt('house'),62,62)+'<g class="o-smoke" opacity="0"><path d="M38.5 9l3-2.6 3.4 1.2.8 3.4-2.8 2.4-3.6-1z" fill="#fff"/><path d="M41 1.5l3.6-2.8 4 1.6.6 4-3.4 2.6-4-1.4z" fill="#f1f3f8"/><path d="M40 -8l4-3 4.6 1.8.8 4.6-4 3-4.6-1.6z" fill="#fff"/></g>'}})}
   for(const [id,h] of Object.entries(Xmas.HANG)){O[id]={name:h.name,w:h.w,hang:1,...META[id]};Object.defineProperty(O[id],'svg',{enumerable:true,get(){return pic(Xmas.art(id),h.w,h.hpx)}})}})();
 </script>
 <script>
@@ -7401,7 +7480,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.78 · built 2026-11-29 23:40 UTC';
+const NINES_BUILD='1.0.79 · built 2026-11-30 08:58 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -9430,7 +9509,9 @@ function shopXmas(){if(shopXmas.h)return shopXmas.h;let r=7;const R=()=>(r=r*168
   let fl='';for(let i=0;i<14;i++)fl+=`<i style="left:${(4+R()*92).toFixed(1)}%;--s:${(3+R()*3).toFixed(1)}px;--d:${(7+R()*7).toFixed(1)}s;--o:${(-R()*14).toFixed(1)}s;--x:${((R()-.5)*40).toFixed(0)}px"></i>`;
   return shopXmas.h=`<div class="xm-snowcap" aria-hidden="true" style="--xs:${snow}"></div><div class="xm-garland" aria-hidden="true" style="--xg:${u(fir+dim+bowAt(0)+bowAt(140))};--xa:${u(lit(0))};--xb:${u(lit(1))}"></div><div class="xm-flakes" aria-hidden="true">${fl}</div>`}
 const xmasHid=(day,own)=>!!day&&!own&&!xmasShelf(day);   /* the season holds in the tests too (they live in June unless they say otherwise) */
-const XMAS_KEYS=()=>[...Object.entries(Commode.ORN).filter(([,o])=>o.xmas).map(([id,o])=>['or:'+id,o.xmas]),...PlushCast.CAST.filter(C=>C.xmas).map(C=>['pl:'+C.id,C.xmas])].sort((a,b)=>a[1]-b[1]);
+/* put away in the stash (developer's catalogue): no longer sold, unless it is switched on again there. Whoever owns one keeps it */
+const STASHED={xnut:1},stashedOut=id=>!!STASHED[id]&&!S.unstash?.[id];
+const XMAS_KEYS=()=>[...Object.entries(Commode.ORN).filter(([id,o])=>o.xmas&&!stashedOut(id)).map(([id,o])=>['or:'+id,o.xmas]),...PlushCast.CAST.filter(C=>C.xmas).map(C=>['pl:'+C.id,C.xmas])].sort((a,b)=>a[1]-b[1]);
 const XMAS_SCENES=[['xsugar','Sugar and holly',90,'A scene behind the book: candy canes, glass balls, holly and gold stars floating on white; on fir green by night.'],['xparade','Christmas parade',90,'A scene behind the book: Father Christmas, snowmen, gingerbread men and reindeer on printed paper, with snowflakes between them, no two alike.']];
 function shopCat(){const L=[],k=stk(),ps=plushState(),fs=floraState(),btn=(a,t,dis)=>`<button class="buy" ${a} ${dis?'disabled':''}>${t}</button>`;
   STK.filter(st=>st.page==null&&!st.adv).forEach(st=>L.push({key:'stk:'+st.id,tab:'stickers',sub:st.tape?'tape':st.zod?'signs':'stickers',name:st.name,price:st.price,many:1,have:k.owned[st.id]||0,legacy:`data-buy="${st.id}"`,
@@ -9450,7 +9531,7 @@ function shopCat(){const L=[],k=stk(),ps=plushState(),fs=floraState(),btn=(a,t,d
     k3:'cut',art:`<div class="art"><img class="plush-art" src="${floraArt('f',F.id)}" alt=""></div>`,give:()=>{fs.fl[F.id]=(fs.fl[F.id]||0)+1}}));
   Flora.VASES.forEach(V=>L.push({key:'vz:'+V.id,tab:'vases',hid:!S.flowers,name:V.name,price:V.price,blurb:`${V.blurb} Holds ${V.cap}.`,own:!!fs.vz[V.id],legacy:`data-buy-vase="${V.id}"`,vase:1,
     k3:'cut',art:`<div class="art"><img class="plush-art" src="${floraArt('v',V.id)}" alt=""></div>`,give:()=>{fs.vz[V.id]=1;if(!fs.cur)fs.cur=V.id},use:()=>btn(`data-arrange-vase="${V.id}"`,'Arrange')}));
-  Object.entries(Commode.ORN).filter(([,o])=>!o.free&&!o.adv).forEach(([id,o])=>L.push({key:'or:'+id,tab:'decor',name:o.name,price:o.price,blurb:o.blurb,own:ornOwned(id),hid:xmasHid(o.xmas,ornOwned(id)),xm:o.xmas,legacy:`data-buy-orn="${id}"`,
+  Object.entries(Commode.ORN).filter(([,o])=>!o.free&&!o.adv).forEach(([id,o])=>L.push({key:'or:'+id,tab:'decor',name:o.name,price:o.price,blurb:o.blurb,own:ornOwned(id),hid:xmasHid(o.xmas,ornOwned(id))||stashedOut(id)&&!ornOwned(id),xm:o.xmas,legacy:`data-buy-orn="${id}"`,
     art:`<div class="art orn-art">${Commode.ornSvg(id)}</div>`,give:()=>{const os=ornState(),full=ornOnTop().length>=ORN_TOP;os.own[id]=1;if(full)os.off[id]=1;else delete os.off[id];if(id==='xcandle')S.xc={left:1,lit:0}},
     use:()=>btn('',ornOnTop().includes(id)?'On the commode':'In its drawer',1)}));
   L.push({key:'sc:heraldry',tab:'scenes',name:'Heraldry',price:120,blurb:'A scene behind the book: drifting coats of arms, lions and fleurs-de-lis.',own:sceneOwned('heraldry'),legacy:'data-buy-scene="heraldry"',
@@ -9601,7 +9682,7 @@ function gzPages(){const L=shopCat(),by=Object.fromEntries(L.map(it=>[it.key,it]
     <p class="gz-aside">${when}</p>`,2))
    if(devOn)P.push(page('gz-advdev-pg',`${head('Developer only','Behind the doors','1 to 24 Dec')}<ol class="adv-list gz-advdev">${Array.from({length:24},(_,i)=>`<li data-advd="${i+1}" role="button" tabindex="0"><span class="adv-mini">${adventInfo(ADVENT[i+1]).mini}</span><b>${i+1}</b> ${escH(adventInfo(ADVENT[i+1]).name)}</li>`).join('')}</ol><p class="gz-aside">Tap a door or an entry to see the prize big. Where a prize is already owned, the door gives 30 coins instead. Players never see this page.</p>`,'2b'))}
   /* the Christmas shelf: seven things that are in the shop only from December to Epiphany */
-  {const X=XMAS_KEYS(),small=k=>k.startsWith('or:')&&(Commode.ORN[k.slice(3)]?.hang||Commode.ORN[k.slice(3)]?.use),H=X.filter(([k])=>small(k));P.push(page('gz-items gz-xmas',head('Only in winter','Christmas shelf','1 Dec to 6 Jan')+`<div class="gz-grid">${X.filter(([k])=>!small(k)).map(([k])=>item(0,k)).join('')}</div>
+  {const X=XMAS_KEYS(),small=k=>k.startsWith('or:')&&(Commode.ORN[k.slice(3)]?.hang||Commode.ORN[k.slice(3)]?.use),H=X.filter(([k])=>small(k)),more=['hat:santa','sc:xsugar','sc:xparade'].filter(k=>by[k]);P.push(page('gz-items gz-xmas',head('Only in winter','Christmas shelf','1 Dec to 6 Jan')+`<div class="gz-grid">${[...X.filter(([k])=>!small(k)).map(([k])=>k),...more].map(k=>item(0,k)).join('')}</div>
     <div class="gz-treerow"><b>Small things</b><div class="gz-treepics">${H.map(([k])=>`<i class="gz-tm" ${gzi(k)}><img src="${Commode.ORN[k.slice(3)].hang?Xmas.art(k.slice(3)):Xmas.objArt('candle',{left:1,lit:1})}" alt=""></i>`).join('')}</div></div>`,3))}
   /* the calendar, week by week: the shop's post, the same for everyone */
   {const today=D.today,cur=relShopSlots(today);
@@ -9662,7 +9743,7 @@ function gzTurnOpen(fwd,style){const sp=GZ.spreads,from=GZ.at,to=from+(fwd?1:-1)
   GZ.T=T;TURN_ENG[style].build(T);return T}
 function gzGo(d){if(GZ.T)return;if(dcArm){dcArm='';if(GZ.kind==='disc')GZ.html=discPages()}const to=GZ.at+d;if(to<0||to>=GZ.spreads.length)return;
   if(reduced){GZ.at=to;sfx.flip?.();gzShow();return}const T=gzTurnOpen(d>0,gzStyle());if(T)TURN_ENG[T.style].auto(T)}
-function gzOpen(kind='cat'){closePops();GZ.kind=kind;if(kind==='disc'){dcArm='';discSync()}GZ.html=kind==='tut'?tuPages():kind==='disc'?discPages():kind==='qt'?qtPages():gzPages();GZ.at=0;gzSize();gzEl.hidden=false;gzEl.classList.toggle('tu',kind==='tut'||kind==='disc'||kind==='qt');gzEl.classList.toggle('dc',kind==='disc');gzEl.setAttribute('aria-label',kind==='tut'?'First Steps in Sudoku':kind==='disc'?'The Book of Discoveries':kind==='qt'?'The Book of Quotations':'The Bookstore Catalogue');gzShow();sfx.leaf?.('lift');
+function gzOpen(kind='cat'){closePops();GZ.kind=kind;if(kind==='disc'){dcArm='';discSync()}GZ.html=kind==='tut'?tuPages():kind==='disc'?discPages():kind==='qt'?qtPages():kind==='stash'?stashPages():gzPages();GZ.at=0;gzSize();gzEl.hidden=false;gzEl.classList.toggle('tu',kind==='tut'||kind==='disc'||kind==='qt');gzEl.classList.toggle('dc',kind==='disc');gzEl.setAttribute('aria-label',kind==='stash'?'The Stash':kind==='tut'?'First Steps in Sudoku':kind==='disc'?'The Book of Discoveries':kind==='qt'?'The Book of Quotations':'The Bookstore Catalogue');gzShow();sfx.leaf?.('lift');
   if(!reduced)gzBook.animate([{opacity:0,transform:'translateY(24px) scale(.96)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)',composite:'add'})}
 function gzClose(){if(GZ.T)turnClose(GZ.T,false);gzxClose(true);gzEl.hidden=true}
 /* ================= the catalogue's close-up: a thing lifted off the page to be looked at =================
@@ -9671,30 +9752,34 @@ function gzClose(){if(GZ.T)turnClose(GZ.T,false);gzxClose(true);gzEl.hidden=true
    Pinch, scroll or a double tap bring it closer. Let go, and it keeps the pose a moment before it settles back. A tap beside
    it, Back or Escape lays it down on the page again. Nothing here says how: it is there to be found. */
 const GZX={el:null,key:()=>{}};
-function gzxOpen(key,src){
-  const it=GZ.D?.by[key];if(!it||GZX.el||GZ.T)return;
-  const orn=key.startsWith('or:'),kind=orn?'cut':it.k3||'flat',plush=kind==='plush',scn=key.startsWith('sc:')?key.slice(3):null,live=scn&&DRAFTS.scenes?.[scn];
-  let body=kind==='flat'?`<div class="obj flat">${it.art}</div>`:obj3(orn?{...it,k3:'cut'}:it);
+/* which of the Christmas things are real models (drawn live, turned by hand): the tree, what hangs on it, the candle, the key, the snow globe, the gingerbread house, the Santa hat */
+const x3Of=key=>{const k=key==='hat:santa'?'hat':key.startsWith('or:')?key.slice(3):'';return k&&typeof Xmas==='object'&&Xmas.isLive(k)?k:''};
+function gzxOpen(key,src,over){
+  const it=over||GZ.D?.by[key];if(!it||GZX.el||GZ.T)return;
+  const x3=x3Of(key),orn=key.startsWith('or:')&&!x3,kind=x3?'plush':orn?'cut':it.k3||'flat',plush=kind==='plush',scn=key.startsWith('sc:')?key.slice(3):null,live=scn&&(DRAFTS.scenes?.[scn]||DRAFTS.byId?.[scn]);
+  let body=x3?'<div class="obj plush x3d"></div>':kind==='flat'?`<div class="obj flat">${it.art}</div>`:obj3(orn?{...it,k3:'cut'}:it);
   if(live)body=body.replace(/<span class="scene-swatch[^"]*"[^>]*><\/span>/,'<canvas class="scene-swatch gzx-scn" aria-hidden="true"></canvas>');
   if(kind==='slab'||kind==='book')body=body.replace(/(<div class="fc fr"[^>]*>)/,'$1<i class="gzx-gl" aria-hidden="true"></i>');
-  const [wc,wt]=relWhen(GZ.D,key),need=REL_NEED[key],kd=REL_KIND(key)||shopKind(it);
+  const [wc,wt]=it.adv?['adv','Advent gift']:it.set?[it.on()?'in':'',it.on()?'In use':'Put away']:relWhen(GZ.D,key),need=REL_NEED[key],kd=it.kd||REL_KIND(key)||shopKind(it);
   const v=document.createElement('div');v.className='gzx';v.setAttribute('role','dialog');v.setAttribute('aria-label',it.name);
   v.innerHTML=`<div class="gzx-dim"></div><div class="gzx-card"><div class="gzx-stage k-${kind}${orn?' orn':''}"><i class="gzx-floor" aria-hidden="true"></i><div class="gzx-obj">${body}</div></div>
     <div class="gzx-cap"><span class="gzx-kind">${escH(kd)}${need?` · ${need} pages`:''}</span><b>${escH(it.name)}</b><p>${escH(shopDesc(it))}</p>
-    <div class="gzx-row"><span class="gz-pr"><i class="coin"></i>${it.base!=null&&it.price!==it.base?`<s>${it.base}</s>`:''}${it.price}</span><span class="gz-when ${wc}">${escH(wt)}</span></div></div>
+    <div class="gzx-row">${it.adv?`<span class="gz-pr">Door ${it.adv}</span>`:it.set?`<button type="button" class="st-sw${it.on()?' on':''}" data-stash-sw="${it.id}">${it.on()?'Switch off':'Switch on'}</button>`:`<span class="gz-pr"><i class="coin"></i>${it.base!=null&&it.price!==it.base?`<s>${it.base}</s>`:''}${it.price}</span>`}<span class="gz-when ${wc}">${escH(wt)}</span></div></div>
     <button type="button" class="gzx-back">Back</button></div>`;
   gzEl.appendChild(v);GZX.el=v;GZX.src=src;sfx.leaf?.('lift');
   const o=v.querySelector('.obj'),stg=v.querySelector('.gzx-stage'),wrap=v.querySelector('.gzx-obj'),rest=plush?{x:0,y:0}:kind==='book'?{x:-4,y:-24}:{x:-8,y:-20},LIM=kind==='flat'?32:null;
   let rx=rest.x,ry=rest.y,zm=1,vy=0,drag=null,pinch=null,hold=0,lastTap=0,tL=0,drawn='',dirty=true;const pts=new Map();
   /* a plushie: its model, drawn again at each turn */
   let cv=null;if(plush){cv=document.createElement('canvas');o.appendChild(cv);o.classList.add('live')}
-  const drawPlush=()=>{const n=Math.round(o.offsetWidth*Math.min(2,devicePixelRatio||1));if(!n)return;if(cv.width!==n)cv.width=cv.height=n;PlushCast.render3D(cv,it.plush,{yaw:.45+ry*Math.PI/180,pitch:.1+rx*Math.PI/360})};
+  const drawPlush=()=>{const n=Math.round(o.offsetWidth*Math.min(2,devicePixelRatio||1));if(!n)return;if(cv.width!==n)cv.width=cv.height=n;
+    if(x3)Xmas.live(cv,x3,{yaw:ry*Math.PI/180,pitch:rx*Math.PI/300,t:performance.now()/1000});
+    else{const was=Xmas.look;if(it.look)Xmas.look=()=>it.look;try{PlushCast.render3D(cv,it.plush,{yaw:.45+ry*Math.PI/180,pitch:.1+rx*Math.PI/360})}finally{Xmas.look=was}}};
   /* a scene: a small live window of it */
   let sc=null,base=null,sst=null;if(live){sc=v.querySelector('.gzx-scn');const W=Math.round(Math.max(120,sc.offsetWidth||200)*1.6);sc.width=sc.height=W;base=document.createElement('canvas');base.width=base.height=W;
     sst=live.paint(base.getContext('2d'),W,W,W/412*1.6,mulberry(live.seed),night());const c=sc.getContext('2d');c.drawImage(base,0,0);live.anim?.(c,W,W,W/412*1.6,0,sst)}
   if(scn&&!live)koiLive();
   const apply=()=>{v.style.setProperty('--zm',zm.toFixed(3));const a=ry*Math.PI/180;v.style.setProperty('--gl',(50-Math.sin(a)*70).toFixed(1)+'%');v.style.setProperty('--fx',(Math.sin(a)*12).toFixed(1)+'px');
-    if(plush){const k=`${ry.toFixed(1)}|${rx.toFixed(1)}|${zm.toFixed(2)}`;if(k!==drawn){drawn=k;drawPlush()}}else o.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`};
+    if(plush){const k=`${ry.toFixed(1)}|${rx.toFixed(1)}|${zm.toFixed(2)}`;if(k!==drawn||x3){drawn=k;drawPlush()}}else o.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`};
   const tick=now=>{if(GZX.el!==v)return;const dt=Math.min(.05,(now-(tL||now))/1000);tL=now;
     if(!drag&&!pinch){
       if(Math.abs(vy)>12){ry+=vy*dt;vy*=Math.pow(.05,dt);dirty=true}
@@ -9702,6 +9787,7 @@ function gzxOpen(key,src){
         if(Math.abs(ty-ry)>.02||Math.abs(tx-rx)>.02){ry+=(ty-ry)*f;rx+=(tx-rx)*f;dirty=true}
         if(Math.abs(ty-ry)<.5&&Math.abs(sw)<.01)ry=ry-360*Math.round((ry-rest.y)/360)}}}   /* home again: forget the whole turns */
     if(sc&&live.anim&&!reduced&&now-(sc._t||0)>33){sc._t=now;const c=sc.getContext('2d');c.drawImage(base,0,0);live.anim(c,sc.width,sc.height,sc.width/412*1.6,now/1000,sst)}
+    if(x3&&!reduced&&now-(cv._t||0)>40){cv._t=now;dirty=true}   /* the lights glimmer, the chimney smokes */
     if(dirty){dirty=false;apply()}requestAnimationFrame(tick)};
   apply();requestAnimationFrame(tick);
   const clampLim=()=>{if(LIM!=null){ry=Math.max(rest.y-LIM,Math.min(rest.y+LIM,ry));rx=Math.max(-LIM,Math.min(LIM,rx))}else rx=Math.max(-60,Math.min(60,rx))};
@@ -9738,6 +9824,41 @@ function gzxClose(now){const v=GZX.el;if(!v)return;GZX.el=null;GZX.key=()=>{};co
   if(a.width&&b.width){const s0=Math.max(.15,Math.min(a.width/b.width,a.height/b.height));wrap.animate([{transform:'none'},{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${s0})`}],{duration:360,easing:'cubic-bezier(.5,0,.7,.4)',fill:'forwards'})}
   v.querySelectorAll('.gzx-dim,.gzx-cap,.gzx-back').forEach(n=>n.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}));setTimeout(done,350)}
 $('#gzBtn')?.addEventListener('click',e=>{e.stopPropagation();gzOpen()});
+/* ---- the stash: a catalogue of its own for what has been taken out of the game and for looks not in use (developer only).
+   Each thing can be looked at, as in the shop catalogue, and switched on again from here ---- */
+let STASH_DOLL='';const stashDoll=()=>{if(STASH_DOLL)return STASH_DOLL;const c=document.createElement('canvas');c.width=c.height=320;const was=Xmas.look;Xmas.look=()=>'soldier';try{PlushCast.render3D(c,'krakatuk',{yaw:.45,pitch:.1})}finally{Xmas.look=was}return STASH_DOLL=c.toDataURL()};
+function stashList(){const L=[],tap=sel=>{$('#setBtn');document.querySelector(sel)?.click()},ico=h=>`<div class="art st-ico">${h}</div>`,now=new Date(),mon=now.toLocaleDateString(undefined,{month:'short'}).replace(/\.$/,'').toUpperCase().slice(0,4),dd=String(now.getDate()).padStart(2,'0');
+  L.push({id:'soldier',grp:'out',key:'st:soldier',name:'The first soldier',kd:'Nutcracker doll',blurb:'Captain Krakatuk as first carved: a soldier with whiskers and a great jaw. Switched on, the doll is the soldier again.',k3:'plush',plush:'krakatuk',look:'soldier',
+    art:`<div class="art"><img class="plush-art" src="${Xmas.ok()?stashDoll():''}" alt=""></div>`,on:()=>S.nutLook==='soldier',set:on=>tap(`[data-nut="${on?'soldier':'lady'}"]`)});
+  L.push({id:'xnut',grp:'out',key:'or:xnut',name:'Nutcracker',kd:'Ornament, flat',blurb:Commode.ORN.xnut.blurb+' No longer sold. Switched on, it is in the shop again from 7 December.',art:ico(Commode.ornSvg('xnut')),
+    on:()=>!!S.unstash?.xnut,set:on=>{S.unstash=S.unstash||{};if(on)S.unstash.xnut=1;else delete S.unstash.xnut;save()}});
+  L.push({id:'mpfax',grp:'out',key:'st:mpfax',name:'Fax machine',kd:'Multiplayer prototype',blurb:'Multiplayer set up on the fax machine itself, on its paper and keys, instead of in a window.',art:ico(FAX_ART.desk),on:()=>S.mpUi==='fax',set:on=>tap(`[data-mpui="${on?'fax':'window'}"]`)});
+  for(const f of DRAFTS.families)for(const d of f.items)L.push({id:'dr-'+d.id,grp:'out',key:'sc:'+d.id,name:d.name,kd:f.name+' draft',blurb:'A patchwork scene on trial, with a day and a night of its own. Switched on, it lies behind the book.',k3:'slab',
+    art:`<div class="art"><span class="scene-swatch whole" style="background-image:url(${sceneSwatch(d.id)})"></span></div>`,on:()=>S.scene===d.id,set:on=>{setScene(on?d.id:'cloth');render();save()}});
+  for(const [k,n,b] of [['wall','Wall calendar','The calendar button as a wall calendar: the whole month, today ringed in red.'],['stand','Flip stand','The calendar button as a brass stand with flip cards.']])
+    L.push({id:'cal-'+k,grp:'look',key:'st:cal-'+k,name:n,kd:'Calendar button',blurb:b+' The tear-off pad is the one in use otherwise.',art:ico(calIconSvg(k,mon,dd,now)),on:()=>calIcon()===k,set:on=>tap(`[data-calicon="${on?k:'pad'}"]`)});
+  for(const [k,n,b] of [['desk','Desk fax','The fax button as an office machine in grey.'],['bake','Bakelite','The fax button as a telephone of black Bakelite.']])
+    L.push({id:'fax-'+k,grp:'look',key:'st:fax-'+k,name:n,kd:'Fax button',blurb:b+' Brass and wood is the one in use otherwise.',art:ico(FAX_ART[k]),on:()=>faxIcon()===k,set:on=>tap(`[data-faxicon="${on?k:'brass'}"]`)});
+  L.push({id:'sword',grp:'look',key:'st:sword',name:'Sword & hearts',kd:'Best of Three',blurb:'Best of Three shown with a sword that swings between the players and three hearts each. The bomb is the one in use otherwise.',
+    art:ico(`<svg viewBox="0 0 32 32" class="st-sword" aria-hidden="true">${MP_SWORD}</svg>`),on:()=>S.bo3hud==='sword',set:on=>tap(`[data-bo3="${on?'sword':'bomb'}"]`)});
+  return L}
+function stashPages(){const L=stashList();GZ.D={by:Object.fromEntries(L.map(x=>[x.key,x])),stash:L,today:relToday(),have:relSolved()};
+  const page=(cls,body,no)=>`<section class="gz-page ${cls}"><div class="gz-in">${body}</div>${no!=null?`<footer class="gz-foot"><span>The Stash</span><b>${no}</b></footer>`:''}</section>`;
+  const head=(kick,title,note)=>`<header class="gz-head"><span class="gz-kick">${kick}</span><h3>${title}</h3>${note?`<span class="gz-note">${note}</span>`:''}</header>`;
+  const gzi=x=>`data-gzi="${x.key}" role="button" tabindex="0" aria-label="${escH(x.name)}: look closer"`;
+  const item=x=>`<div class="gz-it st-it${x.on()?' got':''}"><div class="gz-pic" ${gzi(x)}>${x.art}</div><div class="gz-tx"><b>${escH(x.name)}</b><i>${escH(x.kd)}</i><span class="st-row"><button type="button" class="st-sw${x.on()?' on':''}" data-stash-sw="${x.id}" aria-pressed="${x.on()}">${x.on()?'Switch off':'Switch on'}</button></span></div></div>`;
+  const out=L.filter(x=>x.grp==='out'),look=L.filter(x=>x.grp==='look'),P=[];
+  P.push(page('gz-cover st-cover',`<div class="gz-mast"><span class="gz-issue">Developer only</span><h2>The Stash</h2><span class="gz-sub">Things put away</span></div>
+    <div class="gz-hero"><i class="gz-burst" aria-hidden="true"></i><div class="gz-h3">${[L[0],L[1],look[0]].map(x=>`<div class="gz-pic" ${gzi(x)}>${x.art}</div>`).join('')}</div></div>
+    <ul class="gz-lines"><li><b>${out.length} things</b> taken out of the game <em>p. 1</em></li><li><b>${look.length} looks</b> not in use <em>p. 2</em></li></ul><span class="gz-free">Players never see this</span>`));
+  P.push(page('gz-items st-pg',head('Taken out','Out of the game',`${out.filter(x=>x.on()).length} of ${out.length} switched on`)+`<div class="gz-grid">${out.map(item).join('')}</div>`,1));
+  P.push(page('gz-items st-pg',head('Not in use','Other looks',`${look.filter(x=>x.on()).length} of ${look.length} switched on`)+`<div class="gz-grid">${look.map(item).join('')}</div>`,2));
+  P.push(page('gz-cover st-cover st-back',`<div class="gz-mast"><span class="gz-issue">How it works</span><h2>The Stash</h2></div><div class="st-how"><p><b>Look.</b> Tap a picture to lift it off the page and turn it, as in the shop catalogue.</p><p><b>Switch on.</b> The thing is back in the game for this book: a look is worn at once, the ornament is sold again in its season.</p><p><b>Switch off.</b> It goes back in the stash, and what is usual takes its place.</p></div>`));
+  return P}
+function stashToggle(id){const x=(GZ.D?.stash||stashList()).find(q=>q.id===id);if(!x)return;const to=!x.on();x.set(to);sfx.toggle?.();
+  const b=GZX.el?.querySelector('[data-stash-sw]');if(b){b.textContent=x.on()?'Switch off':'Switch on';b.classList.toggle('on',x.on());const w=GZX.el.querySelector('.gz-when');if(w){w.textContent=x.on()?'In use':'Put away';w.classList.toggle('in',x.on())}}
+  if(GZ.kind==='stash'){const src=GZX.src;GZX.src=null;GZ.html=stashPages();gzShow();if(src&&GZX.el){const again=gzEl.querySelector(`.gz-side [data-gzi="${x.key}"]`);if(again){again.style.visibility='hidden';GZX.src=again}}}}
+$('#stashBtn')?.addEventListener('click',e=>{e.stopPropagation();gzOpen('stash')});
 /* ================= the Book of Discoveries: what the game never tells =================
    A finder's book (opened from the Design page for now, not in the shop). One entry for each hidden thing in the game.
    A thing not yet found shows only a shadow and a riddle; "Tell me how" (asked twice) prints the answer for that one entry.
@@ -9822,7 +9943,7 @@ function qtPages(){const P=[],page=(cls,body,no)=>`<section class="gz-page tu-pa
   return P}
 $('#qtBtn')?.addEventListener('click',e=>{e.stopPropagation();gzOpen('qt')});
 
-gzEl.addEventListener('click',e=>{if(devOn){const dv=e.target.closest('[data-advd]');if(dv){advPeek(+dv.dataset.advd);return}if(e.target.closest('[data-advx]')){gzEl.querySelector('.gz-advview')?.remove();return}}if(e.target.closest('[data-gzclose]')){gzClose();return}if(e.target.closest('[data-tut-play]')){tutPlay();return}const dt=e.target.closest('[data-dc-tell]');if(dt){discTell(dt.dataset.dcTell);return}const g=e.target.closest('[data-gzgo]');if(g)gzGo(+g.dataset.gzgo)});
+gzEl.addEventListener('click',e=>{const sw=e.target.closest('[data-stash-sw]');if(sw){stashToggle(sw.dataset.stashSw);return}if(devOn){const dv=e.target.closest('[data-advd]');if(dv){advPeek(+dv.dataset.advd);return}if(e.target.closest('[data-advx]')){gzEl.querySelector('.gz-advview')?.remove();return}}if(e.target.closest('[data-gzclose]')){gzClose();return}if(e.target.closest('[data-tut-play]')){tutPlay();return}const dt=e.target.closest('[data-dc-tell]');if(dt){discTell(dt.dataset.dcTell);return}const g=e.target.closest('[data-gzgo]');if(g)gzGo(+g.dataset.gzgo)});
 addEventListener('keydown',e=>{if(gzEl.hidden)return;if(GZX.el){GZX.key(e);return}if((e.key==='Enter'||e.key===' ')&&document.activeElement?.matches?.('[data-gzi]')){gzxOpen(document.activeElement.dataset.gzi,document.activeElement);e.preventDefault();return}if(e.key==='Escape'){gzClose();e.preventDefault()}else if(e.key==='ArrowRight'){gzGo(1);e.preventDefault()}else if(e.key==='ArrowLeft'){gzGo(-1);e.preventDefault()}},true);
 addEventListener('resize',()=>{if(gzEl.hidden||GZ.T)return;const at=GZ.at,two=GZ.two,first=GZ.spreads[at]?.find(x=>x!=null)??0;gzSize();if(two!==GZ.two)GZ.at=Math.max(0,GZ.spreads.findIndex(sp=>sp.includes(first)));gzShow()});
 /* ================= the Book Itself: the owner's name, and the certificate =================
@@ -11044,7 +11165,7 @@ function normaliseSave(d){
   const top=(d.block||'nines')===n.block?d:obj(obj(d.shelf).nines),lim=PAGE_LIMIT(n.block);if(top!==d)delete n.shelf.nines;
   n.nv=2;n.page=Number.isInteger(+top.page)&&(+top.page>0||(isVol(n.block)&&+top.page===0))?Math.min(lim,+top.page):1;n.maxPage=Number.isInteger(+top.maxPage)?Math.max(n.page,Math.min(lim+1,+top.maxPage)):n.page;
   for(const k of ['showFoot','showLeft','loading','leather','p3','qtab','plhearts','pllife','plspots','pengu','sndbtn','fsbtn','flowers','radio','sprout','wide','savePage'])if(typeof d[k]==='boolean')n[k]=d[k];
-  if(d.mediaAsked)n.mediaAsked=1;n.rw={};for(const k of Object.keys(d.rw&&typeof d.rw==='object'?d.rw:{}))if(/^\d{1,2}$/.test(k))n.rw[k]=1;if(d.vinPos==='in'||d.vinPos==='side')n.vinPos=d.vinPos;if(d.nutLook==='soldier')n.nutLook='soldier';if(d.handGrid===true)n.handGrid=true;if(d.vinOn===1)n.vinOn=1;if(d.ripped&&Number.isInteger(+d.ripped.d)&&d.ripped.s&&typeof d.ripped.s==='object'&&!Array.isArray(d.ripped.s)){n.ripped={d:+d.ripped.d,s:{}};for(const [k,v] of Object.entries(d.ripped.s).slice(0,80))if(/^[a-z0-9:]{1,40}$/i.test(k)&&Number.isInteger(v)&&v>=0&&v<WALL_ART.length)n.ripped.s[k]=v}if(d.shopMotion===1)n.shopMotion=1;if(d.type&&typeof d.type==='object')n.type=typeClean(d.type);if(Array.isArray(d.typeP)){n.typeP=d.typeP.filter(p=>p&&typeof p.n==='string'&&p.t&&typeof p.t==='object').slice(0,12).map(p=>({n:p.n.slice(0,28),t:typeClean(p.t)}));if(!n.typeP.length)delete n.typeP}if(d.typeUI&&typeof d.typeUI==='object'){n.typeUI={};if(/^[tblrf]$/.test(d.typeUI.d))n.typeUI.d=d.typeUI.d;for(const k of ['sv','sh','x','y','w','h'])if(Number.isFinite(+d.typeUI[k])&&d.typeUI[k]!==null)n.typeUI[k]=Math.round(+d.typeUI[k]*10)/10;if(d.typeUI.m)n.typeUI.m=1}if(d.mig43)n.mig43=1;if(d.mig48)n.mig48=1;if(d.mig55)n.mig55=1;if(d.odo4)n.odo4=1;if(d.gzShop)n.gzShop=1;if(d.itself&&Number.isFinite(+d.itself.at))n.itself={at:+d.itself.at};if(d.itselfSaid)n.itselfSaid=1;if(Number.isFinite(+d.named)&&d.named)n.named=+d.named;if(d.tutOwn)n.tutOwn=1;if(d.gzOwn)n.gzOwn=1;if(d.giltSaid)n.giltSaid=1;if(d.odo4On===0)n.odo4On=0;if(Number.isFinite(+d.coinPeak)&&d.coinPeak!==null)n.coinPeak=Math.max(0,Math.min(1e9,+d.coinPeak|0));if(Number.isFinite(d.relKnown))n.relKnown=Math.max(0,Math.min(999,d.relKnown|0));if(Number.isFinite(d.relT0))n.relT0=d.relT0|0;if(d.relSeen&&typeof d.relSeen==='object'){n.relSeen={};for(const [k,v] of Object.entries(d.relSeen))if(/^[a-z]+:[\w-]+$/.test(k)&&Number.isFinite(v))n.relSeen[k]=v|0}if(Array.isArray(d.relNews))n.relNews=d.relNews.filter(k=>typeof k==='string').slice(0,40);if(d.imprint==='blind')n.imprint='blind';{const r=d.rate;if(r&&typeof r==='object'){if(r.st==='done')n.rate={st:'done',how:['go','did','later'].includes(r.how)?r.how:'did'};else if(r.st==='later')n.rate={st:'later',n:Math.min(2,Math.max(1,r.n|0)),at:Math.max(0,+r.at||0)}}}{const D=d.disc,ok=new Set(DISC.map(x=>x.id)),o={f:{},t:{}};if(D&&typeof D==='object'){for(const[k,v]of Object.entries(D.f&&typeof D.f==='object'?D.f:{}))if(ok.has(k)&&Number.isFinite(+v)&&+v>0)o.f[k]=+v;for(const k of Object.keys(D.t&&typeof D.t==='object'?D.t:{}))if(ok.has(k))o.t[k]=1}n.disc=o}if(/^(classic|curl|bend|ear|heavy|lite|riffle)$/.test(d.turn))n.turn=d.turn;if(d.koiMsg===1)n.koiMsg=1;if(d.selDay&&Number.isInteger(+d.selDay.d)&&Array.isArray(d.selDay.k))n.selDay={d:+d.selDay.d,k:d.selDay.k.filter(k=>typeof k==='string'&&k.length<60).slice(0,6)};if(d.mpUi==='fax')n.mpUi='fax';if(d.calIcon==='wall'||d.calIcon==='stand')n.calIcon=d.calIcon;if(d.faxIcon==='desk'||d.faxIcon==='bake')n.faxIcon=d.faxIcon;if(/^(fine|burl|knotty|oak|weathered)$/.test(d.cmTex||''))n.cmTex=d.cmTex;if(d.vin3d===1)n.vin3d=1;if(d.pxStyle==='chalk'||d.pxStyle==='pastel')n.pxStyle=d.pxStyle;if(typeof d.nameFont==='string'&&/^[a-z]{2,12}$/.test(d.nameFont))n.nameFont=d.nameFont;if(Number.isFinite(+d.nameInk)&&d.nameInk!==null)n.nameInk=Math.max(0,Math.min(100,Math.round(+d.nameInk)));if(d.mbAlpha!==undefined&&d.mbAlpha!==null&&Number.isFinite(+d.mbAlpha))n.mbAlpha=Math.max(0,Math.min(100,Math.round(+d.mbAlpha)));
+  if(d.mediaAsked)n.mediaAsked=1;n.rw={};for(const k of Object.keys(d.rw&&typeof d.rw==='object'?d.rw:{}))if(/^\d{1,2}$/.test(k))n.rw[k]=1;if(d.vinPos==='in'||d.vinPos==='side')n.vinPos=d.vinPos;if(d.nutLook==='soldier')n.nutLook='soldier';if(d.unstash&&typeof d.unstash==='object'){const u={};for(const k of Object.keys(d.unstash))if(STASHED[k]&&d.unstash[k])u[k]=1;if(Object.keys(u).length)n.unstash=u}if(d.handGrid===true)n.handGrid=true;if(d.vinOn===1)n.vinOn=1;if(d.ripped&&Number.isInteger(+d.ripped.d)&&d.ripped.s&&typeof d.ripped.s==='object'&&!Array.isArray(d.ripped.s)){n.ripped={d:+d.ripped.d,s:{}};for(const [k,v] of Object.entries(d.ripped.s).slice(0,80))if(/^[a-z0-9:]{1,40}$/i.test(k)&&Number.isInteger(v)&&v>=0&&v<WALL_ART.length)n.ripped.s[k]=v}if(d.shopMotion===1)n.shopMotion=1;if(d.type&&typeof d.type==='object')n.type=typeClean(d.type);if(Array.isArray(d.typeP)){n.typeP=d.typeP.filter(p=>p&&typeof p.n==='string'&&p.t&&typeof p.t==='object').slice(0,12).map(p=>({n:p.n.slice(0,28),t:typeClean(p.t)}));if(!n.typeP.length)delete n.typeP}if(d.typeUI&&typeof d.typeUI==='object'){n.typeUI={};if(/^[tblrf]$/.test(d.typeUI.d))n.typeUI.d=d.typeUI.d;for(const k of ['sv','sh','x','y','w','h'])if(Number.isFinite(+d.typeUI[k])&&d.typeUI[k]!==null)n.typeUI[k]=Math.round(+d.typeUI[k]*10)/10;if(d.typeUI.m)n.typeUI.m=1}if(d.mig43)n.mig43=1;if(d.mig48)n.mig48=1;if(d.mig55)n.mig55=1;if(d.odo4)n.odo4=1;if(d.gzShop)n.gzShop=1;if(d.itself&&Number.isFinite(+d.itself.at))n.itself={at:+d.itself.at};if(d.itselfSaid)n.itselfSaid=1;if(Number.isFinite(+d.named)&&d.named)n.named=+d.named;if(d.tutOwn)n.tutOwn=1;if(d.gzOwn)n.gzOwn=1;if(d.giltSaid)n.giltSaid=1;if(d.odo4On===0)n.odo4On=0;if(Number.isFinite(+d.coinPeak)&&d.coinPeak!==null)n.coinPeak=Math.max(0,Math.min(1e9,+d.coinPeak|0));if(Number.isFinite(d.relKnown))n.relKnown=Math.max(0,Math.min(999,d.relKnown|0));if(Number.isFinite(d.relT0))n.relT0=d.relT0|0;if(d.relSeen&&typeof d.relSeen==='object'){n.relSeen={};for(const [k,v] of Object.entries(d.relSeen))if(/^[a-z]+:[\w-]+$/.test(k)&&Number.isFinite(v))n.relSeen[k]=v|0}if(Array.isArray(d.relNews))n.relNews=d.relNews.filter(k=>typeof k==='string').slice(0,40);if(d.imprint==='blind')n.imprint='blind';{const r=d.rate;if(r&&typeof r==='object'){if(r.st==='done')n.rate={st:'done',how:['go','did','later'].includes(r.how)?r.how:'did'};else if(r.st==='later')n.rate={st:'later',n:Math.min(2,Math.max(1,r.n|0)),at:Math.max(0,+r.at||0)}}}{const D=d.disc,ok=new Set(DISC.map(x=>x.id)),o={f:{},t:{}};if(D&&typeof D==='object'){for(const[k,v]of Object.entries(D.f&&typeof D.f==='object'?D.f:{}))if(ok.has(k)&&Number.isFinite(+v)&&+v>0)o.f[k]=+v;for(const k of Object.keys(D.t&&typeof D.t==='object'?D.t:{}))if(ok.has(k))o.t[k]=1}n.disc=o}if(/^(classic|curl|bend|ear|heavy|lite|riffle)$/.test(d.turn))n.turn=d.turn;if(d.koiMsg===1)n.koiMsg=1;if(d.selDay&&Number.isInteger(+d.selDay.d)&&Array.isArray(d.selDay.k))n.selDay={d:+d.selDay.d,k:d.selDay.k.filter(k=>typeof k==='string'&&k.length<60).slice(0,6)};if(d.mpUi==='fax')n.mpUi='fax';if(d.calIcon==='wall'||d.calIcon==='stand')n.calIcon=d.calIcon;if(d.faxIcon==='desk'||d.faxIcon==='bake')n.faxIcon=d.faxIcon;if(/^(fine|burl|knotty|oak|weathered)$/.test(d.cmTex||''))n.cmTex=d.cmTex;if(d.vin3d===1)n.vin3d=1;if(d.pxStyle==='chalk'||d.pxStyle==='pastel')n.pxStyle=d.pxStyle;if(typeof d.nameFont==='string'&&/^[a-z]{2,12}$/.test(d.nameFont))n.nameFont=d.nameFont;if(Number.isFinite(+d.nameInk)&&d.nameInk!==null)n.nameInk=Math.max(0,Math.min(100,Math.round(+d.nameInk)));if(d.mbAlpha!==undefined&&d.mbAlpha!==null&&Number.isFinite(+d.mbAlpha))n.mbAlpha=Math.max(0,Math.min(100,Math.round(+d.mbAlpha)));
   n.flora={fl:{},vz:{},cur:null,arr:{},seed:{}};{const f=obj(d.flora),fid=Flora.FLOWERS.map(x=>x.id),vid=Flora.VASES.map(x=>x.id);
     for(const [id,c] of Object.entries(obj(f.fl)))if(fid.includes(id)&&Number.isInteger(+c)&&+c>0)n.flora.fl[id]=Math.min(999,+c);
     for(const id of Object.keys(obj(f.vz)))if(vid.includes(id))n.flora.vz[id]=1;
@@ -13105,7 +13226,10 @@ function adventInfo(g){
   if(g.y){const st=STYLES.find(x=>x.id===g.y);return{name:st.name,art:`<span class="style-swatch ${g.y} adv-sw"></span>`,mini:`<span class="style-swatch ${g.y}"></span>`,to:'#libBtn',note:'a cover, now in your Styles drawer'}}
   if(g.sc)return{name:'Snowfall',art:`<span class="scene-swatch adv-sc" style="background-image:url(${sceneSwatch(g.sc)})"></span>`,mini:`<span class="scene-swatch" style="background-image:url(${sceneSwatch(g.sc)})"></span>`,to:'#libBtn',note:'a scene behind the book, now in your Styles drawer'}}
 /* developer only: the prize behind a door, drawn big, from the catalogue */
-function advPeek(d){const g=ADVENT[d];if(!g)return;const f=adventInfo(g);gzEl.querySelector('.gz-advview')?.remove();
+function advPeek(d){const g=ADVENT[d];if(!g)return;const f=adventInfo(g);
+  if(!g.c&&GZ.D){const key=g.o?'or:'+g.o:g.s?'stk:'+g.s:g.y?'sty:'+g.y:'sc:'+g.sc,real=GZ.D.by[key],blurb=g.o?Commode.ORN[g.o].blurb:f.note,k3=real?.k3||(g.y||g.sc?'slab':'');
+    gzxOpen(key,null,{...(real||{}),key,name:f.name,blurb,price:0,adv:d,kd:g.o?'Ornament':g.s?'Sticker':g.y?'Cover':'Scene',k3,art:real?.art||`<div class="art">${f.art}</div>`});if(GZX.el)return}
+  gzEl.querySelector('.gz-advview')?.remove();
   const v=document.createElement('div');v.className='gz-advview';
   v.innerHTML=`<div class="gz-advcard adv-gift"><small>Door ${d}</small><div class="adv-showpic">${f.art}</div><h3>${escH(f.name)}</h3><p>${escH(f.note||'coins for the purse')}</p><button type="button" class="px close" data-advx>Close</button></div>`;
   gzEl.appendChild(v);sfx.toggle?.()}
@@ -13193,7 +13317,7 @@ function updateDateIcon(){const d=midDate(),m=d.toLocaleDateString(undefined,{mo
 function applyCalIcon(){document.querySelectorAll('#calIconChoice button').forEach(b=>b.classList.toggle('selected',b.dataset.calicon===calIcon()));updateDateIcon()}
 $('#calIconChoice').addEventListener('click',e=>{const b=e.target.closest('[data-calicon]');if(!b)return;S.calIcon=b.dataset.calicon==='pad'?undefined:b.dataset.calicon;applyCalIcon();sfx.toggle();save()});
 $('#dateBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openCalendar()});applyCalIcon();
-function applyNutLook(){const lk=Xmas.look();if(applyNutLook.was&&applyNutLook.was!==lk){delete PLART.krakatuk3;delete PLART.krakatuk2}applyNutLook.was=lk;{const g=$('#nutChoice')?.closest('.sgrp');if(g)g.hidden=!(plushState().own.krakatuk||devOn)}document.querySelectorAll('#nutChoice button').forEach(b=>b.classList.toggle('selected',b.dataset.nut===lk))}
+function applyNutLook(){const lk=Xmas.look();if(applyNutLook.was&&applyNutLook.was!==lk){delete PLART.krakatuk3;delete PLART.krakatuk2}applyNutLook.was=lk;document.querySelectorAll('#nutChoice button').forEach(b=>b.classList.toggle('selected',b.dataset.nut===lk))}
 $('#nutChoice').addEventListener('click',e=>{const b=e.target.closest('[data-nut]');if(!b||b.dataset.nut===Xmas.look())return;S.nutLook=b.dataset.nut==='soldier'?'soldier':undefined;applyNutLook();hatRedraw('krakatuk');applyCommode();sfx.toggle();save()});applyNutLook();setInterval(updateDateIcon,60000);
 
 /* ================= wireless fax multiplayer ================= */
@@ -13545,9 +13669,9 @@ async function mpDirectJoin(v){
 async function mpCreate(v){if(MP.busy)return;MP.busy=true;const name=v.querySelector('#mpName').value.trim(),minutes=+(v.querySelector('#mpTime')?.value||3),err=v.querySelector('#mpError');err.textContent='Creating a room…';try{const data=await Net.create({name,tag:S.pid||'',mode:MP.choice,minutes});MP.pages=[];MP.localPage=0;MP.loaded='';MP.result=false;acceptMP(data);mpRemember();startMPLoop();mpLobby()}catch(e){err.textContent=e.message}finally{MP.busy=false}}
 async function mpJoin(v){if(MP.busy)return;MP.busy=true;const name=v.querySelector('#mpName').value.trim(),code=v.querySelector('#mpCode').value.trim(),err=v.querySelector('#mpError');err.textContent='Connecting…';try{const rc=MatchCore.normCode(code);if(!MatchCore.isCode(rc))throw new Error('Enter the four-character room code.');const data=await Net.join(rc,name);MP.pages=[];MP.localPage=0;MP.loaded='';MP.result=false;acceptMP(data);mpRemember();startMPLoop();mpLobby()}catch(e){err.textContent=e.message}finally{MP.busy=false}}
 /* ---- invite links ----
-   The host's lobby sends a link, https://draglex69.github.io/book-of-nines/?join=4821. In the browser the book reads the code and joins at once with the owner's name;
+   The host's lobby sends a link, https://bookofnines.com/?join=4821. In the browser the book reads the code and joins at once with the owner's name;
    the Android app takes the very same link (verified App Links) and hands the code to window.ninesJoin(). The link carries only the four-character code. */
-const INVITE_BASE='https://draglex69.github.io/book-of-nines/';
+const INVITE_BASE='https://bookofnines.com/';   /* the web edition's home since 1.0.79 (before: draglex69.github.io/book-of-nines/, which still works) */
 const inviteUrl=c=>INVITE_BASE+'join/?join='+encodeURIComponent(c);   /* a tiny page that sends a browser on to the book; the app takes this address itself */
 const inviteCode=q=>{const m=/[?&]join=([A-Za-z0-9]{4})(?![A-Za-z0-9])/.exec(q||'');const c=m?MatchCore.normCode(m[1]):'';return c&&MatchCore.isCode(c)?c:''};
 async function inviteSend(code,v){const text='Join my match in The Book of Nines. Tap the link and it opens straight into my room.',url=inviteUrl(code),say=t=>{const e=v&&v.querySelector('#mpError');if(e)e.textContent=t};
@@ -13665,7 +13789,7 @@ function giftSeal(picks,{msg='',diff=1,pg=null,look=null,seed=null}={}){const it
   const hasPg=page&&(page.g.trim()||page.s.length);msg=hasPg?'':gMsg(msg);
   if(!items.length&&!msg&&!hasPg)return null;
   const z=generatedPuzzle(seed!=null?seed>>>0:(Math.random()*4294967296)>>>0,diff),box={id:gNewId(),from:gName(faxName())||'A friend',at:Date.now(),items,msg,diff,puz:z.puz};
-  if(msg)box.code=giftCode2(box,z.sol);else{box.pg=hasPg?page:{g:'',s:[],f:0};box.look=gLook({...gLook(look),c:gTo(look?.to)?1:0});box.code=giftCode3(box,z.sol)}
+  if(msg)box.code=giftCode2(box,z.sol);else{box.pg=hasPg?page:{g:'',s:[],f:0};box.look=gLook({...gLook(look),c:1,to:gTo(look?.to)||'you'});   /* a letter with no name on it is to 'you' */box.code=giftCode3(box,z.sol)}
   items.forEach(i=>giftTake(i.t,i.id,i.n));if(hasPg)page.s.forEach(x=>{stk().owned[x[0]]--});const g=gs();g.sent[box.id]={at:box.at,n:items.reduce((s,i)=>s+i.n,0),code:box.code,m:msg,w:diff,out:0,...(hasPg?{p:page}:{})};   /* out:0 until it has been sent: it waits under "To send" */
   applyCommode();save();return box}
 /* open: only a box this book has neither opened nor sealed itself; a wrapped one only once its puzzle is solved here */
@@ -13748,7 +13872,7 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
     const x0=256-w/2;if(to)g.fillText(to,x0,266);
     if(o.write){g.strokeStyle='rgba(74,47,30,.5)';g.lineWidth=3;g.setLineDash([3,9]);g.lineCap='round';g.beginPath();g.moveTo(60,292);g.lineTo(452,292);g.stroke();g.setLineDash([]);
       if(o.caret){g.strokeStyle='#b0272f';g.lineWidth=5;g.beginPath();g.moveTo(x0+w+8,176);g.lineTo(x0+w+8,278);g.stroke()}
-      else if(!to){g.fillStyle='rgba(74,47,30,.3)';g.font=`600 76px ${LHAND}`;g.textAlign='center';g.fillText('a name',256,262)}}
+      else if(!to){g.fillStyle='rgba(74,47,30,.3)';g.font=`600 76px ${LHAND}`;g.textAlign='center';g.fillText('you',256,262)}}
     return c}
   let handReady=false;const handFont=cb=>{if(handReady)return;try{document.fonts.load('600 40px "Dancing Script"').then(()=>{handReady=true;cb()},()=>{})}catch(e){}};   /* the hand may still be on its way: the letter is drawn again when it has come */
   /* each face carries its own normal: phones' graphics chips work the fragment shader at low precision, where normals worked out from screen derivatives come out as nothing (drawn white) */
@@ -14047,7 +14171,7 @@ function giftCardStep(){const D=GIFT_DRAFT;D.side=1;   /* the written page; the 
    every square spins like the reel of a fruit machine, the columns stop one after another from the left, and then the box goes on to be wrapped */
 const GF_COG=(()=>{let d='';const N=8,R=9.4,r=7,c=12;for(let k=0;k<N;k++){const a=k/N*Math.PI*2,w=Math.PI/N,p=(q,t)=>(c+Math.cos(t)*q).toFixed(2)+' '+(c+Math.sin(t)*q).toFixed(2);d+=(k?'L':'M')+p(r,a-w*.62)+'L'+p(R,a-w*.34)+'L'+p(R,a+w*.34)+'L'+p(r,a+w*.62)}
   return`<svg class="gf-cog" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}z" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8"/></svg>`})();
-const GF_QM='<svg class="gf-qm" viewBox="0 0 100 100" aria-hidden="true"><path d="M29 33c0-13 9.5-22 21.5-22S72 19.500 72 31.500c0 9.500-5.500 14-12 18.500-6.500 4.500-9.500 8.500-9.500 17.500"/><circle cx="50.500" cy="86" r="6.800"/></svg>';
+const GF_QM='<svg class="gf-qm" viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="86" text-anchor="middle" font-family="Limelight,Georgia,serif" font-size="104">?</text></svg>';   /* in the Bookstore's lettering */
 function giftPuzzleStep(){const D=GIFT_DRAFT;if(D.diff===2)D.diff=1;D.seed=null;let rolling=false;
   const v=giftDialog(`<h2>Set Sudoku</h2><p class="gf-lead">The box is wrapped in a puzzle. Whoever gets it solves it to untie the ribbon.</p>
     <div class="gf-flip" id="gfFlip"><div class="gf-face gf-front" id="gfFront"></div></div>
@@ -14067,10 +14191,12 @@ function giftPuzzleStep(){const D=GIFT_DRAFT;if(D.diff===2)D.diff=1;D.seed=null;
     gen.disabled=true;v.querySelector('#gfBack').disabled=true;gen.classList.add('rolling');front.querySelector('.gf-qm')?.classList.add('gone');
     if(reduced){settle(seed,puz);chime();setTimeout(go,700);return}
     const grid=front.querySelector('.gf-pgrid');grid.classList.add('roll');let r=seed||1;const R=()=>(r=r*16807%2147483647)/2147483647;whirr();
-    const T0=620,STEP=175;front.querySelectorAll('.gf-sq').forEach((e,i)=>{const c=i%9,K=7+c*2,d=T0+c*STEP+((i/9)|0)*9;let h=`<b>${puz[i]||''}</b>`;for(let k=0;k<K;k++)h+=`<b>${1+Math.floor(R()*9)}</b>`;
+    /* each row stops at its own moment, in no set order; a reel runs at one speed, so a later stop is a longer strip */
+    const T0=1300,SPAN=1700,ord=[...Array(9).keys()].sort(()=>R()-.5),stop=[];ord.forEach((row,k)=>{stop[row]=T0+Math.round(k/8*SPAN+(R()-.5)*120)});
+    front.querySelectorAll('.gf-sq').forEach((e,i)=>{const d=stop[(i/9)|0]+(i%9)*14,K=Math.max(8,Math.round(d/85));let h=`<b>${puz[i]||''}</b>`;for(let k=0;k<K;k++)h+=`<b>${1+Math.floor(R()*9)}</b>`;
       e.innerHTML=`<i class="gf-reel" style="--k:${K};animation-duration:${d}ms">${h}</i>`});
-    for(let c=0;c<9;c++)setTimeout(()=>{if(!v.isConnected)return;clack(c);front.querySelectorAll('.gf-sq.c'+c).forEach(e=>{const i=[...e.parentNode.children].indexOf(e);e.textContent=puz[i]||'';e.classList.add('landed')})},T0+c*STEP+90);
-    setTimeout(()=>{if(!v.isConnected)return;settle(seed,puz);front.querySelector('.gf-pg').classList.add('gf-won');chime();gen.classList.remove('rolling')},T0+9*STEP+120);setTimeout(go,T0+9*STEP+1150)};
+    ord.forEach((row,k)=>setTimeout(()=>{if(!v.isConnected)return;clack(k);front.querySelectorAll('.gf-sq.r'+row).forEach(e=>{const i=[...e.parentNode.children].indexOf(e);e.innerHTML=puz[i]?`<i class="gf-num">${puz[i]}</i>`:'';e.classList.add('landed')})},stop[row]+140));
+    const end=Math.max(...stop)+260;setTimeout(()=>{if(!v.isConnected)return;settle(seed,puz);front.querySelector('.gf-pg').classList.add('gf-won');chime();gen.classList.remove('rolling')},end);setTimeout(go,end+1050)};
   v.querySelector('#gfBack').onclick=()=>{if(!rolling)giftCardStep()}}
 /* wrapping the box: the paper and the ribbon, seen on the box as it turns; then it is wrapped for good */
 function giftWrapStep(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c])=>[k[0],k.slice(2),c]),pg=gPgClean(D.pg);D.look=D.look||{p:2,r:2};
@@ -14083,9 +14209,9 @@ function giftWrapStep(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c
     <p class="gf-lead">From ${escH(gName(faxName())||'you')}, wrapped in a ${gfWrapName(D.diff).toLowerCase()} puzzle.${list.length?' These leave your commode for good once the box is finished.':''}</p>
     <div class="gf-acts gf-ends"><button type="button" class="px close" id="gfNo">Back</button><button type="button" class="px close gf-go" id="gfYes">Finish</button></div>`);
   /* the box has no letter until one is written: the letter beside it starts with "To", and the name written on it is set on the box as it is written */
-  let H=null;const prev=()=>{H=Gift3D.mount(q.querySelector('#gfPrev'),{...D.look,c:gTo(D.look.to)?1:0})||null};prev();
+  let H=null;const prev=()=>{H=Gift3D.mount(q.querySelector('#gfPrev'),{...D.look,c:1,to:gTo(D.look.to)||'you'})||null};prev();
   const inp=q.querySelector('#gfTo'),holder=q.querySelector('#gfLetter'),L3=Gift3D.letter(q.querySelector('#gfL3'));if(!L3)holder.classList.add('flat');   /* no 3D: a plain card to write on */
-  let blink=0,caret=false;const show=typed=>{const to=gTo(inp.value);if(to)D.look.to=to;else delete D.look.to;L3?.set(to,{caret,typed});H?.card?.(to)};
+  let blink=0,caret=false;const show=typed=>{const to=gTo(inp.value);if(to)D.look.to=to;else delete D.look.to;L3?.set(to,{caret,typed});H?.card?.(to||'you')};
   L3?.set(gTo(D.look.to));
   inp.addEventListener('input',()=>{if(inp.value!==inp.value.replace(/[|<>"&~]/g,''))inp.value=inp.value.replace(/[|<>"&~]/g,'');caret=true;show(true);sfx.tick()});
   inp.addEventListener('focus',()=>{caret=true;show();clearInterval(blink);blink=setInterval(()=>{if(!q.isConnected){clearInterval(blink);return}caret=!caret;L3?.set(gTo(inp.value),{caret})},520);holder.classList.add('on')});
@@ -14104,7 +14230,7 @@ function giftSealed(box,{from='new'}={}){const link=giftLink(box.code),sent=gs()
     <p class="gf-tag">${box.look?.to?`To <b>${escH(box.look.to)}</b>, from`:'From'} <b>${escH(box.from)}</b><br>sealed ${giftDate(box.at)} · box ${escH(box.id.slice(0,4).toUpperCase())}${box.wrapped||box.puz?`<br>wrapped in a ${gfWrapName(box.diff).toLowerCase()} puzzle`:''}</p>
     <p class="gf-lead">${out?'Sent. It can be sent again, if the first message went astray: only one book can open it.':'Whoever opens it first in their book solves the puzzle to untie the ribbon.'}</p>
     <p class="gf-note" id="gfSaid" aria-live="polite"></p>
-    <div class="gf-acts gf-ends"><button type="button" class="px close" id="gfDone">${out?'Back':'Send later'}</button><button type="button" class="px close gf-go gf-send" id="gfSend">${GF_ICO.share}<span>${out?'Send again':'Send the gift'}</span></button></div>`);Gift3D.mount(v.querySelector('.gf-hero'),box.look);
+    <div class="gf-acts gf-ends"><button type="button" class="px close" id="gfDone">${out?'Back':'Send later'}</button><button type="button" class="px close gf-go gf-send" id="gfSend">${GF_ICO.share}<span>${out?'Send again':'Send gift now'}</span></button></div>`);Gift3D.mount(v.querySelector('.gf-hero'),box.look);
   const say=t=>{v.querySelector('#gfSaid').textContent=t};
   const done=()=>{const s=gs().sent[box.id];if(s&&s.out===0){delete s.out;save()}sfx.tick();
     v.querySelector('#gfDone').textContent='Back';v.querySelector('#gfSend span').textContent='Send again'};
@@ -14151,6 +14277,26 @@ let giftWant=(/[#&]gift=([A-Za-z0-9._-]+)/.exec(location.hash)||[])[1]||'';
 function giftTry(){if(!giftWant)return;if(introOn()){setTimeout(giftTry,400);return}const c=giftWant;giftWant='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>giftArrive(c),500)}
 window.ninesGift=c=>{giftWant=String(c||'').replace(/[^A-Za-z0-9._-]/g,'');giftTry()};
 setTimeout(giftTry,300);
+/* the move to bookofnines.com. At the old address (draglex69.github.io/book-of-nines/) the book offers to go along: its save code rides in the new address's #move=,
+   and the book there binds it. A book is kept in the browser per address, so it cannot simply follow by itself. The old address keeps working */
+const NEW_HOME='https://bookofnines.com/',OLD_HOME=()=>location.hostname==='draglex69.github.io'||!!window.__oldHome;
+/* the offer waits until the new home answers, so nobody is sent to an address that is not up yet */
+function moveCheck(){if(!OLD_HOME()||window.NINES_APP)return;if(window.__oldHome){moveOffer();return}fetch(NEW_HOME+'app-ads.txt',{cache:'no-store'}).then(r=>{if(r.ok)moveOffer()},()=>{})}
+function moveOffer(){if(!OLD_HOME()||window.NINES_APP)return;if(document.querySelector('.veil')||introOn()){setTimeout(moveOffer,1500);return}let seen='';try{seen=sessionStorage.getItem('nines.moveSeen')||''}catch(e){}if(seen)return;try{sessionStorage.setItem('nines.moveSeen','1')}catch(e){}
+  let gone='';try{gone=localStorage.getItem('nines.movedTo')||''}catch(e){}
+  const v=giftDialog(`<h2>A new home</h2><p class="gf-lead">The Book of Nines now lives at <b>bookofnines.com</b>.${gone?' Your book went there on '+giftDate(+gone)+'.':' This address keeps working, but new things arrive there.'}</p>
+    <p class="gf-note">${gone?'What was done here since then stays here.':'A browser keeps a book for each address, so yours needs one tap to come along: every page, coin, plushie and sticker.'}</p>
+    <div class="gf-acts gf-ends"><button type="button" class="px close" id="mvLater">${gone?'Stay here':'Later'}</button><button type="button" class="px close gf-go" id="mvGo">${gone?'Open it there':'Take my book along'}</button></div>`);
+  v.querySelector('#mvLater').onclick=()=>v.remove();
+  v.querySelector('#mvGo').onclick=()=>{let u=NEW_HOME;if(!gone){try{localStorage.setItem('nines.movedTo',String(Date.now()))}catch(e){}u+='#move='+makeSaveCode()}(window.__moveTo||(x=>{location.href=x}))(u)}}
+let moveWant=(/[#&]move=(NINES[12]-[A-Za-z0-9_-]+-[0-9a-fA-F]+)/.exec(location.hash)||[])[1]||'';if(moveWant)try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+function moveArrive(){if(!moveWant)return;if(introOn()||document.querySelector('.veil')){setTimeout(moveArrive,400);return}const code=moveWant;moveWant='';
+  let incoming;try{incoming=readSaveCode(code)}catch(e){toast(e.message);return}
+  const mine=Object.keys(S.solved||{}).length+Object.keys(S.daily||{}).length;if(!mine){bindRecord(incoming);return}
+  const v=giftDialog(`<h2>Your book has come</h2><p class="gf-lead">The book from the old address is here. This browser already has a book at bookofnines.com.</p><p class="gf-note">Keep one: the other is closed for good.</p>
+    <div class="gf-acts gf-ends"><button type="button" class="px close" id="mvKeep">Keep this one</button><button type="button" class="px close gf-go" id="mvTake">Take the one that came</button></div>`);
+  v.querySelector('#mvKeep').onclick=()=>v.remove();v.querySelector('#mvTake').onclick=()=>{v.remove();bindRecord(incoming)}}
+setTimeout(moveArrive,350);setTimeout(moveCheck,2600);
 const lobbySig=r=>JSON.stringify([r.status,r.mode,r.minutes,r.host,r.players.map(p=>[p.id,p.name])]);
 function mpLobby(){const r=MP.room;if(!r)return;const me=r.players.find(p=>p.id===MP.playerId),host=r.host===MP.playerId,mode=r.mode==='bo3'?'Best of Three':r.mode==='party'?`Party · ${r.minutes} minutes`:'Duel';const v=mpDialog(`<h2>${mode}</h2>${r.code==='WIFI'?`<p class="mp-status">Direct play · same Wi-Fi</p>`:`<p class="mp-status">Room code — share this with ${r.mode==='party'?'up to three other players':'your opponent'}</p><div class="roomcode">${escH(r.code)}</div>`}<div class="lobby-players">${r.players.map((p,i)=>`<div class="lobby-player"><span>${escH(p.name)}${p.id===MP.playerId?' (you)':''}</span><b>Line ${i+1}</b></div>`).join('')}</div><p class="mp-status" id="mpLobbyStatus">${r.players.length<2?'Waiting for another player…':host?'The line is ready.':'Waiting for the host to start…'}</p><div class="mp-actions">${host&&r.code==='WIFI'&&r.players.length<MatchCore.LIMIT[r.mode]?`<button class="px close" id="mpInvite">Invite another player</button>`:''}${r.code!=='WIFI'&&r.players.length<MatchCore.LIMIT[r.mode]?`<button class="px close mp-share" id="mpInviteLink"><span>Send invite link</span>${GF_ICO.share}</button>`:''}</div><p class="mp-status mp-error" id="mpError"></p><div class="mp-actions mp-ends"><button class="px close rd" id="mpLeave">Leave room</button>${host?`<button class="px close" id="mpStart" ${r.players.length<2?'disabled':''}>Start match</button>`:''}</div>`);v.dataset.lobby=lobbySig(r);v.querySelector('#mpInviteLink')?.addEventListener('click',()=>inviteSend(r.code,v));if(host&&r.code==='WIFI'&&v.querySelector('#mpInvite'))v.querySelector('#mpInvite').onclick=()=>mpDirectInvite();if(host)v.querySelector('#mpStart').onclick=async()=>{try{acceptMP(await Net.start())}catch(e){v.querySelector('#mpError').textContent=e.message}};v.querySelector('#mpLeave').onclick=()=>{leaveMatch();v.remove();MP.overlay=null}}
 function openMultiplayer(){closePops();if(MP.room&&MP.away){mpWaiting();return}if(MP.room){if(MP.room.status==='lobby')mpLobby();else if(MP.room.status==='finished')mpResult();else{const v=mpDialog(`<h2>Match in progress</h2>${MP.room.code==='WIFI'?'<p class="mp-status">Direct play</p>':`<div class="roomcode">${escH(MP.room.code)}</div>`}<p class="mp-status">${MP.room.mode==='bo3'?'Swipe across the page to move among your three sheets.':MP.room.mode==='party'?'Finish the active sheet to print the next one.':'Complete boxes to damage the opposing heart.'}</p><div class="mp-actions"><button class="px close" id="mpResume">Return to puzzle</button><button class="px close" id="mpAway">Keep it for later</button><button class="px close" id="mpLeave">Give up the match</button></div><p class="mp-status">Kept for later, the match waits in your book for days; your rival plays on in the meantime.</p>`);v.querySelector('#mpResume').onclick=()=>{v.remove();MP.overlay=null};v.querySelector('#mpAway').onclick=()=>mpPutAway();v.querySelector('#mpLeave').onclick=()=>{v.remove();MP.overlay=null;mpGiveUp()}}return}mpSetup()}
@@ -14625,7 +14771,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 
 /* ================= boot ================= */
 function start(data){
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
