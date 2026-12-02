@@ -7,15 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* in the Android app the page is an app, not a web page: it cannot be pinched or double-tapped bigger (the book has its own magnifier) */if(window.NinesApp){document.querySelector('meta[name="viewport"]').content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover";document.documentElement.classList.add("app")}</script>
 <title>The Book of Nines — An Interactive Sudoku Codex</title>
+<meta name="google-adsense-account" content="ca-pub-6323573559644791">
 <meta name="description" content="Open an antique book of ninety-nine Sudoku puzzles, tear off a daily page, and challenge friends through the wireless fax.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Book of Nines">
 <meta property="og:title" content="The Book of Nines — An Interactive Sudoku Codex">
 <meta property="og:description" content="Ninety-nine handcrafted puzzles. Daily pages. Multiplayer duels.">
-
 <meta property="og:url" content="https://bookofnines.com/">
 <meta property="og:image" content="https://bookofnines.com/social-preview.png">
-<meta property="og:image:secure_url" content="https://bookofnines.com/social-preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -255,7 +254,9 @@
 html{height:100%;box-sizing:border-box}
 *,*::before,*::after{box-sizing:border-box}
 body{height:100%;margin:0;background:var(--void);color:var(--ink);font-family:var(--pix);overflow:hidden;
-  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* text fields stay writable and selectable (the body above switches selection and the long-press menu off for the rest) */
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;border:0;border-radius:0}
 body.kbd button:focus-visible,body.kbd .cover:focus-visible{outline:3px solid var(--gold);outline-offset:5px}button:focus:not(:focus-visible),body:not(.kbd) button:focus{outline:none}   /* the gold ring is for keyboards only: a finger or a mouse never leaves it behind */
 [hidden]{display:none!important}
@@ -312,7 +313,6 @@ body.kbd button:focus-visible,body.kbd .cover:focus-visible{outline:3px solid va
 .foot{height:18px;font-size:14px;color:var(--ink);opacity:.75;font-variant-numeric:tabular-nums}
 .foot span{flex:1}
 .foot .pn{text-align:center;font-family:var(--cap);opacity:1}
-.foot span:last-child{text-align:right}
 .gridwrap{position:relative;width:var(--gs,297px);height:var(--gs,297px);flex:0 0 auto}
 .grid{position:absolute;inset:0;border-radius:4px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));
   box-shadow:0 0 0 4px var(--ink)}
@@ -1011,7 +1011,6 @@ body.radio-side .radiobtn{left:auto;margin-left:0;right:max(11px,env(safe-area-i
 .turn:hover{opacity:1}
 .turn:active{transform:translateY(1px)}
 .turn.back{right:auto;left:14px}.turn.back .arr{animation-name:nudgeback}@keyframes nudgeback{0%,60%,100%{transform:none}30%{transform:translateX(-4px)}}
-.puzzle:has(.turn) #fClues,.puzzle:has(.turn) #fLeft{visibility:hidden}   /* the turning links take the corners of a finished page */
 .pcell{touch-action:none}
 .flipper .face{box-shadow:inset 0 0 0 1px rgba(90,60,20,.35)!important}
 /* page turns that follow the finger */
@@ -1189,7 +1188,6 @@ body.setside .popv.setp{left:calc(max(16px,env(safe-area-inset-left,0px)) + 54px
 .grid.rubbing .cell:not(.given){cursor:cell}
 .grid.rubbing .cell.user,.grid.rubbing .cell.hint{background:rgba(196,42,34,.07)}
 
-body.hide-foot #fClues,body.hide-foot #fLeft{visibility:hidden}
 body.hide-left .key .left{display:none}
 .tog{display:flex;align-items:center;gap:9px;font:600 12.5px var(--deco);color:#efe6d0;cursor:pointer;margin-top:6px;max-width:250px;line-height:1.25}
 .tog input{position:absolute;opacity:0;width:1px;height:1px}
@@ -2268,32 +2266,17 @@ body.tc-picking .app,body.tc-picking .veil,body.tc-picking .toast{cursor:crossha
 .dc-tally{align-self:center;display:grid;grid-template-columns:auto auto;column-gap:2.4cqw;align-items:baseline;margin-top:1.5cqw;padding:2.4cqw 5cqw;border:.3cqw solid rgba(176,138,58,.7);outline:.2cqw solid rgba(176,138,58,.5);outline-offset:-1.2cqw}
 .dc-tally b{font:700 11cqw/1 var(--title);color:var(--tu-red,#a3271f)}
 .dc-tally span{font:600 3cqw var(--deco);letter-spacing:.2em;text-transform:uppercase}
-.dc-tally i{grid-column:1/-1;justify-self:center;font:italic 3.3cqw var(--pix);color:var(--tu-soft,#6e5e4b)}
-.dc-key{margin:auto 0 0;padding:0;list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:1.2cqw 3.4cqw;font:600 2.3cqw var(--deco);letter-spacing:.12em;text-transform:uppercase;color:var(--tu-soft,#6e5e4b)}
-.dc-key li{display:flex;align-items:center;gap:1.2cqw}
-.dc-key i{width:2.6cqw;height:2.6cqw;border-radius:50%;border:.35cqw solid currentColor}
-.dc-key .a i{background:#b08a3a;border-color:#8a6a1f}.dc-key .h i{background:rgba(163,39,31,.25);border-color:#a3271f}.dc-key .n i{border-style:dashed}
 /* the entries */
 .dc-list .gz-in{gap:0;justify-content:space-between}
 .dc-e{flex:1 1 0;min-height:0;display:flex;gap:3.4cqw;align-items:flex-start;padding:2.8cqw 0;border-bottom:.25cqw solid rgba(176,138,58,.45)}
 .dc-e:first-child{padding-top:.5cqw}.dc-e:last-child{border-bottom:0;padding-bottom:0}
 .dc-ic{flex:none;width:15cqw;height:15cqw;display:grid;place-items:center;border-radius:50%;border:.35cqw dashed rgba(110,94,75,.55);color:rgba(42,33,24,.26)}
 .dc-ic svg{width:9.6cqw;height:9.6cqw;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.dc-e:not(.found):not(.told) .dc-ic svg{filter:blur(.55cqw)}
-.dc-e.told .dc-ic{color:rgba(42,33,24,.5)}
-.dc-e.found .dc-ic{border-style:solid}
-.dc-e.alone .dc-ic{border-color:#8a6a1f;color:#6b4f12;background:radial-gradient(circle at 35% 30%,#f3dc9a,#d9b25a 60%,#b08a3a);box-shadow:inset 0 0 0 .5cqw rgba(255,244,205,.55),0 .5cqw 1.2cqw rgba(60,40,10,.25)}
-.dc-e.helped .dc-ic{border-color:#a3271f;color:#a3271f;background:rgba(163,39,31,.07)}
 .dc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.7cqw;align-items:flex-start}
 .dc-no{font:600 2.2cqw var(--deco);letter-spacing:.22em;text-transform:uppercase;color:var(--tu-soft,#6e5e4b)}
 .dc-e h4{margin:0;font:700 4.5cqw/1.12 var(--title);letter-spacing:.01em}
-.dc-e:not(.found):not(.told) h4{color:rgba(42,33,24,.35);letter-spacing:.2em}
 .dc-page .dc-e p{margin:0;font-size:3.2cqw;line-height:1.32}
-.dc-page .dc-e p.dc-r{font-style:italic}
 .dc-st{font:600 2.2cqw var(--deco);letter-spacing:.14em;text-transform:uppercase;color:var(--tu-soft,#6e5e4b)}
-.dc-e.alone .dc-st{color:#8a6a1f}.dc-e.helped .dc-st{color:#a3271f}
-.dc-tell{margin-top:.8cqw;padding:1.1cqw 3cqw 1cqw;border:.3cqw solid rgba(110,94,75,.7);border-radius:99cqw;background:none;color:var(--tu-soft,#6e5e4b);font:600 2.4cqw var(--deco);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.dc-tell.sure{border-color:#a3271f;color:#fff6e6;background:#a3271f}
 @media (hover:hover){.dc-tell:hover{border-color:#a3271f;color:#a3271f}.dc-tell.sure:hover{color:#fff6e6}}
 /* ================= First Steps in Sudoku: the lessons book =================
    A book, not a magazine: warm laid paper, Cinzel titles, Garamond to read, red ink for the number each lesson finds, and the
@@ -2810,7 +2793,6 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
 @media (prefers-reduced-motion:reduce){.gf-jump{display:none}}
 
 /* the page foot keeps only the page number: no "clues" or "to fill" text, so the turning links sit in the middle of the gap between the grid and the page edge */
-#fClues,#fLeft{display:none!important}
 .turn.ico:not(.back){display:flex;align-items:center;gap:4px}
 .turn .tico.pgf{width:22px;height:22px}
 .turn .tico.rgt{width:13px;height:10px;stroke-width:1.7}
@@ -3251,6 +3233,71 @@ textarea.gf-txt{cursor:text;user-select:text;-webkit-user-select:text;touch-acti
 .shop .item .art.orn-art{width:88px;height:88px;margin-top:-10px;display:flex;align-items:flex-end;justify-content:center}.shop .item .art.orn-art svg{width:100%;height:var(--oh,60px);overflow:hidden}   /* the taller the thing, the more of the box it takes: a glass ball about 55px, the tree the whole 86 */
 /* no pull-to-refresh: pulling down at the top of the page does not reload the game (lists inside still scroll) */
 html,body{overscroll-behavior-y:none}
+/* a gift with nothing in it is only a card: no box, no wrapping; the letter stands where the box would */
+.gf-sws[hidden]{display:none}
+.gf-hero.gf-letterin.gf-cardhero{height:min(190px,54vw);width:min(100%,290px);margin:4px auto 0}
+.gf-cardhero>svg.gfcard{width:100%;height:100%;display:block}
+.gf-letter3.gf-l3only{width:min(300px,80vw,46dvh);height:min(180px,48vw,28dvh);margin:8px auto 6px}
+.gf-rows .gf-mini[data-only] svg{width:100%;height:100%}
+/* the match bar's place (hudPlace): under the row of buttons on a tall screen; at the top, with the buttons it would cover stepped aside, on the others */
+body.hud-low .match-hud{top:var(--hud-y);width:min(560px,calc(100% - 16px))}
+body.hud-top .match-hud{left:var(--hud-l);transform:none;width:var(--hud-w)}
+body.hud-top.hud-fx .faxbtn{left:var(--fx-l);top:var(--fx-t)}
+body.hud-top.hud-gf .giftbtn{left:var(--gf-l);right:auto;top:var(--gf-t)}
+body.hud-top .daybtn{left:var(--dy-l);margin-left:0;top:var(--dy-t)}
+body.hud-top .match-hud .swipe-hint{display:none}   /* at the top it lies on the book: the line of explanation is left out there, so the page keeps its heading */
+/* the split bar (hudSide): a card for each player beside the book; the track or the clock alone at the top */
+body.hud-side .match-hud{width:auto;min-width:0;min-height:0;padding:4px 14px}
+body.hud-side .match-hud.hs-nomid{display:none}
+body.hud-side .match-hud .bomb-track{min-height:0}body.hud-side .match-hud .bomb-track .slot{margin-bottom:0}
+body.hud-side.hud-dy .daybtn{left:var(--dy-l);margin-left:0;top:var(--dy-t)}
+body.hud-side.hud-fx .faxbtn{left:var(--fx-l);top:var(--fx-t)}
+body.hud-side.hud-gf .giftbtn{left:var(--gf-l);right:auto;top:var(--gf-t)}
+.match-hud-side{position:fixed;z-index:38;display:none;width:var(--hs-w);box-sizing:border-box;padding:8px 6px;border:1px solid var(--brass2);border-radius:7px;background:rgba(38,26,16,.94);color:#fff3d6;box-shadow:0 3px 10px rgba(0,0,0,.35);font:12px var(--deco);text-align:center;pointer-events:none}
+body.hud-side .match-hud-side:not([hidden]){display:block}
+.match-hud-side.hs-l{left:var(--hs-l);top:var(--hs-tl)}.match-hud-side.hs-r{left:var(--hs-r);top:var(--hs-tr)}
+.hs-p{display:flex;flex-direction:column;align-items:center;gap:4px}
+.hs-p .mp-guy{width:44px;height:52px}
+.hs-p b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-p.me b{color:var(--gold)}
+.hs-p .heart-meter{margin:0}.hs-p .round-dots{margin:0}
+.hs-p.lost{opacity:.55}.hs-p.lost .mp-guy{transform:rotate(90deg)}
+.hs-p.threat .mp-guy{animation:tremble .35s linear infinite}
+.hs-row{display:flex;align-items:center;gap:5px;padding:2px 2px;text-align:left}
+.hs-row+.hs-row{border-top:1px solid rgba(201,151,63,.25)}
+.hs-row .mp-guy{width:24px;height:28px}
+.hs-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-row b{color:var(--gold)}
+.hs-row.me span{color:var(--gold)}
+.match-hud-side.big{font-size:14px;padding:12px 10px}.match-hud-side.big .hs-p .mp-guy{width:58px;height:68px}.match-hud-side.big .hs-row .mp-guy{width:30px;height:35px}
+/* the Book of Discoveries, as a finder's album: a gold medal for a thing found; a dark one with a question mark for a thing still out there */
+.dc-ic{position:relative}
+.dc-e.found .dc-ic{border:.35cqw solid #8a6a1f;color:#6b4f12;background:radial-gradient(circle at 35% 30%,#f3dc9a,#d9b25a 60%,#b08a3a);box-shadow:inset 0 0 0 .5cqw rgba(255,244,205,.55),0 .5cqw 1.2cqw rgba(60,40,10,.25)}
+.dc-e:not(.found){align-items:center}
+.dc-e:not(.found) .dc-ic{border:.35cqw solid #1c1611;background:radial-gradient(circle at 35% 30%,#4a3f35,#2a221b 62%,#17120e);color:rgba(255,244,214,.09);box-shadow:inset 0 0 0 .5cqw rgba(255,244,205,.06),0 .5cqw 1.2cqw rgba(30,20,10,.3)}
+.dc-e:not(.found) .dc-ic svg{filter:blur(.35cqw)}
+.dc-e:not(.found) .dc-ic b{position:absolute;inset:0;display:grid;place-items:center;font:700 8cqw/1 var(--title);color:#c9a24a;text-shadow:0 .3cqw 0 rgba(0,0,0,.5)}
+.dc-e:not(.found) h4{color:rgba(42,33,24,.32);letter-spacing:.2em}
+.dc-e.found .dc-st{color:#8a6a1f}
+.dc-e.found p b{font-weight:700}
+/* found! the note: a medal and three lines, dropping in under the top row of buttons; a tap opens the book at that entry */
+.disc-note{position:fixed;z-index:9000;left:50%;top:calc(max(10px,env(safe-area-inset-top,0px)) + 62px);translate:-50% 0;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);padding:7px 18px 7px 8px;border:1.5px solid #c9a24a;border-radius:99px;
+  background:radial-gradient(120% 140% at 30% 0%,#2a3350,#141a2e 70%);color:#f3e6c4;box-shadow:0 0 0 3px rgba(20,26,46,.55),0 8px 22px rgba(0,0,0,.5);cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;animation:discIn .5s cubic-bezier(.2,1.4,.4,1) both}
+.disc-note.out{animation:discOut .26s ease-in forwards}
+@keyframes discIn{from{opacity:0;transform:translateY(-26px) scale(.9)}}@keyframes discOut{to{opacity:0;transform:translateY(-18px) scale(.95)}}
+.dn-ic{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1.5px solid #8a6a1f;color:#6b4f12;background:radial-gradient(circle at 35% 30%,#f3dc9a,#d9b25a 60%,#b08a3a);box-shadow:inset 0 0 0 2px rgba(255,244,205,.55);animation:discMedal .9s .25s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes discMedal{from{transform:rotateY(180deg) scale(.6)}}
+.dn-ic svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dn-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.dn-tx i{font:600 9px var(--deco);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#d9b766;white-space:nowrap}
+.dn-tx b{font:700 15px/1.15 var(--title);color:#f0cf70;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dn-tx em{font:italic 12px var(--fell);color:#d8cdb0;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.disc-note,.dn-ic{animation:none}}
+/* the Book of Discoveries on the commode: a slim night-blue spine with a gold star */
+.cm-dc{position:relative;display:block;margin-left:1px;width:22px;height:82px;padding:0;border:0;cursor:pointer;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#0f1424,#2a3350 45%,#141a2e);box-shadow:inset 0 3px 0 -1px #c9a24a,inset 0 -3px 0 -1px #c9a24a,1px 0 2px rgba(0,0,0,.35);transition:transform .26s cubic-bezier(.3,1.4,.5,1)}
+.cm-dc i{position:absolute;left:50%;top:7px;width:10px;height:10px;margin-left:-5px;background:#e9c46a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.cm-dc span{position:absolute;left:0;right:0;top:20px;bottom:7px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font:700 8.4px/22px var(--title);letter-spacing:.04em;color:#e9c46a;white-space:nowrap}
+@media (hover:hover){.cm-dc:hover{transform:translateY(-3px)}}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -3281,7 +3328,7 @@ html,body{overscroll-behavior-y:none}
         <div class="head"><span class="ch" id="hChap">Chapter I</span><span class="lives" id="lives" aria-label="3 lives"></span><span class="tag" id="hDiff">Gentle</span></div>
         <div class="gridwrap" id="gridwrap"><div class="grid" id="grid" role="grid" aria-label="Sudoku grid"></div><svg class="lines" id="lines" viewBox="0 0 900 900" preserveAspectRatio="none" aria-hidden="true"></svg></div>
         <div class="circ-strip" id="circStrip" hidden></div>
-        <div class="foot"><span id="fClues">40 clues</span><span class="pn" id="fPage">- 1 -</span><span id="fLeft">41 to fill</span></div>
+        <div class="foot"><span class="pn" id="fPage">- 1 -</span></div>
         <div class="pstickers" id="pstickers"></div>
         <button class="magnify" id="zoomBtn" aria-label="Zoom into the book" title="Immersive zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg><span class="zsign" aria-hidden="true">+</span></button>
         <div class="daily-motif" id="dailyMotif" hidden aria-hidden="true"></div>
@@ -3397,7 +3444,7 @@ html,body{overscroll-behavior-y:none}
    <div class="sgrp" id="stashGrp"><b>The stash</b><button class="namebtn" id="stashBtn" type="button">Open the stash catalogue</button><p class="pid-note">What has been taken out of the game, and looks not in use: to look at, and to switch on again.</p></div>
    <div class="sgrp" id="quillGrp"><b>For the poets</b><div class="quill-take"><button class="namebtn" id="quillBtn" type="button" data-quill="quill">Goose quill</button><button class="namebtn" type="button" data-quill="inkpot">Glass inkwell</button><button class="namebtn" id="quill2Btn" type="button" data-quill="quill2">Eagle quill</button><button class="namebtn" type="button" data-quill="penrest">Pen stand</button></div><p class="pid-note" id="quillNote"></p></div>
    <div class="sgrp" id="toyGrp"><b>Inside the instrument</b><div class="row wrap" id="toyChoice"><button class="namebtn" data-toy="" type="button">Nothing</button><button class="namebtn" data-toy="perch" type="button">The reckoning fish</button><button class="namebtn" data-toy="seahorse" type="button">The thinking star</button></div><p class="pid-note">A prototype: what shows where the instrument was, while the save page is open.</p></div>
-   <div class="sgrp" id="discGrp"><b>Discoveries</b><button class="namebtn" id="discBtn" type="button">Open the Book of Discoveries</button><p class="pid-note">A prototype, not in the shop: the hidden things of the game, each with a riddle, and the answer for whoever asks.</p></div>
+   <div class="sgrp" id="discGrp"><b>Discoveries</b><button class="namebtn" id="discBtn" type="button">Open the Book of Discoveries</button><p class="pid-note">The hidden things of the game, numbered. For players it stands on the commode from their first find on.</p></div>
    <div class="sgrp" id="qtGrp"><b>Quotations</b><button class="namebtn" id="qtBtn" type="button">Open the Book of Quotations</button><p class="pid-note">Every line from the backs of the pages, all three volumes, each beside its little picture: an overview to look over, and later to replace with a selection of your own.</p></div>
    <div class="sgrp"><b>Your own page</b><div class="mag-choice"><button type="button" id="openEditor">Make a Sudoku</button></div><p class="pid-note" id="pidNote"></p></div>
    <div class="sgrp"><b>Ink</b><div class="row" id="pals"></div><span class="nm" id="nm-pal"></span>
@@ -3495,11 +3542,13 @@ html,body{overscroll-behavior-y:none}
 <h2>Fonts</h2>
 <p>The app and the website carry their own typefaces, so no font service is contacted. Only the version on claude.ai loads them from Google Fonts, as claude.ai provides.</p>
 
-<h2>Advertising (Google Play app)</h2>
-<p>The Google Play app shows advertising from Google AdMob (Google Ireland Limited and Google LLC): the commercials on the television, which you choose to watch for coins, and the poster ads in the bookstore. The website and the version on claude.ai show no real advertising; their television and posters are make-believe.</p>
-<p>To choose, show and measure ads and to prevent fraud, Google's advertising software inside the app collects and sends to Google and its advertising partners: your device's advertising ID, your IP address (from which a rough location is derived), device and app details (model, system version, language, app version), and which ads were shown, watched or tapped. We do not receive this data ourselves; we see only totals in Google's reports. How Google uses it is described in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and in <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
-<p><b>Your choice.</b> In the European Economic Area, the United Kingdom and Switzerland the app asks for your consent before any ad is requested: Google's consent form appears once your first page is solved, or when you first open the television or the bookstore. With your consent the ads may be personalised; without it you see ads that are not. You can change your choice at any time in the bookstore under The Patron’s Counter, Ad privacy choices, and you can reset or delete your advertising ID in your phone's settings (Google, Ads). The legal basis is your consent (GDPR Article 6(1)(a)).</p>
-<p><b>No ads.</b> If you buy “No ads, for a lifetime” and leave the ads switched off, the app requests no ads and sends nothing to Google's advertising service.</p>
+<h2>Advertising</h2>
+<p>The Google Play app shows advertising from Google AdMob (Google Ireland Limited and Google LLC): the commercials on the television, which you choose to watch for coins, and the poster ads in the bookstore. The website (bookofnines.com) shows the same two kinds of advertising from Google AdSense (Google Ireland Limited and Google LLC): commercials on the television, chosen by you for coins, and poster ads in the bookstore, each marked “Advertisement”. The version on claude.ai shows no real advertising; its television and posters are make-believe.</p>
+<p>To choose, show and measure ads and to prevent fraud, Google's advertising software inside the app or on the website collects and sends to Google and its advertising partners: your device's advertising ID (on the website: cookies or similar identifiers in your browser), your IP address (from which a rough location is derived), device and app details (model, system version, language, app version), and which ads were shown, watched or tapped. We do not receive this data ourselves; we see only totals in Google's reports. How Google uses it is described in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and in <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p><b>Your choice.</b> In the European Economic Area, the United Kingdom and Switzerland the app and the website ask for your consent before any ad is requested (on the website with Google's consent message): Google's consent form appears once your first page is solved, or when you first open the television or the bookstore. With your consent the ads may be personalised; without it you see ads that are not. You can change your choice at any time in the bookstore under The Patron’s Counter, Ad privacy choices, and you can reset or delete your advertising ID in your phone's settings (Google, Ads). The legal basis is your consent (GDPR Article 6(1)(a)).</p>
+<p><b>No ads.</b> If you buy “No ads, for a lifetime” and leave the ads switched off, the book requests no ads and sends nothing to Google's advertising service.</p>
+<h2>Visitor counts (website)</h2>
+<p>The website counts its visits with Cloudflare Web Analytics (Cloudflare, Inc.): which pages are opened, from which country, on what kind of device and browser, and how fast they load. It sets no cookies, keeps nothing on your device and does not follow you across sites; we see only totals. The app and the version on claude.ai count nothing.</p>
 
 <h2>Purchases (Google Play app)</h2>
 <p>“No ads, for a lifetime” is bought through Google Play. Google handles the payment under its own terms; we never see your payment details, name or address. The app only learns from Google Play whether the Google account on this device owns the purchase, and remembers that on the device.</p>
@@ -8099,7 +8148,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.82 · built 2026-12-02 09:54 UTC';
+const NINES_BUILD='1.0.82 · built 2026-12-02 14:42 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -8844,6 +8893,8 @@ const sfx={
   unit(n){if(!this.ok())return;const ns=[587.33,739.99,880,1174.66,1479.98];for(let i=0;i<2+n;i++)bell(ns[Math.min(i,4)],i*.07,.11)},
   coin(t=0){if(!this.ok())return;tone({f:1975.5,t,g:.08,d:.22,wet:.2});tone({f:2637,t:t+.055,g:.07,d:.32,wet:.25})},
   stamp(){if(!this.live())return;tone({f:130,f2:48,g:.5,d:.28,wet:.12});noise({type:'lowpass',f:500,d:.09,g:.3,wet:.05})},
+  /* something hidden found: three small bell notes, rising */
+  found(){if(!this.live())return;[1318.5,1568,2093].forEach((f,i)=>tone({f,t:i*.085,g:.07,d:.55,wet:.32}));tone({f:659.25,t:.02,g:.03,d:.5,wet:.25})},
   ding(){if(!this.live())return;tone({f:2093,g:.1,d:.5,wet:.3});tone({f:3136,t:.07,g:.07,d:.6,wet:.35});tone({f:1046.5,t:.02,g:.05,d:.3,wet:.2})},
   pop(){if(!this.live())return;noise({type:'bandpass',f:1800+Math.random()*900,q:3,d:.04,g:.25,wet:.05});tone({f:420+Math.random()*200,f2:180,type:'triangle',g:.1,d:.07,wet:.05})},
   tvOn(){if(!this.live())return;tone({f:60,f2:120,type:'triangle',g:.25,d:.5,wet:.2});noise({type:'highpass',f:7000,a:.2,d:.5,g:.06,wet:.3});tone({f:15700,t:.25,g:.012,d:1.2,wet:0})},
@@ -9045,8 +9096,6 @@ function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset
   const lives=$('#lives');lives.hidden=playMode==='book'&&!!block().noLives;lives.classList.toggle('flown',!!G.blind);if(!HEARTS_UP)lives.innerHTML=G.blind?'':Array.from({length:MAX_LIVES},(_,i)=>`<i class="${i<G.lives?'':'lost'}">♥</i>`).join('');lives.setAttribute('aria-label',G.blind?'A quiet page: the hearts have flown':`${G.lives} ${G.lives===1?'life':'lives'} left`);
   const mult=Math.max(1,G.combo),combo=$('#combo');{const off=!(G.combo>=1);if(combo.hidden!==off){combo.hidden=off;if(!off&&!reduced)combo.animate([{transform:'scale(.2) rotate(-20deg)',opacity:0},{transform:'scale(1.25) rotate(6deg)',opacity:1,offset:.6},{transform:'rotate(3deg)'}],{duration:380,easing:'ease-out'})}}   /* the combo shows from the first right number and goes at the first mistake */
   combo.textContent=`×${mult}`;combo.setAttribute('aria-label',`Combo ×${mult}`);combo.classList.toggle('hot',mult>1);
-  const empties=G.vals.filter(v=>!v).length;
-  $('#fLeft').textContent=G.done?'':`${empties} to fill`;
   setCoins(S.coins);
   document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===S.pal));
   document.querySelectorAll('#glyphs .gl').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.glyph));
@@ -9061,12 +9110,12 @@ function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset
 function fitHead(){const h=pageEl.querySelector('.head');if(!h)return;h.classList.remove('snug','snugger');const over=()=>[...h.querySelectorAll('#hChap,#hDiff')].some(e=>e.scrollWidth>e.clientWidth+1);if(over()){h.classList.add('snug');if(over())h.classList.add('snugger')}}
 function renderHead(){
   versoBadge();
-  if(playMode==='daily'&&dailyKey){const d=dailyInfo(dailyKey);$('#hChap').textContent=d.title;$('#hChap').title=d.title;$('#hDiff').textContent=CH[d.diff][0];$('#fClues').textContent=`${G.giv} clues`;$('#fPage').textContent=giftKey(dailyKey)?'A gift':shortDate(dailyKey);fitHead();return}
-  if(playMode==='multi'){const z=multiPageInfo();$('#hChap').textContent=z.title;$('#hChap').title=z.title;$('#hDiff').textContent=CH[z.diff][0];$('#fClues').textContent=`${G.giv} clues`;$('#fPage').textContent=z.label;fitHead();return}
+  if(playMode==='daily'&&dailyKey){const d=dailyInfo(dailyKey);$('#hChap').textContent=d.title;$('#hChap').title=d.title;$('#hDiff').textContent=CH[d.diff][0];$('#fPage').textContent=giftKey(dailyKey)?'A gift':shortDate(dailyKey);fitHead();return}
+  if(playMode==='multi'){const z=multiPageInfo();$('#hChap').textContent=z.title;$('#hChap').title=z.title;$('#hDiff').textContent=CH[z.diff][0];$('#fPage').textContent=z.label;fitHead();return}
   const {c}=chapterOf(S.page),p=S.page,bk=block();
   if(bk.names){$('#hChap').textContent=bk.names[p-1]||bk.title;$('#hChap').title=$('#hChap').textContent;$('#hDiff').textContent=CH[bk.diffs[p-1]||2][0]}
   else{$('#hChap').textContent=p===0?'Page Zero':p>NP?'Appendix':`Chapter ${ROMAN[c]}`;$('#hChap').title=$('#hChap').textContent;$('#hDiff').textContent=p>NP||p===0?'Ascent':CH11[c][0]}
-  $('#fClues').textContent=`${G.giv} clues`;
+  
   $('#fPage').textContent=`- ${p} -`;fitHead();
 }
 function popCell(i){const c=cells[i];c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),350)}
@@ -9205,6 +9254,11 @@ function chip(i,text){
   pageEl.appendChild(el);setTimeout(()=>el.remove(),1150);
 }
 let toastEl=null;
+/* no text is ever selected outside a text field: phones (an iPhone above all) may ignore the style that forbids it, and then show their
+   own menu ("Find in Page", "Look Up") over the puzzle after a long press or a quick double tap. A selection that starts elsewhere is cancelled */
+const selOk=n=>{const e=n&&(n.nodeType===1?n:n.parentElement);return!!e?.closest?.('input,textarea,[contenteditable="true"],.cert-img,.roomcode,.savecode,.tc-code')};
+document.addEventListener('selectstart',e=>{if(!selOk(e.target))e.preventDefault()},true);
+document.addEventListener('selectionchange',()=>{const s=getSelection?.();if(!s||s.isCollapsed||!s.rangeCount)return;if(!selOk(s.anchorNode)&&!selOk(document.activeElement))try{s.removeAllRanges()}catch(e){}});
 function toast(msg,ms=2900){if(toastEl)toastEl.remove();toastEl=document.createElement('div');toastEl.className='toast paper';toastEl.textContent=msg;document.body.appendChild(toastEl);const t=toastEl;setTimeout(()=>t.remove(),ms)}
 function showLost(){
   if(!S.lostStamp)return;                     // off by default: it gets in the way of finishing the page
@@ -9581,7 +9635,7 @@ function vturnOpen(next,style){const W=vSheet.offsetWidth,H=vSheet.offsetHeight,
 /* the page under the finger, in the page's own measure */
 const turnPt=e=>{const r=pageEl.getBoundingClientRect(),sc=r.width/pageEl.offsetWidth||1;return{x:(e.clientX-r.left)/sc,y:(e.clientY-r.top)/sc}};
 /* dog-ear: a corner held folds up for a look underneath */
-function turnPeek(e0){const T=turnOpen(true,S.page+1,'ear'),g=turnPt(e0);T.g=g;foldCorner(T,g.y<T.H/2?0:T.H);T.fx=1;const up=T.C.y?-1:1,to={x:T.W*.66,y:T.C.y+up*T.H*.2};T.peek=to;sfx.leaf('tick');
+function turnPeek(e0){disc('dogear');const T=turnOpen(true,S.page+1,'ear'),g=turnPt(e0);T.g=g;foldCorner(T,g.y<T.H/2?0:T.H);T.fx=1;const up=T.C.y?-1:1,to={x:T.W*.66,y:T.C.y+up*T.H*.2};T.peek=to;sfx.leaf('tick');
   foldDraw(T,{x:T.W-1,y:T.C.y});turnRun(T,260,s=>{if(T.moved)return;const e=1+2.2*Math.pow(s-1,3)+1.2*Math.pow(s-1,2);foldDraw(T,{x:T.W+(to.x-T.W)*e,y:T.C.y+(to.y-T.C.y)*e})});return T}
 
 /* ================= opening the book: the cover swings from right to left ================= */
@@ -9848,7 +9902,7 @@ function openTree(){if(!xtOut())return;document.querySelector('.xt-veil')?.remov
     U.drag={x:e.clientX,t:performance.now(),lx:e.clientX,lt:performance.now(),moved:false};U.vel=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
   cv.addEventListener('pointermove',e=>{if(U.pick&&e.pointerId===U.pick.id&&Math.hypot(e.clientX-U.pick.x,e.clientY-U.pick.y)>7){const p=U.pick;U.pick=null;try{v.setPointerCapture(e.pointerId)}catch(x){}carry(p.k,e,'tree');return}
     const d=U.drag;if(!d)return;const dx=e.clientX-d.lx,now=performance.now();if(Math.abs(e.clientX-d.x)>6)d.moved=true;U.yaw+=dx*.012;U.vel=dx*.012/Math.max(8,now-d.lt)*16;d.lx=e.clientX;d.lt=now});
-  const shakeIt=()=>{U.shook=(performance.now()-t0)/1000;try{sfx.thud()}catch(x){}try{navigator.vibrate?.(12)}catch(x){}xtRing()};
+  const shakeIt=()=>{disc('tree');U.shook=(performance.now()-t0)/1000;try{sfx.thud()}catch(x){}try{navigator.vibrate?.(12)}catch(x){}xtRing()};
   const up=()=>{if(U.pick){U.pick=null;shakeIt();return}const d=U.drag;U.drag=null;if(!d)return;if(!d.moved&&performance.now()-d.t<350)shakeIt()};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{U.drag=null;U.pick=null});
   const frame=now=>{if(!v.isConnected)return;const k=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
@@ -9893,7 +9947,7 @@ function openGlobe(){document.querySelector('.xg-veil')?.remove();const v=docume
   const stir=(k)=>{for(const f of F){f.v[0]+=(Math.random()-.5)*k;f.v[1]+=(Math.random()-.2)*k;f.v[2]+=(Math.random()-.5)*k}};
   cv.addEventListener('pointerdown',e=>{U.drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),moved:false};try{cv.setPointerCapture(e.pointerId)}catch(x){}});
   cv.addEventListener('pointermove',e=>{const d=U.drag;if(!d)return;const dx=e.clientX-d.lx,dy=e.clientY-d.ly;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>6)d.moved=true;U.yaw+=dx*.011;U.pitch+=dy*.011;d.lx=e.clientX;d.ly=e.clientY;
-    const sp=Math.hypot(dx,dy);if(sp>14){stir(Math.min(.9,sp*.012));if(sp>26)tink()}});   /* a quick movement is a shake */
+    const sp=Math.hypot(dx,dy);if(sp>14){disc('globe');stir(Math.min(.9,sp*.012));if(sp>26)tink()}});   /* a quick movement is a shake */
   const up=()=>{const d=U.drag;U.drag=null;if(d&&!d.moved&&performance.now()-d.t<350){stir(1.5);try{sfx.thud();setTimeout(tink,90)}catch(x){}try{navigator.vibrate?.(12)}catch(x){}}};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{U.drag=null});
   const frame=now=>{if(!v.isConnected)return;const k=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
@@ -10013,6 +10067,7 @@ function cmItems(){const out=[],ps=plushState(),fs=floraState();ps.away=ps.away|
   if(S.flowers&&fs.cur)out.push({key:'v',def:'top',w:64});
   if(S.gzOwn)out.push({key:'g',def:'shelf',w:24,g:1});   /* the shop catalogue, standing among the books */
   if(S.tutOwn)out.push({key:'t',def:'shelf',w:24,tu:1});   /* First Steps in Sudoku */
+  if(Object.keys(discState().f).length)out.push({key:'d',def:'shelf',w:24,dc:1});   /* the Book of Discoveries, there from the first find */
   {const hm=penHomes();ornOnTop().filter(o=>!hm[o]).forEach(o=>out.push({key:'o:'+o,def:'top',w:Commode.ORN[o].w+4,o}))}
   return out}
 function cmZones(){const L=cmLay(),P=cmPos(),all=cmItems(),by=Object.fromEntries(all.map(x=>[x.key,x])),Z={top:[],shelf:[]},seen=new Set();
@@ -10052,7 +10107,7 @@ function cmTrace(src,w,h,ox,oy,dw,dh){const k=2,c=document.createElement('canvas
   for(let bnd=0;bnd<Math.ceil(h/2);bnd++){let l=1e9,r=-1;for(let y=c.height-1-bnd*4;y>c.height-1-(bnd+1)*4&&y>=0;y--)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>60){if(x<l)l=x;if(x>r)r=x}rows.push(r<0?null:[l/k,(r+1)/k])}
   return rows}
 const cmBox=(w,h)=>Array.from({length:Math.ceil(h/2)},()=>[0,w]);
-function cmShape(x){if(x.g)return cmBox(24,74);if(x.tu)return cmBox(24,78);if(x.b){const bw=cmBookW(x.b);return Array.from({length:Math.ceil(cmBookH(x.b)/2)},()=>[1,1+bw])}
+function cmShape(x){if(x.g)return cmBox(24,74);if(x.tu)return cmBox(24,78);if(x.dc)return cmBox(24,82);if(x.b){const bw=cmBookW(x.b);return Array.from({length:Math.ceil(cmBookH(x.b)/2)},()=>[1,1+bw])}
   if(!x.p&&!x.o)return CM_SHAPE.get('v')||cmBox(64,66);   /* the vase: traced each time it is drawn */
   const key=x.p?'p:'+plushArt(x.p):'o:'+x.o;if(CM_SHAPE.get(key))return CM_SHAPE.get(key);
   if(!CM_SHAPE.has(key)){CM_SHAPE.set(key,null);const im=new Image();
@@ -10100,7 +10155,7 @@ function openCommode(back){
     const dy=Math.round((stage.clientHeight-(Commode.H+tall)*s)*.12+tall*s/2);cm.style.setProperty('--dy',dy+'px');room.style.setProperty('--fy',Math.round(stage.offsetTop+(stage.clientHeight-Commode.H*s)/2+dy+386*s)+'px');if(!sub.hidden)lay()};
   /* the top and the shelf: each thing where the player set it down */
   let pos={};
-  const itemHTML=x=>x.tu?`<button type="button" class="cm-tut" data-tut-read aria-label="First Steps in Sudoku: read it"><span>First Steps</span></button>`:x.g?`<button type="button" class="cm-gz" data-gz-read aria-label="The Bookstore Catalogue: read it"><i class="a"></i><span>Catalogue</span></button>`:x.b?cmSpine(x.b,cur):x.p?`<button type="button" class="cm-pl" data-pl="${x.p}" aria-label="${PlushCast.get(x.p).name}: hold it"><img class="plush-art" data-plush="${x.p}" src="${plushArt(x.p)}" alt="" draggable="false"></button>`:
+  const itemHTML=x=>x.dc?`<button type="button" class="cm-dc" data-dc-read aria-label="The Book of Discoveries: read it"><i></i><span>Discoveries</span></button>`:x.tu?`<button type="button" class="cm-tut" data-tut-read aria-label="First Steps in Sudoku: read it"><span>First Steps</span></button>`:x.g?`<button type="button" class="cm-gz" data-gz-read aria-label="The Bookstore Catalogue: read it"><i class="a"></i><span>Catalogue</span></button>`:x.b?cmSpine(x.b,cur):x.p?`<button type="button" class="cm-pl" data-pl="${x.p}" aria-label="${PlushCast.get(x.p).name}: hold it"><img class="plush-art" data-plush="${x.p}" src="${plushArt(x.p)}" alt="" draggable="false"></button>`:
     x.o?`<button type="button" class="cm-orn o-${x.o}" data-orn="${x.o}" aria-label="${Commode.ORN[x.o].name}" style="width:${Commode.ORN[x.o].w}px${Commode.ORN[x.o].tall?`;height:${Commode.ORN[x.o].tall}px`:''}">${Commode.ornSvg(x.o)}</button>`:
     `<button type="button" class="cm-orn cm-vase" data-vase-top aria-label="${Flora.getV(floraState().cur).name}: arrange the flowers"><canvas width="132" height="140"></canvas></button>`;
   let byKey={};
@@ -10255,6 +10310,7 @@ function openCommode(back){
     if(t.closest('[data-shut]')){shut();return}
     if(t.closest('[data-gz-read]')){sfx.tick();leave(true);gzOpen();return}
     if(t.closest('[data-tut-read]')){sfx.tick();leave(true);gzOpen('tut');return}
+    if(t.closest('[data-dc-read]')){sfx.tick();leave(true);gzOpen('disc');return}
     if(t.closest('[data-back]')&&detail){goBack();return}
     const pgb=t.closest('[data-pg]');if(pgb){pg+=+pgb.dataset.pg;sfx.tick();lay();return}
     const dr=t.closest('.cm-dr');if(dr){if(dr.classList.contains('open'))shut();else openDrawer(dr);return}
@@ -10621,9 +10677,9 @@ function gzTurnOpen(fwd,style){const sp=GZ.spreads,from=GZ.at,to=from+(fwd?1:-1)
   if(two){const a=sp[from][0],b=sp[to][0];let shown=a;const w=()=>{if(T.done)return;const want=(fwd?T.t>.93:T.t<=.93)?b:a;if(want!==shown){shown=want;gzFill(gzL,want)}requestAnimationFrame(w)};requestAnimationFrame(w)}
   T.close=commit=>{GZ.at=commit?to:from;T.under?.remove();R.style.visibility='';GZ.T=null;gzShow()};
   GZ.T=T;TURN_ENG[style].build(T);return T}
-function gzGo(d){if(GZ.T)return;if(dcArm){dcArm='';if(GZ.kind==='disc')GZ.html=discPages()}const to=GZ.at+d;if(to<0||to>=GZ.spreads.length)return;
+function gzGo(d){if(GZ.T)return;const to=GZ.at+d;if(to<0||to>=GZ.spreads.length)return;
   if(reduced){GZ.at=to;sfx.flip?.();gzShow();return}const T=gzTurnOpen(d>0,gzStyle());if(T)TURN_ENG[T.style].auto(T)}
-function gzOpen(kind='cat'){closePops();GZ.kind=kind;if(kind==='disc'){dcArm='';discSync()}GZ.html=kind==='tut'?tuPages():kind==='disc'?discPages():kind==='qt'?qtPages():kind==='stash'?stashPages():gzPages();GZ.at=0;gzSize();gzEl.hidden=false;gzEl.classList.toggle('tu',kind==='tut'||kind==='disc'||kind==='qt');gzEl.classList.toggle('dc',kind==='disc');gzEl.setAttribute('aria-label',kind==='stash'?'The Stash':kind==='tut'?'First Steps in Sudoku':kind==='disc'?'The Book of Discoveries':kind==='qt'?'The Book of Quotations':'The Bookstore Catalogue');gzShow();sfx.leaf?.('lift');
+function gzOpen(kind='cat',page=0){closePops();GZ.kind=kind;if(kind==='disc')discSync();GZ.html=kind==='tut'?tuPages():kind==='disc'?discPages():kind==='qt'?qtPages():kind==='stash'?stashPages():gzPages();GZ.at=0;gzSize();if(page>0)GZ.at=Math.max(0,GZ.spreads.findIndex(sp=>sp.includes(page)));gzEl.hidden=false;gzEl.classList.toggle('tu',kind==='tut'||kind==='disc'||kind==='qt');gzEl.classList.toggle('dc',kind==='disc');gzEl.setAttribute('aria-label',kind==='stash'?'The Stash':kind==='tut'?'First Steps in Sudoku':kind==='disc'?'The Book of Discoveries':kind==='qt'?'The Book of Quotations':'The Bookstore Catalogue');gzShow();sfx.leaf?.('lift');
   if(!reduced)gzBook.animate([{opacity:0,transform:'translateY(24px) scale(.96)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)',composite:'add'})}
 function gzClose(){if(GZ.T)turnClose(GZ.T,false);gzxClose(true);gzEl.hidden=true}
 /* ================= the catalogue's close-up: a thing lifted off the page to be looked at =================
@@ -10741,24 +10797,36 @@ function stashToggle(id){const x=(GZ.D?.stash||stashList()).find(q=>q.id===id);i
 $('#stashBtn')?.addEventListener('click',e=>{e.stopPropagation();gzOpen('stash')});
 $('#quillGrp')?.addEventListener('click',e=>{const b=e.target.closest('[data-quill]');if(!b)return;e.stopPropagation();quillTake(b.dataset.quill);sfx.coin();toast(`A ${Commode.ORN[b.dataset.quill].name[0].toLowerCase()+Commode.ORN[b.dataset.quill].name.slice(1)}, yours to give. Pack it into a gift box: it is there under Ornaments.`.replace(/^A (?=[aeiou])/,'An '))});
 /* ================= the Book of Discoveries: what the game never tells =================
-   A finder's book (opened from the Design page for now, not in the shop). One entry for each hidden thing in the game.
-   A thing not yet found shows only a shadow and a riddle; "Tell me how" (asked twice) prints the answer for that one entry.
-   A thing found is written in with its name and the day, and the book remembers whether the answer had been read first.
-   Finds are noted from the first day, book or no book: S.disc={f:{id:when},t:{id:1 (the answer was read)}}.
-   To add one: a line in DISC and a disc('id') where it happens (or a test in discSync, for things that are states). */
+   A finder's book. One numbered entry for each hidden or unexplained thing in the game (the numbers are the order here, not the order of finding).
+   A thing not yet found is a dark medal with a question mark and its number, nothing more: no riddle, no hint (the riddles r: are kept, unshown).
+   The first time any part of a thing is found, a note pops up (discNote: its medal, its number, its name); a tap on the note opens the book
+   at that entry, where the whole of it is explained (h: everything the thing can do, also what was not tried yet).
+   The book stands on the commode's shelf from the first find on (cmItems, key 'd'). Finds are noted from the first day: S.disc={f:{id:when}}.
+   To add one: a line in DISC and a disc('id') where it happens (or a test in discSync, for things that are states).
+   The posters in the bookstore are no entry, on purpose: they stay a secret. */
 const DISC=[
- {id:'verso',n:'The other side',r:'A finished page has not said everything yet. Paper has two sides.',h:'On a solved page, tap “its quote”. The sheet turns over and shows the quotation printed on its back. Swipe to leaf through the backs of the other solved pages.',
-  i:'<path d="M12 7h17l8 8v26H12z"/><path d="M29 7v8h8"/><path d="M17 26c0-3.5 1.8-5 4-5m-4 5v4h4v-4zm9 0c0-3.5 1.8-5 4-5m-4 5v4h4v-4z"/>'},
- {id:'backpic',n:'The picture in the corner',r:'On the back of a finished sheet, something small sits in a corner and waits to be asked.',h:'Turn a solved page of a volume over and tap the small picture in the corner of its back. It shows the page’s picture, or its sticker, once more.',
-  i:'<rect x="8" y="8" width="32" height="32"/><path d="M8 18.7h32M8 29.3h32M18.7 8v32M29.3 8v32"/><rect x="18.7" y="18.7" width="10.6" height="10.6" fill="currentColor"/><rect x="8" y="29.3" width="10.7" height="10.7" fill="currentColor"/>'},
+ {id:'magnifier',n:'The looking glass',h:()=>'<b>Tap it</b> and the page comes close, with everything round the book out of the way; tap it again to step back. <b>Drag it</b> off its corner and it is a real glass: whatever it is carried over is shown twice the size.'+(canFS?' <b>Hold it</b> for a moment, let go, and the book takes the whole screen.':''),
+  i:'<circle cx="20" cy="20" r="12"/><path d="M29 29l12 12"/><path d="M14 18c1-3 3.500-5 6.500-5"/>'},
+ {id:'daynight',n:'Day and night',h:'The little sun above the book is a lamp switch. A tap turns the book over to its night colours, dark paper and pale ink; another tap brings the day back. What the lamp looks like can be changed in the settings.',
+  i:'<circle cx="18" cy="24" r="7"/><path d="M18 9v4M18 35v4M3 24h4M7.500 13.500l2.800 2.800M7.500 34.500l2.800-2.800M28.500 13.500l-2.800 2.800"/><path d="M33 12a13 13 0 1 0 9 22 10.500 10.500 0 0 1-9-22z"/>'},
+ {id:'arm',n:'A number in hand',h:'Tap a number while no square is chosen and the number is picked up: every empty square you tap then takes it, one after another, and all its twins on the page light up. Tap the number again to put it down.',
+  i:'<rect x="6" y="24" width="18" height="18" rx="2"/><path d="M13 30l3-2v10M13 38h6"/><path d="M27 12h15v15H27zM27 31h6M39 31h3v3M42 40v2h-3M33 42h-6v-3" stroke-dasharray="none"/><path d="M24 22l5-5M29 21v-4h-4"/>'},
+ {id:'dogear',n:'A dog-ear',h:'Hold a corner of the page on its outer edge and it folds up, to let you look at the sheet underneath without turning. Let go and it lies flat again; pull it across and the page turns.',
+  i:'<path d="M10 6h28v22L26 42H10z"/><path d="M38 28H26v14"/><path d="M16 14h14M16 20h14M16 26h6"/>'},
  {id:'quiet',n:'Hearts set free',r:'The hearts do not have to stay where they are printed. Hold on to them.',h:'Hold the hearts above the page until they lift off, then carry them off the page or flick them away. The page turns quiet: nothing is marked right or wrong until it is finished.',
   i:'<path transform="translate(0 -7)" d="M24 40C13 31.500 9 26 9 20a7.500 7.500 0 0 1 15-2.500A7.500 7.500 0 0 1 39 20c0 6-4 11.500-15 20z"/><path d="M13 45l2.500-5M24 46v-6M35 45l-2.500-5"/>'},
  {id:'dead',n:'A dead page',r:'What becomes of a page when its last heart is gone?',h:'Lose every heart on a page. The colour drains out of it, and it pays no coins and shows no picture.',
   i:'<path d="M24 41C13 32.500 9 27 9 21a7.500 7.500 0 0 1 15-2.500A7.500 7.500 0 0 1 39 21c0 6-4 11.500-15 20z"/><path d="M24 18.500l-4 6.500 7 4-4 7"/>'},
  {id:'revive',n:'Back to life',r:'A dead page is not beyond help. Something in the sticker drawer has just the right shape.',h:'Stick a heart sticker on a dead page and it comes back to life. On a living page, a heart sticker takes the next mistake for you.',
   i:'<path d="M24 41C13 32.500 9 27 9 21a7.500 7.500 0 0 1 15-2.500A7.500 7.500 0 0 1 39 21c0 6-4 11.500-15 20z"/><path d="M24 19v12M18 25h12"/>'},
- {id:'poster',n:'Down with it',r:'Not everything hanging in the bookstore is fastened well.',h:'In the shop, put a finger on a poster and pull. Pulled far enough, it rips off the wall.',
-  i:'<path d="M10 6h28v19l-5 4-5-5-5 6-5-5-4 4-4-4z"/><path d="M11 36l4 4 5-5 5 5 5-6 5 5 3-3v8H11z"/><circle cx="14" cy="10" r="1.200" fill="currentColor"/><circle cx="34" cy="10" r="1.200" fill="currentColor"/>'},
+ {id:'verso',n:'The other side',r:'A finished page has not said everything yet. Paper has two sides.',h:'On a solved page, tap “its quote”. The sheet turns over and shows the quotation printed on its back. Swipe to leaf through the backs of the other solved pages.',
+  i:'<path d="M12 7h17l8 8v26H12z"/><path d="M29 7v8h8"/><path d="M17 26c0-3.5 1.8-5 4-5m-4 5v4h4v-4zm9 0c0-3.5 1.8-5 4-5m-4 5v4h4v-4z"/>'},
+ {id:'backpic',n:'The picture in the corner',r:'On the back of a finished sheet, something small sits in a corner and waits to be asked.',h:'Turn a solved page of a volume over and tap the small picture in the corner of its back. It shows the page’s picture, or its sticker, once more.',
+  i:'<rect x="8" y="8" width="32" height="32"/><path d="M8 18.7h32M8 29.3h32M18.7 8v32M29.3 8v32"/><rect x="18.7" y="18.7" width="10.6" height="10.6" fill="currentColor"/><rect x="8" y="29.3" width="10.7" height="10.7" fill="currentColor"/>'},
+ {id:'fish',n:'The reckoning fish',h:'Open the Save page at the end of the book. The instrument folds away, and in the space where it stood something lives: the fish that does the reckoning. It is there every time.',
+  i:'<rect x="5" y="9" width="38" height="30" rx="3"/><path d="M13 24c5-6.500 12-6.500 17 0-5 6.500-12 6.500-17 0z"/><path d="M30 24l6-5v10z"/><circle cx="18" cy="22.500" r="1.200" fill="currentColor"/><circle cx="9" cy="13" r=".9" fill="currentColor"/><circle cx="39" cy="13" r=".9" fill="currentColor"/><circle cx="9" cy="35" r=".9" fill="currentColor"/><circle cx="39" cy="35" r=".9" fill="currentColor"/>'},
+ {id:'shopask',n:'Ask before you buy',h:'In the bookstore, keep a finger on anything for sale (or use the right mouse button) and a card tells what it is and what it does, without putting it in the basket.',
+  i:'<path d="M8 14h32l-2 24H10z"/><path d="M17 14v-3a7 7 0 0 1 14 0v3"/><path d="M20.500 23.500a3.800 3.800 0 1 1 5.500 3.400c-1.300.7-2 1.500-2 3.100"/><circle cx="24" cy="33.500" r=".9" fill="currentColor"/>'},
  {id:'ornament',n:'Little somethings',r:'The things standing on the commode are not only there to be looked at.',h:'Tap an ornament on the commode. The globe spins, the clock chimes, the gramophone plays, and the candle and the lamp go out and on again.',
   i:'<circle cx="24" cy="20" r="12"/><path d="M12 20h24M24 8c-6 6-6 18 0 24M24 8c6 6 6 18 0 24M24 32v6M15 41h18"/>'},
  {id:'arrange',n:'A place for everything',r:'On the commode, things stay where they are only until somebody holds on to them.',h:'Hold anything on the commode until it lifts, then set it down anywhere along the top or the shelf. A plushie can go into a drawer.',
@@ -10773,19 +10841,35 @@ const DISC=[
   i:'<path d="M13 21l3 21h16l3-21z"/><path d="M19.500 21l1.300 21M28.500 21l-1.300 21"/><path d="M13 21c-2.500-5 3-8.500 6-5 1-6.500 9-6.500 10 0 4-3.500 8.500 0 6 5z"/>'},
  {id:'koi',n:'The fish that stayed',r:'The water of the pond is not glass. A patient finger is welcome there.',h:'On the koi pond, rest a finger on a fish. One that trusts you lets itself be stroked; a shy one darts away, so go slowly.',
   i:'<path d="M5 24c8-10.500 21-10.500 29 0-8 10.500-21 10.500-29 0z"/><path d="M34 24l9-7.500v15z"/><circle cx="13" cy="22" r="1.500" fill="currentColor"/><path d="M20 16.500c2.500 4.500 2.500 10.500 0 15"/>'},
+ {id:'bench',n:'The wrapping bench',h:'Round the box in the Gift Box lie a roll of paper, two spools of ribbon and a pair of scissors. Each answers a tap or a pull: the paper runs off its roll, the spools spin, the scissors snip.',
+  i:'<circle cx="14" cy="15" r="5"/><circle cx="14" cy="33" r="5"/><path d="M18 18l24 16M18 30l24-16"/><circle cx="14" cy="15" r="1" fill="currentColor"/><circle cx="14" cy="33" r="1" fill="currentColor"/>'},
+ {id:'letter',n:'Sealed with a nine',h:'A letter in the Gift Box has two sides. Swipe across it, or tap it, and it turns over: on the back, the flap of the envelope and a red wax seal with a 9 pressed into it.',
+  i:'<rect x="5" y="11" width="38" height="26" rx="2"/><path d="M5 12l19 14 19-14"/><circle cx="24" cy="27" r="5.500" fill="currentColor"/>'},
+ {id:'tree',n:'Shake the tree',h:'Take the Christmas tree up close. A finger beside it turns it round, and a tap gives it a shake: everything hanging on it swings on its hook, and the bells ring.',
+  i:'<path d="M24 5l8 10h-4l8 9h-5l8 10H9l8-10h-5l8-9h-4z"/><path d="M24 34v8M19 42h10"/><circle cx="20" cy="27" r="1.400" fill="currentColor"/><circle cx="28" cy="20" r="1.400" fill="currentColor"/><path d="M40 8l3-2M41 13h3M6 13H3M8 8L5 6"/>'},
+ {id:'globe',n:'Weather under glass',h:'Take the snow globe up close and move it quickly, or tap it: the snow is stirred up and falls again, whichever way is down. Its switch lights the windows of the town and darkens the room.',
+  i:'<circle cx="24" cy="21" r="14"/><path d="M12 39h24l-2-6H14z"/><path d="M17 27l4-5 3 3 3-5 4 7z"/><circle cx="18" cy="15" r="1" fill="currentColor"/><circle cx="27" cy="12" r="1" fill="currentColor"/><circle cx="31" cy="18" r="1" fill="currentColor"/><circle cx="22" cy="18" r="1" fill="currentColor"/>'},
  {id:'gilt',n:'The fourth drum',r:'The counter on the instrument has three drums. A very full purse makes the bookstore think of a fourth.',h:'Hold 999 coins at once. The Gilt counter then stands in the shop, under Book styles, with the instrument.',
   i:'<rect x="5" y="13" width="38" height="22" rx="2"/><path d="M14.500 13v22M24 13v22M33.500 13v22"/><circle cx="9.700" cy="24" r="2"/><circle cx="19.200" cy="24" r="2"/><circle cx="28.700" cy="24" r="2"/><circle cx="38.200" cy="24" r="2"/>'},
  {id:'itself',n:'The Book Itself',r:'One book in the bookstore stands on no shelf at all, until the purse is very heavy indeed.',h:'Hold 9,999 coins at once. The Book Itself then stands on the Books shelf, and comes with a certificate in your name.',
   i:'<path d="M11 6h26v36H11z"/><path d="M15.500 6v36"/><rect x="20.500" y="14" width="12" height="12"/><path d="M20.500 18h12M20.500 22h12M24.500 14v12M28.500 14v12"/>'}];
 const discState=()=>{const d=S.disc&&typeof S.disc==='object'?S.disc:(S.disc={f:{},t:{}});d.f=d.f||{};d.t=d.t||{};return d};
 /* something hidden was found: written down once, with the day */
-function disc(id){try{const d=discState();if(d.f[id]||!DISC.some(x=>x.id===id))return;d.f[id]=Date.now();save();if(!gzEl.hidden&&GZ.kind==='disc'){GZ.html=discPages();gzShow()}}catch(e){}}
+function disc(id){try{const d=discState();if(d.f[id]||!DISC.some(x=>x.id===id))return;d.f[id]=Date.now();save();if(!gzEl.hidden&&GZ.kind==='disc'){GZ.html=discPages();gzShow()}else discNote(id)}catch(e){}}
+const discSvg=x=>`<svg viewBox="0 0 48 48" aria-hidden="true">${x.i.replace(/(\d)\.(\d)00\b/g,'$1.$2')}</svg>`;
+/* the note: one at a time (a second find waits its turn), up for a few seconds; a tap opens the book at the entry. In the tests it shows only when asked for (window.__discNotes) */
+const DISC_Q=[];let discNoteEl=null;
+function discNote(id){if(/[?&]test\b/.test(location.search)&&!window.__discNotes)return;if(id){DISC_Q.push(id);if(discNoteEl?.isConnected)return}const next=DISC_Q.shift();if(!next)return;const k=DISC.findIndex(x=>x.id===next),x=DISC[k];if(!x){discNote();return}
+  const first=Object.keys(discState().f).length===1,n=document.createElement('button');n.type='button';n.className='disc-note';n.setAttribute('aria-label',`Discovered, number ${k+1}: ${x.n}. Open the Book of Discoveries`);
+  n.innerHTML=`<span class="dn-ic">${discSvg(x)}</span><span class="dn-tx"><i>Discovered · No. ${String(k+1).padStart(2,'0')}</i><b>${x.n}</b><em>${first?'Tap to open your book of finds':'Tap to read about it'}</em></span>`;
+  document.body.appendChild(n);discNoteEl=n;try{sfx.found()}catch(e){}
+  let gone=false;const away=()=>{if(gone)return;gone=true;n.classList.add('out');setTimeout(()=>{n.remove();if(discNoteEl===n)discNoteEl=null;discNote()},reduced?0:260)};
+  n.onclick=e=>{e.stopPropagation();DISC_Q.length=0;away();if(playMode==='multi'&&MP.room?.status==='playing')return;gzOpen('disc',2+Math.floor(k/3))};
+  setTimeout(away,first?7000:4600)}
 /* the ones that are states, not moments: looked up when the book opens */
 function discSync(){try{if(S.giltSaid||S.odo4)disc('gilt');if(S.itselfSaid||S.itself)disc('itself');const ps=plushState();if(Object.keys(ps.own||{}).some(id=>plushAlive(id)))disc('alive')}catch(e){}}
-let dcArm='';
-function discPages(){const P=[],d=discState(),N=DISC.length,nf=DISC.filter(x=>d.f[x.id]).length,alone=DISC.filter(x=>d.f[x.id]&&!d.t[x.id]).length;
+function discPages(){const P=[],d=discState(),N=DISC.length,nf=DISC.filter(x=>d.f[x.id]).length;
   const page=(cls,body,no)=>`<section class="gz-page tu-page dc-page ${cls}"><div class="gz-in">${body}</div>${no!=null?`<footer class="gz-foot"><span>The Book of Discoveries</span><b>${no}</b></footer>`:''}</section>`;
-  const svg=x=>`<svg viewBox="0 0 48 48" aria-hidden="true">${x.i.replace(/(\d)\.(\d)00\b/g,'$1.$2')}</svg>`;
   const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
   const emblem=`<svg class="dc-emb" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40"/><circle cx="48" cy="48" r="33"/><path d="M48 14l5 29 29 5-29 5-5 29-5-29-29-5 29-5z"/><path d="M48 30l3 15 15 3-15 3-3 15-3-15-15-3 15-3z" class="in"/><circle cx="48" cy="48" r="3.5" class="dot"/></svg>`;
   /* the cover */
@@ -10793,20 +10877,17 @@ function discPages(){const P=[],d=discState(),N=DISC.length,nf=DISC.filter(x=>d.
   /* to the finder */
   P.push(page('tu-text dc-fore',`<header class="tu-head"><span class="tu-kick">To the finder</span><h3>Things kept quiet</h3></header>
     <p class="tu-drop">The Book of Nines does not explain everything it can do. Some things are left lying about for whoever happens to touch them. This book keeps count of those.</p>
-    <p>A thing you have not found yet shows only its shadow and a riddle. The riddle is fair: it can be solved. If you would rather not, ask for the answer. The book will give it, and will remember that it did.</p>
-    <div class="dc-tally"><b>${nf}</b><span>of ${N} found</span><i>${alone} of them alone</i></div>
-    <ul class="dc-key"><li class="a"><i></i>Found alone</li><li class="h"><i></i>Found with the answer</li><li class="n"><i></i>Not yet found</li></ul>`,1));
+    <p>Each has its number and its medal. Find any part of one and it is written in here, with everything else it can do. The dark medals are still out there.</p>
+    <div class="dc-tally"><b>${nf}</b><span>of ${N} found</span></div>`,1));
   /* the entries, three to a page */
-  const entry=(x,k)=>{const f=d.f[x.id],t=d.t[x.id],no=String(k+1).padStart(2,'0');
-    if(f)return`<article class="dc-e found ${t?'helped':'alone'}"><span class="dc-ic">${svg(x)}</span><div class="dc-tx"><span class="dc-no">No. ${no}</span><h4>${x.n}</h4><p>${x.h}</p><span class="dc-st">${t?'Found with the answer':'Found alone'} · ${day(f)}</span></div></article>`;
-    if(t)return`<article class="dc-e told"><span class="dc-ic">${svg(x)}</span><div class="dc-tx"><span class="dc-no">No. ${no}</span><h4>${x.n}</h4><p>${x.h}</p><span class="dc-st">Answer read · not yet found</span></div></article>`;
-    return`<article class="dc-e"><span class="dc-ic">${svg(x)}</span><div class="dc-tx"><span class="dc-no">No. ${no}</span><h4 aria-label="Not yet found">? ? ?</h4><p class="dc-r">${x.r}</p><button type="button" class="dc-tell${dcArm===x.id?' sure':''}" data-dc-tell="${x.id}">${dcArm===x.id?'Sure? Tap again for the answer':'Tell me how'}</button></div></article>`};
+  const entry=(x,k)=>{const f=d.f[x.id],no=String(k+1).padStart(2,'0');
+    if(f)return`<article class="dc-e found" data-dc="${x.id}"><span class="dc-ic">${discSvg(x)}</span><div class="dc-tx"><span class="dc-no">No. ${no}</span><h4>${x.n}</h4><p>${typeof x.h==='function'?x.h():x.h}</p><span class="dc-st">Discovered ${day(f)}</span></div></article>`;
+    return`<article class="dc-e" data-dc="${x.id}"><span class="dc-ic" aria-hidden="true">${discSvg(x)}<b>?</b></span><div class="dc-tx"><span class="dc-no">No. ${no}</span><h4 aria-label="Not yet discovered">? ? ?</h4></div></article>`};
   for(let k=0,no=2;k<N;k+=3,no++)P.push(page('dc-list',DISC.slice(k,k+3).map((x,j)=>entry(x,k+j)).join(''),no));
   if(P.length%2===0)P.push(page('tu-text dc-fore',`<header class="tu-head"><span class="tu-kick">A last word</span><h3>More to come</h3></header><p>New things are hidden from time to time. When they are, this book grows a line longer.</p>`,P.length));
   /* the back cover */
   P.push(page('dc-cover dc-back',`<div class="dc-frame">${emblem}<em>Look twice.</em></div>`));
   return P}
-function discTell(id){const d=discState();if(d.f[id]||d.t[id])return;if(dcArm!==id){dcArm=id;sfx.tick?.()}else{dcArm='';d.t[id]=1;save();sfx.leaf?.('lift')}GZ.html=discPages();gzShow()}
 $('#discBtn')?.addEventListener('click',e=>{e.stopPropagation();gzOpen('disc')});
 /* The Book of Quotations: every line from the backs of the pages (all three volumes) beside its 9 x 9 picture, in one overview to read through and, later, to replace with a selection of his own */
 function qtPages(){const P=[],page=(cls,body,no)=>`<section class="gz-page tu-page qt-page ${cls}"><div class="gz-in">${body}</div>${no!=null?`<footer class="gz-foot"><span>The Book of Quotations</span><b>${no}</b></footer>`:''}</section>`;
@@ -10824,7 +10905,7 @@ function qtPages(){const P=[],page=(cls,body,no)=>`<section class="gz-page tu-pa
   return P}
 $('#qtBtn')?.addEventListener('click',e=>{e.stopPropagation();gzOpen('qt')});
 
-gzEl.addEventListener('click',e=>{const sw=e.target.closest('[data-stash-sw]');if(sw){stashToggle(sw.dataset.stashSw);return}if(devOn){const dv=e.target.closest('[data-advd]');if(dv){advPeek(+dv.dataset.advd);return}if(e.target.closest('[data-advx]')){gzEl.querySelector('.gz-advview')?.remove();return}}if(e.target.closest('[data-gzclose]')){gzClose();return}if(e.target.closest('[data-tut-play]')){tutPlay();return}const dt=e.target.closest('[data-dc-tell]');if(dt){discTell(dt.dataset.dcTell);return}const g=e.target.closest('[data-gzgo]');if(g)gzGo(+g.dataset.gzgo)});
+gzEl.addEventListener('click',e=>{const sw=e.target.closest('[data-stash-sw]');if(sw){stashToggle(sw.dataset.stashSw);return}if(devOn){const dv=e.target.closest('[data-advd]');if(dv){advPeek(+dv.dataset.advd);return}if(e.target.closest('[data-advx]')){gzEl.querySelector('.gz-advview')?.remove();return}}if(e.target.closest('[data-gzclose]')){gzClose();return}if(e.target.closest('[data-tut-play]')){tutPlay();return}const g=e.target.closest('[data-gzgo]');if(g)gzGo(+g.dataset.gzgo)});
 addEventListener('keydown',e=>{if(gzEl.hidden)return;if(GZX.el){GZX.key(e);return}if((e.key==='Enter'||e.key===' ')&&document.activeElement?.matches?.('[data-gzi]')){gzxOpen(document.activeElement.dataset.gzi,document.activeElement);e.preventDefault();return}if(e.key==='Escape'){gzClose();e.preventDefault()}else if(e.key==='ArrowRight'){gzGo(1);e.preventDefault()}else if(e.key==='ArrowLeft'){gzGo(-1);e.preventDefault()}},true);
 addEventListener('resize',()=>{if(gzEl.hidden||GZ.T)return;const at=GZ.at,two=GZ.two,first=GZ.spreads[at]?.find(x=>x!=null)??0;gzSize();if(two!==GZ.two)GZ.at=Math.max(0,GZ.spreads.findIndex(sp=>sp.includes(first)));gzShow()});
 /* ================= the Book Itself: the owner's name, and the certificate =================
@@ -11670,7 +11751,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();if(!adsOff())a
      if(g.mode==='p'){if(!g.pz.isConnected){g=null;return}const dx=e.clientX-g.sx,dy=e.clientY-g.sy,d=Math.hypot(dx,dy),w=g.pz.offsetWidth;   /* peeling: it lifts towards the finger, and tears past half its width */
        /* paper held by its pins: it gives less the further it is pulled; past three quarters of its width it starts to tear
           at the top (a warning: let go and it springs back whole); only past one and a quarter widths does it rip */
-       if(d>w*1.25){const pz=g.pz;g=null;v._swiped=performance.now();pz.classList.remove('straining');ripPoster(pz,dx,dy);disc('poster');return}
+       if(d>w*1.25){const pz=g.pz;g=null;v._swiped=performance.now();pz.classList.remove('straining');ripPoster(pz,dx,dy);return}
        const give=w*.42*(1-Math.exp(-d/(w*.55))),k=d?give/d:0,ex=dx*k,ey=dy*k,strain=d>w*.75;
        if(strain!==g.pz.classList.contains('straining')){g.pz.classList.toggle('straining',strain);if(strain)tearStart(g.pz,g.sh,dx,dy);else tearEnd(g.pz);if(strain){if(S.sound){ac();noise({d:.08,g:.03,f:2600,f2:1400,q:1,wet:.05})}try{navigator.vibrate?.(6)}catch(err){}}}
        g.pz.style.setProperty('--strain',strain?Math.min(1,(d-w*.75)/(w*.5)).toFixed(2):'0');
@@ -11691,7 +11772,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();if(!adsOff())a
    body.addEventListener('pointerup',end);body.addEventListener('pointercancel',end);
    body.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&body._hov){turnTo(body._hov,rest(body._hov).x,rest(body._hov).y,true);body._hov=null}});
    /* a long press on a phone (or the right button) tells about the thing rather than opening the browser's menu */
-   body.addEventListener('contextmenu',e=>{const it=e.target.closest('.item[data-key]');if(!it)return;e.preventDefault();if(g&&g.held)return;if(desc!==it.dataset.key){openDesc(it.dataset.key,it);sfx.tick()}})}
+   body.addEventListener('contextmenu',e=>{const it=e.target.closest('.item[data-key]');if(!it)return;e.preventDefault();if(g&&g.held)return;if(desc!==it.dataset.key){openDesc(it.dataset.key,it);sfx.tick();disc('shopask')}})}
   v._add=el=>{const c=el&&el.closest('.shop-body .item[data-key]');if(c)openDesc(c.dataset.key,c)};   /* X on a controller: tell about it (A puts it in the basket) */
 }
 /* ================= flowers and vases ================= */
@@ -12028,7 +12109,7 @@ function applyDayBtn(){const b=$('#dayBtn');if(!b)return;const k=DN[S.dnStyle]?S
   const row=$('#dnChoice');if(row&&!row.children.length)row.innerHTML=Object.entries(DN).map(([id,v])=>`<button type="button" data-dn="${id}" aria-label="${v.label}"><i class="dn-pair dn-${id}">${id==='switch'?'<i class="dn-mini"><i></i></i>':dnFace(id,'sun')+dnFace(id,'moon')}</i><span>${v.label}</span></button>`).join('');
   row?.querySelectorAll('[data-dn]').forEach(x=>x.classList.toggle('selected',x.dataset.dn===k));
   b.classList.toggle('night',!!S.dark);b.setAttribute('aria-label',S.dark?'Night: tap for day':'Day: tap for night');b.title=S.dark?'Night':'Day'}
-$('#dayBtn').addEventListener('click',e=>{e.stopPropagation();S.dark=!S.dark;applyDark();render();sfx.toggle();save()});
+$('#dayBtn').addEventListener('click',e=>{e.stopPropagation();S.dark=!S.dark;applyDark();render();sfx.toggle();save();disc('daynight')});
 applyBell();
 $('#bellChoice').addEventListener('click',e=>{const b=e.target.closest('[data-bell]');if(!b)return;S.bell=b.dataset.bell;applyBell();save();sfx.storeBell(S.bell)});   /* a tap plays it */
 applyPay();applyRcpt();
@@ -12340,7 +12421,7 @@ function toyShow(){if(!S.toy||typeof Toys==='undefined'){toyHide();return}const 
   /* the record keeps to the page's half of the book; the compartment has the instrument's */
   const pc=$('.pcell');  backCover.style.setProperty('--svx',pc.offsetLeft+'px');backCover.style.setProperty('--svy',pc.offsetTop+'px');backCover.style.setProperty('--svw',pc.offsetWidth+'px');backCover.style.setProperty('--svh',pc.offsetHeight+'px');
   backCover.classList.add('with-toy');requestAnimationFrame(fitCredits);
-  toybox.hidden=false;Toys.start(toybox.querySelector('canvas'),S.toy,{still:reduced});nlog('toy','shown: '+S.toy)}
+  toybox.hidden=false;Toys.start(toybox.querySelector('canvas'),S.toy,{still:reduced});if(S.toy==='perch')setTimeout(()=>{if(atBack&&!toybox.hidden)disc('fish')},900);nlog('toy','shown: '+S.toy)}
 function toyHide(){backCover.classList.remove('with-toy');if(toybox.hidden)return;toybox.hidden=true;if(typeof Toys!=='undefined')Toys.stop()}
 addEventListener('resize',()=>{if(atBack&&!toybox.hidden)setTimeout(toyShow,120)});
 function openSave(){
@@ -12546,7 +12627,7 @@ function slideShow(i){const g=slideGhost(),s=SLIDE;cells.forEach(c=>c.classList.
 function slideStart(e,i){SLIDE={id:e.pointerId,v:G.arm,i};try{gridEl.setPointerCapture(e.pointerId)}catch(err){}sfx.touch();slideShow(i)}
 function slideCell(e){const t=document.elementFromPoint(e.clientX,e.clientY),c=t&&gridEl.contains(t)?t.closest('.cell'):null;return c?+c.dataset.i:-1}
 function slideEnd(put){const s=SLIDE;if(!s)return;SLIDE=null;slideShow(-1);try{gridEl.releasePointerCapture(s.id)}catch(err){}
-  if(!put||s.i<0||G.done||G.arm!==s.v)return;if(editable(s.i))placeAt(s.i,s.v);else sfx.tick()}
+  if(!put||s.i<0||G.done||G.arm!==s.v)return;if(editable(s.i)){placeAt(s.i,s.v);disc('arm')}else sfx.tick()}
 gridEl.addEventListener('pointermove',e=>{const s=SLIDE;if(!s||e.pointerId!==s.id)return;const i=slideCell(e);if(i!==s.i){s.i=i;slideShow(i)}});
 gridEl.addEventListener('pointerup',e=>{const s=SLIDE;if(!s||e.pointerId!==s.id)return;s.i=slideCell(e);slideEnd(true)});
 gridEl.addEventListener('pointercancel',e=>{if(SLIDE&&e.pointerId===SLIDE.id)slideEnd(false)});
@@ -13690,7 +13771,7 @@ function koiLive(){if(koiLiveOn)return;koiLiveOn=true;let last=performance.now()
    S.type is the setting in use. Without one the book wears TYPE_DEFAULT, the house style; an empty S.type is the book as
    its stylesheet comes (the look until version 1.0.42). S.typeP holds the profiles the player saved. */
 const TYPE_HOUSE=[{id:'pix',v:'--pix',n:'Numbers and text',def:'EB Garamond',fb:'Garamond,Georgia,"Times New Roman",serif',x:'1 2 3 4 5 6 7 8 9'},
-  {id:'deco',v:'--deco',n:'Labels',def:'Josefin Sans',fb:'"Futura","Century Gothic",system-ui,sans-serif',x:'Gentle · 42 to fill'},
+  {id:'deco',v:'--deco',n:'Labels',def:'Josefin Sans',fb:'"Futura","Century Gothic",system-ui,sans-serif',x:'Gentle · Chapter I'},
   {id:'fell',v:'--fell',n:'Italics and small print',def:'IM Fell English',fb:'Georgia,serif',x:'its quote · page 2'},
   {id:'cap',v:'--cap',n:'Small capitals',def:'IM Fell English SC',fb:'"IM Fell English",Georgia,serif',x:'Back to the book'},
   {id:'title',v:'--title',n:'Titles',def:'Cinzel Decorative',fb:'"Cinzel",Georgia,serif',x:'The Book of Nines'}];
@@ -13705,7 +13786,7 @@ const TYPE_ROLES=[
  {id:'chapter',cx:'b',n:'Chapter title',m:[/\.head\S* \.ch$/],x:'Chapter I'},
  {id:'diff',cx:'b',n:'Difficulty',m:[/(^|\s)\.tag$/],x:'Gentle'},
  {id:'lives',cx:'b',n:'Hearts',m:[/\.lives\b/,/\.mheart/,/fly-heart/,/heart-spark/,/endheart/],x:'♥ ♥ ♥'},
- {id:'foot',cx:'b',n:'Page foot: clues, squares to fill, page number',m:[/^\.foot\b/,/circ-strip/,/^\.tb-no$/],x:'45 clues · - 1 - · 36 to fill'},
+ {id:'foot',cx:'b',n:'Page foot: page number',m:[/^\.foot\b/,/circ-strip/,/^\.tb-no$/],x:'- 1 -'},
  {id:'turn',cx:'b',n:'Page links: next page, its quote',m:[/^\.turn$/,/swipe-hint/],x:'← its quote   page 2 →'},
  {id:'chips',cx:'b',n:'Notices on the page: combo, Box!, picture caption, stamps',m:[/^\.chip$/,/^\.turn-chip$/,/^\.combo$/,/\.px-cap/,/\.stamp\b/,/\.magnify/],x:'Box! +3 coins · ×3'},
  {g:'Instrument',e:'a machine of the early 19th century; each instrument can have its own type',at:'page',id:'keysn',cx:'u',n:'Number pad in pencil mode',m:[/\.hand\.notes \.key \.gn/],x:NUMS},
@@ -13726,7 +13807,7 @@ const TYPE_ROLES=[
  {id:'patron',n:'The Patron’s Counter (real money)',m:[/\.pc-/],x:'No ads, for a lifetime'},
  {id:'itself',n:'The Book Itself (its picture and the certificate)',m:[/\.it-/,/\.cert/],x:'This book belongs to'},
  {id:'lessons',n:'First Steps in Sudoku (the lessons book)',m:[/\.tu-/,/\.cm-tut/],x:'Lesson 3 · Scanning a box'},
- {id:'discoveries',n:'The Book of Discoveries',m:[/\.dc-/,/\.qt-/],x:'No. 06 · Down with it'},
+ {id:'discoveries',n:'The Book of Discoveries',m:[/\.dc-/,/\.qt-/,/\.disc-note/,/\.dn-/,/\.cm-dc/],x:'No. 01 · The looking glass'},
  {id:'catalogue',n:'Shop catalogue (the magazine)',m:[/\.gz-/,/\.gzx/,/\.cm-gz/],x:'Bookstore · Season 3'},
  {id:'shoptabs',n:'Shop tabs',m:[/shop-tab/],x:'Daily offer'},
  {id:'posters',n:'Posters',m:[/\.item\.poster/,/\.p-who/,/\.wpa/],x:'Lumière · Club · Cocktails'},
@@ -14168,7 +14249,7 @@ function mediaAskSoon(){if(!(mediaApp()&&!S.mediaAsked))return;let n=0;const try
 setTimeout(()=>{adsSync();if(solvedAny())mediaAskSoon()},0)   /* an older book: right after the loading screen, or once the first window is closed */
 function setImmersed(on){requestAnimationFrame(()=>requestAnimationFrame(mediaPlace));if(on&&stickering)endEdit();immersed=!!on;document.body.classList.toggle('immersed',immersed);const b=$('#zoomBtn');b.querySelector('.zsign').textContent=immersed?'−':'+';b.setAttribute('aria-label',immersed?'Zoom out of the book':'Zoom into the book');b.title=immersed?'Leave immersive zoom':'Immersive zoom';closePops();requestAnimationFrame(()=>{fit();requestAnimationFrame(fit)})}
 let magDragged=false;
-$('#zoomBtn').addEventListener('click',e=>{e.stopPropagation();if(magDragged){magDragged=false;return}sfx.tick();setImmersed(!immersed)});
+$('#zoomBtn').addEventListener('click',e=>{e.stopPropagation();if(magDragged){magDragged=false;return}sfx.tick();setImmersed(!immersed);disc('magnifier')});
 {const b=$('#zoomBtn');let drag=null,lens=null;
  /* the finger's position is smoothed before it moves the lens, so a shaky hand does not shake the glass */
  let tgt=null,cur=null,raf=0;
@@ -14183,13 +14264,13 @@ $('#zoomBtn').addEventListener('click',e=>{e.stopPropagation();if(magDragged){ma
    tgt={x:nx,y:ny};if(!cur)cur={...tgt};if(!raf)raf=requestAnimationFrame(draw)};
  let lastT=0;
  let lensK=.42;
- const begin=e=>{drag.active=true;magDragged=true;const mark=document.createComment('magnifier-home');b.parentNode.insertBefore(mark,b);drag.mark=mark;document.body.appendChild(b);b.classList.add('dragging');b.style.width=b.offsetWidth+'px';b.style.height=b.offsetHeight+'px';lens=document.createElement('div');lens.className='live-lens '+(b.classList.contains('model')?'model':'flat');lens.setAttribute('aria-hidden','true');const clone=document.body.cloneNode(true);clone.removeAttribute('id');clone.querySelectorAll('script,.magnify,.live-lens,.publisher-intro,.quiet-loader').forEach(n=>n.remove());const sourceBg=$('#bg'),copyBg=clone.querySelector('#bg');if(sourceBg&&copyBg){copyBg.width=sourceBg.width;copyBg.height=sourceBg.height;copyBg.getContext('2d').drawImage(sourceBg,0,0);copyBg.classList.add('lens-bg')}clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));clone.classList.add('lens-view');clone.setAttribute('inert','');Object.assign(clone.style,{margin:'0',width:innerWidth+'px',height:innerHeight+'px',overflow:'hidden'});const windowEl=document.createElement('div');windowEl.className='lens-window';windowEl.appendChild(clone);const handle=document.createElement('span');handle.className='lens-handle';lens.append(handle,windowEl);document.body.appendChild(lens);paint(e)};
+ const begin=e=>{drag.active=true;magDragged=true;disc('magnifier');const mark=document.createComment('magnifier-home');b.parentNode.insertBefore(mark,b);drag.mark=mark;document.body.appendChild(b);b.classList.add('dragging');b.style.width=b.offsetWidth+'px';b.style.height=b.offsetHeight+'px';lens=document.createElement('div');lens.className='live-lens '+(b.classList.contains('model')?'model':'flat');lens.setAttribute('aria-hidden','true');const clone=document.body.cloneNode(true);clone.removeAttribute('id');clone.querySelectorAll('script,.magnify,.live-lens,.publisher-intro,.quiet-loader').forEach(n=>n.remove());const sourceBg=$('#bg'),copyBg=clone.querySelector('#bg');if(sourceBg&&copyBg){copyBg.width=sourceBg.width;copyBg.height=sourceBg.height;copyBg.getContext('2d').drawImage(sourceBg,0,0);copyBg.classList.add('lens-bg')}clone.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));clone.classList.add('lens-view');clone.setAttribute('inert','');Object.assign(clone.style,{margin:'0',width:innerWidth+'px',height:innerHeight+'px',overflow:'hidden'});const windowEl=document.createElement('div');windowEl.className='lens-window';windowEl.appendChild(clone);const handle=document.createElement('span');handle.className='lens-handle';lens.append(handle,windowEl);document.body.appendChild(lens);paint(e)};
  let holdT=0;const unhold=()=>{clearTimeout(holdT);holdT=0;b.classList.remove('holding','armed')};
  b.addEventListener('pointerdown',e=>{if(e.button!==0||!opened||document.querySelector('.veil'))return;e.stopPropagation();drag={id:e.pointerId,x:e.clientX,y:e.clientY,active:false,mark:null,armed:false};b.setPointerCapture(e.pointerId);
    b.classList.add('holding');holdT=setTimeout(()=>{if(!drag||drag.active)return;drag.armed=true;b.classList.add('armed');try{navigator.vibrate?.(18)}catch(_){}sfx.tick()},550)});
  b.addEventListener('contextmenu',e=>e.preventDefault());
  document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.stopPropagation();if(!drag.active&&!drag.armed&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){unhold();begin(e)}if(drag.active){e.preventDefault();paint(e)}},true);
- document.addEventListener('pointerup',e=>{const d=drag;if(!d||e.pointerId!==d.id)return;e.stopPropagation();tgt=cur=null;if(raf){cancelAnimationFrame(raf);raf=0}const mark=d.mark,active=d.active;unhold();try{b.releasePointerCapture(e.pointerId)}catch(_){}drag=null;if(d.armed){magDragged=true;setTimeout(()=>{magDragged=false},80);toggleFS();return}if(!active)return;b.classList.remove('dragging');b.style.cssText='';mark?.replaceWith(b);const oldLens=lens;lens=null;if(oldLens){oldLens.animate([{opacity:1},{opacity:0}],{duration:reduced?1:140,fill:'forwards'}).onfinish=()=>oldLens.remove()}setTimeout(()=>{magDragged=false},80)},true);
+ document.addEventListener('pointerup',e=>{const d=drag;if(!d||e.pointerId!==d.id)return;e.stopPropagation();tgt=cur=null;if(raf){cancelAnimationFrame(raf);raf=0}const mark=d.mark,active=d.active;unhold();try{b.releasePointerCapture(e.pointerId)}catch(_){}drag=null;if(d.armed){magDragged=true;setTimeout(()=>{magDragged=false},80);toggleFS();disc('magnifier');return}if(!active)return;b.classList.remove('dragging');b.style.cssText='';mark?.replaceWith(b);const oldLens=lens;lens=null;if(oldLens){oldLens.animate([{opacity:1},{opacity:0}],{duration:reduced?1:140,fill:'forwards'}).onfinish=()=>oldLens.remove()}setTimeout(()=>{magDragged=false},80)},true);
  document.addEventListener('pointercancel',e=>{const d=drag;if(!d||e.pointerId!==d.id)return;e.stopPropagation();unhold();if(d.mark){b.classList.remove('dragging');b.style.cssText='';d.mark.replaceWith(b)}drag=null;lens?.remove();lens=null;magDragged=false},true);
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&immersed){e.preventDefault();setImmersed(false)}},true);
@@ -14831,7 +14912,7 @@ function giftRead(raw){const RX=/NG([123])\.([A-Za-z0-9_-]{8,12000})\.([a-z0-9]{
   if(m[1]==='1'){if(a.length!==4)return null;const r=giftItems(a[3]);if(!r)return null;if(r.err)return r;if(!r.items.length)return null;return{id:a[0],from,at,items:r.items,code}}
   if(a.length!==(m[1]==='3'?7:6)||m[1]==='3'&&!/^[0-2][0-2][01]$/.test(a[6])||!/^[0-5]$/.test(a[3])||!/^[0-9]{81}$/.test(a[4])||!/^[A-Za-z0-9_-]{4,4000}$/.test(a[5]))return null;
   const puz=[...a[4]].map(Number);if(puz.filter(Boolean).length<17)return null;const z=solve(puz.slice(),2);if(z.count!==1)return null;
-  return{id:a[0],from,at,diff:+a[3],puz,sol:z.sol,lock:a[5],wrapped:true,v:+m[1],look:m[1]==='3'?gLook({p:+a[6][0],r:+a[6][1],c:+a[6][2],to:a[2].includes('~')?a[2].slice(a[2].indexOf('~')+1):''}):gLook(null),code}}
+  return{id:a[0],from,at,diff:+a[3],puz,sol:z.sol,lock:a[5],wrapped:true,v:+m[1],look:m[1]==='3'?gLook({p:+a[6][0],r:+a[6][1],c:+a[6][2],n:a[2].includes('~~')?1:0,to:a[2].includes('~')?a[2].slice(a[2].indexOf('~')+1):''}):gLook(null),code}}
 /* what is inside a wrapped box, once its puzzle is solved: {items,msg}, {err:'newer'}, or null */
 function giftUnlock(box){if(!box?.wrapped)return box?{items:box.items,msg:''}:null;const t=gOpen(box.lock,box.sol,box.id);if(t==null)return null;const k=t.indexOf('|');if(k<0)return null;
   const r=giftItems(t.slice(0,k));if(!r)return null;if(r.err)return r;
@@ -14839,8 +14920,10 @@ function giftUnlock(box){if(!box?.wrapped)return box?{items:box.items,msg:''}:nu
   return{items:r.items,msg:gMsg(t.slice(k+1))}}
 function giftCode2(box,sol){const lock=gLock(box.items.map(i=>i.t+':'+i.id+':'+i.n).join(',')+'|'+box.msg,sol,box.id),p=[box.id,box.from,box.at.toString(36),box.diff,box.puz.join(''),lock].join('|');return'NG2.'+gB64(p)+'.'+gSum(p)}
 /* NG3: the card is a page (its squares and its stickers) */
-function giftCode3(box,sol){const lock=gLock(box.items.map(i=>i.t+':'+i.id+':'+i.n).join(',')+'|'+gFont(box.pg?.f)+'|'+gStkStr(box.pg?.s||[])+'|'+(box.pg?.g||''),sol,box.id),p=[box.id,box.from,box.at.toString(36)+(gTo(box.look.to)?'~'+gTo(box.look.to):''),box.diff,box.puz.join(''),lock,''+box.look.p+box.look.r+box.look.c].join('|');return'NG3.'+gB64(p)+'.'+gSum(p)}
-const giftLink=code=>INVITE_BASE+'gift/#'+code;
+function giftCode3(box,sol){const lock=gLock(box.items.map(i=>i.t+':'+i.id+':'+i.n).join(',')+'|'+gFont(box.pg?.f)+'|'+gStkStr(box.pg?.s||[])+'|'+(box.pg?.g||''),sol,box.id),p=[box.id,box.from,box.at.toString(36)+(box.look.n?'~~':gTo(box.look.to)?'~':'')+gTo(box.look.to),box.diff,box.puz.join(''),lock,''+box.look.p+box.look.r+box.look.c].join('|');return'NG3.'+gB64(p)+'.'+gSum(p)}
+/* the picture a gift's link shows in a message: its box in its own wrapping, or (nothing in it) the card alone; the server has one for each (giftpics/) */
+const gfPic=look=>look?.n?'c':look?'b'+gLook(look).p+gLook(look).r:'';
+const giftLink=(code,look)=>INVITE_BASE+'gift/'+(gfPic(look)?'?v='+gfPic(look):'')+'#'+code;
 /* Short gift links: bookofnines.com/g/7KX2QMAB#key instead of the whole gift in the address. The book locks the gift's code here, on the
    device, with a key of its own (AES-GCM), and sends only the locked package to the book's server, which keeps it under a short name. The key
    rides in the link after the #, which a browser never sends to any server: so the server holds what it cannot read, and only whoever has the
@@ -14854,10 +14937,10 @@ const GiftShort=(()=>{
   const ok=()=>!!(window.crypto?.subtle&&window.fetch);
   const RX=/\/g\/([A-HJ-NP-Z2-9]{8})\/?#([A-Za-z0-9_-]{22})(?![A-Za-z0-9_-])/,TAG=/^S\.([A-HJ-NP-Z2-9]{8})\.([A-Za-z0-9_-]{22})$/;
   const wait=(p,ms)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),ms))]);
-  async function make(code){if(!ok())throw new Error('no crypto');const key=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  async function make(code,pic){if(!ok())throw new Error('no crypto');const key=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
     const k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['encrypt']),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(code)));
     const pack=new Uint8Array(12+ct.length);pack.set(iv);pack.set(ct,12);
-    const r=await wait(fetch(api()+'api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({b:b64(pack)})}),8000);if(!r.ok)throw new Error('refused');
+    const r=await wait(fetch(api()+'api/gift',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({b:b64(pack),...(pic?{v:pic}:{})})}),8000);if(!r.ok)throw new Error('refused');
     const {id}=await r.json();if(!/^[A-HJ-NP-Z2-9]{8}$/.test(id||''))throw new Error('bad id');return home()+'g/'+id+'#'+b64(key)}
   async function open(id,key){let r;try{r=await wait(fetch(api()+'api/gift/'+id),10000)}catch(e){const x=new Error('offline');x.offline=1;throw x}
     if(r.status===404){const x=new Error('gone');x.gone=1;throw x}if(!r.ok){const x=new Error('offline');x.offline=1;throw x}
@@ -14869,7 +14952,58 @@ const GiftShort=(()=>{
 /* the short link of a box that was sealed here: made once (in the background, when its Wrapped page opens) and kept with the box */
 const GIFT_PEND=new Map();
 function giftShortFor(box){const s=gs().sent[box.id];if(!s)return Promise.resolve(null);if(s.sl)return Promise.resolve(s.sl);if(GIFT_PEND.has(box.id))return GIFT_PEND.get(box.id);
-  const p=GiftShort.make(box.code).then(l=>{const t=gs().sent[box.id];if(t){t.sl=l;save()}return l}).catch(()=>null).finally(()=>GIFT_PEND.delete(box.id));GIFT_PEND.set(box.id,p);return p}
+  const p=GiftShort.make(box.code,gfPic(box.look)).then(l=>{const t=gs().sent[box.id];if(t){t.sl=l;save()}return l}).catch(()=>null).finally(()=>GIFT_PEND.delete(box.id));GIFT_PEND.set(box.id,p);return p}
+/* ---- the gift's little film: a GIF of the very gift (its box turning in its own paper and ribbon, or the card alone turning over),
+   on the green and gold ground of its link picture. Made on the phone when its Wrapped page opens, kept in memory, and shared with the
+   link when the phone allows files (else the link goes alone, and the message shows the link's still picture) ---- */
+const GifEnc=(()=>{
+  /* a palette of up to 255 colours for all the frames together (median cut over a sample), then LZW, as the GIF89a format wants */
+  function palette(frames,n=255){const px=[];frames.forEach((f,k)=>{if(k%3)return;for(let i=0;i<f.length;i+=4*5)px.push((f[i]<<16)|(f[i+1]<<8)|f[i+2])});
+    let boxes=[px];while(boxes.length<n){let bi=-1,br=-1,bc=0;boxes.forEach((b,k)=>{if(b.length<2)return;for(let c=0;c<3;c++){let lo=255,hi=0;for(const v of b){const x=(v>>(16-8*c))&255;if(x<lo)lo=x;if(x>hi)hi=x}const sc=(hi-lo)*Math.sqrt(b.length);if(sc>br){br=sc;bi=k;bc=c}}});
+      if(bi<0||br<=0)break;const b=boxes[bi],sh=16-8*bc;b.sort((a,c)=>((a>>sh)&255)-((c>>sh)&255));boxes.splice(bi,1,b.slice(0,b.length>>1),b.slice(b.length>>1))}
+    return boxes.filter(b=>b.length).map(b=>{let r=0,g=0,u=0;for(const v of b){r+=v>>16;g+=(v>>8)&255;u+=v&255}return[r/b.length|0,g/b.length|0,u/b.length|0]})}
+  function lzw(ix,min){const out=[];let cur=0,bits=0;const put=(c,sz)=>{cur|=c<<bits;bits+=sz;while(bits>=8){out.push(cur&255);cur>>=8;bits-=8}};
+    const clear=1<<min,eoi=clear+1;let size=min+1,next=eoi+1,dict=new Map();put(clear,size);let w=ix[0];
+    for(let i=1;i<ix.length;i++){const k=ix[i],key=w*4096+k,v=dict.get(key);if(v!==undefined){w=v;continue}put(w,size);
+      if(next<4096){dict.set(key,next++);if(next>(1<<size)&&size<12)size++}else{put(clear,size);dict=new Map();size=min+1;next=eoi+1}w=k}
+    put(w,size);put(eoi,size);if(bits>0)out.push(cur&255);return out}
+  async function encode(frames,w,h,delay){   /* a pause after every frame, so the page stays smooth while it works */const pal=palette(frames),P=pal.length,cache=new Map(),near=v=>{let c=cache.get(v);if(c!==undefined)return c;const r=v>>16,g=(v>>8)&255,b=v&255;let best=0,bd=1e9;
+      for(let k=0;k<P;k++){const q=pal[k],d=(q[0]-r)**2*2+(q[1]-g)**2*3+(q[2]-b)**2;if(d<bd){bd=d;best=k}}cache.set(v,best);return best};
+    const B=[],str=t=>{for(const ch of t)B.push(ch.charCodeAt(0))},u16=v=>B.push(v&255,v>>8);
+    str('GIF89a');u16(w);u16(h);B.push(0xF7,0,0);for(let k=0;k<256;k++){const q=pal[k]||[0,0,0];B.push(q[0],q[1],q[2])}
+    B.push(0x21,0xFF,11);str('NETSCAPE2.0');B.push(3,1,0,0,0);   /* loops for ever */
+    /* each frame after the first holds only what changed (the ground stays put): a smaller box, with what is unchanged left clear (index 255) */
+    let prev=null;
+    for(const f of frames){const cl=v=>v<0?0:v>255?255:v,ix=new Uint8Array(w*h);for(let i=0,j=0;i<ix.length;i++,j+=4)ix[i]=near(((f[j]>>2)<<18)|((f[j+1]>>2)<<10)|((f[j+2]>>2)<<2));
+      let x0=0,y0=0,x1=w-1,y1=h-1;if(prev){x0=w;y0=h;x1=-1;y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(ix[i]!==prev[i]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}if(x1<0){x0=y0=0;x1=y1=0}}
+      const sw=x1-x0+1,sh=y1-y0+1,sub=new Uint8Array(sw*sh);for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const i=(y+y0)*w+x+x0;sub[y*sw+x]=prev&&ix[i]===prev[i]?255:ix[i]}
+      B.push(0x21,0xF9,4,prev?5:4);u16(delay);B.push(prev?255:0,0);B.push(0x2C);u16(x0);u16(y0);u16(sw);u16(sh);B.push(0);
+      B.push(8);const d=lzw(sub,8);for(let i=0;i<d.length;i+=255){const n=Math.min(255,d.length-i);B.push(n);for(let k=0;k<n;k++)B.push(d[i+k])}B.push(0);prev=ix;await new Promise(r=>setTimeout(r,0))}
+    B.push(0x3B);return new Uint8Array(B)}
+  return{encode}})();
+const GIFT_GIF=new Map();
+/* the ground: as on the link's picture, square */
+function gfGround(g,W){const r=g.createRadialGradient(W/2,W*.52,0,W/2,W*.52,W*.72);r.addColorStop(0,'#2f6b4a');r.addColorStop(.38,'#1d4a35');r.addColorStop(.78,'#0f2a20');r.addColorStop(1,'#081710');g.fillStyle=r;g.fillRect(0,0,W,W);
+  g.fillStyle='rgba(240,207,112,.06)';for(let i=0;i<20;i++){const a=i/20*Math.PI*2,b=a+Math.PI/20;g.beginPath();g.moveTo(W/2,W/2);g.lineTo(W/2+Math.cos(a)*W,W/2+Math.sin(a)*W);g.lineTo(W/2+Math.cos(b)*W,W/2+Math.sin(b)*W);g.fill()}
+  const glow=g.createRadialGradient(W/2,W/2,0,W/2,W/2,W*.42);glow.addColorStop(0,'rgba(255,241,192,.35)');glow.addColorStop(1,'rgba(255,233,168,0)');g.fillStyle=glow;g.fillRect(0,0,W,W);
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;g.fillStyle='#f6dc8c';
+  for(let i=0;i<26;i++){const x=rnd()*W,y=rnd()*W,s=1+rnd()*2.2;if(Math.hypot(x-W/2,y-W/2)<W*.3)continue;g.globalAlpha=.3+rnd()*.55;g.beginPath();g.moveTo(x,y-s*2);g.lineTo(x+s*.5,y-s*.5);g.lineTo(x+s*2,y);g.lineTo(x+s*.5,y+s*.5);g.lineTo(x,y+s*2);g.lineTo(x-s*.5,y+s*.5);g.lineTo(x-s*2,y);g.lineTo(x-s*.5,y-s*.5);g.fill()}
+  g.globalAlpha=1;g.strokeStyle='#e8b84a';g.lineWidth=2.5;g.strokeRect(10,10,W-20,W-20);g.globalAlpha=.6;g.lineWidth=1.2;g.strokeRect(17,17,W-34,W-34);g.globalAlpha=1}
+/* films the gift (a box turning once round, or the card turning over and back) and makes its GIF: a Blob, or null where there is no 3D */
+function giftFilm(look){return new Promise(res=>{try{const W=400,N=36,host=document.createElement('div'),card=!!look?.n;
+    host.style.cssText=`position:fixed;left:-3000px;top:0;width:${card?560:520}px;height:${card?400:480}px;pointer-events:none`;document.body.appendChild(host);
+    const L=card?Gift3D.letter(host):null,H=card?null:Gift3D.mount(host,{...gLook(look),c:1,to:look?.to||'you'},{still:false});
+    if(L)L.set(look?.to||'you',{read:1});if(!L&&!H){host.remove();res(null);return}
+    setTimeout(async()=>{try{const out=document.createElement('canvas');out.width=out.height=W;const g=out.getContext('2d',{willReadFrequently:true}),bg=document.createElement('canvas');bg.width=bg.height=W;gfGround(bg.getContext('2d'),W);
+        const frames=[];for(let k=0;k<N;k++){const cv=card?L.frame(0,k/N*Math.PI*2):H.frame(k/N*Math.PI*2/.55);g.drawImage(bg,0,0);
+          g.fillStyle='rgba(2,10,6,.45)';g.beginPath();g.ellipse(W/2,W*.8,W*.28,W*.035,0,0,Math.PI*2);g.fill();
+          g.imageSmoothingQuality='high';const s=Math.min((W-60)/cv.width,(W-70)/cv.height),dw=cv.width*s,dh=cv.height*s;g.drawImage(cv,(W-dw)/2,(W-dh)/2-(card?0:8),dw,dh);frames.push(g.getImageData(0,0,W,W).data);if(k%4===3)await new Promise(r=>setTimeout(r,0))}
+        host.remove();const bytes=await GifEnc.encode(frames,W,W,9);res(new Blob([bytes],{type:'image/gif'}))}catch(e){host.remove();res(null)}},700)}catch(e){res(null)}})}
+/* made once per gift, in the background while its Wrapped page is open; only where it can be sent (files in the share menu, or the app's own share) */
+const gifShareable=()=>!!(window.NinesApp?.shareFile||(navigator.canShare&&navigator.canShare({files:[new File([new Uint8Array([71,73,70])],'t.gif',{type:'image/gif'})]})));
+function giftGifFor(box){if(GIFT_GIF.has(box.id))return GIFT_GIF.get(box.id);let ok=false;try{ok=gifShareable()}catch(e){}if(!ok||window.claude)return Promise.resolve(null);
+  const p=new Promise(r=>setTimeout(r,400)).then(()=>giftFilm(box.look)).then(b=>b?new File([b],(box.look?.n?'A card for you':'A gift for you')+'.gif',{type:'image/gif'}):null).catch(()=>null);GIFT_GIF.set(box.id,p);p.then(f=>{GIFT_GIF.set(box.id,Promise.resolve(f));GIFT_GIF_READY.set(box.id,f)});return p}
+const GIFT_GIF_READY=new Map();
 /* a short link, opened: its package fetched and unlocked, then on as any gift */
 async function giftOpenShort(id,key,then){try{then(await GiftShort.open(id,key))}catch(e){giftAsk(e.gone?'This gift link is not known (or has been kept so long it is gone). Ask the sender for the long link.':e.offline?'The gift could not be fetched. Check your internet connection and open the link again.':'This gift link is not complete. Check that all of it was copied.')}}
 /* seal: a fresh puzzle of the chosen difficulty is made and wrapped round it; the things leave the commode, and the box is remembered as sent
@@ -14880,7 +15014,7 @@ function giftSeal(picks,{msg='',diff=1,pg=null,look=null,seed=null}={}){const it
   const hasPg=page&&(page.g.trim()||page.s.length);msg=hasPg?'':gMsg(msg);
   if(!items.length&&!msg&&!hasPg)return null;
   const z=generatedPuzzle(seed!=null?seed>>>0:(Math.random()*4294967296)>>>0,diff),box={id:gNewId(),from:gName(faxName())||'A friend',at:Date.now(),items,msg,diff,puz:z.puz};
-  if(msg)box.code=giftCode2(box,z.sol);else{box.pg=hasPg?page:{g:'',s:[],f:0};box.look=gLook({...gLook(look),c:1,to:gTo(look?.to)||'you'});   /* a letter with no name on it is to 'you' */box.code=giftCode3(box,z.sol)}
+  if(msg)box.code=giftCode2(box,z.sol);else{box.pg=hasPg?page:{g:'',s:[],f:0};box.look=gLook({...gLook(look),c:1,n:items.length?0:1,to:gTo(look?.to)||'you'});   /* a letter with no name on it is to 'you' */box.code=giftCode3(box,z.sol)}
   items.forEach(i=>giftTake(i.t,i.id,i.n));if(hasPg)page.s.forEach(x=>{stk().owned[x[0]]--});const g=gs();g.sent[box.id]={at:box.at,n:items.reduce((s,i)=>s+i.n,0),code:box.code,m:msg,w:diff,out:0,...(hasPg?{p:page}:{})};   /* out:0 until it has been sent: it waits under "To send" */
   applyCommode();save();return box}
 /* open: only a box this book has neither opened nor sealed itself; a wrapped one only once its puzzle is solved here */
@@ -14898,7 +15032,7 @@ const giftWaitBox=id=>{const w=gs().wait[id];const b=w&&giftRead(w.code);return 
 const giftXmas=()=>(window.__giftMonth??new Date().getMonth())===11;
 const GIFT_PAPERS=[['White','#f3eee4'],['Red','#b0272f'],['Blue','#2b4f9a']],GIFT_RIBBONS=[['Green','#58b678'],['Red','#dd4049'],['Gold','#e8b84a']];
 const GIFT_TO=14,gTo=s=>gName(String(s||'').replace(/~/g,'')).slice(0,GIFT_TO).trim();   /* the name on the letter: 'To Eva' */
-const gLook=l=>({p:l&&l.p>=0&&l.p<=2?l.p|0:2,r:l&&l.r>=0&&l.r<=2?l.r|0:2,c:l&&l.c?1:0,...(l&&gTo(l.to)?{to:gTo(l.to)}:{})});
+const gLook=l=>({p:l&&l.p>=0&&l.p<=2?l.p|0:2,r:l&&l.r>=0&&l.r<=2?l.r|0:2,c:l&&l.c?1:0,...(l&&l.n?{n:1}:{}),...(l&&gTo(l.to)?{to:gTo(l.to)}:{})});   /* n: no box at all, only a card (nothing was put in) */
 /* each paper has a pattern of its own: white with green triangles, red with gold dots, blue with big snowflakes. Drawn once into a
    256px tile (it repeats), used on the 3D box; the puzzle page and the swatches have the same in CSS (.gpat-N) */
 function giftPaperTile(p){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle=GIFT_PAPERS[p][1];g.fillRect(0,0,256,256);
@@ -15080,7 +15214,7 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
     /* which of them lies under the finger (they hang at a known depth, so where each is on the glass is plain sums) */
     const benchAt=e=>{if(!BENCH)return null;const r=cv.getBoundingClientRect(),S=r.height/2/Math.tan(.31)/3.85,x=e.clientX-(r.left+r.width/2),y=(r.top+r.height/2)-e.clientY;let best=null,bd=1e9;
       BPOS.forEach((p,i)=>{const d=Math.hypot(x-p[0]*S,y-p[1]*S);if(d<Math.max(26,BRAD[i]*S)&&d<bd){bd=d;best=i}});return best};
-    const benchTap=i=>{const tn=(performance.now()-t0)/1000;BS[i].tap=tn;try{if(i===0)sfx.unroll();else if(i===3)sfx.snip();else{BS[i].vel+=(i===1?.5:-.5);sfx.spool()}}catch(x){}try{navigator.vibrate?.(8)}catch(x){}};
+    const benchTap=i=>{disc('bench');const tn=(performance.now()-t0)/1000;BS[i].tap=tn;try{if(i===0)sfx.unroll();else if(i===3)sfx.snip();else{BS[i].vel+=(i===1?.5:-.5);sfx.spool()}}catch(x){}try{navigator.vibrate?.(8)}catch(x){}};
     /* it can be handled: a sideways drag turns it (with a little swing after), a tap gives it a shake */
     const U={yaw:0,vel:0,drag:null,shook:-9};
     const kick=()=>{if(!running){running=true;requestAnimationFrame(draw)}};
@@ -15092,7 +15226,7 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
     const draw=now=>{running=true;if(!cv.isConnected){gl.getExtension('WEBGL_lose_context')?.loseContext();return}
       const k=Math.min(2,devicePixelRatio||1),w=Math.round(el.clientWidth*k),h=Math.round(el.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
       gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-      let t=(now-t0)/1000;if(reduced&&o.open)t=9;
+      let t=FILM!=null?FILM:(now-t0)/1000;if(reduced&&o.open&&FILM==null)t=9;
       /* opening: a shake, the lid pops up and tips off backwards, then the box keeps turning slowly */
       if(!U.drag&&Math.abs(U.vel)>.0005){U.yaw+=U.vel;U.vel*=.93}else if(!U.drag)U.vel=0;
       const ts=t-U.shook,tap=ts>=0&&ts<.5?Math.sin(ts*40)*.07*(1-ts/.5):0,hop=ts>=0&&ts<.5?Math.sin(ts/.5*Math.PI)*.06:0;
@@ -15110,10 +15244,11 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
       if(IT&&rise>0){const P=[[-.17,.12,1.1,.0],[.16,.06,.55,.9],[0,.0,1.5,1.9]];IT.forEach((it,i)=>{const [x,z,sp2,ph]=P[i],y=.2+rise*(H+.34+i*.13),M=mul(base,mul(tr4(x,y,z),mul(ry4(t*sp2+ph),rx4(i===1?.95:i===2?-.6:.25))));
           it.b.forEach((x2,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,x2);gl.vertexAttribPointer(attr[j],3,gl.FLOAT,false,0,0)});gl.uniformMatrix4fv(uMV,false,M);gl.drawArrays(gl.TRIANGLES,0,it.n)})}
       if(cardOn&&cardTex){gl.bindTexture(gl.TEXTURE_2D,cardTex);topBuf.forEach((x,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,x);gl.vertexAttribPointer(attr[j],3,gl.FLOAT,false,0,0)});gl.uniformMatrix4fv(uMV,false,lidM);gl.drawArrays(gl.TRIANGLES,0,6)}
-      if((!still&&!(reduced&&o.open))||U.drag||Math.abs(U.vel)>.0005||t-U.shook<.5||(IT&&t-showAt>=0&&t-showAt<SHOW-1.4)||(BENCH&&BS.some(b=>t-b.tap<1.4||Math.abs(b.vel)>.0005)))requestAnimationFrame(draw);else running=false};
+      if(FILM==null&&((!still&&!(reduced&&o.open))||U.drag||Math.abs(U.vel)>.0005||t-U.shook<.5||(IT&&t-showAt>=0&&t-showAt<SHOW-1.4)||(BENCH&&BS.some(b=>t-b.tap<1.4||Math.abs(b.vel)>.0005))))requestAnimationFrame(draw);else running=false};
+    let FILM=null;   /* filming (the GIF that goes with a gift): each frame drawn at a time given, not by the clock */
     requestAnimationFrame(draw);if(cardOn)handFont(()=>{if(cv.isConnected&&cardOn){cardPaint();kick()}});
     /* the letter can be written (or taken off again) while the box is looked at */
-    const H3={bench:BENCH?{tap:benchTap,at:i=>{const r=cv.getBoundingClientRect(),S=r.height/2/Math.tan(.31)/3.85;return{x:r.left+r.width/2+BPOS[i][0]*S,y:r.top+r.height/2-BPOS[i][1]*S}},get state(){return BS.map(b=>({...b}))}}:null,get showing(){const tn=(performance.now()-t0)/1000;return!!IT&&tn-showAt>=0&&tn-showAt<SHOW-1.4},show(){showAt=(performance.now()-t0)/1000;kick()},card(to){look.to=gTo(to);if(!look.to)delete look.to;cardOn=!!look.to;look.c=cardOn?1:0;if(cardOn)cardPaint();label();kick()},get cardOn(){return cardOn},get to(){return look.to||''}};el._g3=H3;return H3}
+    const H3={frame(tt){FILM=tt;draw(performance.now());return cv},bench:BENCH?{tap:benchTap,at:i=>{const r=cv.getBoundingClientRect(),S=r.height/2/Math.tan(.31)/3.85;return{x:r.left+r.width/2+BPOS[i][0]*S,y:r.top+r.height/2-BPOS[i][1]*S}},get state(){return BS.map(b=>({...b}))}}:null,get showing(){const tn=(performance.now()-t0)/1000;return!!IT&&tn-showAt>=0&&tn-showAt<SHOW-1.4},show(){showAt=(performance.now()-t0)/1000;kick()},card(to){look.to=gTo(to);if(!look.to)delete look.to;cardOn=!!look.to;look.c=cardOn?1:0;if(cardOn)cardPaint();label();kick()},get cardOn(){return cardOn},get to(){return look.to||''}};el._g3=H3;return H3}
   /* the open carton for Select items: a real cardboard box, low-poly like the gift box, open at the top with no flaps (the lid comes when it is
      wrapped). Corrugated board (its wavy middle shows along the cut rim), a strip of tape up the front and the back from the seam underneath,
      "this way up" printed on a side. What goes in stands up inside it, peeking over the rim */
@@ -15268,13 +15403,13 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
     cv.addEventListener('pointerdown',e=>{if(opened>=0)return;const T=(performance.now()-t0)/1000;flip=flNow(T);flipAt=-9;U.drag={x:e.clientX,lx:e.clientX,t:performance.now(),lt:performance.now(),moved:false,side:Math.round(flip/PI)};U.vel=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}kick()});
     cv.addEventListener('pointermove',e=>{const d=U.drag;if(!d)return;const dx=e.clientX-d.lx,now=performance.now();if(Math.abs(e.clientX-d.x)>6)d.moved=true;if(d.moved){U.yaw+=dx*.014;U.vel=dx*.014/Math.max(8,now-d.lt)*16}d.lx=e.clientX;d.lt=now;kick()});
     const upL=e=>{const d=U.drag;U.drag=null;if(!d)return;const T=(performance.now()-t0)/1000;
-      if(!d.moved){U.yaw=0;if(performance.now()-d.t<350&&opened<0){let mine=false;try{mine=!!(onTap&&onTap(e,Math.round(flip/PI)%2!==0))}catch(x){}if(!mine){settle((Math.round(flip/PI)+1)*PI,T);try{sfx.toggle()}catch(x){}}}else settle(Math.round(flip/PI)*PI,T)}
-      else{if(performance.now()-d.lt>90)U.vel=0;const fling=Math.abs(U.vel)>.06?Math.sign(U.vel)*.55*PI:0,n=Math.max(d.side-1,Math.min(d.side+1,Math.round((flip+U.yaw+fling)/PI)));settle(n*PI,T);if(n!==d.side)try{sfx.toggle()}catch(x){}}kick()};
+      if(!d.moved){U.yaw=0;if(performance.now()-d.t<350&&opened<0){let mine=false;try{mine=!!(onTap&&onTap(e,Math.round(flip/PI)%2!==0))}catch(x){}if(!mine){settle((Math.round(flip/PI)+1)*PI,T);try{sfx.toggle()}catch(x){}disc('letter')}}else settle(Math.round(flip/PI)*PI,T)}
+      else{if(performance.now()-d.lt>90)U.vel=0;const fling=Math.abs(U.vel)>.06?Math.sign(U.vel)*.55*PI:0,n=Math.max(d.side-1,Math.min(d.side+1,Math.round((flip+U.yaw+fling)/PI)));settle(n*PI,T);if(n!==d.side){try{sfx.toggle()}catch(x){}disc('letter')}}kick()};
     cv.addEventListener('mousedown',e=>e.preventDefault());   /* the finger's after-click would take the pen out of the name field again */
     cv.addEventListener('pointerup',upL);cv.addEventListener('pointercancel',()=>{if(U.drag){U.drag=null;settle(Math.round((flip+U.yaw)/PI)*PI,(performance.now()-t0)/1000);kick()}});
     const draw=now=>{running=true;if(!cv.isConnected){gl.getExtension('WEBGL_lose_context')?.loseContext();return}
       const k=Math.min(2,devicePixelRatio||1),w=Math.round(el.clientWidth*k),h=Math.round(el.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
-      gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const T=(now-t0)/1000,tn=T-nod,ts=T-spin;
+      gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const T=LF!=null?LF:(now-t0)/1000,tn=T-nod,ts=T-spin;
       const hop=tn>=0&&tn<.3?Math.sin(tn/.3*Math.PI)*.03:0,turn=ts>=0&&ts<.9?(1-Math.pow(1-ts/.9,3))*Math.PI*2:0;   /* a keystroke gives it a little hop; the name set down turns it once round */
       const tf=T-flipAt,fl=flNow(T),to=T-opened;
       /* opening: it turns its back to us, the flap lifts, and it is told when the card can come out */
@@ -15288,9 +15423,10 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
       gl.uniformMatrix4fv(uMV,false,mul(base,mul(tr4(0,y,-t-.003),rx4(-op*2.7))));fbufs.forEach((b,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(attr[j],3,gl.FLOAT,false,0,0)});gl.drawArrays(gl.TRIANGLES,0,GF.n);
       gl.bindTexture(gl.TEXTURE_2D,sealTex);sealQ.forEach((b,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.vertexAttribPointer(attr[j],3,gl.FLOAT,false,0,0)});gl.drawArrays(gl.TRIANGLES,0,6);
       {const back=Math.cos(a)<0;if(back!==wasBack){wasBack=back;try{onBack&&onBack(back)}catch(x){}}}   /* told when it shows its back, or its face again */
-      if(!reduced||tn<.3||ts<.9||(tf>=0&&tf<flipDur+.05)||U.drag||(opened>=0&&to<1.3))requestAnimationFrame(draw);else running=false};
+      if(LF==null&&(!reduced||tn<.3||ts<.9||(tf>=0&&tf<flipDur+.05)||U.drag||(opened>=0&&to<1.3)))requestAnimationFrame(draw);else running=false};
+    let LF=null;
     requestAnimationFrame(draw);handFont(()=>{if(cv.isConnected){paint();kick()}});
-    return{set onback(f){onBack=f},set ontap(f){onTap=f},get back(){return Math.round(flip/Math.PI)%2!==0},open(cb){if(isOpen)return;isOpen=true;onOpen=cb||null;opened=Math.max(0,(performance.now()-t0)/1000-(reduced?2:0));kick()},get isOpen(){return isOpen},set(to,o={}){const was=name;name=gTo(to);st=o.read?{read:1}:{caret:!!o.caret};paint();if(o.typed&&name!==was)nod=(performance.now()-t0)/1000;kick()},turn(){if(!reduced)spin=(performance.now()-t0)/1000;kick()},get name(){return name}}}
+    return{frame(T,yaw){LF=T;U.yaw=yaw;draw(performance.now());return cv},set onback(f){onBack=f},set ontap(f){onTap=f},get back(){return Math.round(flip/Math.PI)%2!==0},open(cb){if(isOpen)return;isOpen=true;onOpen=cb||null;opened=Math.max(0,(performance.now()-t0)/1000-(reduced?2:0));kick()},get isOpen(){return isOpen},set(to,o={}){const was=name;name=gTo(to);st=o.read?{read:1}:{caret:!!o.caret};paint();if(o.typed&&name!==was)nod=(performance.now()-t0)/1000;kick()},turn(){if(!reduced)spin=(performance.now()-t0)/1000;kick()},get name(){return name}}}
   return{mount,geo,carton,letter,letterTile}})();
 const giftArt=(look)=>`<svg class="gfbox${giftXmas()&&!look?' xmas':''}" viewBox="0 0 52 52" aria-hidden="true"${look?` style="--bx:${GIFT_PAPERS[gLook(look).p][1]};--lid:${GIFT_PAPERS[gLook(look).p][1]};--rb:${GIFT_RIBBONS[gLook(look).r][1]}"`:''}><rect class="gb-b" x="8" y="25" width="36" height="23" rx="2"/><path class="gb-g" d="M8 33h36M8 40h36"/><rect class="gb-l" x="5" y="17" width="42" height="10" rx="2"/><rect class="gb-r" x="23" y="17" width="6" height="31"/><path class="gb-r" d="M26 17C21 5 9 6 12 13c2.6 4 10 4 14 4zM26 17c5-12 17-11 14-4-2.6 4-10 4-14 4z"/><path class="gb-d" d="M26 17C22 10 16 9 15 12M26 17c4-7 10-8 11-5"/></svg>`;
 const giftBtnPaint=()=>{const b=$('#giftBtn');if(b){const k=giftXmas()?'x':'n';if(b.dataset.k!==k){b.dataset.k=k;b.innerHTML=giftArt()}}};
@@ -15320,7 +15456,11 @@ const GF_ICO={
   share:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>'};
 const gfCorner=(id,ico,label,n,cls)=>`<button type="button" class="gf-cn ${cls}${n?'':' none'}" id="${id}" aria-label="${label}${n?` (${n})`:''}" title="${label}">${GF_ICO[ico]}${n?`<b class="gf-badge">${n>99?'99+':n}</b>`:''}</button>`;
 const gfUnsent=g=>Object.entries(g.sent).filter(([,s])=>s.out===0).sort((a,b)=>b[1].at-a[1].at);
-const gfBoxOf=(id,s)=>{const box=giftRead(s.code);return box&&!box.err?{...box,msg:s.m||'',items:[]}:null};
+/* what a gift looks like from outside: its box, or (nothing in it) only its card, the letter */
+const gfCardArt=()=>`<svg class="gfcard" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="14" width="40" height="26" rx="2" fill="#f8ecd0" stroke="#c9973f" stroke-width="1.6"/><path d="M6.8 15.5 26 30l19.2-14.5" fill="none" stroke="#c9973f" stroke-width="1.6" stroke-linejoin="round"/><circle cx="26" cy="30" r="5" fill="#b0272f"/><path d="M23.6 30h4.8M26 27.6v4.8" stroke="#f3c9a8" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+const gfHero=look=>look?.n?`<div class="gf-hero gf-letterin gf-cardhero" data-to="${escH(look.to||'')}"><div class="gf-l3d"></div></div>`:`<div class="gf-hero gf-big3">${giftArt(look)}</div>`;
+const gfHeroOn=(v,look)=>{const h=v.querySelector('.gf-hero');if(!h)return;if(!look?.n){Gift3D.mount(h,look);return}const L=Gift3D.letter(h.querySelector('.gf-l3d'));if(L)L.set(look.to||'',{read:1});else h.innerHTML=gfCardArt()};
+const gfBoxOf=(id,s)=>{const box=giftRead(s.code);if(box&&!box.err&&box.look&&s.n===0&&box.look.c)box.look.n=1;return box&&!box.err?{...box,msg:s.m||'',items:[]}:null};
 function giftHome(){giftBtnPaint();
   const g=gs(),later=gfUnsent(g),sent=Object.entries(g.sent).filter(([,s])=>s.out!==0),wait=Object.keys(g.wait).map(giftWaitBox).filter(Boolean),got=g.got.length+wait.length;
   const v=giftDialog(`<div class="gf-hub">${gfCorner('gfGot','got','Received',wait.length||'',(got?'':'empty ')+'tl')}${gfCorner('gfLater','out','To send',later.length,'tr')}
@@ -15334,19 +15474,19 @@ function giftHome(){giftBtnPaint();
 /* the three shelves behind the corners */
 function giftShelf(k){const g=gs();let body='';
   if(k==='later'){const L=gfUnsent(g);body=`<h2>To send</h2><p class="gf-lead">${L.length?'Wrapped, and waiting to be sent.':'Nothing is waiting to be sent. A box kept for later waits here.'}</p>
-    ${L.length?`<ul class="gf-rows">${L.map(([id,s])=>`<li><span>${gfBoxOf(id,s)?.look?.to?`To ${escH(gfBoxOf(id,s).look.to)} · `:''}${giftDate(s.at)} · ${s.n?`${s.n} thing${s.n>1?'s':''}`:'a card'}</span><button type="button" class="gf-mini" data-gfview="${id}" aria-label="Look at it" title="Look at it">${giftArt(gfBoxOf(id,s)?.look)}</button></li>`).join('')}</ul>`:''}`}
+    ${L.length?`<ul class="gf-rows">${L.map(([id,s])=>`<li><span>${gfBoxOf(id,s)?.look?.to?`To ${escH(gfBoxOf(id,s).look.to)} · `:''}${giftDate(s.at)} · ${s.n?`${s.n} thing${s.n>1?'s':''}`:'a card'}</span><button type="button" class="gf-mini" data-gfview="${id}" aria-label="Look at it" title="Look at it"${gfBoxOf(id,s)?.look?.n?' data-only="1"':''}>${gfBoxOf(id,s)?.look?.n?gfCardArt():giftArt(gfBoxOf(id,s)?.look)}</button></li>`).join('')}</ul>`:''}`}
   else if(k==='hist'){const L=[...Object.entries(g.sent).filter(([,s])=>s.out!==0).map(([id,s])=>({at:s.at,sent:1,id,s})),...g.got.map((r,x)=>({at:r.opened||r.at,x,r}))].sort((a,b)=>b.at-a.at).slice(0,40);
     const n=q=>q?`${q} thing${q>1?'s':''}`:'a card';
     body=`<h2>History</h2>${L.length?`<ul class="gf-rows gf-hist">${L.map(e=>e.sent?`<li><span><i class="gf-tagw out">Sent</i>${(()=>{const to=gfBoxOf(e.id,e.s)?.look?.to;return to?`to ${escH(to)} · `:''})()}${giftDate(e.at)} · ${n(e.s.n)}</span><button type="button" class="linkish" data-gfshow="${e.id}">Look at it</button></li>`
       :`<li><span><i class="gf-tagw in">Received</i>from ${escH(e.r.from)} · ${giftDate(e.at)} · ${n(e.r.items.reduce((a,i)=>a+(i[2]||1),0))}</span>${e.r.msg||e.r.pg?`<button type="button" class="linkish" data-gfread="${e.x}">Read the card</button>`:''}</li>`).join('')}</ul>`:'<p class="gf-lead">No gift sent or received yet.</p>'}`}
   else{const got=g.got.slice(0,12),spare=Object.entries(g.spare).filter(([,n])=>n>0),wait=Object.keys(g.wait).map(giftWaitBox).filter(Boolean);
     body=`<h2>Received</h2>${!got.length&&!wait.length&&!spare.length?'<p class="gf-lead">No gift has come yet.</p>':''}
-    ${wait.length?`<h3 class="gf-h">Still wrapped</h3><ul class="gf-rows">${wait.map(b=>`<li><span>From ${escH(b.from)} · a ${gfWrapName(b.diff).toLowerCase()} puzzle</span><button type="button" class="linkish" data-gfgo="${b.id}">${S.daily?.['gift:'+b.id]?.d?'Untie the ribbon':'Go on with the puzzle'}</button></li>`).join('')}</ul>`:''}
+    ${wait.length?`<h3 class="gf-h">Still wrapped</h3><ul class="gf-rows">${wait.map(b=>`<li><span>From ${escH(b.from)} · a ${gfWrapName(b.diff).toLowerCase()} puzzle</span><button type="button" class="linkish" data-gfgo="${b.id}">${S.daily?.['gift:'+b.id]?.d?(b.look?.n?'Read the card':'Untie the ribbon'):'Go on with the puzzle'}</button></li>`).join('')}</ul>`:''}
     ${got.length?`<h3 class="gf-h">Opened</h3><ul class="gf-rows">${got.map((r,x)=>`<li class="gf-got"><span>From ${escH(r.from)} · sealed ${giftDate(r.at)}${r.msg||r.pg?` <button type="button" class="linkish" data-gfread="${x}">Read the card</button>`:''}</span>${r.items.length?`<ul class="gf-things">${gfThings(r.items)}</ul>`:''}</li>`).join('')}</ul>`:''}
     ${spare.length?`<h3 class="gf-h">Spare copies</h3><ul class="gf-things">${gfThings(spare.map(([k,n])=>[k[0],k.slice(2),n]))}</ul><p class="gf-note">Things you were given twice. They can be wrapped and given on.</p>`:''}`}
   const v=giftDialog(`${body}<div class="gf-acts gf-ends"><button type="button" class="px close" id="gfBack">Back</button></div>`);
   v.querySelector('#gfBack').onclick=()=>giftHome();
-  v.querySelectorAll('.gf-mini').forEach((b,i)=>{if(i<8){const box=gfBoxOf(b.dataset.gfview,g.sent[b.dataset.gfview]);if(box?.look)Gift3D.mount(b,box.look,{still:true})}});   /* a few small boxes in 3D (each one is a drawing surface of its own) */
+  v.querySelectorAll('.gf-mini').forEach((b,i)=>{if(i<8){const box=gfBoxOf(b.dataset.gfview,g.sent[b.dataset.gfview]);if(box?.look&&!box.look.n)Gift3D.mount(b,box.look,{still:true})}});   /* a few small boxes in 3D (each one is a drawing surface of its own) */
   v.querySelectorAll('[data-gfview]').forEach(b=>b.onclick=()=>{const id=b.dataset.gfview,box=gfBoxOf(id,g.sent[id]);if(box)giftSealed(box,{from:'later'})});
   v.querySelectorAll('[data-gfshow]').forEach(b=>b.onclick=()=>{const id=b.dataset.gfshow,box=gfBoxOf(id,g.sent[id]);if(box)giftSealed({...box,again:true},{from:'hist'})});
   v.querySelectorAll('[data-gfgo]').forEach(b=>b.onclick=()=>{const x=giftWaitBox(b.dataset.gfgo);if(x)giftPreview(x)});
@@ -15357,13 +15497,13 @@ let GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};
 const gfCarton=list=>`<svg class="gf-carton" viewBox="0 0 120 96" aria-hidden="true"><path class="ct-in" d="M22 34h76l-8-12H30z"/><path class="ct-fl" d="M30 22 14 8l-8 12 16 14zM90 22l16-14 8 12-16 14z"/><path class="ct-bk" d="M30 22h60v12H30z"/></svg><div class="gf-in">${list.slice(-4).map(([t,id],i)=>{const I=giftInfo(t,id);return I?`<span class="gf-peek" style="--i:${i}">${I.art()}</span>`:''}).join('')}</div><svg class="gf-carton gf-cfront" viewBox="0 0 120 96" aria-hidden="true"><path class="ct-fr" d="M22 34h76v56H22z"/><path class="ct-tape" d="M22 34h76" /><path class="ct-sd" d="M98 34l10-10v58l-10 8z"/><path class="ct-fl2" d="M22 34 8 50l4 4 14-14zM98 34l14 16-4 4-14-14z"/></svg>`;
 function giftPack(){const stock=giftStock(),pick=GIFT_DRAFT.pick,keyOf=(t,id)=>t+':'+id;
   for(const k of Object.keys(pick)){const [t,id]=[k[0],k.slice(2)];if(!(pick[k]>0)||pick[k]>giftHave(t,id))delete pick[k]}
-  const v=giftDialog(`<h2>Select items</h2><p class="gf-lead">${stock.length?'Tap something, or drag it, to put it in the box. It leaves your commode for good once the box is wrapped.':'Your commode has nothing to give yet, but a box may hold just a card.'}</p>
+  const v=giftDialog(`<h2>Select items</h2><p class="gf-lead">${stock.length?'Tap something, or drag it, to put it in the box. It leaves your commode for good once the box is wrapped.':'Your commode has nothing to give yet, but a card can go on its own.'}</p>
     ${stock.length?`<div class="gf-pack">${stock.map(s=>`<h3 class="gf-h">${s.label}</h3><ul class="gf-grid">${s.list.map(x=>`<li class="gf-it" data-k="${keyOf(x.t,x.id)}"><button type="button" class="gf-pick" data-add="${keyOf(x.t,x.id)}" aria-label="${escH(x.name)}: put it in the box"><span class="gf-art">${x.art()}</span><b>${escH(x.name)}</b></button><div class="gf-ctl" hidden><button type="button" class="gf-m" data-sub="${keyOf(x.t,x.id)}" aria-label="One fewer ${escH(x.name)}">−</button><span class="gf-c"></span><button type="button" class="gf-p" data-add="${keyOf(x.t,x.id)}" aria-label="One more ${escH(x.name)}">+</button></div></li>`).join('')}</ul>`).join('')}</div>`:''}
     <div class="gf-foot"><p class="gf-sum" id="gfSum" aria-live="polite"></p>
     <div class="gf-acts gf-ends gf-packbar"><button type="button" class="px close" id="gfBack">Back</button><div class="gf-boxwell" id="gfBox" role="img"></div><button type="button" class="px close gf-go" id="gfNext">Next</button></div></div>`);
   const have=k=>giftHave(k[0],k.slice(2)),well=v.querySelector('#gfBox'),C3=Gift3D.carton(well);   /* the box in 3D (a drawing of it where there is no 3D) */
   const paint=(boxLater)=>{let n=0;v.querySelectorAll('.gf-it').forEach(li=>{const k=li.dataset.k,c=pick[k]||0,max=have(k);n+=c;li.classList.toggle('on',c>0);li.querySelector('.gf-ctl').hidden=c<1;li.querySelector('.gf-c').textContent=c?(max>1?`${c} of ${max}`:'in the box'):'';li.querySelector('.gf-p').disabled=c>=max});
-    v.querySelector('#gfSum').textContent=n?`${n} thing${n>1?'s':''} in the box`:'';
+    v.querySelector('#gfSum').textContent=n?`${n} thing${n>1?'s':''} in the box`:'';v.querySelector('#gfNext').textContent=n?'Next':'Skip items';
     if(boxLater)return;const inBox=Object.entries(pick).flatMap(([k,c])=>Array(Math.min(c,3)).fill([k[0],k.slice(2)])).slice(-6);
     if(C3)C3.set(inBox.map(([t,id])=>({key:t+':'+id,html:giftInfo(t,id)?.art()||''})),boxLater===false);else well.innerHTML=gfCarton(inBox);well.setAttribute('aria-label',n?`The box, with ${n} thing${n>1?'s':''} in it`:'The box, empty');well.classList.toggle('full',n>0)};paint();
   /* into the box: a little copy flies from where it was to the box, and the box gives a bump */
@@ -15453,7 +15593,7 @@ const GF_GEARS=(()=>{const g=(cx,cy,N,R,r,h)=>{let d='';for(let k=0;k<N;k++){con
 /* the difficulty lever: five notches, a handle pulled from one to the next, and a little window that says where it stands */
 const GF_LV=[0,1,3,4,5];
 function giftPuzzleStep(){const D=GIFT_DRAFT;if(D.diff===2)D.diff=1;D.seed=null;let rolling=false;
-  const v=giftDialog(`<h2>Set Sudoku</h2><p class="gf-lead">The box is wrapped in a puzzle. Whoever gets it solves it to untie the ribbon.</p>
+  const v=giftDialog(`<h2>Set Sudoku</h2><p class="gf-lead">${Object.keys(D.pick).length?'The box is wrapped in a puzzle. Whoever gets it solves it to untie the ribbon.':'The card is sealed with a puzzle. Whoever gets it solves it to read the card.'}</p>
     <div class="gf-flip" id="gfFlip"><div class="gf-face gf-front" id="gfFront"></div></div>
     <div class="gf-pztools" id="gfPzTools"><div class="gf-lever" id="gfLever" role="slider" tabindex="0" aria-label="How hard the puzzle is" aria-valuemin="0" aria-valuemax="4">
       <div class="gf-lv-win"><span class="gf-lv-name" id="gfLvName"></span></div>
@@ -15505,13 +15645,14 @@ function giftPuzzleStep(){const D=GIFT_DRAFT;if(D.diff===2)D.diff=1;D.seed=null;
   v.querySelector('#gfBack').onclick=()=>{if(!rolling)giftCardStep()}}
 /* wrapping the box: the paper and the ribbon, seen on the box as it turns; then it is wrapped for good */
 function giftWrapStep(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c])=>[k[0],k.slice(2),c]),pg=gPgClean(D.pg);D.look=D.look||{p:2,r:2};
-  const q=giftDialog(`<h2>Wrap the box</h2><div class="gf-hero gf-big3" id="gfPrev">${giftArt(D.look)}</div>
-    <div class="gf-sws">
+  const only=!list.length;   /* nothing in it: no box and no wrapping, only the card */
+  const q=giftDialog(`<h2>${only?'Address the card':'Wrap the box'}</h2>${only?'':`<div class="gf-hero gf-big3" id="gfPrev">${giftArt(D.look)}</div>`}
+    <div class="gf-sws"${only?' hidden':''}>
       <div class="gf-swr" role="radiogroup" aria-label="Wrapping paper"><span>Paper</span>${GIFT_PAPERS.map((x,i)=>`<button type="button" class="gf-sw gpat-${i}${i===D.look.p?' on':''}" role="radio" aria-checked="${i===D.look.p}" data-paper="${i}" aria-label="${x[0]} paper" title="${x[0]}"></button>`).join('')}</div>
       <div class="gf-swr" role="radiogroup" aria-label="Ribbon"><span>Ribbon</span>${GIFT_RIBBONS.map((x,i)=>`<button type="button" class="gf-sw rib${i===D.look.r?' on':''}" role="radio" aria-checked="${i===D.look.r}" data-rib="${i}" style="--sw:${x[1]}" aria-label="${x[0]} ribbon" title="${x[0]}"></button>`).join('')}</div></div>
-    <div class="gf-letter3" id="gfLetter"><div class="gf-l3d" id="gfL3"></div><label class="gf-tol" for="gfTo">To</label><input type="text" class="gf-to" id="gfTo" maxlength="${GIFT_TO}" value="${escH(gTo(D.look.to))}" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Who the gift is for: the name written on the letter"></div>
-    ${list.length?`<ul class="gf-things">${gfThings(list)}</ul>`:'<p class="gf-lead">Just a card.</p>'}
-    <p class="gf-lead">From ${escH(gName(faxName())||'you')}, wrapped in a ${gfWrapName(D.diff).toLowerCase()} puzzle.${list.length?' These leave your commode for good once the box is finished.':''}</p>
+    <div class="gf-letter3${only?' gf-l3only':''}" id="gfLetter"><div class="gf-l3d" id="gfL3"></div><label class="gf-tol" for="gfTo">To</label><input type="text" class="gf-to" id="gfTo" maxlength="${GIFT_TO}" value="${escH(gTo(D.look.to))}" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Who the gift is for: the name written on the letter"></div>
+    ${list.length?`<ul class="gf-things">${gfThings(list)}</ul>`:''}
+    <p class="gf-lead">From ${escH(gName(faxName())||'you')}, ${only?'sealed with':'wrapped in'} a ${gfWrapName(D.diff).toLowerCase()} puzzle.${list.length?' These leave your commode for good once the box is finished.':''}</p>
     <div class="gf-acts gf-ends"><button type="button" class="px close" id="gfNo">Back</button><button type="button" class="px close gf-go" id="gfYes">Finish</button></div>`);
   /* the box has no letter until one is written: the letter beside it starts with "To", and the name written on it is set on the box as it is written */
   let H=null;const prev=()=>{H=Gift3D.mount(q.querySelector('#gfPrev'),{...D.look,c:1,to:gTo(D.look.to)||'you'})||null};prev();
@@ -15533,22 +15674,28 @@ function giftWrapStep(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c
     setTimeout(()=>{const box=giftSeal(Object.entries(D.pick).map(([k,c])=>({t:k[0],id:k.slice(2),n:c})),{pg,diff:D.diff,look:D.look,seed:D.seed});if(!box){giftHome();return}GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};sfx.stamp?.();giftSealed(box,{from:'new'})},30)}}
 const giftConfirm=giftWrapStep;
 /* the wrapped box: one Send, to the phone's own share sheet (WhatsApp, a message, or copying it from there); or keep it for later */
-function giftSealed(box,{from='new'}={}){const long=giftLink(box.code),sent=gs().sent[box.id],out=!sent||sent.out!==0,solo=from==='new'&&!out;if(sent)giftShortFor(box);   /* the short link is made while the page is looked at */   /* just wrapped: one button, to send it now (a tap beside the window keeps it for later, under To send) */
-  const v=giftDialog(`<h2>${from==='new'?'Wrapped!':'Your gift box'}</h2><div class="gf-hero gf-big3">${giftArt(box.look)}</div>
-    <p class="gf-tag">${box.look?.to?`To <b>${escH(box.look.to)}</b>, from`:'From'} <b>${escH(box.from)}</b><br>sealed ${giftDate(box.at)} · box ${escH(box.id.slice(0,4).toUpperCase())}${box.wrapped||box.puz?`<br>wrapped in a ${gfWrapName(box.diff).toLowerCase()} puzzle`:''}</p>
-    <p class="gf-lead">${out?'Sent. It can be sent again, if the first message went astray: only one book can open it.':'To receive the gift or read the letter, the Sudoku must first be solved.'}</p>
+function giftSealed(box,{from='new'}={}){const long=giftLink(box.code,box.look),sent=gs().sent[box.id],out=!sent||sent.out!==0,solo=from==='new'&&!out;if(sent){giftShortFor(box);giftGifFor(box)}   /* the short link and the GIF are made while the page is looked at */   /* just wrapped: one button, to send it now (a tap beside the window keeps it for later, under To send) */
+  const only=!!box.look?.n;
+  const v=giftDialog(`<h2>${from==='new'?(only?'Sealed!':'Wrapped!'):only?'Your card':'Your gift box'}</h2>${gfHero(box.look)}
+    <p class="gf-tag">${box.look?.to?`To <b>${escH(box.look.to)}</b>, from`:'From'} <b>${escH(box.from)}</b><br>sealed ${giftDate(box.at)} · ${only?'card':'box'} ${escH(box.id.slice(0,4).toUpperCase())}${box.wrapped||box.puz?`<br>${only?'sealed with':'wrapped in'} a ${gfWrapName(box.diff).toLowerCase()} puzzle`:''}</p>
+    <p class="gf-lead">${out?'Sent. It can be sent again, if the first message went astray: only one book can open it.':only?'To read the card, the Sudoku must first be solved.':'To receive the gift or read the letter, the Sudoku must first be solved.'}</p>
     <p class="gf-note" id="gfSaid" aria-live="polite"></p>
-    <div class="gf-acts gf-ends${solo?' gf-solo':''}"><button type="button" class="px close" id="gfDone"${solo?' hidden':''}>${solo?'Close':'Back'}</button><button type="button" class="px close gf-go gf-send" id="gfSend">${GF_ICO.share}<span>${out?'Send again':'Send gift now'}</span></button></div>`);Gift3D.mount(v.querySelector('.gf-hero'),box.look);if(from==='new')setTimeout(()=>sfx.wrapped(),120);   /* wrapped and ready: the ribbon pulled tight, a warm chord */
+    <div class="gf-acts gf-ends${solo?' gf-solo':''}"><button type="button" class="px close" id="gfDone"${solo?' hidden':''}>${solo?'Close':'Back'}</button><button type="button" class="px close gf-go gf-send" id="gfSend">${GF_ICO.share}<span>${out?'Send again':only?'Send card now':'Send gift now'}</span></button></div>`);gfHeroOn(v,box.look);if(from==='new')setTimeout(()=>sfx.wrapped(),120);   /* wrapped and ready: the ribbon pulled tight, a warm chord */
   const say=t=>{v.querySelector('#gfSaid').textContent=t};
   /* sent (picked in the share menu, or the link copied): back to the Gift Box, and a note pops up saying so */
-  const done=copied=>{const s=gs().sent[box.id];if(s&&s.out===0){delete s.out;save()}giftHome();giftSentNote(copied)};
-  v.querySelector('#gfSend').onclick=async()=>{const text='A gift for you in The Book of Nines, wrapped in a puzzle. Tap the link to open it.';
+  const done=copied=>{const s=gs().sent[box.id];if(s&&s.out===0){delete s.out;save()}giftHome();giftSentNote(copied,only)};
+  v.querySelector('#gfSend').onclick=async()=>{const text=only?'A card for you in The Book of Nines, sealed with a puzzle. Tap the link to open it.':'A gift for you in The Book of Nines, wrapped in a puzzle. Tap the link to open it.';
     const link=(sent&&await Promise.race([giftShortFor(box),new Promise(r=>setTimeout(()=>r(null),2500))]))||long;
+    /* with its GIF where it can be: the link as the only words (the film speaks for itself); else the link alone, and its picture shows */
+    const gif=GIFT_GIF_READY.get(box.id);
+    if(gif&&window.NinesApp?.shareFile){try{const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(gif)});if(window.NinesApp.shareFile(url,gif.name,link)){done(false);return}}catch(e){}}
+    if(gif&&navigator.share&&!window.claude){try{if(navigator.canShare?.({files:[gif],text:link})){await navigator.share({files:[gif],text:link});done(false);return}}catch(e){if(e&&e.name==='AbortError')return}}
     try{if(navigator.share&&!window.claude){await navigator.share({title:'The Book of Nines',text,url:link});done(false);return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{if(window.NinesApp?.shareFile&&window.NinesApp.shareFile('','',text+' '+link)){done(false);return}}catch(e){}
     try{await navigator.clipboard.writeText(text+' '+link);done(true)}catch(e){say(link)}};
   v.querySelector('#gfDone').onclick=()=>{const s=gs().sent[box.id];if(s&&s.out===0)v.remove();else if(from==='new')v.remove();else if(from==='later')giftHome();else giftShelf(from)}}
-function giftSentNote(copied){document.querySelector('.gf-sentnote')?.remove();const n=document.createElement('div');n.className='gf-sentnote paper';n.setAttribute('role','status');
-  n.innerHTML=`<b>Gift sent!</b>${copied?'<span>The link is copied. Paste it into any message.</span>':''}`;document.body.appendChild(n);sfx.sent();setTimeout(()=>n.classList.add('go'),copied?3200:2000);setTimeout(()=>n.remove(),copied?3700:2500)}
+function giftSentNote(copied,only){document.querySelector('.gf-sentnote')?.remove();const n=document.createElement('div');n.className='gf-sentnote paper';n.setAttribute('role','status');
+  n.innerHTML=`<b>${only?'Card sent!':'Gift sent!'}</b>${copied?'<span>The link is copied. Paste it into any message.</span>':''}`;document.body.appendChild(n);sfx.sent();setTimeout(()=>n.classList.add('go'),copied?3200:2000);setTimeout(()=>n.remove(),copied?3700:2500)}
 /* opening: paste a code or a link, or arrive by a link */
 function giftAsk(msg){const v=giftDialog(`<h2>Receive a gift</h2><div class="gf-hero">${giftArt()}</div><p class="gf-lead">Paste the link, or the code, of a gift box.</p>
     <textarea class="gf-code" rows="3" id="gfIn" placeholder="NG2.…" aria-label="The code of a gift box" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
@@ -15574,19 +15721,20 @@ function giftLetter(box){const v=giftDialog(`<h2>A letter for you</h2><div class
   let came=false;const once=()=>{if(!came&&v.isConnected){came=true;out()}};v.querySelector('#gfOpenL').onclick=e=>{e.currentTarget.disabled=true;setTimeout(()=>sfx.seal(),reduced?0:520);if(L){L.open(once);setTimeout(once,reduced?120:1700)}else once()};return v}
 function giftPreview(box){const g=gs(),mine=!!g.sent[box.id],done=g.opened[box.id],key='gift:'+box.id,pr=S.daily?.[key],solved=!!pr?.d;
   if(box.wrapped&&box.look?.c&&!done&&!mine&&!pr)return giftLetter(box);
-  const v=giftDialog(`<h2>A gift box</h2><div class="gf-hero gf-big3">${giftArt(box.look)}</div><p class="gf-tag">${box.look?.to?`To <b>${escH(box.look.to)}</b>, from`:'From'} <b>${escH(box.from)}</b><br>sealed ${giftDate(box.at)}${box.wrapped?`<br>wrapped in a ${gfWrapName(box.diff).toLowerCase()} puzzle`:''}</p>
-    ${done?`<p class="gf-lead">You opened this box on ${giftDate(done)}. A box opens only once.</p>`:mine?`<p class="gf-lead">This is a box you sealed yourself. It is for someone else to open.</p>`:box.wrapped?`<p class="gf-lead">${solved?'The puzzle is solved: the ribbon can be untied.':pr?'You have begun the puzzle round it. Solve it to untie the ribbon.':'Solve the puzzle round it to untie the ribbon and see what is inside.'}</p>`:`<p class="gf-lead">Untie the ribbon to see what is inside. It will go into your commode.</p>`}
-    <div class="gf-acts">${done||mine?'':box.wrapped&&!solved?`<button type="button" class="px close" id="gfPlay">${pr?'Go on with the puzzle':'Begin the puzzle'}</button>`:'<button type="button" class="px close" id="gfUntie">Untie the ribbon</button>'}<button type="button" class="px close" id="gfBack">${done||mine?'Back':'Later'}</button></div>`);Gift3D.mount(v.querySelector('.gf-hero'),box.look);
+  const only=!!box.look?.n;
+  const v=giftDialog(`<h2>${only?'A card':'A gift box'}</h2>${gfHero(box.look)}<p class="gf-tag">${box.look?.to?`To <b>${escH(box.look.to)}</b>, from`:'From'} <b>${escH(box.from)}</b><br>sealed ${giftDate(box.at)}${box.wrapped?`<br>${only?'sealed with':'wrapped in'} a ${gfWrapName(box.diff).toLowerCase()} puzzle`:''}</p>
+    ${done?`<p class="gf-lead">${only?`You read this card on ${giftDate(done)}. It is kept in your Gift Box.`:`You opened this box on ${giftDate(done)}. A box opens only once.`}</p>`:mine?`<p class="gf-lead">${only?'This is a card you sealed yourself. It is for someone else to read.':'This is a box you sealed yourself. It is for someone else to open.'}</p>`:box.wrapped?`<p class="gf-lead">${only?(solved?'The puzzle is solved: the card can be read.':pr?'You have begun its puzzle. Solve it to read the card.':'Solve its puzzle to read the card.'):solved?'The puzzle is solved: the ribbon can be untied.':pr?'You have begun the puzzle round it. Solve it to untie the ribbon.':'Solve the puzzle round it to untie the ribbon and see what is inside.'}</p>`:`<p class="gf-lead">Untie the ribbon to see what is inside. It will go into your commode.</p>`}
+    <div class="gf-acts">${done||mine?'':box.wrapped&&!solved?`<button type="button" class="px close" id="gfPlay">${pr?'Go on with the puzzle':'Begin the puzzle'}</button>`:`<button type="button" class="px close" id="gfUntie">${only?'Read the card':'Untie the ribbon'}</button>`}<button type="button" class="px close" id="gfBack">${done||mine?'Back':'Later'}</button></div>`);gfHeroOn(v,box.look);
   if(box.wrapped&&!done&&!mine){g.wait[box.id]={code:box.code};save()}   /* kept, so it can be found again in the Gift Box */
   v.querySelector('#gfBack').onclick=()=>{if(done||mine)giftHome();else v.remove()};
   v.querySelector('#gfPlay')?.addEventListener('click',()=>startGiftPuzzle(box.id));
   v.querySelector('#gfUntie')?.addEventListener('click',()=>giftUntie(box))}
 function giftUntie(box){const res=giftOpenBox(box);if(res&&res.err){giftAsk('This box holds something from a newer Book of Nines. Update the app, and the box will be waiting for you here.');return}if(!res){giftPreview(box);return}giftReveal(box,res)}
 function giftReveal(box,res){sfx.jingle();const sp=res.filter(r=>r.extra);
-  const v=giftDialog(`<h2>From ${escH(box.from)}</h2><div class="gf-hero gf-big3 gf-open" id="gfOpenBox">${giftArt(box.look)}</div>${gfCard(res.msg,box.from,res.pg)}${res.length?`<ul class="gf-things gf-big">${gfThings(res,res.map(r=>r.extra))}</ul>`:''}
+  const v=giftDialog(`<h2>From ${escH(box.from)}</h2>${res.length?`<div class="gf-hero gf-big3 gf-open" id="gfOpenBox">${giftArt(box.look)}</div>`:''}${gfCard(res.msg,box.from,res.pg)}${res.length?`<ul class="gf-things gf-big">${gfThings(res,res.map(r=>r.extra))}</ul>`:''}
     <p class="gf-note">${res.length?`${sp.length?'What you already had is kept as a spare copy, in your Gift Box. ':''}Everything else is in your commode now.`:''}${res.msg||res.pg?' The card is kept in your Gift Box.':''}</p><div class="gf-acts"><button type="button" class="px close" id="gfDone">Thank you</button></div>`);
   /* the lid pops off, and what was inside jumps out of the box (then waits in the list below) */
-  const hero=v.querySelector('#gfOpenBox');v.classList.add('gf-opening');
+  const hero=v.querySelector('#gfOpenBox');if(!hero){v.querySelector('#gfDone').onclick=()=>v.remove();return}   /* only a card: there is no box to open */v.classList.add('gf-opening');
   const jump=()=>{v.classList.remove('gf-opening');if(!hero.isConnected)return;res.slice(0,8).forEach((r,k)=>{const I=giftInfo(r.t,r.id);if(!I)return;const j=document.createElement('span');j.className='gf-jump';j.innerHTML=I.art();
       const side=k%2?1:-1;j.style.setProperty('--dx',`${side*(50+((k*37)%60))}px`);j.style.setProperty('--dy',`${-120-((k*23)%50)}px`);j.style.animationDelay=`${k*90}ms`;hero.appendChild(j);setTimeout(()=>j.remove(),1700+k*90)});
     if(res.length)sfx.tick()};
@@ -15680,11 +15828,69 @@ async function mpEvent(type,extra={}){if(!MP.room||MP.room.status!=='playing')re
 function solveMulti(){if(G.done)return;G.done=true;G.sel=-1;stashMulti();sfx.solve();render();steam(10);showMultiStamp(true);const page=MP.localPage;mpEvent('solve',{page})}
 function multiSwipe(dx,target){if(MP.room?.mode!=='bo3'){if(MP.room?.mode==='party')toast('Party mode keeps one active sheet per player.');return}stashMulti();const next=target??Math.max(0,Math.min(2,MP.localPage+(dx<0?1:-1)));if(next===MP.localPage)return;MP.loaded='';loadMultiPage(next,false)}
 function heartMeter(p){return`<span class="heart-meter" aria-label="${p.hearts} hearts, ${p.damage} of 3 damage to the next heart">${Array.from({length:3},(_,i)=>`<i class="mheart ${i>=p.hearts?'empty':''} ${MP.hit.has(p.id)?'hit':''}">♥${i===p.hearts&&p.damage?`<span class="ticks">${Array.from({length:3},(_,k)=>`<i class="${k<p.damage?'':'off'}"></i>`).join('')}</span>`:''}</i>`).join('')}</span>`}
-function renderMatchHUD(){const r=MP.room,h=$('#matchHud');if(!r||playMode!=='multi'){h.innerHTML='';return}if(r.mode==='duel'){h.innerHTML=`<div class="hud-row">${r.players.map(p=>`<span class="player-score ${p.id===MP.playerId?'me':''}">${escH(p.name)}${heartMeter(p)}</span>`).join('')}</div>`}else if(r.mode==='bo3'&&(S.bo3hud||'bomb')==='bomb'){const pos=r.sword+2,dir=r.sword<0?'left':r.sword>0?'right':'neutral',man=`<svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v10M10 11l-6 4M10 11l6 4M10 19l-4 9M10 19l4 9"/></svg>`,who=(p,k)=>`<div class="who ${p.id===MP.playerId?'me':''} ${r.status==='finished'&&r.winner!==p.id&&r.winner!=='draw'?'lost':Math.abs(r.sword)===2&&(k===0?r.sword<0:r.sword>0)?'threat':''}">${man}<span>${escH(p.name)}</span></div>`;h.innerHTML=`<div class="bomb-track">${who(r.players[0],0)}${Array.from({length:5},(_,i)=>`<span class="slot"><i class="dot5"></i>${i===pos?`<i class="bomb ${dir}"><svg viewBox="0 0 30 30"><path class="fuse" d="M19 9c2-3 4-3 6-6"/><circle class="spark" cx="25" cy="3" r="2.6"/><circle cx="13" cy="18" r="10" fill="#1b1b1f" stroke="#000"/><circle cx="9.5" cy="14" r="2.6" fill="#555a66"/><rect x="15" y="5.5" width="7" height="5" rx="1.5" fill="#6b6f7a"/></svg></i>`:''}</span>`).join('')}${who(r.players[1],1)}</div><div class="hud-row">${r.players.map(p=>`<span class="player-score ${p.id===MP.playerId?'me':''}"><span class="round-dots">${p.done.map(d=>`<i class="${d?'done':''}"></i>`).join('')}</span></span>`).join('')}</div><div class="swipe-hint">Each solve pushes the bomb toward your rival · first +1, second +2, third +3</div>`}else if(r.mode==='bo3'){const pos=r.sword+2,dir=r.sword<0?'left':r.sword>0?'right':'neutral';h.innerHTML=`<div class="sword-track"><span class="endheart">♥</span>${Array.from({length:5},(_,i)=>`<span class="slot"><i class="dot5"></i>${i===pos?`<i class="sword ${dir}"><svg viewBox="0 0 24 24"><path d="M12 2v14M8 6l4-4 4 4M7 16h10M9 16v5h6v-5"/></svg></i>`:''}</span>`).join('')}<span class="endheart">♥</span></div><div class="hud-row">${r.players.map(p=>`<span class="player-score ${p.id===MP.playerId?'me':''}">${escH(p.name)}<span class="round-dots">${p.done.map(d=>`<i class="${d?'done':''}"></i>`).join('')}</span></span>`).join('')}</div><div class="swipe-hint">Swipe to change sheets · first solve +1, second +2, third +3</div>`}else{const left=Math.max(0,(r.endsAt||0)-(Date.now()+MP.offset)),sec=Math.ceil(left/1000),clock=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;h.innerHTML=`<div class="party-clock ${sec<=30?'urgent':''}">${clock}</div><div class="hud-row${r.players.length>4?' many':''}">${[...r.players].sort((a,b)=>r.players.length>4?b.score-a.score:0).map(p=>`<span class="player-score ${p.id===MP.playerId?'me':''}">${escH(p.name)} · ${p.score}</span>`).join('')}</div>`}}
+/* where the match bar goes, by the shape of the screen: on a tall one there is room under the row of buttons, and it lies there, as wide as the screen;
+   where there is not (a short phone, an opened Fold), it stays at the top and whatever it would cover steps aside: the fax under the calendar,
+   the gift box under the commode, the sun lamp under those on the left. Measured, not guessed from the width. */
+let HUDK='';
+function hudPlace(){const h=$('#matchHud'),B=document.body,st=B.style;if(!h.firstChild){['#hudL','#hudR'].forEach(e=>{const x=$(e);if(x){x.innerHTML='';x.hidden=true}});h.classList.remove('hs-nomid');if(HUDK||B.classList.contains('hud-side')){B.classList.remove('hud-low','hud-top','hud-fx','hud-gf','hud-side','hud-dy');HUDK=''}return}if(B.classList.contains('hud-side'))return;
+  const key=innerWidth+'x'+innerHeight+'|'+(MP.room?.mode||'')+'|'+h.childElementCount+'|'+h.querySelectorAll('.player-score').length;if(key===HUDK)return;HUDK=key;
+  B.classList.remove('hud-top','hud-fx','hud-gf');B.classList.add('hud-low');
+  const R=e=>e?e.getBoundingClientRect():null,d=R($('#dateBtn')),l=R(document.querySelector('.libbtn')),f=R($('#faxBtn')),g=R($('#giftBtn')),sn=R($('#dayBtn')),pg=R(pcell);if(!d||!l||!f||!pg)return;
+  const row=Math.max(d.bottom,l.bottom,f.bottom);st.setProperty('--hud-y',(row+6)+'px');
+  if(row+6+h.offsetHeight<=pg.top-40)return;   /* it fits between the buttons and the book */
+  B.classList.remove('hud-low');B.classList.add('hud-top');const cx=innerWidth/2,L=Math.max(d.right+6,cx-280),Rt=Math.min(l.left-6,cx+280),fx=f.right+4>L,gf=!!g&&g.width>0&&g.left-4<Rt;
+  B.classList.toggle('hud-fx',fx);B.classList.toggle('hud-gf',gf);
+  st.setProperty('--hud-l',L+'px');st.setProperty('--hud-w',Math.max(120,Rt-L)+'px');
+  st.setProperty('--fx-l',d.left+'px');st.setProperty('--fx-t',(d.bottom+6)+'px');
+  if(g){st.setProperty('--gf-l',(l.left+l.width/2-g.width/2)+'px');st.setProperty('--gf-t',(l.bottom+6)+'px')}
+  if(sn){st.setProperty('--dy-l',(d.left+d.width/2-sn.width/2)+'px');st.setProperty('--dy-t',((fx?d.bottom+6+f.height:d.bottom)+6)+'px')}}
+addEventListener('resize',()=>{HUDK=HUDK&&' ';requestAnimationFrame(()=>{if(MP.room&&playMode==='multi'&&$('#matchHud').firstChild)renderMatchHUD();else hudPlace()})});
+new MutationObserver(()=>{if(!$('#matchHud').firstChild)hudPlace()}).observe($('#matchHud'),{childList:true});   /* emptied from anywhere, the buttons go home */
+/* a wide screen (an opened Fold, a tablet, a computer): the bar is split. Each player stands on a card beside the book, you on the left;
+   only what lies between them (the bomb's track, the sword's, the party clock) stays at the top. In a party the players are shared out,
+   the leaders on the left. Chosen when there is room on both sides of the book for a card, measured each time */
+const HS_MIN=104;
+/* the book as it stands: its frame (the page and the keys), and the tabs that stick out of it on the right */
+function hudBook(){const b=$('#board').getBoundingClientRect(),t=[...document.querySelectorAll('#board .tab')].map(x=>x.getBoundingClientRect()).filter(x=>x.width);return{left:b.left,right:b.right,tabs:t.length?Math.max(...t.map(x=>x.bottom)):0,top:$('#pcell').getBoundingClientRect().top,bottom:b.bottom,height:b.height}}   /* the cards stand clear of the tabs: below them */
+function hudSideRoom(){const bk=hudBook();if(!bk.height)return 0;const g=Math.min(bk.left,innerWidth-bk.right)-16;return g>=HS_MIN?Math.min(g,200):0}
+function hudSideCards(){let L=$('#hudL'),R=$('#hudR');if(!L){L=document.createElement('div');L.className='match-hud-side hs-l';L.id='hudL';R=L.cloneNode();R.className='match-hud-side hs-r';R.id='hudR';document.body.append(L,R)}return[L,R]}
+function hudSide(w){const r=MP.room,h=$('#matchHud'),B=document.body,st=B.style,[L,R]=hudSideCards(),me=MP.playerId,ix=p=>r.players.indexOf(p),done=r.status==='finished';
+  const card=(p,extra='',cls='')=>`<div class="hs-p${p.id===me?' me':''}${cls}">${mpGuy(ix(p),r.mode)}<b>${escH(p.name)}</b>${extra}</div>`;
+  let mid='',l='',rt='';
+  if(r.mode==='party'){const left=Math.max(0,(r.endsAt||0)-(Date.now()+MP.offset)),sec=Math.ceil(left/1000);mid=`<div class="party-clock ${sec<=30?'urgent':''}">${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</div>`;
+    const all=[...r.players].sort((a,b)=>b.score-a.score),half=Math.ceil(all.length/2),row=p=>`<div class="hs-row${p.id===me?' me':''}">${mpGuy(ix(p),r.mode)}<span>${escH(p.name)}</span><b>${p.score}</b></div>`;
+    l=all.slice(0,half).map(row).join('');rt=all.slice(half).map(row).join('')}
+  else{const flip=r.players[1]?.id===me,[a,b]=flip?[r.players[1],r.players[0]]:[r.players[0],r.players[1]];   /* you on the left; the track turned to match */
+    if(r.mode==='duel'){mid='<i class="hs-none"></i>';l=card(a,heartMeter(a));rt=b?card(b,heartMeter(b)):''}
+    else{const sw=flip?-r.sword:r.sword,pos=sw+2,dir=sw<0?'left':sw>0?'right':'neutral',dots=p=>`<span class="round-dots">${p.done.map(d=>`<i class="${d?'done':''}"></i>`).join('')}</span>`;
+      const state=(p,k)=>done&&r.winner!==p.id&&r.winner!=='draw'?' lost':Math.abs(sw)===2&&(k===0?sw<0:sw>0)?' threat':'';
+      if((S.bo3hud||'bomb')==='bomb')mid=`<div class="bomb-track"><span></span>${Array.from({length:5},(_,i)=>`<span class="slot"><i class="dot5"></i>${i===pos?`<i class="bomb ${dir}"><svg viewBox="0 0 30 30"><path class="fuse" d="M19 9c2-3 4-3 6-6"/><circle class="spark" cx="25" cy="3" r="2.6"/><circle cx="13" cy="18" r="10" fill="#1b1b1f" stroke="#000"/><circle cx="9.5" cy="14" r="2.6" fill="#555a66"/><rect x="15" y="5.5" width="7" height="5" rx="1.5" fill="#6b6f7a"/></svg></i>`:''}</span>`).join('')}<span></span></div>`;
+      else mid=`<div class="sword-track"><span class="endheart">♥</span>${Array.from({length:5},(_,i)=>`<span class="slot"><i class="dot5"></i>${i===pos?`<i class="sword ${dir}"><svg viewBox="0 0 24 24"><path d="M12 2v14M8 6l4-4 4 4M7 16h10M9 16v5h6v-5"/></svg></i>`:''}</span>`).join('')}<span class="endheart">♥</span></div>`;
+      l=card(a,dots(a),state(a,0));rt=b?card(b,dots(b),state(b,1)):''}}
+  h.innerHTML=mid;h.classList.toggle('hs-nomid',r.mode==='duel');L.innerHTML=l;R.innerHTML=rt;L.hidden=!l;R.hidden=!rt;L.classList.toggle('big',w>=160);R.classList.toggle('big',w>=160);
+  B.classList.remove('hud-low','hud-top','hud-fx','hud-gf');B.classList.add('hud-side');HUDK='';
+  /* the cards: in the middle of the room beside the book, at its height, clear of the buttons in the corners */
+  const pg=hudBook(),d=$('#dateBtn').getBoundingClientRect(),lb=document.querySelector('.libbtn').getBoundingClientRect(),f=$('#faxBtn').getBoundingClientRect(),g=$('#giftBtn')?.getBoundingClientRect(),sn=$('#dayBtn')?.getBoundingClientRect();
+  st.setProperty('--hs-w',w+'px');st.setProperty('--hs-l',(pg.left/2-w/2)+'px');st.setProperty('--hs-r',((innerWidth+pg.right)/2-w/2)+'px');
+  const hl=L.offsetHeight,hr=R.offsetHeight,top=Math.max(pg.top,pg.tabs+10,Math.max(d.bottom,f.bottom,lb.bottom,g?g.bottom:0)+(sn?sn.height+16:12)),mid0=pg.top+(pg.bottom-pg.top)*.3;
+  /* and clear of anything else that stands at the sides (the settings cog, the radio, the vase, the plushie, the sprout): above it if there is room, else below */
+  const things=['.setbtn','#radioBtn','#vaseBtn','#plushBtn','#sproutBtn','#tvBtn','#shopBtn'].map(e=>document.querySelector(e)).filter(e=>e&&e.offsetWidth&&getComputedStyle(e).visibility!=='hidden').map(e=>e.getBoundingClientRect());
+  const fit=(x,hh)=>{let y=Math.max(top,mid0-hh/2);for(let k=0;k<4;k++){const t=things.find(q=>q.left<x+w&&x<q.right&&q.top<y+hh+6&&y<q.bottom+6);if(!t)break;y=t.top-hh-8>=top?t.top-hh-8:t.bottom+8}return y};
+  st.setProperty('--hs-tl',fit(pg.left/2-w/2,hl)+'px');st.setProperty('--hs-tr',fit((innerWidth+pg.right)/2-w/2,hr)+'px');
+  /* the piece in the middle: at the top; the sun lamp steps aside to the left column, and fax or gift box only if it reaches them */
+  const hw=h.offsetWidth,cx=innerWidth/2,fx=r.mode!=='duel'&&f.right+4>cx-hw/2,gf=r.mode!=='duel'&&!!g&&g.width>0&&g.left-4<cx+hw/2;
+  B.classList.toggle('hud-dy',r.mode!=='duel');B.classList.toggle('hud-fx',fx);B.classList.toggle('hud-gf',gf);
+  st.setProperty('--fx-l',d.left+'px');st.setProperty('--fx-t',(d.bottom+6)+'px');if(g){st.setProperty('--gf-l',(lb.left+lb.width/2-g.width/2)+'px');st.setProperty('--gf-t',(lb.bottom+6)+'px')}
+  if(sn){st.setProperty('--dy-l',(d.left+d.width/2-sn.width/2)+'px');st.setProperty('--dy-t',((fx?d.bottom+6+f.height:d.bottom)+6)+'px')}}
+function renderMatchHUD(){const r=MP.room,w=r&&playMode==='multi'&&r.status!=='lobby'?hudSideRoom():0;
+  if(w){hudSide(w);return}
+  const B=document.body;if(B.classList.contains('hud-side')){B.classList.remove('hud-side','hud-dy');$('#matchHud').classList.remove('hs-nomid');['#hudL','#hudR'].forEach(e=>{const x=$(e);if(x){x.innerHTML='';x.hidden=true}})}
+  try{return renderMatchHUD0()}finally{hudPlace()}}
+function renderMatchHUD0(){const r=MP.room,h=$('#matchHud');if(!r||playMode!=='multi'){h.innerHTML='';return}if(r.mode==='duel'){h.innerHTML=`<div class="hud-row">${r.players.map(p=>`<span class="player-score ${p.id===MP.playerId?'me':''}">${escH(p.name)}${heartMeter(p)}</span>`).join('')}</div>`}else if(r.mode==='bo3'&&(S.bo3hud||'bomb')==='bomb'){const pos=r.sword+2,dir=r.sword<0?'left':r.sword>0?'right':'neutral',man=`<svg viewBox="0 0 20 30" aria-hidden="true"><circle cx="10" cy="5" r="3.6"/><path d="M10 9v10M10 11l-6 4M10 11l6 4M10 19l-4 9M10 19l4 9"/></svg>`,who=(p,k)=>`<div class="who ${p.id===MP.playerId?'me':''} ${r.status==='finished'&&r.winner!==p.id&&r.winner!=='draw'?'lost':Math.abs(r.sword)===2&&(k===0?r.sword<0:r.sword>0)?'threat':''}">${man}<span>${escH(p.name)}</span></div>`;h.innerHTML=`<div class="bomb-track">${who(r.players[0],0)}${Array.from({length:5},(_,i)=>`<span class="slot"><i class="dot5"></i>${i===pos?`<i class="bomb ${dir}"><svg viewBox="0 0 30 30"><path class="fuse" d="M19 9c2-3 4-3 6-6"/><circle class="spark" cx="25" cy="3" r="2.6"/><circle cx="13" cy="18" r="10" fill="#1b1b1f" stroke="#000"/><circle cx="9.5" cy="14" r="2.6" fill="#555a66"/><rect x="15" y="5.5" width="7" height="5" rx="1.5" fill="#6b6f7a"/></svg></i>`:''}</span>`).join('')}${who(r.players[1],1)}</div><div class="hud-row">${r.players.map(p=>`<span class="player-score ${p.id===MP.playerId?'me':''}"><span class="round-dots">${p.done.map(d=>`<i class="${d?'done':''}"></i>`).join('')}</span></span>`).join('')}</div><div class="swipe-hint">Each solve pushes the bomb toward your rival · first +1, second +2, third +3</div>`}else if(r.mode==='bo3'){const pos=r.sword+2,dir=r.sword<0?'left':r.sword>0?'right':'neutral';h.innerHTML=`<div class="sword-track"><span class="endheart">♥</span>${Array.from({length:5},(_,i)=>`<span class="slot"><i class="dot5"></i>${i===pos?`<i class="sword ${dir}"><svg viewBox="0 0 24 24"><path d="M12 2v14M8 6l4-4 4 4M7 16h10M9 16v5h6v-5"/></svg></i>`:''}</span>`).join('')}<span class="endheart">♥</span></div><div class="hud-row">${r.players.map(p=>`<span class="player-score ${p.id===MP.playerId?'me':''}">${escH(p.name)}<span class="round-dots">${p.done.map(d=>`<i class="${d?'done':''}"></i>`).join('')}</span></span>`).join('')}</div><div class="swipe-hint">Swipe to change sheets · first solve +1, second +2, third +3</div>`}else{const left=Math.max(0,(r.endsAt||0)-(Date.now()+MP.offset)),sec=Math.ceil(left/1000),clock=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;h.innerHTML=`<div class="party-clock ${sec<=30?'urgent':''}">${clock}</div><div class="hud-row${r.players.length>4?' many':''}">${[...r.players].sort((a,b)=>r.players.length>4?b.score-a.score:0).map(p=>`<span class="player-score ${p.id===MP.playerId?'me':''}">${escH(p.name)} · ${p.score}</span>`).join('')}</div>`}}
 function historyFromMatch(){const r=MP.room;if(!r||r.status==='lobby'||MP.logged===r.code+r.seed)return;MP.logged=r.code+r.seed;stashMulti();const others=r.players.filter(p=>p.id!==MP.playerId),who=others.map(p=>p.name).join(', '),whoId=others.map(p=>p.tag||'').join(',');const n=r.mode==='bo3'?3:r.mode==='party'?Math.max(1,MP.pages.length):1;
   for(let k=0;k<n;k++){const pr=MP.pages[k];if(!pr&&k>0)continue;const z=multiPuzzle(k);recordHistory({mode:r.mode,who,whoId,code:r.code==='WIFI'?'':r.code,grid:z.puz.map(x=>x||'.').join(''),done:!!(pr&&pr.done),sheet:k+1})}}
 function mpResult(){historyFromMatch();const r=MP.room;if(!r)return;const winner=r.players.find(p=>p.id===r.winner),text=r.winner==='draw'?'The match is a draw.':winner?.id===MP.playerId?'You win the match!':`${escH(winner?.name||'Your opponent')} wins the match.`;const v=mpDialog(`<h2>Match complete</h2><p class="mp-status" style="font:700 20px var(--title)">${text}</p><div class="lobby-players">${r.players.map(p=>`<div class="lobby-player"><span>${escH(p.name)}</span><b>${r.mode==='duel'?`${p.hearts} hearts`:r.mode==='bo3'?`${p.solves} sheets`:`${p.score} solved`}</b></div>`).join('')}</div><div class="mp-actions"><button class="px close" id="mpView">View final page</button><button class="px close" id="mpDone">Return to book</button></div>`);v.querySelector('#mpView').onclick=()=>{v.remove();MP.overlay=null};v.querySelector('#mpDone').onclick=()=>{leaveMatch();loadPage((S.page??1),true);v.remove();MP.overlay=null}}
-function leaveMatch(){if(MP.room)sfx.key();MP.lastN=null;MP.lobbyN=null;historyFromMatch();stopScan();Net.leave();Net.useNet();MP.sess=(MP.sess||0)+1;MP.polling=false;MP.away=false;MP.seen='';MP.lastDig='';clearInterval(MP.poll);clearInterval(MP.clock);MP.room=null;MP.playerId=null;MP.pages=[];MP.loaded='';MP.result=false;MP.overlay=null;$('#matchHud').innerHTML='';mpRemember();faxBadge()}
+function leaveMatch(){if(MP.room)sfx.key();MP.lastN=null;MP.lobbyN=null;historyFromMatch();stopScan();Net.leave();Net.useNet();MP.sess=(MP.sess||0)+1;MP.polling=false;MP.away=false;MP.seen='';MP.lastDig='';clearInterval(MP.poll);clearInterval(MP.clock);MP.room=null;MP.playerId=null;MP.pages=[];MP.loaded='';MP.result=false;MP.overlay=null;$('#matchHud').innerHTML='';hudPlace();mpRemember();faxBadge()}
 /* the fax button, a little fax machine: brass and wood by default; a desk fax or a Bakelite one in Design */
 const FAX_ART={"brass": "<svg class=\"faxart\" viewBox=\"0 0 48 48\" stroke=\"none\" aria-hidden=\"true\">\n<defs><linearGradient id=\"fxwA\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#8a5328\"/><stop offset=\"1\" stop-color=\"#4a2a12\"/></linearGradient><linearGradient id=\"fxbA\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f3dc96\"/><stop offset=\".6\" stop-color=\"#c9973f\"/><stop offset=\"1\" stop-color=\"#8a5a1c\"/></linearGradient></defs>\n<path d=\"M14 21V4.5h17.5l3 3V21\" fill=\"#fbf3df\" stroke=\"#2a1a0c\" stroke-width=\"1.2\"/><path d=\"M31.5 4.5v3h3\" fill=\"none\" stroke=\"#2a1a0c\" stroke-width=\"1\"/>\n<path d=\"M17.5 9h11M17.5 12h11M17.5 15h7\" stroke=\"#8a6a3a\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>\n<rect x=\"9\" y=\"17.5\" width=\"30\" height=\"6.4\" rx=\"3.2\" fill=\"#fbf3df\" stroke=\"#2a1a0c\" stroke-width=\"1.2\"/><rect x=\"6.6\" y=\"17\" width=\"4\" height=\"7.4\" rx=\"1.4\" fill=\"url(#fxbA)\" stroke=\"#2a1a0c\" stroke-width=\"1\"/><rect x=\"37.4\" y=\"17\" width=\"4\" height=\"7.4\" rx=\"1.4\" fill=\"url(#fxbA)\" stroke=\"#2a1a0c\" stroke-width=\"1\"/>\n<path d=\"M5 25.4h38l1.4 4H3.6z\" fill=\"url(#fxbA)\" stroke=\"#2a1a0c\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n<rect x=\"3.6\" y=\"29.4\" width=\"40.8\" height=\"13.6\" rx=\"2\" fill=\"url(#fxwA)\" stroke=\"#2a1a0c\" stroke-width=\"1.3\"/>\n<path d=\"M7.5 33h14M7.5 35.6h14M7.5 38.2h14\" stroke=\"#c9973f\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<circle cx=\"32.5\" cy=\"36.2\" r=\"4.4\" fill=\"url(#fxbA)\" stroke=\"#2a1a0c\" stroke-width=\"1.1\"/><circle cx=\"32.5\" cy=\"36.2\" r=\"1.5\" fill=\"#2a1a0c\"/><path d=\"M32.5 32.5v2\" stroke=\"#2a1a0c\" stroke-width=\"1\"/>\n<circle cx=\"40.6\" cy=\"33\" r=\"1.1\" fill=\"#d84a3a\" stroke=\"none\"/>\n<path d=\"M6 43v2.4M42 43v2.4\" stroke=\"#2a1a0c\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>", "desk": "<svg class=\"faxart\" viewBox=\"0 0 48 48\" stroke=\"none\" aria-hidden=\"true\">\n<path d=\"M17 20V3.5h16v16.5\" fill=\"#fbf3df\" stroke=\"#2a1a0c\" stroke-width=\"1.2\"/><path d=\"M20 8h10M20 11h10M20 14h6\" stroke=\"#8a6a3a\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>\n<path d=\"M4 25a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v15a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z\" fill=\"#efe4c8\" stroke=\"#2a1a0c\" stroke-width=\"1.3\"/>\n<path d=\"M14 20h22v3.4H14z\" fill=\"#3a2614\"/>\n<path d=\"M5.4 26c-1.6 4 -1.6 10 0 14.6h7.2c1-1.4 1-3.2 0-4.6H10c-.6-1.6-.6-3.8 0-5.4h2.6c1-1.4 1-3.2 0-4.6z\" fill=\"#2f6b4a\" stroke=\"#2a1a0c\" stroke-width=\"1.1\" stroke-linejoin=\"round\"/>\n<rect x=\"17\" y=\"26.4\" width=\"11\" height=\"4.6\" rx=\"1\" fill=\"#2a3a2a\" stroke=\"#2a1a0c\" stroke-width=\".9\"/><path d=\"M19 28.7h5\" stroke=\"#9fe0a0\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n<rect x=\"31.0\" y=\"25.6\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"34.6\" y=\"25.6\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"38.2\" y=\"25.6\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"31.0\" y=\"29.2\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"34.6\" y=\"29.2\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"38.2\" y=\"29.2\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"31.0\" y=\"32.8\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"34.6\" y=\"32.8\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/><rect x=\"38.2\" y=\"32.8\" width=\"2.6\" height=\"2.4\" rx=\".6\" fill=\"#3a2614\"/>\n<path d=\"M17 35h11M17 38h11\" stroke=\"#b8a77f\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><circle cx=\"40.8\" cy=\"38.8\" r=\"1.1\" fill=\"#d84a3a\"/></svg>", "bake": "<svg class=\"faxart\" viewBox=\"0 0 48 48\" stroke=\"none\" aria-hidden=\"true\">\n<defs><linearGradient id=\"fxkC\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#4a3a32\"/><stop offset=\".5\" stop-color=\"#231a16\"/><stop offset=\"1\" stop-color=\"#120c0a\"/></linearGradient></defs>\n<path d=\"M13 22V6c0-1.6 1.2-2.6 2.6-2.6H31c1.6 0 2.4 1.2 2.4 2.4V22\" fill=\"#fbf3df\" stroke=\"#2a1a0c\" stroke-width=\"1.2\"/>\n<path d=\"M16.5 8.5h13M16.5 11.5h13M16.5 14.5h8\" stroke=\"#8a6a3a\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>\n<path d=\"M3.5 30c0-5 3-9 8-9h25c5 0 8 4 8 9v9a4 4 0 0 1-4 4h-33a4 4 0 0 1-4-4z\" fill=\"url(#fxkC)\" stroke=\"#2a1a0c\" stroke-width=\"1.3\"/>\n<path d=\"M11 21.6h26\" stroke=\"#e9c46a\" stroke-width=\"1.3\"/><path d=\"M5.6 31h36.8\" stroke=\"#e9c46a\" stroke-width=\"1\" opacity=\".9\"/>\n<path d=\"M14 24.4h20\" stroke=\"#0a0605\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n<rect x=\"8.5\" y=\"34\" width=\"13\" height=\"5\" rx=\"1\" fill=\"#e9c46a\" opacity=\".85\"/><path d=\"M10.5 36.5h9\" stroke=\"#3a2614\" stroke-width=\".9\"/>\n<circle cx=\"34.5\" cy=\"36.6\" r=\"2.6\" fill=\"#e9c46a\" stroke=\"#2a1a0c\" stroke-width=\".8\"/><circle cx=\"40\" cy=\"36.6\" r=\"1.2\" fill=\"#d84a3a\"/>\n<path d=\"M9 9.6c-2.2 1.4-3.2 3.2-3.4 5.4M6.4 6.6c-3.4 2-5 4.8-5.2 8\" stroke=\"#e9c46a\" stroke-width=\"1.3\" stroke-linecap=\"round\" fill=\"none\"/></svg>"};
 const faxIcon=()=>S.faxIcon==='desk'||S.faxIcon==='bake'?S.faxIcon:'brass';
@@ -15727,7 +15933,7 @@ const runCard=(T,onProgress,res)=>new Promise(ok=>{const t0=performance.now();co
    comes alive on those hosts. It does the same as the app: the television's broadcast is a rewarded ad, and the shop's poster frames
    carry real ads, each plainly labelled "Advertisement". Never runs in the Android app (which has AdMob) or with "no ads" owned.
    Consent: Google's own message (a certified CMP, set up in AdSense) asks in the EEA, UK and Switzerland. */
-const WEBADS={pub:'',slot:'',hosts:[]};   /* e.g. pub:'pub-6323573559644791', slot:'1234567890', hosts:['bookofnines.com'] */
+const WEBADS={pub:'pub-6323573559644791',slot:'',hosts:['bookofnines.com']};   /* on once the AdSense display unit's slot id (ten digits) is put in slot */
 const webAdsOn=()=>{if(window.NinesApp||adsOff())return false;if(window.__webAdsTest)return true;return!!(WEBADS.pub&&WEBADS.slot&&WEBADS.hosts.includes(location.hostname))};
 let webAdsLoaded=false;
 function webAdsLoad(){if(webAdsLoaded)return;webAdsLoaded=true;
@@ -15747,6 +15953,9 @@ function webReward(channel,onProgress){return new Promise((ok,no)=>{webAdsLoad()
     adViewed:()=>{onProgress(1);end(ok,{channel})},
     adDismissed:()=>{onProgress(1);end(no,new Error('skipped'))},
     adBreakDone:info=>{if(info&&info.breakStatus&&info.breakStatus!=='viewed'&&!shown)end(no,new Error('none'))}})})}
+/* visitor counts for the website (Cloudflare Web Analytics: no cookies, nothing kept on the device): bookofnines.com only, never the app or the Claude edition */
+const CF_BEACON='';   /* the site token from Cloudflare (Web Analytics, bookofnines.com); empty: nothing is counted */
+if(CF_BEACON&&location.hostname==='bookofnines.com'&&!window.NinesApp&&!/[?&]test\b/.test(location.search)){const sc=document.createElement('script');sc.defer=true;sc.src='https://static.cloudflareinsights.com/beacon.min.js';sc.dataset.cfBeacon=JSON.stringify({token:CF_BEACON});document.head.appendChild(sc)}
 const NinesAds={
   standIn:()=>!adsOff()&&!NA('showRewarded')&&!webAdsOn(),   /* no real commercial to show: the six-second card */
   ready:()=>{if(adsOff())return true;if(NA('rewardedReady'))try{return!!window.NinesApp.rewardedReady()}catch(e){return false}return true},
@@ -16130,7 +16339,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 
 /* ================= boot ================= */
 function start(data){
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
