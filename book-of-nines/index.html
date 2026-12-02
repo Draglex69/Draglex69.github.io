@@ -3368,6 +3368,38 @@ body.brk-on .app,body.brk-on button:not(.brk-end):not(.brk-stay):not(.brk-yes),b
 .brk-line.going span{animation:blOut 2.2s cubic-bezier(.45,0,.3,1) both;animation-delay:calc(var(--i) * .12s)}
 @keyframes blOut{from{opacity:1;filter:blur(0);transform:none}to{opacity:0;filter:blur(10px);transform:translateY(-18px) scale(1.04);letter-spacing:.06em}}
 @media (prefers-reduced-motion:reduce){.brk-line,.brk-line span,.brk-line.going span{animation:none}}
+/* ---- the poster windows: an invented poster's own little world, unrolled out of the poster ---- */
+.pw{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.pw-dim{position:absolute;inset:0;background:rgba(6,5,10,.72)}
+.pw-win{position:relative;width:min(400px,100%);max-height:min(720px,100%);display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:#fbf6ea;color:#2a1a0c;
+  box-shadow:0 0 0 1.5px var(--pl),0 0 0 5px var(--pb),0 0 0 6px var(--pl),0 24px 60px rgba(0,0,0,.6);transform-origin:50% 50%}
+.pw-bar{flex:none;display:flex;align-items:center;gap:6px;padding:9px 10px 9px 12px;background:var(--pb);color:var(--pl)}
+.pw-bar>i{width:9px;height:9px;border-radius:50%;background:var(--pl);opacity:.85}.pw-bar>i:nth-child(2){opacity:.6}.pw-bar>i:nth-child(3){opacity:.35}
+.pw-dom{flex:1;min-width:0;margin:0 6px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);font:600 12px var(--deco);letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.pw-x{flex:none;width:30px;height:30px;display:grid;place-items:center;padding:0;border-radius:50%;background:transparent;color:var(--pl)}.pw-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pw-body{overflow:auto;overscroll-behavior:contain;padding:0 0 18px;-webkit-user-select:none;user-select:none}
+.pw-hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 0 16px;background:var(--pb);cursor:pointer;touch-action:manipulation;overflow:hidden}
+.pw-hero>svg{order:2;width:min(64%,250px);aspect-ratio:1;height:auto;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pw-hero.bump>svg{animation:pwBump .45s cubic-bezier(.3,1.6,.5,1)}@keyframes pwBump{40%{transform:scale(1.04) rotate(-.6deg)}}
+.pw-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pw-t1{order:1;text-align:center;font:400 clamp(26px,9vw,40px)/1 "Limelight",var(--deco);letter-spacing:.12em;color:var(--pl);text-shadow:0 2px 0 rgba(0,0,0,.4);pointer-events:none}
+.pw-t2{order:3;text-align:center;font:600 12px var(--deco);letter-spacing:.26em;text-transform:uppercase;color:var(--pl);opacity:.9;pointer-events:none}
+.pw-kick{margin:18px 20px 0;font:600 11px var(--deco);letter-spacing:.3em;text-transform:uppercase;text-align:center;color:#9a6a1c}
+.pw-name{margin:6px 20px 0;font:400 28px/1.1 "Limelight",var(--title);text-align:center;letter-spacing:.04em}
+.pw-lede{margin:12px 24px 0;font:italic 17px/1.45 var(--fell);text-align:center}
+.pw-count{margin:14px 0 0;text-align:center;font:italic 16px var(--fell)}.pw-count b{font:400 30px "Limelight",serif;color:#9a6a1c;margin-right:4px}
+.pw-list{list-style:none;margin:16px 22px 0;padding:0;border-top:1px solid rgba(60,35,10,.25)}
+.pw-list li{display:flex;gap:12px;align-items:baseline;padding:9px 2px;border-bottom:1px solid rgba(60,35,10,.25)}
+.pw-list b{flex:none;width:86px;font:600 11px var(--deco);letter-spacing:.12em;text-transform:uppercase;color:#9a6a1c}.pw-list span{font:16px/1.3 var(--pix)}
+.pw-cta{display:block;margin:18px auto 0;padding:12px 26px;border-radius:999px;font:600 13px var(--deco);letter-spacing:.18em;text-transform:uppercase;color:var(--pl);background:var(--pb);box-shadow:0 3px 0 rgba(0,0,0,.35),inset 0 0 0 1.5px var(--pl)}
+.pw-cta:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35),inset 0 0 0 1.5px var(--pl)}
+.pw-stub{position:relative;margin:16px auto 0;width:min(300px,calc(100% - 40px));padding:14px 18px 12px 30px;display:grid;gap:3px;background:#f3e3bd;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.2);text-align:left}
+.pw-stub[hidden]{display:none}
+.pw-stub.out{animation:pwStub .6s cubic-bezier(.2,.9,.3,1.2) both}@keyframes pwStub{from{transform:translateY(-24px) rotate(-3deg);opacity:0;clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.pw-perf{position:absolute;left:14px;top:8px;bottom:8px;border-left:2px dashed rgba(60,35,10,.35)}
+.pw-stub b{font:400 15px "Limelight",serif;letter-spacing:.08em}.pw-stub span{font:15px var(--pix)}.pw-stub em{font:italic 16px var(--fell)}.pw-stub small{font:600 10px var(--deco);letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.pw-foot{margin:18px 20px 0;font:italic 12px var(--fell);text-align:center;opacity:.6}
+@media (prefers-reduced-motion:reduce){.pw-stub.out,.pw-hero.bump>svg{animation:none}}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -8324,7 +8356,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.82 · built 2026-12-02 22:30 UTC';
+const NINES_BUILD='1.0.82 · built 2026-12-02 23:00 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -11407,6 +11439,8 @@ const DISC=[
   i:'<rect x="5" y="13" width="38" height="22" rx="2"/><path d="M14.500 13v22M24 13v22M33.500 13v22"/><circle cx="9.700" cy="24" r="2"/><circle cx="19.200" cy="24" r="2"/><circle cx="28.700" cy="24" r="2"/><circle cx="38.200" cy="24" r="2"/>'},
  {id:'itself',n:'The Book Itself',r:'One book in the bookstore stands on no shelf at all, until the purse is very heavy indeed.',h:'Hold 9,999 coins at once. The Book Itself then stands on the Books shelf, and comes with a certificate in your name.',
   i:'<path d="M11 6h26v36H11z"/><path d="M15.500 6v36"/><rect x="20.500" y="14" width="12" height="12"/><path d="M20.500 18h12M20.500 22h12M24.500 14v12M28.500 14v12"/>'},
+ {id:'window',n:'Behind the posters',r:'The posters in the bookstore are not all what they seem. Some of them lead somewhere.',h:'In the bookstore, <b>tap one of the invented posters</b> (the ones on the shelves, with the made-up names). It unrolls into a little window of its own: a perfume house, an arcade, a revue, a sleeper train. <b>Tap its picture</b> and it answers; its one button gives you a keepsake with your name on it. None of it is an advertisement, and nothing there is for sale.',
+  i:'<rect x="8" y="7" width="32" height="34" rx="2"/><path d="M8 14h32"/><circle cx="12" cy="10.500" r=".9"/><circle cx="15.500" cy="10.500" r=".9"/><path d="M15 21l5 7 4-4 9 11H15z"/><circle cx="30" cy="21" r="2.500"/>'},
  {id:'breakroom',n:'The break room',r:'There is something under the book. It only shows when the book is shut and pushed out of the way.',h:'With the book closed, <b>swipe it up</b>: it slides away, and beneath it waits a quiet room for a break. Press <b>Start break</b> and a pot of tea is poured beside a little bonsai. Stay, and the tree grows: branches, leaves, blossom, falling petals, and later the moon, the stars, fireflies, and after an hour a visitor. <b>Turn the table</b> with a finger; <b>tap</b> the teapot to pour, the cup for a sip, the tree to shake it, and see what the moon, a firefly or the bird do. <b>Swipe down</b> and the book comes back.',
   i:'<path d="M12 34h24l-3 7H15z"/><path d="M24 34c0-6-5-8-4-14s6-5 5-11"/><path d="M22 24c-4-1-7 0-9 2M25 16c3-1 6 0 8 2"/><ellipse cx="12" cy="25" rx="6" ry="3"/><ellipse cx="34" cy="17" rx="6" ry="3"/><ellipse cx="25" cy="8" rx="7" ry="3.500"/>'}];
 const discState=()=>{const d=S.disc&&typeof S.disc==='object'?S.disc:(S.disc={f:{},t:{}});d.f=d.f||{};d.t=d.t||{};return d};
@@ -11975,6 +12009,97 @@ const XADS=(()=>{const fr=l=>`<path d="M5 9V5h4M51 5h4v4M55 51v4h-4M9 55H5v-4" f
    A('x-zimt','Zimtstern','The cinnamon star. Baked since 1887.','#6b3a1c','#fff3d6','ZIMTSTERN','Fine Biscuits',`${rays(30,31,19,27,24,'#8f5a34',0,Math.PI*2)}${star(30,31,18,'#b9763a',6)}${star(30,31,13.500,'#fff8ea',6)}<circle cx="30" cy="31" r="1.600" fill="#b9763a"/><g fill="#fff3d6"><circle cx="10" cy="12" r="1"/><circle cx="50" cy="13" r="1"/><circle cx="9" cy="48" r="1"/><circle cx="51" cy="49" r="1"/></g>`),
    A('x-candle','Lumière','One flame for every Sunday.','#161616','#ffb347','LUMIÈRE','Bougies de Noël',`${rays(30,22,9,22,15,'#ffb347',Math.PI*.9,Math.PI*2.1)}<circle cx="30" cy="22" r="8" fill="#ffb347" opacity=".25"/><path d="M30 12c5 6 5 11 0 14-5-3-5-8 0-14z" fill="#ffd97a"/><path d="M30 18c2 3 2 5 0 7-2-2-2-4 0-7z" fill="#fff7d6"/><rect x="24" y="28" width="12" height="22" fill="#c8283a"/><path d="M24 28h12v3q-3 2-6 0t-6 0z" fill="#e0424f"/><path d="M30 26v3" stroke="#1d1b22" stroke-width="1.200"/><path d="M16 50h28" stroke="#ffb347" stroke-width="2" stroke-linecap="round"/><path d="M18 50q-4-5 2-7 3 3 2 7M42 50q4-5-2-7-3 3-2 7" fill="#2f8a55"/><circle cx="21" cy="49" r="1.600" fill="#c8283a"/><circle cx="39" cy="49" r="1.600" fill="#c8283a"/>`)]})();
 const adsNow=()=>carolTime()?XADS:ADS;
+/* ================= the poster windows: an invented poster in the bookstore, tapped, opens its own little world =================
+   Never an advertisement, and never where a real one can hang: only the posters that fill a shelf's last line open, and they
+   carry no Ad mark; the Commercials row is the ads' place (real ones hang only there) and its posters stay marked Ad and do not open. The window rises out
+   of the poster like a print unrolled; its picture answers a tap; one button hands over a keepsake; nothing in it is for sale. */
+const PW={
+ nocturne:{dom:'nocturne.paris',fx:'mist',kick:'Parfum de Paris',lede:'Bottled after midnight on the Rue des Étoiles, for the hour when the streetlamps hum and the city is yours alone.',
+   list:[['Top','Bergamot, black pepper, the cold of the river'],['Heart','Night jasmine, violet, a velvet glove'],['Base','Amber, cedar, the last train home']],cta:'Ask for a sample',stub:['NOCTURNE No. 9','One sample vial','Kept at the counter for']},
+ arcade:{dom:'starlight-arcade.com',fx:'stars',kick:'Open till the last coin',lede:'Forty cabinets, one neon ceiling, and a high-score board nobody has beaten since 1983.',
+   list:[['Cabinet 1','Comet Patrol: two players, one galaxy'],['Cabinet 7','Moon Miner: dig for gold, dodge the moles'],['Cabinet 9','The Ninefold Maze: only nine ways out']],cta:'Insert a coin',stub:['STARLIGHT ARCADE','Credit: 1','Player one:']},
+ revue:{dom:'moonlight-revue.fr',fx:'confetti',kick:'Nightly at nine',lede:'Twelve dancers, a staircase of light and an orchestra in white tie. The curtain rises at nine and falls at a quarter to midnight.',
+   list:[['Act I','The Silver Staircase'],['Act II','Fans of Ostrich and Moonbeam'],['Finale','The Crescent Can-Can']],cta:'Reserve a seat',stub:['MOONLIGHT REVUE','Stalls · Row G','Reserved for']},
+ luxe:{dom:'luxe-palace.film',fx:'spark',kick:'Now showing',lede:'Twelve hundred velvet seats, a Wurlitzer under the stage, and pictures in glorious colour, every night of the week.',
+   list:[['18:30','The Lady of the Lighthouse'],['20:45','Nine Steps to Midnight'],['Sat 14:00','Paper Moon over Paris (matinee)']],cta:'Buy a ticket',stub:['LUXE PICTURE PALACE','Circle · Seat 9','Admit one:']},
+ gala:{dom:'grandgala.events',fx:'bubbles',kick:'New Year’s Eve',lede:'Black tie, a ballroom of mirrors, and a clock above the band that everyone will watch at midnight.',
+   list:[['21:00','Doors and champagne'],['23:59','The countdown, all together'],['04:00','Breakfast on the terrace']],cta:'RSVP',stub:['THE GRAND GALA','Dancing till dawn','The pleasure of the company of'],gala:1},
+ turbo:{dom:'turbo2000.game',fx:'speed',kick:'Sixteen bits of pure speed',lede:'Seven tracks, one sunset, and a car that only goes faster. Hold the button and do not blink.',
+   list:[['Track 1','Palm Coast Highway'],['Track 4','Neon Tunnel'],['Track 7','The Endless Bridge']],cta:'Press start',stub:['TURBO RACER 2000','Best lap 0:59.99','Driver:']},
+ drivein:{dom:'silverscreen.drivein',fx:'spark',kick:'Every Friday',lede:'Park under the stars, tune the radio to 98.9, and let the popcorn boy find you. Two features, one ticket, headlights off.',
+   list:[['Dusk','The Creature from the Lily Pond'],['Late','Love on the Ferris Wheel'],['Always','Hot dogs, malts, and a full moon']],cta:'Get a ticket',stub:['SILVER SCREEN DRIVE-IN','Row 9 · Car with friends','Driver:']},
+ lounge:{dom:'club-lumiere.bar',fx:'notes',kick:'Cocktails and a little jazz',lede:'A piano, a double bass, a brushed snare, and a barman who remembers your name. Down the stairs, the second door.',
+   list:[['The Lumière','Gin, elderflower, a twist of lemon light'],['Blue Note','Rum, blackberry, smoke'],['Midnight Nine','Ask quietly']],cta:'Reserve a table',stub:['CLUB LUMIÈRE','Table 9 · by the piano','Reserved for']},
+ 'x-cocoa':{dom:'etoile-cocoa.ch',fx:'steam',kick:'Chocolat chaud since 1924',lede:'Melted slowly, whisked by hand, poured thick enough to hold a spoon upright. For long nights and cold fingers.',
+   list:[['Étoile','Dark, with a pinch of salt'],['Blanche','White, vanilla, nutmeg'],['Grand-mère','With a cloud of cream']],cta:'Order a cup',stub:['ÉTOILE COCOA','One cup, extra cream','Served to']},
+ 'x-rail':{dom:'polarnight.rail',fx:'snow',kick:'Sleeper trains to the snow',lede:'Board after supper, wake above the Arctic Circle. Wood-panelled cabins, a dining car, and the northern lights through the window.',
+   list:[['22:10','Departs the Central Station'],['04:30','The aurora stop (bring a coat)'],['09:00','Breakfast in the snow country']],cta:'Book a berth',stub:['POLAR NIGHT LINE','Car 9 · Upper berth','Passenger:']},
+ 'x-glass':{dom:'maison-lauscha.de',fx:'spark',kick:'Verre de Noël',lede:'Every bauble blown by breath in a village in the Thuringian hills, silvered inside, painted by a steady hand.',
+   list:[['Soleil','Gold, with a frosted star'],['Minuit','Deep blue, with silver snow'],['Petite pomme','A red apple, for the lowest branch']],cta:'Choose a bauble',stub:['MAISON LAUSCHA','One bauble, wrapped','For the tree of']},
+ 'x-ice':{dom:'winter-revue.ice',fx:'snow',kick:'An orchestra on ice',lede:'Thirty skaters, a frozen lake under a glass roof, and the Nutcracker played faster than you have ever heard it.',
+   list:[['18:00','The Snowflake Waltz'],['19:30','The Racing Skaters'],['21:00','The Midnight Pairs']],cta:'Reserve a seat',stub:['THE WINTER REVUE','Rink-side · Seat 9','Reserved for']},
+ 'x-toys':{dom:'kringle-sons.toys',fx:'confetti',kick:'Toymakers',lede:'Wooden trains, tin robots and bears with proper stitching, made in a workshop where the lights stay on all December.',
+   list:[['The Express','A wooden train, nine carriages'],['Clockwork Cosmo','A tin robot who walks and whirs'],['Barnaby','A bear who has heard every secret']],cta:'Write a wish',stub:['KRINGLE & SONS','One wish, received','Signed by']},
+ 'x-hotel':{dom:'edelweiss-hotel.ch',fx:'snow',kick:'Christmas above the clouds',lede:'Eighteen hundred metres up, a fire in every room, fondue at the long table, and snow that falls straight down.',
+   list:[['Check in','Hot punch in the hall'],['Evening','Fondue and a zither'],['Morning','First tracks on the slope']],cta:'Book a room',stub:['GRAND HÔTEL EDELWEISS','Room 9 · Mountain view','Guest:']},
+ 'x-zimt':{dom:'zimtstern-bakery.ch',fx:'stars',kick:'Fine biscuits since 1887',lede:'Almonds, cinnamon and a coat of snow-white icing, cut into stars and baked low and slow until they stay soft.',
+   list:[['Zimtstern','The cinnamon star'],['Mailänderli','Butter, lemon, a shiny glaze'],['Brunsli','Chocolate, almond, a little spice']],cta:'Order a tin',stub:['ZIMTSTERN','One tin of stars','Baked for']},
+ 'x-candle':{dom:'lumiere-bougies.fr',fx:'spark',kick:'Bougies de Noël',lede:'Beeswax, dipped by hand and left to cool in the dark. One flame for every Sunday until Christmas.',
+   list:[['First Sunday','Hope'],['Second Sunday','Peace'],['Third and fourth','Joy, and then love']],cta:'Light a candle',stub:['LUMIÈRE','One candle, lit','For']}
+};
+const pwOpenable=el=>{if(!el||el.classList.contains('has-ad')||el.classList.contains('ripped'))return false;const id=el.dataset.poster;if(!PW[id])return false;
+  return el.classList.contains('fill')};
+function posterWindow(el){const id=el.dataset.poster,a=ADS.find(x=>x.id===id)||XADS.find(x=>x.id===id),P=PW[id];if(!a||!P||document.querySelector('.pw'))return;
+  const r=el.getBoundingClientRect(),who=escH(S.owner||'a friend of the bookstore'),days=Math.max(0,Math.ceil((new Date(new Date().getFullYear(),11,31)-new Date())/864e5));
+  const v=document.createElement('div');v.className='pw';v.setAttribute('role','dialog');v.setAttribute('aria-label',a.name);v.style.setProperty('--pb',a.bg);v.style.setProperty('--pl',a.line);
+  v.innerHTML=`<div class="pw-dim"></div><div class="pw-win"><div class="pw-bar"><i></i><i></i><i></i><span class="pw-dom">${escH(P.dom)}</span><button type="button" class="pw-x" aria-label="Close">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <div class="pw-body"><div class="pw-hero" role="button" tabindex="0" aria-label="${escH(a.name)}: tap the picture"><svg viewBox="0 0 60 60" aria-hidden="true">${a.svg}</svg><canvas class="pw-fx" aria-hidden="true"></canvas>
+      <span class="pw-t1">${a.t1}</span><span class="pw-t2">${a.t2}</span></div>
+      <p class="pw-kick">${escH(P.kick)}</p><h2 class="pw-name">${escH(a.name)}</h2><p class="pw-lede">${escH(P.lede)}</p>
+      ${P.gala?`<p class="pw-count"><b>${days}</b> ${days===1?'day':'days'} to midnight</p>`:''}
+      <ul class="pw-list">${P.list.map(([k,t])=>`<li><b>${escH(k)}</b><span>${escH(t)}</span></li>`).join('')}</ul>
+      <button type="button" class="pw-cta">${escH(P.cta)}</button><div class="pw-stub" hidden></div>
+      <p class="pw-foot">Invented by the bookstore · not an advertisement · nothing here is for sale</p></div></div>`;
+  document.body.appendChild(v);const win=v.querySelector('.pw-win'),W=win.getBoundingClientRect();
+  /* out of the poster: from its place and size on the shelf to the middle, unrolling from the top */
+  if(!reduced){const sx=r.width/W.width,sy=r.height/W.height,tx=r.left+r.width/2-(W.left+W.width/2),ty=r.top+r.height/2-(W.top+W.height/2);
+    win.animate([{transform:`translate(${tx}px,${ty}px) scale(${sx},${sy})`,clipPath:'inset(0 0 92% 0 round 6px)',opacity:.6},{transform:`translate(${tx*.15}px,${ty*.15-10}px) scale(1.02)`,clipPath:'inset(0 0 25% 0 round 10px)',opacity:1,offset:.55},{transform:'none',clipPath:'inset(0 0 0 0 round 10px)',opacity:1}],{duration:680,easing:'cubic-bezier(.25,.8,.3,1)'});
+    v.querySelector('.pw-dim').animate([{opacity:0},{opacity:1}],{duration:400,fill:'backwards'})}
+  if(S.sound){try{ac();tone({f:392,f2:523,g:.03,d:.3,wet:.4})}catch(e){}}
+  disc('window');nlog('shop','poster window '+id);
+  const close=()=>{if(v._closing)return;v._closing=1;cancelAnimationFrame(fxRaf);const R2=el.isConnected?el.getBoundingClientRect():r,W2=win.getBoundingClientRect();
+    if(reduced){v.remove();return}const tx=R2.left+R2.width/2-(W2.left+W2.width/2),ty=R2.top+R2.height/2-(W2.top+W2.height/2);
+    v.querySelector('.pw-dim').animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'});
+    win.animate([{transform:'none',clipPath:'inset(0 0 0 0 round 10px)',opacity:1},{transform:`translate(${tx}px,${ty}px) scale(${R2.width/W2.width},${R2.height/W2.height})`,clipPath:'inset(0 0 88% 0 round 6px)',opacity:.3}],{duration:420,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'}).finished.then(()=>v.remove(),()=>v.remove())};
+  v.querySelector('.pw-dim').onclick=close;v.querySelector('.pw-x').onclick=close;v.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
+  /* the picture answers a tap: mist, stars, notes, bubbles, snow, steam, confetti or speed, in the poster's own colours */
+  const hero=v.querySelector('.pw-hero'),cv=hero.querySelector('.pw-fx'),g=cv.getContext('2d'),parts=[];let fxRaf=0,last=0;
+  const burst=(x,y)=>{const k=P.fx,n=k==='speed'?26:k==='mist'?40:22,cols=[a.line,'#fffaf0',a.line];
+    for(let i=0;i<n;i++){const an=Math.random()*Math.PI*2,sp=.4+Math.random()*1.4;parts.push({x,y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-(k==='bubbles'||k==='steam'||k==='notes'?1.1:0),l:1,s:2+Math.random()*4,c:cols[i%3],r:Math.random()*6,k})}
+    if(S.sound){try{ac();const f={mist:880,stars:1320,notes:523,bubbles:660,snow:1568,steam:392,confetti:784,speed:220,spark:1175}[k]||880;tone({f,f2:f*1.5,g:.025,d:.25,wet:.45});tone({f:f*1.26,g:.015,d:.2,t:.08,wet:.45})}catch(e){}}
+    if(!fxRaf)fxRaf=requestAnimationFrame(step)};
+  const step=now=>{const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
+    for(const p of parts){p.x+=p.vx*2;p.y+=p.vy*2;p.l-=.012;if(p.k==='snow'){p.vy=Math.abs(p.vy)*.98+.04;p.vx+=Math.sin(now/300+p.r)*.02}else if(p.k==='confetti'){p.vy+=.05}else if(p.k==='speed'){p.vx*=1.06;p.vy*=.9}else{p.vx*=.98;p.vy*=.98}
+      g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.strokeStyle=p.c;
+      if(p.k==='stars'||p.k==='spark'){g.save();g.translate(p.x,p.y);g.rotate(p.r+now/400);g.beginPath();for(let q=0;q<8;q++){const rr=q%2?p.s*.4:p.s*1.3;g.lineTo(Math.cos(q*Math.PI/4)*rr,Math.sin(q*Math.PI/4)*rr)}g.fill();g.restore()}
+      else if(p.k==='bubbles'){g.lineWidth=1.2;g.beginPath();g.arc(p.x,p.y,p.s,0,7);g.stroke()}
+      else if(p.k==='notes'){g.font=`${10+p.s*2}px serif`;g.fillText(p.r>3?'♪':'♫',p.x,p.y)}
+      else if(p.k==='confetti'){g.save();g.translate(p.x,p.y);g.rotate(p.r+now/200);g.fillRect(-p.s,-p.s/3,p.s*2,p.s*.66);g.restore()}
+      else if(p.k==='speed'){g.lineWidth=1.5;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x-p.vx*8,p.y-p.vy*8);g.stroke()}
+      else{g.beginPath();g.arc(p.x,p.y,p.k==='mist'||p.k==='steam'?p.s*1.6*(1.6-p.l):p.s,0,7);g.fill()}}
+    g.globalAlpha=1;for(let i=parts.length-1;i>=0;i--)if(parts[i].l<=0)parts.splice(i,1);fxRaf=parts.length?requestAnimationFrame(step):0};
+  hero.addEventListener('pointerdown',e=>{const b=hero.getBoundingClientRect();burst(e.clientX-b.left,e.clientY-b.top);hero.classList.remove('bump');void hero.offsetWidth;hero.classList.add('bump')});
+  hero.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();burst(hero.clientWidth/2,hero.clientHeight/2)}});
+  /* the one button: a keepsake slides out, a ticket or a card with the reader's name on it; nothing is bought */
+  const cta=v.querySelector('.pw-cta'),stub=v.querySelector('.pw-stub');
+  cta.onclick=()=>{const d=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    stub.innerHTML=`<i class="pw-perf"></i><b>${escH(P.stub[0])}</b><span>${escH(P.stub[1])}</span><em>${escH(P.stub[2])} ${who}</em><small>${d} · No. ${String(1+Math.floor(Math.random()*999)).padStart(3,'0')}</small>`;
+    stub.hidden=false;stub.classList.remove('out');void stub.offsetWidth;stub.classList.add('out');cta.textContent='Again';
+    if(S.sound){try{ac();sfx.tick();tone({f:1046,g:.02,d:.12,t:.05})}catch(e){}}const b=hero.getBoundingClientRect();burst(b.width/2,b.height*.4);stub.scrollIntoView?.({block:'nearest',behavior:reduced?'auto':'smooth'})};
+  setTimeout(()=>v.querySelector('.pw-x').focus({preventScroll:true}),reduced?0:700)}
+
 const WALL_XMAS=(()=>{const R=s=>()=>(s=(s*16807)%2147483647)/2147483647,f=x=>(+x).toFixed(1),
     snow=(seed,n,c='#fff',y0=0,y1=162)=>{const r=R(seed);let o=`<g fill="${c}">`;for(let i=0;i<n;i++)o+=`<circle cx="${f(r()*100)}" cy="${f(y0+r()*(y1-y0))}" r="${f(.5+r()*1.1)}"/>`;return o+'</g>'},
     bg=c=>`<rect width="100" height="162" fill="${c}"/>`,
@@ -12147,7 +12272,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();if(!adsOff())a
   /* Commercials: one row of poster cards (named poster, never ad: ad blockers hide anything called .ad or .ads) the same size as the items; until real ads come, invented Art Deco ones, a different order each day */
   const adShelf=()=>{const R=mulberry(adDay()*17+5),list=adsNow().map(a=>[R(),a]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
     return`<div class="shelf posters">${list.map((a,i)=>posterHTML(a,'',cur+':c'+i)).join('')}</div>`};
-  const posterHTML=(a,cls,slot)=>slotRipped(slot)?ripRem(a,cls,slot):`<div class="item poster${cls}" data-poster="${a.id}" data-slot="${slot}" style="--rb:${a.bg};--rl:${a.line}" role="img" aria-label="Poster for ${a.name}: ${a.tag} (an advertisement)"><span class="sheet"><span class="poster-art" style="background:${a.bg};--pl:${a.line}"><svg viewBox="0 0 60 60" aria-hidden="true">${a.svg}</svg><span class="p-t1" style="--n:${a.t1.length}">${a.t1}</span><span class="p-t2" style="--m:${a.t2.length}">${a.t2}</span></span><span class="p-strip"><b>${a.tag}</b><span class="p-who"><i style="background:${a.bg};color:${a.line}">${a.name[0]}</i><span>${a.name}</span><small>Ad</small></span></span></span></div>`;
+  const posterHTML=(a,cls,slot)=>slotRipped(slot)?ripRem(a,cls,slot):`<div class="item poster${cls}" data-poster="${a.id}" data-slot="${slot}" style="--rb:${a.bg};--rl:${a.line}" role="img" aria-label="Poster for ${a.name}: ${a.tag}${cls.includes('fill')?' (tap it)':' (an advertisement)'}"><span class="sheet"><span class="poster-art" style="background:${a.bg};--pl:${a.line}"><svg viewBox="0 0 60 60" aria-hidden="true">${a.svg}</svg><span class="p-t1" style="--n:${a.t1.length}">${a.t1}</span><span class="p-t2" style="--m:${a.t2.length}">${a.t2}</span></span><span class="p-strip"><b>${a.tag}</b><span class="p-who"><i style="background:${a.bg};color:${a.line}">${a.name[0]}</i><span>${a.name}</span>${cls.includes('fill')?'':'<small>Ad</small>'}</span></span></span></div>`;
   /* outside the daily offer, a shelf whose last line is not full is made up with posters: never a new line just for them */
   const fillAds=()=>{body.querySelectorAll('.item.poster.fill').forEach(x=>x.remove());if(cur==='offer'||cur==='patron'||view!=='shelf'||!ADS.length||adsOff())return;
     const R=mulberry(adDay()*29+cur.length*7),pool=adsNow().map(a=>[R(),a]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);let k=0;
@@ -12292,7 +12417,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();if(!adsOff())a
      setTimeout(()=>{body.style.transition='none';body.style.transform='';body.style.opacity='';v._step(d,w*.45)},140)};
    const settle=()=>{body.style.transition='transform .32s cubic-bezier(.3,1.4,.5,1),opacity .3s';body.style.transform='';body.style.opacity=''};
    body.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;
-     const pz=e.target.closest('.item.poster:not(.ripped)');if(pz&&pz.querySelector('.sheet')){wallUnder(pz);const sh=pz.querySelector('.sheet');g={id:e.pointerId,sx:e.clientX,sy:e.clientY,pz,sh,mode:'p'};try{body.setPointerCapture(e.pointerId)}catch(err){}sh.style.transition='none';pz.classList.add('peeling');return}
+     const pz=e.target.closest('.item.poster:not(.ripped)');if(pz&&pz.querySelector('.sheet')){wallUnder(pz);const sh=pz.querySelector('.sheet');g={id:e.pointerId,sx:e.clientX,sy:e.clientY,pz,sh,mode:'p',t0:performance.now(),m:0};try{body.setPointerCapture(e.pointerId)}catch(err){}sh.style.transition='none';pz.classList.add('peeling');return}
      const it=e.target.closest('.item[data-key]');if(e.target.closest('button'))return;
      /* a drag turns a thing only when it starts on the thing itself (with a little margin round it); anywhere else on
         the card, as on the shelf behind, a sideways swipe changes the shelf */
@@ -12304,7 +12429,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();if(!adsOff())a
      if(!g||e.pointerId!==g.id){const st=e.target.closest?.('.stage');if(e.pointerType==='mouse'&&!e.buttons){   /* leaning towards the mouse */
          if(body._hov&&body._hov!==st){turnTo(body._hov,rest(body._hov).x,rest(body._hov).y,true);body._hov=null}
          if(st&&st.querySelector('.obj')&&!st.querySelector('.obj.plush')){const r=st.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width-.5,fy=(e.clientY-r.top)/r.height-.5;body._hov=st;turnTo(st,-fy*22,fx*34,false)}}return}
-     if(g.mode==='p'){if(!g.pz.isConnected){g=null;return}const dx=e.clientX-g.sx,dy=e.clientY-g.sy,d=Math.hypot(dx,dy),w=g.pz.offsetWidth;   /* peeling: it lifts towards the finger, and tears past half its width */
+     if(g.mode==='p'){if(!g.pz.isConnected){g=null;return}const dx=e.clientX-g.sx,dy=e.clientY-g.sy,d=Math.hypot(dx,dy),w=g.pz.offsetWidth;g.m=Math.max(g.m,d);   /* peeling: it lifts towards the finger, and tears past half its width */
        /* paper held by its pins: it gives less the further it is pulled; past three quarters of its width it starts to tear
           at the top (a warning: let go and it springs back whole); only past one and a quarter widths does it rip */
        if(d>w*1.25){const pz=g.pz;g=null;v._swiped=performance.now();pz.classList.remove('straining');ripPoster(pz,dx,dy);return}
@@ -12320,7 +12445,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();if(!adsOff())a
        over=Math.abs(dx*k)>max?dx-Math.sign(dx)*max/k:0;turnTo(g.st,g.mouse?Math.max(-30,Math.min(30,r0.x-dy*.5)):r0.x,r0.y+turn,false)}
      if(g.st)over=0;   /* a drag that turns a thing never moves the shop */
      g.off=over;body.style.transition='none';body.style.transform=over?`translateX(${over*.85}px)`:'';body.style.opacity=over?String(1-Math.min(.5,Math.abs(over)/700)):''});
-   const end=e=>{if(!g||e.pointerId!==g.id)return;if(g.mode==='p'){const pz=g.pz,sh=g.sh;g=null;pz._peel=null;pz.classList.remove('straining');tearEnd(pz);pz.style.removeProperty('--strain');sh.style.transition='transform .35s cubic-bezier(.3,1.6,.5,1)';sh.style.transform='';setTimeout(()=>{if(!sh.style.transform)pz.classList.remove('peeling');sh.style.transition=''},360);return}
+   const end=e=>{if(!g||e.pointerId!==g.id)return;if(g.mode==='p'){const pz=g.pz,sh=g.sh,tap=e.type==='pointerup'&&g.m<8&&performance.now()-g.t0<450;g=null;pz._peel=null;if(tap&&pwOpenable(pz))setTimeout(()=>posterWindow(pz),40);pz.classList.remove('straining');tearEnd(pz);pz.style.removeProperty('--strain');sh.style.transition='transform .35s cubic-bezier(.3,1.6,.5,1)';sh.style.transform='';setTimeout(()=>{if(!sh.style.transform)pz.classList.remove('peeling');sh.style.transition=''},360);return}
      clearTimeout(g.lp);const G=g;g=null;if(G.held)v._swiped=performance.now();
      if(G.st){const r0=rest(G.st);turnTo(G.st,r0.x,r0.y,true)}
      if(G.mode==='h'){v._swiped=performance.now();const fast=Math.abs(G.vx)>.55&&Math.abs(G.off)>24;
@@ -16677,7 +16802,7 @@ const posterAds={v:null,body:null,raf:0,last:'',fill:new Set(),pics:{},prev:'',s
   list(){const v=this.v,b=this.body;if(!v||!v.isConnected||!b||adsOff())return[];
     const top=[...document.querySelectorAll('.veil')].pop();if(top!==v)return[];   /* something else is open over the shop */
     const k=devicePixelRatio||1,c=b.getBoundingClientRect(),out=[];
-    for(const el of b.querySelectorAll('.item.poster:not(.ripped)[data-slot]')){
+    for(const el of b.querySelectorAll('.item.poster:not(.ripped):not(.fill)[data-slot]')){   /* real ads hang only in the Commercials row: the posters that fill a shelf open their own windows */
       const ad=this.fill.has(el.dataset.slot);el.classList.toggle('has-ad',ad);   /* kept true across the shop's repaints */
       if(ad)this.pic(el);
       const r=el.getBoundingClientRect();if(!r.width||r.bottom<=c.top||r.top>=c.bottom||r.right<=c.left||r.left>=c.right)continue;
@@ -17004,7 +17129,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 
 /* ================= boot ================= */
 function start(data){
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
