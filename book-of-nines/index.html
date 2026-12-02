@@ -3274,9 +3274,6 @@ body.hud-side .match-hud-side:not([hidden]){display:block}
 .dc-ic{position:relative}
 .dc-e.found .dc-ic{border:.35cqw solid #8a6a1f;color:#6b4f12;background:radial-gradient(circle at 35% 30%,#f3dc9a,#d9b25a 60%,#b08a3a);box-shadow:inset 0 0 0 .5cqw rgba(255,244,205,.55),0 .5cqw 1.2cqw rgba(60,40,10,.25)}
 .dc-e:not(.found){align-items:center}
-.dc-e:not(.found) .dc-ic{border:.35cqw solid #1c1611;background:radial-gradient(circle at 35% 30%,#4a3f35,#2a221b 62%,#17120e);color:rgba(255,244,214,.09);box-shadow:inset 0 0 0 .5cqw rgba(255,244,205,.06),0 .5cqw 1.2cqw rgba(30,20,10,.3)}
-.dc-e:not(.found) .dc-ic svg{filter:blur(.35cqw)}
-.dc-e:not(.found) .dc-ic b{position:absolute;inset:0;display:grid;place-items:center;font:700 8cqw/1 var(--title);color:#c9a24a;text-shadow:0 .3cqw 0 rgba(0,0,0,.5)}
 .dc-e:not(.found) h4{color:rgba(42,33,24,.32);letter-spacing:.2em}
 .dc-e.found .dc-st{color:#8a6a1f}
 .dc-e.found p b{font-weight:700}
@@ -3298,6 +3295,17 @@ body.hud-side .match-hud-side:not([hidden]){display:block}
 .cm-dc i{position:absolute;left:50%;top:7px;width:10px;height:10px;margin-left:-5px;background:#e9c46a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .cm-dc span{position:absolute;left:0;right:0;top:20px;bottom:7px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font:700 8.4px/22px var(--title);letter-spacing:.04em;color:#e9c46a;white-space:nowrap}
 @media (hover:hover){.cm-dc:hover{transform:translateY(-3px)}}
+/* a thing not yet found: its silhouette, every shape of its drawing filled flat in dark ink; no detail, no blur, no disc */
+.dc-ic.dc-sil{border:0;background:none;box-shadow:none;color:#2e2419}
+.dc-ic.dc-sil svg{width:11.5cqw;height:11.5cqw;fill:currentColor;stroke:currentColor;stroke-width:3.6;opacity:.86;filter:drop-shadow(0 .4cqw .2cqw rgba(40,28,14,.25))}
+.dc-q{display:inline-grid;place-items:center;width:4.2cqw;height:4.2cqw;margin-left:.8cqw;border-radius:50%;background:#2e2419;color:#e9c46a;font:700 3.2cqw/1 Georgia,serif;letter-spacing:0;vertical-align:.1cqw}
+/* a song in the Christmas playlists can be switched off: it stays in the list, greyed, and is passed over */
+.carol-list li{display:flex;align-items:center;gap:6px}
+.carol-list li.off .carol-s{opacity:.38;text-decoration:line-through;cursor:default}
+.carol-sw{flex:none;position:relative;width:34px;height:20px;padding:0;border:1px solid rgba(255,236,200,.35);border-radius:10px;background:rgba(255,236,200,.08);cursor:pointer}
+.carol-sw i{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:rgba(255,236,200,.55);transition:transform .18s}
+.carol-sw.on{background:rgba(233,196,106,.45);border-color:#e9c46a}.carol-sw.on i{transform:translateX(14px);background:#f3d58a}
+.gf-send.gf-wait{opacity:.7;cursor:progress}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -8148,7 +8156,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.82 · built 2026-12-02 14:42 UTC';
+const NINES_BUILD='1.0.82 · built 2026-12-02 17:53 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -8710,6 +8718,9 @@ const shopTuneOpts=id=>id==='xmas'?{first:(S.xmasN=((S.xmasN|0)+1)%ShopTunes.XMA
    anywhere they cannot be had (the test page before they are on the website), the old Christmas records play instead */
 const CAROL_PACK=null;
 const CAROLS=[['silent-night','Silent Night'],['jingle-bells','Jingle Bells'],['hark-the-herald','Hark! The Herald Angels Sing'],['deck-the-halls','Deck the Halls'],['joy-to-the-world','Joy to the World'],['o-tannenbaum','O Tannenbaum'],['we-wish-you','We Wish You a Merry Christmas']];
+/* songs switched off in the playlists (Design): kept in the list, skipped when playing. New books start with We Wish You a Merry Christmas off (both day takes) */
+const CAROL_OFF0={'we-wish-you-v1':1,'we-wish-you-v2':1};
+const carolOff=()=>S.carolOff&&typeof S.carolOff==='object'?S.carolOff:(S.carolOff={...CAROL_OFF0});
 const CAROL_TUNE={label:'Christmas carols',icon:'<path d="M9 17V5.5l10-2V15"/><circle cx="6.5" cy="17" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/><path d="M12 9.5l1.2-2.2 1.2 2.2-2.4 0z" opacity=".6"/>'};
 const Carols=(()=>{
   const LISTS={day:{label:'Day',hours:'6 am to 6 pm',songs:CAROLS.flatMap(([k,name])=>[{k,file:k+'-v1',name,take:'take 1'},{k,file:k+'-v2',name,take:'take 2'}])},
@@ -8722,8 +8733,10 @@ const Carols=(()=>{
       const ok=ix.every((v,i)=>i===0?L.songs[v].k!==last:L.songs[v].k!==L.songs[ix[i-1]].k);if(ok){best=ix.slice();break}}
     return best||ix.slice()}
   const st=id=>{S.carols=S.carols||{};const L=LISTS[id],n=L.songs.length;let x=S.carols[id];if(!x||!Array.isArray(x.o)||x.o.length!==n||x.p>=n){x=S.carols[id]={o:deal(L,null),p:0}}return x};
-  const cur=id=>LISTS[id].songs[st(id).o[st(id).p]];
-  function step(id,d){const L=LISTS[id],x=st(id),last=cur(id).k;x.p+=d;if(x.p>=L.songs.length){x.o=deal(L,last);x.p=0}else if(x.p<0)x.p=0;try{save()}catch(e){}}
+  const cur=id=>{const L=LISTS[id],x=st(id),off=carolOff(),n=L.songs.length;for(let k=0;k<n*2&&off[L.songs[x.o[x.p]].file];k++){x.p++;if(x.p>=n){x.o=deal(L,null);x.p=0}}return L.songs[x.o[x.p]]};   /* a song switched off is passed over */
+  const allOff=id=>LISTS[id].songs.every(q=>carolOff()[q.file]);
+  function step(id,d){const L=LISTS[id],x=st(id),last=cur(id).k;x.p+=d;if(x.p>=L.songs.length){x.o=deal(L,last);x.p=0}else if(x.p<0)x.p=0;
+    if(d<0){const off=carolOff(),p0=x.p;while(x.p>0&&off[L.songs[x.o[x.p]].file])x.p--;if(off[L.songs[x.o[x.p]].file])x.p=p0}try{save()}catch(e){}}   /* back: past the songs switched off too */
   /* Played through the book's own sound engine (Web Audio), never through a media element: on Android a media element is taken for a music
      player and the system stops the player's own music for it. Each carol is fetched, unpacked and played as a sound buffer, one at a time */
   let g=null,on=false,list=null,title='',to=null,watch=null,fail=null,seq=0,shop=false,hushed=false,waiting=false,
@@ -8744,7 +8757,7 @@ const Carols=(()=>{
     n=CarolSynth.play(AC,g,bank,buf,{when:T,from,gain:bank.i.trim?.[bufFile]||1,verb:typeof verb!=='undefined'?verb:null,onended:()=>{if(node!==n||my!==seq||!on)return;node=null;playing=false;pos=0;ended()}});node=n;at0=T-from;playing=true}
   function ended(){if(!on)return;step(list,1);list=which();start(.05)}
   function failed(){if(!on)return;const f=fail;stop(.1);if(f)f()}
-  function start(fade,delay=0){const s=cur(list),my=++seq;title=s.name;file=s.file;halt();pos=0;const T=AC.currentTime;g.gain.cancelScheduledValues(T);g.gain.setValueAtTime(0,T);tell();
+  function start(fade,delay=0){if(allOff(list)){on=false;title='';tell();return}const s=cur(list),my=++seq;title=s.name;file=s.file;halt();pos=0;const T=AC.currentTime;g.gain.cancelScheduledValues(T);g.gain.setValueAtTime(0,T);tell();
     load(s.file).then(()=>{if(my!==seq||!on||hushed)return;const T2=AC.currentTime;g.gain.cancelScheduledValues(T2);g.gain.setValueAtTime(0,T2);g.gain.setValueAtTime(0,T2+delay);g.gain.linearRampToValueAtTime(LEVEL,T2+delay+fade);sound(0,delay)})
       .catch(()=>{if(my===seq)failed()})}
   function play({delay=0,fade=1.4,length=0,list:want,at,shop:sh=false}={}){if(!S.sound||RADIO.id)return false;if(!wire())return false;clearTimeout(to);
@@ -8764,7 +8777,7 @@ const Carols=(()=>{
     dispatchEvent(e){if(e.type==='ended'){halt();pos=0;ended()}else if(e.type==='error')failed();return true}};
   /* for Design: both playlists, each in its order of the moment, where each stands, and which one plays */
   const view=()=>Object.fromEntries(Object.entries(LISTS).map(([id,L])=>{const x=st(id);return[id,{label:L.label,hours:L.hours,now:which()===id,playing:on&&list===id,pos:x.p,songs:x.o.map(i=>({i,...L.songs[i]}))}]}));
-  return{play,stop,hush,get hushed(){return hushed},get waiting(){return waiting},next(){if(!list)list=which();step(list,1);if(on)start(.4);else tell()},prev(){if(!list)list=which();step(list,-1);if(on)start(.4);else tell()},view,listen(f){hear.add(f)},deal,LISTS,BASE,which,
+  return{play,stop,hush,get hushed(){return hushed},get waiting(){return waiting},next(){if(!list)list=which();step(list,1);if(on)start(.4);else tell()},prev(){if(!list)list=which();step(list,-1);if(on)start(.4);else tell()},view,listen(f){hear.add(f)},deal,LISTS,allOff,BASE,which,
     get on(){return on},get title(){return on?title:''},get list(){return list},get el(){return g?shim:null}}})();
 function applyTune(){const id=shopTuneNow(),row=$('#tuneChoice');if(!row)return;
   if(!row.children.length)row.innerHTML=[...Object.entries(ShopTunes.TUNES),['carols',CAROL_TUNE],['off',TUNE_OFF]].map(([k,v])=>`<button type="button" data-tune="${k}" aria-label="${v.label}"><svg class="bell-ic" viewBox="0 0 24 24" aria-hidden="true">${v.icon}</svg><span>${v.label}</span></button>`).join('');
@@ -8772,7 +8785,7 @@ function applyTune(){const id=shopTuneNow(),row=$('#tuneChoice');if(!row)return;
 /* the Design page of the carols: the two playlists, in the order they will play this round; the song playing is marked, the one up next in a list
    that is not playing is marked lightly; a tap plays that song (from there on, the list goes on in its order) */
 function carolPaint(){const box=$('#carolLists');if(!box)return;const V=Carols.view(),pl=Carols.on;
-  box.innerHTML=Object.entries(V).map(([id,L])=>`<div class="carol-list${L.playing?' playing':''}"><p class="carol-h"><b>${L.label}</b> <i>${L.hours}${L.now?' · now':''}</i></p><ol>${L.songs.map((s,k)=>`<li><button type="button" class="carol-s${k===L.pos?(L.playing?' on':' next'):''}${k<L.pos?' done':''}" data-carol="${id}" data-ci="${s.i}"><span class="carol-n">${k+1}</span><span class="carol-t">${s.name}</span><i>${s.take}</i></button></li>`).join('')}</ol></div>`).join('')+
+  box.innerHTML=Object.entries(V).map(([id,L])=>`<div class="carol-list${L.playing?' playing':''}"><p class="carol-h"><b>${L.label}</b> <i>${L.hours}${L.now?' · now':''}</i></p><ol>${L.songs.map((s,k)=>`<li class="${carolOff()[s.file]?'off':''}"><button type="button" class="carol-s${k===L.pos&&!carolOff()[s.file]?(L.playing?' on':' next'):''}${k<L.pos?' done':''}" data-carol="${id}" data-ci="${s.i}"${carolOff()[s.file]?' disabled':''}><span class="carol-n">${k+1}</span><span class="carol-t">${s.name}</span><i>${s.take}</i></button><button type="button" class="carol-sw${carolOff()[s.file]?'':' on'}" data-carol-sw="${s.file}" role="switch" aria-checked="${!carolOff()[s.file]}" aria-label="${s.name}, ${s.take}: ${carolOff()[s.file]?'switched off':'in the playlist'}"><i></i></button></li>`).join('')}</ol></div>`).join('')+
     `<div class="carol-ctl"><button type="button" class="namebtn" id="carolPrev">Previous</button><button type="button" class="namebtn" id="carolPlay">${pl?'Stop':'Play'}</button><button type="button" class="namebtn" id="carolNext">Next</button></div>`}
 Carols.listen(carolPaint);
 /* the sound of paying, chosen in Design: five of them */
@@ -10806,7 +10819,7 @@ $('#quillGrp')?.addEventListener('click',e=>{const b=e.target.closest('[data-qui
    The posters in the bookstore are no entry, on purpose: they stay a secret. */
 const DISC=[
  {id:'magnifier',n:'The looking glass',h:()=>'<b>Tap it</b> and the page comes close, with everything round the book out of the way; tap it again to step back. <b>Drag it</b> off its corner and it is a real glass: whatever it is carried over is shown twice the size.'+(canFS?' <b>Hold it</b> for a moment, let go, and the book takes the whole screen.':''),
-  i:'<circle cx="20" cy="20" r="12"/><path d="M29 29l12 12"/><path d="M14 18c1-3 3.500-5 6.500-5"/>'},
+  i:'<circle cx="19" cy="19" r="12.500"/><circle cx="19" cy="19" r="9"/><path d="M27.600 27.600l2.400 2.400"/><path d="M29.300 33.500l4.200-4.200 9.300 9.300a3 3 0 0 1-4.200 4.200z"/><path d="M13.500 17c.8-2.800 3-4.800 5.800-5.300"/>'},
  {id:'daynight',n:'Day and night',h:'The little sun above the book is a lamp switch. A tap turns the book over to its night colours, dark paper and pale ink; another tap brings the day back. What the lamp looks like can be changed in the settings.',
   i:'<circle cx="18" cy="24" r="7"/><path d="M18 9v4M18 35v4M3 24h4M7.500 13.500l2.800 2.800M7.500 34.500l2.800-2.800M28.500 13.500l-2.800 2.800"/><path d="M33 12a13 13 0 1 0 9 22 10.500 10.500 0 0 1-9-22z"/>'},
  {id:'arm',n:'A number in hand',h:'Tap a number while no square is chosen and the number is picked up: every empty square you tap then takes it, one after another, and all its twins on the page light up. Tap the number again to put it down.',
@@ -10882,7 +10895,7 @@ function discPages(){const P=[],d=discState(),N=DISC.length,nf=DISC.filter(x=>d.
   /* the entries, three to a page */
   const entry=(x,k)=>{const f=d.f[x.id],no=String(k+1).padStart(2,'0');
     if(f)return`<article class="dc-e found" data-dc="${x.id}"><span class="dc-ic">${discSvg(x)}</span><div class="dc-tx"><span class="dc-no">No. ${no}</span><h4>${x.n}</h4><p>${typeof x.h==='function'?x.h():x.h}</p><span class="dc-st">Discovered ${day(f)}</span></div></article>`;
-    return`<article class="dc-e" data-dc="${x.id}"><span class="dc-ic" aria-hidden="true">${discSvg(x)}<b>?</b></span><div class="dc-tx"><span class="dc-no">No. ${no}</span><h4 aria-label="Not yet discovered">? ? ?</h4></div></article>`};
+    return`<article class="dc-e" data-dc="${x.id}"><span class="dc-ic dc-sil" aria-hidden="true">${discSvg(x)}</span><div class="dc-tx"><span class="dc-no">No. ${no} <b class="dc-q">?</b></span><h4 aria-label="Not yet discovered">? ? ?</h4></div></article>`};
   for(let k=0,no=2;k<N;k+=3,no++)P.push(page('dc-list',DISC.slice(k,k+3).map((x,j)=>entry(x,k+j)).join(''),no));
   if(P.length%2===0)P.push(page('tu-text dc-fore',`<header class="tu-head"><span class="tu-kick">A last word</span><h3>More to come</h3></header><p>New things are hidden from time to time. When they are, this book grows a line longer.</p>`,P.length));
   /* the back cover */
@@ -12118,7 +12131,8 @@ $('#rcChoice').addEventListener('click',e=>{const b=e.target.closest('[data-rc-s
   if(!document.querySelector('.rc-wrap'))printReceipt(document.body,{when:Date.now(),no:0,rows:[['Dokushin',1,40],['Star',2,6],['Globe',1,22]],total:68,left:S.coins,st:S.receiptStyle})});
 applyTune();
 $('#tuneChoice').addEventListener('click',e=>{const b=e.target.closest('[data-tune]');if(!b)return;S.shopTune=b.dataset.tune;S.tuneSet=1;if(carolTime())S.tuneYear=carolSeason();applyTune();save();if(S.shopTune==='off'){ShopTunes.stop(.4);sfx.toggle()}else ShopTunes.play(S.shopTune,{fade:.5,length:S.shopTune==='xmas'||S.shopTune==='carols'?14:9,...shopTuneOpts(S.shopTune)})});   /* a tap plays a few bars */
-$('#carolLists').addEventListener('click',e=>{const s=e.target.closest('[data-carol]');
+$('#carolLists').addEventListener('click',e=>{const sw=e.target.closest('[data-carol-sw]');if(sw){const f=sw.dataset.carolSw,o=carolOff();if(o[f])delete o[f];else o[f]=1;save();sfx.toggle?.();if(Carols.on&&Carols.list&&Carols.allOff(Carols.list))ShopTunes.stop(.5);carolPaint();return}
+  const s=e.target.closest('[data-carol]');
   if(s){ShopTunes.stop(.3);setTimeout(()=>Carols.play({list:s.dataset.carol,at:+s.dataset.ci,fade:.4}),320);return}
   if(e.target.closest('#carolPlay')){if(Carols.on)ShopTunes.stop(.5);else Carols.play({fade:.6});return}
   if(e.target.closest('#carolNext'))Carols.next();else if(e.target.closest('#carolPrev'))Carols.prev()});   /* a tap plays a few bars */
@@ -12337,7 +12351,8 @@ function normaliseSave(d){
   n.bell=['brass','chimes','dingdong','konbini','furin'].includes(d.bell)?d.bell:'brass';
   n.shopTune=['waltz','bossa','lofi','shoten','muzak','xmas','carols','off'].includes(d.shopTune)?d.shopTune:'bossa';if(Number.isInteger(d.tuneYear)&&d.tuneYear>2000&&d.tuneYear<3000)n.tuneYear=d.tuneYear;if(Number.isInteger(d.xmasN))n.xmasN=Math.abs(d.xmasN)%5;if(Number.isInteger(d.xboxN))n.xboxN=Math.abs(d.xboxN)%5;if(d.tuneSet===1)n.tuneSet=1;
   {const c=d.carols,ok=(x,n)=>x&&Array.isArray(x.o)&&x.o.length===n&&[...x.o].sort((a,b)=>a-b).every((v,i)=>v===i)&&Number.isInteger(x.p)&&x.p>=0&&x.p<n;   /* where the carols' playlists stand */
-   if(c&&typeof c==='object'){const o={};if(ok(c.day,14))o.day={o:c.day.o.slice(),p:c.day.p};if(ok(c.night,7))o.night={o:c.night.o.slice(),p:c.night.p};if(o.day||o.night)n.carols=o}}   /* the bookstore's music: bossa nova unless chosen otherwise */
+   if(c&&typeof c==='object'){const o={};if(ok(c.day,14))o.day={o:c.day.o.slice(),p:c.day.p};if(ok(c.night,7))o.night={o:c.night.o.slice(),p:c.night.p};if(o.day||o.night)n.carols=o}
+   if(d.carolOff&&typeof d.carolOff==='object'){const ok=new Set(CAROLS.flatMap(([k])=>[k+'-v1',k+'-v2',k+'-lofi'])),o={};for(const f of Object.keys(d.carolOff))if(ok.has(f)&&d.carolOff[f])o[f]=1;n.carolOff=o}}   /* the bookstore's music: bossa nova unless chosen otherwise */
   if(d.tune62)n.tune62=1;else{n.tune62=1;if(n.shopTune==='waltz')n.shopTune='bossa'}   /* once: the old default (the waltz) becomes the new one */
   n.paySound=['register','coins','scanner','soroban','sparkle'].includes(d.paySound)?d.paySound:'register';n.receiptStyle=['thermal','dotmatrix','typewriter'].includes(d.receiptStyle)?d.receiptStyle:'thermal';
   n.receipts=(Array.isArray(d.receipts)?d.receipts:[]).filter(r=>r&&/^rc[a-z0-9]{3,20}$/.test(r.id)&&Array.isArray(r.rows)).slice(0,60).map(r=>({id:r.id,when:+r.when||0,no:Math.max(0,Math.floor(+r.no||0)),
@@ -12660,7 +12675,7 @@ gridEl.addEventListener('lostpointercapture',e=>{if(SLIDE&&e.pointerId===SLIDE.i
    const hs=its.map(el=>{const r=el.getBoundingClientRect(),c=document.createElement('i');c.className='fly-heart';c.textContent='♥';c.style.fontSize=getComputedStyle(el).fontSize;c.style.visibility='hidden';document.body.appendChild(c);const x={el:c,orig:el,x:r.left+r.width/2,y:r.top+r.height/2,s:1,r:0,o:1};x.ox=x.x;x.oy=x.y;put(x);return x});const now=performance.now();H={id:e.pointerId,hs,px:e.clientX,py:e.clientY,vx:0,vy:0,mt:now,lt:now,t0:now,a:-Math.PI/2,mode:'orbit',raf:0};
    try{lv.setPointerCapture(e.pointerId)}catch(err){}
    H.raf=requestAnimationFrame(step)};
- lv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;clearTimeout(hold);if(!can())return;sx=e.clientX;sy=e.clientY;hold=setTimeout(()=>lift(e),430)});
+ lv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;clearTimeout(hold);if(!can())return;sx=e.clientX;sy=e.clientY;hold=setTimeout(()=>{lift(e);disc('quiet')},430)});   /* held till they lift: found, whether or not they are carried off */
  lv.addEventListener('pointermove',e=>{const h=H;if(!h){if(Math.hypot(e.clientX-sx,e.clientY-sy)>12)clearTimeout(hold);return}if(e.pointerId!==h.id||h.mode!=='orbit')return;
    const now=performance.now(),dt=Math.max(1,now-h.mt);h.vx=h.vx*.6+(e.clientX-h.px)/dt*.4;h.vy=h.vy*.6+(e.clientY-h.py)/dt*.4;h.mt=now;h.px=e.clientX;h.py=e.clientY});
  const drop=(e,cancelled)=>{clearTimeout(hold);const h=H;if(!h||e.pointerId!==h.id||h.mode!=='orbit')return;const now=performance.now();if(now-h.mt>90){h.vx=0;h.vy=0}   /* a finger that stopped before letting go did not flick */
@@ -15001,8 +15016,11 @@ function giftFilm(look){return new Promise(res=>{try{const W=400,N=36,host=docum
         host.remove();const bytes=await GifEnc.encode(frames,W,W,9);res(new Blob([bytes],{type:'image/gif'}))}catch(e){host.remove();res(null)}},700)}catch(e){res(null)}})}
 /* made once per gift, in the background while its Wrapped page is open; only where it can be sent (files in the share menu, or the app's own share) */
 const gifShareable=()=>!!(window.NinesApp?.shareFile||(navigator.canShare&&navigator.canShare({files:[new File([new Uint8Array([71,73,70])],'t.gif',{type:'image/gif'})]})));
+/* filmed ahead, while the gift is still being wrapped: each look (paper, ribbon, card alone, the name) once, kept by its look */
+const FILM_BY=new Map(),filmKey=l=>{const g=gLook(l);return[g.p,g.r,l?.n?1:0,gTo(l?.to)||'you'].join('|')};
+function giftFilmAhead(look){let ok=false;try{ok=gifShareable()&&!window.claude}catch(e){}if(!ok)return null;const k=filmKey(look);if(!FILM_BY.has(k))FILM_BY.set(k,giftFilm({...look}).catch(()=>null));return FILM_BY.get(k)}
 function giftGifFor(box){if(GIFT_GIF.has(box.id))return GIFT_GIF.get(box.id);let ok=false;try{ok=gifShareable()}catch(e){}if(!ok||window.claude)return Promise.resolve(null);
-  const p=new Promise(r=>setTimeout(r,400)).then(()=>giftFilm(box.look)).then(b=>b?new File([b],(box.look?.n?'A card for you':'A gift for you')+'.gif',{type:'image/gif'}):null).catch(()=>null);GIFT_GIF.set(box.id,p);p.then(f=>{GIFT_GIF.set(box.id,Promise.resolve(f));GIFT_GIF_READY.set(box.id,f)});return p}
+  const p=Promise.resolve().then(()=>giftFilmAhead(box.look)).then(b=>b?new File([b],(box.look?.n?'A card for you':'A gift for you')+'.gif',{type:'image/gif'}):null).catch(()=>null);GIFT_GIF.set(box.id,p);p.then(f=>{GIFT_GIF.set(box.id,Promise.resolve(f));GIFT_GIF_READY.set(box.id,f)});return p}
 const GIFT_GIF_READY=new Map();
 /* a short link, opened: its package fetched and unlocked, then on as any gift */
 async function giftOpenShort(id,key,then){try{then(await GiftShort.open(id,key))}catch(e){giftAsk(e.gone?'This gift link is not known (or has been kept so long it is gone). Ask the sender for the long link.':e.offline?'The gift could not be fetched. Check your internet connection and open the link again.':'This gift link is not complete. Check that all of it was copied.')}}
@@ -15655,9 +15673,10 @@ function giftWrapStep(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c
     <p class="gf-lead">From ${escH(gName(faxName())||'you')}, ${only?'sealed with':'wrapped in'} a ${gfWrapName(D.diff).toLowerCase()} puzzle.${list.length?' These leave your commode for good once the box is finished.':''}</p>
     <div class="gf-acts gf-ends"><button type="button" class="px close" id="gfNo">Back</button><button type="button" class="px close gf-go" id="gfYes">Finish</button></div>`);
   /* the box has no letter until one is written: the letter beside it starts with "To", and the name written on it is set on the box as it is written */
-  let H=null;const prev=()=>{H=Gift3D.mount(q.querySelector('#gfPrev'),{...D.look,c:1,to:gTo(D.look.to)||'you'})||null};prev();
+  let H=null;const prev=()=>{if(!only)H=Gift3D.mount(q.querySelector('#gfPrev'),{...D.look,c:1,to:gTo(D.look.to)||'you'})||null};prev();
+  let fT=0;const ahead=()=>{clearTimeout(fT);fT=setTimeout(()=>{if(q.isConnected)giftFilmAhead({...D.look,c:1,n:only?1:0,to:gTo(D.look.to)||'you'})},900)};ahead();   /* the GIF is made in the background while the gift is wrapped */
   const inp=q.querySelector('#gfTo'),holder=q.querySelector('#gfLetter'),L3=Gift3D.letter(q.querySelector('#gfL3'));if(!L3)holder.classList.add('flat');   /* no 3D: a plain card to write on */
-  let blink=0,caret=false;const show=typed=>{const to=gTo(inp.value);if(to)D.look.to=to;else delete D.look.to;L3?.set(to,{caret,typed});H?.card?.(to||'you')};
+  let blink=0,caret=false;const show=typed=>{const to=gTo(inp.value);if(to)D.look.to=to;else delete D.look.to;ahead();L3?.set(to,{caret,typed});H?.card?.(to||'you')};
   L3?.set(gTo(D.look.to));
   /* turned to its back, the name field lets go (no text selected, no handle), so a tap on the letter turns it again; face up, it can be written on */
   if(L3)L3.ontap=(e,back)=>{if(back)return false;const r=inp.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return false;inp.focus();try{const n=inp.value.length;inp.setSelectionRange(n,n)}catch(x){}return true};   /* the pen goes on where the name ends */
@@ -15668,7 +15687,7 @@ function giftWrapStep(){const D=GIFT_DRAFT,list=Object.entries(D.pick).map(([k,c
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();inp.blur()}});
   q.querySelectorAll('[data-paper],[data-rib]').forEach(b=>b.onclick=()=>{if(b.dataset.paper!=null)D.look.p=+b.dataset.paper;else D.look.r=+b.dataset.rib;
     q.querySelectorAll('[data-paper]').forEach(x=>{const on=+x.dataset.paper===D.look.p;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});q.querySelectorAll('[data-rib]').forEach(x=>{const on=+x.dataset.rib===D.look.r;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});sfx.tick();
-    const el=q.querySelector('#gfPrev');el.innerHTML=giftArt(D.look);prev()});
+    const el=q.querySelector('#gfPrev');el.innerHTML=giftArt(D.look);prev();ahead()});
   q.querySelector('#gfNo').onclick=()=>giftPuzzleStep();
   q.querySelector('#gfYes').onclick=()=>{const b=q.querySelector('#gfYes');if(D.seed==null){giftPuzzleStep();return}b.disabled=true;b.textContent='Finishing…';
     setTimeout(()=>{const box=giftSeal(Object.entries(D.pick).map(([k,c])=>({t:k[0],id:k.slice(2),n:c})),{pg,diff:D.diff,look:D.look,seed:D.seed});if(!box){giftHome();return}GIFT_DRAFT={pick:{},msg:'',diff:1,pg:null,look:{p:2,r:2}};sfx.stamp?.();giftSealed(box,{from:'new'})},30)}}
@@ -15682,6 +15701,10 @@ function giftSealed(box,{from='new'}={}){const long=giftLink(box.code,box.look),
     <p class="gf-note" id="gfSaid" aria-live="polite"></p>
     <div class="gf-acts gf-ends${solo?' gf-solo':''}"><button type="button" class="px close" id="gfDone"${solo?' hidden':''}>${solo?'Close':'Back'}</button><button type="button" class="px close gf-go gf-send" id="gfSend">${GF_ICO.share}<span>${out?'Send again':only?'Send card now':'Send gift now'}</span></button></div>`);gfHeroOn(v,box.look);if(from==='new')setTimeout(()=>sfx.wrapped(),120);   /* wrapped and ready: the ribbon pulled tight, a warm chord */
   const say=t=>{v.querySelector('#gfSaid').textContent=t};
+  /* the GIF takes a few seconds to make on a phone: Send waits for it (the share must follow the tap at once, or the phone refuses it), at most 12 s */
+  {const sb=v.querySelector('#gfSend'),sp=sb.querySelector('span'),label=sp.textContent;let shareable=false;try{shareable=!!sent&&!window.claude&&gifShareable()}catch(e){}
+   if(shareable&&!GIFT_GIF_READY.has(box.id)){sb.disabled=true;sb.classList.add('gf-wait');sp.textContent='Preparing the gift…';
+     const go=()=>{if(!sb.isConnected)return;sb.disabled=false;sb.classList.remove('gf-wait');sp.textContent=label};Promise.race([giftGifFor(box),new Promise(r=>setTimeout(r,12000))]).then(go,go)}}
   /* sent (picked in the share menu, or the link copied): back to the Gift Box, and a note pops up saying so */
   const done=copied=>{const s=gs().sent[box.id];if(s&&s.out===0){delete s.out;save()}giftHome();giftSentNote(copied,only)};
   v.querySelector('#gfSend').onclick=async()=>{const text=only?'A card for you in The Book of Nines, sealed with a puzzle. Tap the link to open it.':'A gift for you in The Book of Nines, wrapped in a puzzle. Tap the link to open it.';
