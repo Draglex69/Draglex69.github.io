@@ -3327,7 +3327,7 @@ body .board[data-cover="pink"] .cf{background-image:linear-gradient(115deg,trans
 .board.shut .cover{touch-action:none}
 body.brk-up .app,body.brk-up #brk{touch-action:none}
 .brk{position:fixed;inset:0;z-index:40;pointer-events:none;color:#f3e6c4}
-.brk-ask{position:absolute;left:50%;top:calc(50% + 10px);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:auto;animation:brkIn .7s .25s cubic-bezier(.2,.8,.3,1) both;transition:opacity .6s}
+.brk-ask{position:absolute;left:50%;top:calc(50% + 10px);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:16px;pointer-events:auto;transition:opacity .6s}
 @keyframes brkIn{from{opacity:0;transform:translate(-50%,-40%)}}
 .brk-q{margin:0;font:400 clamp(21px,5.6vw,30px)/1.1 "Limelight","Josefin Sans",serif;letter-spacing:.06em;color:#f0cf70;text-shadow:0 3px 0 rgba(0,0,0,.45),0 0 26px rgba(240,207,112,.25);white-space:nowrap}
 .brk-go{font:600 12px var(--deco);letter-spacing:.18em;text-transform:uppercase;color:#2a1a0c;padding:10px 20px;border:0;border-radius:999px;cursor:pointer;background:radial-gradient(circle at 35% 30%,#fbe7a6,#e9c46a 55%,#b98a2c);box-shadow:0 4px 0 rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(60,35,5,.5)}
@@ -3401,7 +3401,7 @@ body.brk-on .app,body.brk-on button:not(.brk-end):not(.brk-stay):not(.brk-yes):n
 .pw-foot{margin:18px 20px 0;font:italic 12px var(--fell);text-align:center;opacity:.6}
 @media (prefers-reduced-motion:reduce){.pw-stub.out,.pw-hero.bump>svg{animation:none}}
 /* the fire: no dark cover, the room behind stays as it is and answers to a finger (the fire takes only the touches that land on it) */
-.brk.fire::before{background:radial-gradient(90% 60% at 50% 62%,rgba(10,6,4,.28),rgba(10,6,4,0) 75%)}
+.brk.fire::before{background:radial-gradient(78% 58% at 50% 50%,rgba(8,6,5,0) 22%,rgba(8,6,5,.38) 55%,rgba(6,4,3,.82) 100%)}   /* a shadow round the edges, so the eye goes to the fire in the middle and its light */
 body.brk-on .brk.fire .brk-gl{pointer-events:none}
 body.brk-on .brk.fire~.app,body.brk-on:has(.brk.fire) .app{opacity:0!important}
 .st-tea{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -3415,6 +3415,7 @@ body.brk-on .brk.fire~.app,body.brk-on:has(.brk.fire) .app{opacity:0!important}
 .brk-air.on .bw-a{opacity:.9}.brk-air.on.puff .bw-a{opacity:1;transform:translateX(3px)}.brk-air.on.puff .bw-b{transform:scaleY(.9);transform-origin:16px 13px;transition:transform .15s}
 .brk-blow{min-height:1.2em;font:italic 20px var(--fell);color:#f3e2b4;letter-spacing:.04em;opacity:0;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .brk-blow.show{animation:blowHint 3.2s ease-out both}@keyframes blowHint{0%{opacity:0;transform:translateY(6px);filter:blur(3px)}18%{opacity:.9;transform:none;filter:none}70%{opacity:.75}100%{opacity:0;transform:translateY(-8px);filter:blur(4px)}}
+.brk-go.brk-go-ico{width:58px;height:46px;padding:0;display:grid;place-items:center}.brk-go.brk-go-ico svg{width:34px;height:28px;fill:none;stroke:#2a1a0c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -8373,7 +8374,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.82 · built 2026-12-03 01:57 UTC';
+const NINES_BUILD='1.0.82 · built 2026-12-03 07:53 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -9940,34 +9941,49 @@ function brkRoll(){BRK.tilt=(Math.random()<.5?-1:1)*(2.5+Math.random()*5.5);BRK.
 function brkGeom(){const k1=stageEl.style.translate,k2=stageEl.style.rotate;stageEl.style.translate='none';stageEl.style.rotate='none';const r=board.getBoundingClientRect(),st=stageEl.getBoundingClientRect();stageEl.style.translate=k1;stageEl.style.rotate=k2;
   let top=0;for(const q of ['#dayBtn','#libBtn','#dateBtn','#faxBtn','#giftBtn']){const e=$(q);if(!e)continue;const b=e.getBoundingClientRect();if(b.height&&b.bottom<innerHeight*.4)top=Math.max(top,b.bottom)}
   return{r,st,top:top||56}}
-function brkShift(){const {r,st,top}=brkGeom(),a=(BRK.tilt||0)*Math.PI/180,cx=st.left+st.width/2,cy=st.top+st.height/2;
+function brkShift(){const G=brkGeom(),{r,st,top}=G,a=(BRK.tilt||0)*Math.PI/180,cx=st.left+st.width/2,cy=st.top+st.height/2;BRK.geo=G;
   const by=cy+((r.left+r.right)/2-cx)*Math.sin(a)+(r.bottom-cy)*Math.cos(a);   /* the middle of the book's lower edge, once turned */
   return Math.max(0,Math.round(by-(top+30)))}
-function brkPut(y,anim){const k=BRK.shift?Math.max(-.2,Math.min(1.1,y/BRK.shift)):0;
-  stageEl.style.transition=anim&&!reduced?'translate .6s cubic-bezier(.3,.85,.3,1),rotate .6s cubic-bezier(.3,.85,.3,1)':'none';
-  stageEl.style.translate=y?`${(BRK.dx||0)*k}px ${-y}px`:'';stageEl.style.rotate=y?`${(BRK.tilt||0)*k}deg`:''}
+/* the book where the finger (or the slide) has it: y pixels up, turned and shifted in proportion */
+function brkPut(y){BRK.y=y;const k=BRK.shift?Math.max(-.2,Math.min(1.1,y/BRK.shift)):0;stageEl.style.transition='none';
+  stageEl.style.translate=y?`${(BRK.dx||0)*k}px ${-y}px`:'';stageEl.style.rotate=y?`${(BRK.tilt||0)*k}deg`:'';brkClip()}
+/* the room under the book is only ever seen below the book's lower edge: everything of it above that line is cut away, so
+   nothing of it can show over the book, and as the book goes up it is uncovered, already there */
+function brkClip(){if(BRK.on||brkEl.hidden||!BRK.geo){brkEl.style.clipPath='';return}const {r,st}=BRK.geo,y=BRK.y||0,k=BRK.shift?Math.max(-.2,Math.min(1.1,y/BRK.shift)):0,
+    a=(BRK.tilt||0)*k*Math.PI/180,dx=(BRK.dx||0)*k,cx=st.left+st.width/2,cy=st.top+st.height/2,c=Math.cos(a),s=Math.sin(a),
+    P=px=>[cx+(px-cx)*c-(r.bottom-cy)*s+dx,cy+(px-cx)*s+(r.bottom-cy)*c-y],A=P(r.left),B=P(r.right),m=(B[1]-A[1])/((B[0]-A[0])||1),
+    yl=A[1]-m*A[0]+3,yr=A[1]+m*(innerWidth-A[0])+3;
+  brkEl.style.clipPath=`polygon(0 ${yl.toFixed(1)}px,100% ${yr.toFixed(1)}px,100% 100%,0 100%)`}
+/* a slide of the book to a place, frame by frame (so the cut follows it), as quick as the finger left it */
+function brkTween(to,v=0,done){cancelAnimationFrame(BRK.tw);const from=BRK.y||0,dist=Math.abs(to-from);if(reduced||dist<1){brkPut(to);stageEl.style.willChange='';done&&done();return}
+  const dur=Math.max(220,Math.min(650,dist/Math.max(.55,Math.abs(v))*1.5)),t0=performance.now();stageEl.style.willChange='translate, rotate';
+  const step=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3);brkPut(from+(to-from)*e);if(k<1)BRK.tw=requestAnimationFrame(step);else{stageEl.style.willChange='';done&&done()}};BRK.tw=requestAnimationFrame(step)}
 function brkEdge(){brkEl.style.setProperty('--brk-edge',(brkGeom().top+30)+'px')}
-function raiseBook(roll=true){if(opened||BRK.up||introOn())return;closePops?.();if(roll)brkRoll();BRK.up=true;BRK.shift=brkShift();brkPut(BRK.shift,true);brkEdge();
-  brkEl.hidden=false;document.body.classList.add('brk-up');brkEl.classList.add('hint');clearTimeout(BRK.hintT);BRK.hintT=setTimeout(()=>brkEl.classList.remove('hint'),3000);
+/* the question under the book: before a break "Need a break?" and its button; after one, "Refreshed?" and a little log fire to go back to */
+const BRK_FIRE_ICO='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3c4 5 7 8 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 0 3 1 4 2.5 4.5C18 10 18 7 20 3z"/><path d="M20 15c2 2 3 3.5 3 5.5a3 3 0 0 1-6 0c0-1.5 1-2.5 3-5.5z"/><path d="M6 26l28-5M6 21l28 5"/></svg>';
+function brkAsk(after){const q=$('.brk-q'),b=$('#brkGo');if(!q||!b)return;brkEl.classList.toggle('after',!!after);q.textContent=after?'Refreshed?':'Need a break?';
+  b.innerHTML=after?BRK_FIRE_ICO:'Start break';b.setAttribute('aria-label',after?'Back to the fire':'Start break');b.classList.toggle('brk-go-ico',!!after)}
+function raiseBook(roll=true,v=0){if(opened||BRK.up||introOn())return;brkAsk(false);closePops?.();if(roll)brkRoll();BRK.up=true;BRK.shift=brkShift();brkEdge();brkEl.hidden=false;brkTween(BRK.shift,v);
+  document.body.classList.add('brk-up');brkEl.classList.add('hint');clearTimeout(BRK.hintT);BRK.hintT=setTimeout(()=>brkEl.classList.remove('hint'),3000);
   if(S.sound){try{ac();tone({f:180,f2:320,g:.05,d:.35,wet:.4})}catch(x){}}disc('breakroom');nlog('book','raised')}
-function lowerBook(){if(!BRK.up)return;if(BRK.on)endBreak();BRK.up=false;brkPut(0,true);document.body.classList.remove('brk-up');brkEl.classList.remove('hint');
-  if(S.sound){try{ac();tone({f:300,f2:150,g:.05,d:.35,wet:.4})}catch(x){}}setTimeout(()=>{if(!BRK.up){brkEl.hidden=true;stageEl.style.transition='';stageEl.style.rotate=''}},reduced?20:620)}
+function lowerBook(v=0){if(!BRK.up)return;if(BRK.on)endBreak();BRK.up=false;document.body.classList.remove('brk-up');brkEl.classList.remove('hint');
+  if(S.sound){try{ac();tone({f:300,f2:150,g:.05,d:.35,wet:.4})}catch(x){}}brkTween(0,v,()=>{if(!BRK.up){brkEl.hidden=true;brkEl.style.clipPath='';stageEl.style.rotate=''}})}
 {let g=null;
  const vel=G=>{const a=G.vs[0],b=G.vs[G.vs.length-1];return b&&a&&b[0]-a[0]>0?(b[1]-a[1])/(b[0]-a[0]):0};
  stageEl.addEventListener('pointerdown',e=>{if(e.button>0||opened||BRK.up||introOn()||stickering||!e.target.closest('#board'))return;g={x:e.clientX,y:e.clientY,mode:'up',live:false,vs:[[performance.now(),e.clientY]]}},true);
  window.addEventListener('pointerdown',e=>{if(!BRK.up||BRK.on||e.button>0||e.target.closest('button,a,input,textarea,[role=dialog],.gz,.shop,.veil'))return;BRK.shift=brkShift();g={x:e.clientX,y:e.clientY,mode:'down',live:false,vs:[[performance.now(),e.clientY]]}},true);
  window.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;g.vs.push([performance.now(),e.clientY]);if(g.vs.length>6)g.vs.shift();
-   if(!g.live){const want=g.mode==='up'?dy<-14:dy>14;if(want&&Math.abs(dy)>Math.abs(dx)*1.2){g.live=true;if(g.mode==='up'){brkRoll();BRK.shift=brkShift()}}else if(Math.hypot(dx,dy)>22)g=null;return}
-   const y=g.mode==='up'?Math.max(0,Math.min(BRK.shift*1.06,-dy)):Math.max(-20,Math.min(BRK.shift,BRK.shift-dy));brkPut(y,false)},{passive:true});
+   if(!g.live){const want=g.mode==='up'?dy<-14:dy>14;if(want&&Math.abs(dy)>Math.abs(dx)*1.2){g.live=true;cancelAnimationFrame(BRK.tw);stageEl.style.willChange='translate, rotate';if(g.mode==='up'){brkRoll();BRK.shift=brkShift();brkEdge();brkEl.hidden=false}g.y0=BRK.y||0}else if(Math.hypot(dx,dy)>22)g=null;return}
+   const y=g.mode==='up'?Math.max(0,Math.min(BRK.shift*1.06,g.y0-dy)):Math.max(-20,Math.min(BRK.shift*1.04,g.y0-dy));brkPut(y)},{passive:true});
  const end=e=>{if(!g)return;const G=g;g=null;if(!G.live)return;const dy=e.clientY-G.y,v=vel(G);
-   if(G.mode==='up'){if(e.type!=='pointercancel'&&(-dy>BRK.shift*.25||v<-.45))raiseBook(false);else brkPut(0,true)}
-   else{if(e.type!=='pointercancel'&&(dy>BRK.shift*.2||v>.45))lowerBook();else brkPut(BRK.shift,true)}};
+   if(G.mode==='up'){if(e.type!=='pointercancel'&&(-dy>BRK.shift*.25||v<-.45))raiseBook(false,v);else brkTween(0,v,()=>{if(!BRK.up){brkEl.hidden=true;brkEl.style.clipPath=''}})}
+   else{if(e.type!=='pointercancel'&&(dy>BRK.shift*.2||v>.45))lowerBook(v);else brkTween(BRK.shift,v)}};
  window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true);
 }
 document.addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,[contenteditable]'))return;
   if(e.key==='ArrowUp'&&!opened&&!BRK.up&&!document.querySelector('.veil,.gz:not([hidden])')){e.preventDefault();raiseBook()}
   else if(BRK.up&&(e.key==='ArrowDown'||e.key==='Escape')){e.preventDefault();if(BRK.on&&e.key==='Escape')endBreak();else lowerBook()}});
-addEventListener('resize',()=>{if(BRK.up){BRK.shift=brkShift();brkPut(BRK.shift,false);brkEdge()}if(BRK.on)brkSize()});
+addEventListener('resize',()=>{if(BRK.up){BRK.shift=brkShift();brkPut(BRK.shift);brkEdge()}if(BRK.on)brkSize()});
 $('#brkGo').addEventListener('click',()=>startBreak());
 $('#brkEnd').addEventListener('click',()=>{$('#brkRest').hidden=false;$('#brkEnd').hidden=true});
 /* the first break opens with one line; it stays until it is tapped, then goes word by word, softly */
@@ -9980,11 +9996,11 @@ $('#brkYes').addEventListener('click',()=>{$('#brkRest').hidden=true;$('#brkEnd'
 if(/[?&]test\b/.test(location.search))window.__brkSet=t=>{BRK.t0=Date.now()-t*1000};
 
 function startBreak(){if(BRK.on)return;BRK.on=true;BRK.t0=Date.now();BRK.last=0;BRK.seed=(Math.floor(Date.now()/864e5)%997)+7;BRK.petals=[];BRK.landed=[];BRK.flies=[];if(B3.ok==null)B3.init($('#brkGL'));BRK.mode3=!!B3.ok&&!window.__brk2d;BRK.scene=BRK.mode3&&S.brkScene!=='tea'?'fire':'tea';BRK.tree=BRK.mode3?brkTree3(BRK.seed):brkTree(BRK.seed);BRK.x3={yaw:0,ty:0,vy:0,fill:0,drag:false};BRK.tl=0;brkEl.classList.toggle('flat',!BRK.mode3);brkEl.classList.toggle('fire',BRK.scene==='fire');$('#brkAir').hidden=BRK.scene!=='fire';if(BRK.mode3){if(BRK.scene==='fire')fireStart();else B3.tea()}if(!S.brkLine)brkLineShow();else $('#brkLine').hidden=true;$('#brkRest').hidden=true;$('#brkEnd').hidden=false;
-  document.body.classList.add('brk-on');brkSize();$('#brkClock').textContent='0:00';
+  document.body.classList.add('brk-on');brkClip();brkSize();$('#brkClock').textContent='0:00';
   try{navigator.wakeLock?.request('screen').then(l=>BRK.wake=l).catch(()=>{})}catch(x){}
   if(S.sound){try{ac();bell(392,0,.05)}catch(x){}}
   const loop=()=>{if(!BRK.on)return;BRK.raf=requestAnimationFrame(loop);const now=performance.now();if(now-BRK.last<33)return;BRK.last=now;try{BRK.mode3?(BRK.scene==='fire'?brkFrameFire():brkFrame3()):brkFrame()}catch(e){console.warn('break room',e);if(BRK.mode3){BRK.mode3=false;BRK.scene='tea';BRK.tree=brkTree(BRK.seed);BRK.petals=[];BRK.landed=[];brkEl.classList.add('flat');brkEl.classList.remove('fire')}}};loop();nlog('book','break')}
-function endBreak(){if(!BRK.on)return;BRK.on=false;try{fireMicOff()}catch(e){}$('#brkLine').hidden=true;cancelAnimationFrame(BRK.raf);document.body.classList.remove('brk-on');try{BRK.wake?.release()}catch(x){}BRK.wake=null;
+function endBreak(){if(!BRK.on)return;BRK.on=false;brkAsk(true);setTimeout(brkClip,0);try{fireMicOff()}catch(e){}$('#brkLine').hidden=true;cancelAnimationFrame(BRK.raf);document.body.classList.remove('brk-on');try{BRK.wake?.release()}catch(x){}BRK.wake=null;
   const s=Math.round((Date.now()-BRK.t0)/1000);try{S.breaks=S.breaks&&typeof S.breaks==='object'?S.breaks:{n:0,s:0,best:0};S.breaks.n++;S.breaks.s+=s;S.breaks.best=Math.max(S.breaks.best||0,s);save()}catch(x){}}
 function brkSize(){const d=Math.min(2,devicePixelRatio||1);for(const c of [brkCv,$('#brkSky'),$('#brkGL')]){c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d)}}
 const brkClk=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
@@ -10301,94 +10317,108 @@ function brkTap(cx,cy){const X=BRK.x3;if(!X.proj)return;const d=$('#brkGL').widt
  const up=e=>{if(!pd)return;const P=pd;pd=null;BRK.x3.drag=false;if(!P.moved&&e.type==='pointerup')brkTap(e.clientX,e.clientY)};
  gc.addEventListener('pointerup',up);gc.addEventListener('pointercancel',up);}
 /* ---- the break room's fire (the scene in use; the tea table is in the stash): a low-poly hearth of stones on a flagstone, a bed of coals,
-   logs that burn the way logs do, and a woodpile that never runs out. No dark cover over the room: the background stays there and
-   answers as ever; the fire takes only the touches that land on it.
-   The fire lives on wood and air. Each log catches from the heat round it, then burns for about a quarter of an hour (faster in a
-   big fire, slower in a small one): its bark chars black, orange cracks open along its hot sides, grey ash creeps over it, and at
-   the end it falls apart into coals. Coals keep the fire alive for a while; without new wood they cool, and after about ten
-   minutes the fire is out. Up to twelve logs go on, in layers, and the flames grow from a flicker to a blaze.
-   Air: switched on with the bellows button, the microphone hears the player blowing (on the phone only, nothing kept). A blow
-   brings air: the coals flare, the flames lean and lift, a weak fire perks up. Like a real fire it needs to breathe between
-   blows: blowing without a pause gives less and less, and a long hard blow on a weak fire dampens it.
-   A tap on the fire pokes the coals (sparks); a log dragged from the pile onto the fire is put on (a tap on the pile does too);
-   a tap on a burning log nudges it. After a quarter of an hour a cat comes and curls up by the hearth. ---- */
-const FIRE={logs:[],heat:.55,coal:.6,coals:[],sparks:[],bits:[],drag:null,poke:0,cat:null,air:0,breath:0,blowAt:0,lvl:0,mic:null,yaw:0,ty:0,vy:0};
-const FIRE_MAX=12,LOG_LIFE=900,COAL_LIFE=600;
+   real logs and a woodpile that never runs out. No dark cover: a shadow round the edges, the background still there and answering;
+   the fire takes only the touches that land on the hearth.
+   The logs are things, with weight: each is two ends held a log's length apart, falling, resting on the coals, the flagstone,
+   the stones of the ring and on one another, sliding and toppling as they would (a few steps of position-based physics a frame).
+   A log is put on by carrying it from the pile and letting go where one likes; a log on the hearth can be picked up and moved,
+   and a tap turns it. A finger dragged through the fire is a poker: it shoves the logs and stirs the coals. A finger dragged
+   across the flagstone turns the hearth round. A tap on the fire pokes it (sparks).
+   The fire lives on wood and air, and burns from inside: the coals under the wood heat the logs nearest them first, low ones
+   before high ones, middle before edge; each log catches, flames rise from it and between the logs, it chars, glows in
+   cracks, greys with ash and falls into coals, and the logs above settle down onto the heat. A log taken out of the fire
+   cools. Without wood the coals die in about ten minutes.
+   Air: with the bellows button on, the microphone (on the phone only, nothing kept) hears the player blowing; a blow brings air,
+   the coals flare and the flames lean and lift; it needs pauses, like breath, and one endless blow gives less and less.
+   After a quarter of an hour a cat comes and curls up by the hearth. ---- */
+const FIRE={logs:[],heat:.55,coal:.6,coals:[],sparks:[],bits:[],held:null,poker:null,poke:0,cat:null,air:0,breath:0,lvl:0,mic:null,yaw:0,ty:0,vy:0,acc:0};
+const FIRE_MAX=12,LOG_LIFE=900,COAL_LIFE=600,LOG_LEN=.62,LOG_R=.068,GRAV=5.5;
 const fireCol=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+const FIRE_STONES=Array.from({length:11},(_,i)=>{const a=i/11*Math.PI*2+.2;return{c:[Math.cos(a)*.62,.12,Math.sin(a)*.62*.9],r:.14+(i%3)*.012}});
 function fireStatic(){const m=B3.mk(),st=[[.52,.5,.46],[.42,.41,.38],[.6,.57,.52],[.36,.35,.33]];
   B3.lathe(m,[[0,-.02],[1.05,-.02],[1.1,.02],[1.02,.05],[0,.05]],12,[.32,.29,.26]);
   for(let i=0;i<11;i++){const a=i/11*Math.PI*2+.2,r=.62;B3.blob(m,[Math.cos(a)*r,.12,Math.sin(a)*r*.9],.15+(i%3)*.02,.11+(i%2)*.03,.13,st[i%4],i+3,0,3,6,.22)}
   for(const x of [1.02,1.24])B3.box(m,x-.04,0,-.34,x+.04,.05,.34,[.26,.17,.1]);
   return m}
-/* a frame on a log: along it (u), round it (p, w), from its end a */
 function logFrame(a,b){const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d)||1,u=d.map(x=>x/l);const x=Math.abs(u[1])<.9?[0,1,0]:[1,0,0];
   let p=[x[1]*u[2]-x[2]*u[1],x[2]*u[0]-x[0]*u[2],x[0]*u[1]-x[1]*u[0]];const pl=Math.hypot(...p);p=p.map(q=>q/pl);const w=[u[1]*p[2]-u[2]*p[1],u[2]*p[0]-u[0]*p[2],u[0]*p[1]-u[1]*p[0]];return{u,p,w,l}}
-/* a log: eight-sided, bark outside and pale cut ends. b: how far burnt (0 fresh .. 1 gone), g: how hot it glows (0..1).
-   Fresh bark chars black; ash greys it on top; orange cracks and an ember-red underside glow while it is hot */
+/* a log drawn: bark, cut ends, and while hot its underside and cracks glowing. bn: how far burnt, g: how hot it glows */
 function fireLog(m,a,b,r,bn,g,seed=0){const char=Math.min(1,bn*2.4),ash=Math.max(0,(bn-.45)/.55);
   let bark=fireCol([.42,.27,.15],[.07,.05,.05],char);bark=fireCol(bark,[.58,.55,.52],ash*.75);
   const cut=fireCol(fireCol([.78,.6,.38],[.12,.07,.05],char),[1,.4,.1],g*Math.min(1,char*1.5)*.8);
   B3.limb(m,a,b,r,r*.96,bark,0,8);
   const F=logFrame(a,b),ring=(o,col,sign)=>B3.lathe(m,[[0,0],[r*.97,0]],8,col,v=>[o[0]+F.p[0]*v[0]+F.w[0]*v[2]+F.u[0]*sign*.002,o[1]+F.p[1]*v[0]+F.w[1]*v[2]+F.u[1]*sign*.002,o[2]+F.p[2]*v[0]+F.w[2]*v[2]+F.u[2]*sign*.002]);
   ring(a,cut,-1);ring(b,cut,1);
-  /* the glow: the underside and a few cracks along the sides, drawn just outside the bark, lit from within */
-  if(g>.04&&char>.15){const k=g*Math.min(1,(char-.15)*2),hot=fireCol([.35,.06,.03],[1,.42,.1],k),hot2=fireCol([.3,.05,.02],[1,.62,.2],k),R=r*1.03,
+  if(g>.04&&char>.12){const k=g*Math.min(1,(char-.12)*2),hot=fireCol([.35,.06,.03],[1,.42,.1],k),hot2=fireCol([.3,.05,.02],[1,.62,.2],k),R=r*1.03,
       at=(t,ang)=>{const c=Math.cos(ang)*R,s=Math.sin(ang)*R;return[a[0]+F.u[0]*F.l*t+F.p[0]*c+F.w[0]*s,a[1]+F.u[1]*F.l*t+F.p[1]*c+F.w[1]*s,a[2]+F.u[2]*F.l*t+F.p[2]*c+F.w[2]*s]};
-    /* which way is down on this log: the side whose ring point is lowest */
     let dn=0,lo=9;for(let k2=0;k2<8;k2++){const q=at(.5,k2/8*Math.PI*2);if(q[1]<lo){lo=q[1];dn=k2/8*Math.PI*2}}
     for(let s2=0;s2<6;s2++){const t0=s2/6+.02,t1=(s2+1)/6-.02;B3.quad(m,at(t0,dn-.55),at(t1,dn-.55),at(t1,dn+.55),at(t0,dn+.55),hot,-1)}
     for(let c2=0;c2<6;c2++){const ang=dn+(c2%2?1:-1)*(.9+((seed*7+c2*3)%7)*.22),t0=.08+((seed*5+c2*7)%10)/13,len=.16+((seed+c2)%3)*.07,wd=.13;
       B3.quad(m,at(t0,ang-wd),at(Math.min(.95,t0+len),ang-wd*.5),at(Math.min(.95,t0+len),ang+wd*.5),at(t0,ang+wd),hot2,-1)}}}
-/* where a log lies: in layers of three, criss-crossed, each layer a little higher; as the logs below burn away, those above settle */
-function fireLogPlace(L,i,now){const layer=Math.floor(i/3),k=i%3,n=L.nudge?Math.max(0,1-(now-L.nudge)/900):0,ang=layer*1.05+k*2.094+L.jit+Math.sin(n*12)*.12*n,
-    len=.64*(1-L.burn*.3),r=.068*(1-L.burn*.45),y=.17+layer*.105-L.burn*.05,off=.06+layer*.015;
-  L.y=L.y==null?y+.5:L.y+(y-L.y)*.12;const c=[Math.cos(ang)*off,L.y,Math.sin(ang)*off],d=[Math.cos(ang+Math.PI/2),0,Math.sin(ang+Math.PI/2)],tl=L.tilt*.1;
-  return{a:[c[0]-d[0]*len/2,c[1]-tl,c[2]-d[2]*len/2],b:[c[0]+d[0]*len/2,c[1]+tl,c[2]+d[2]*len/2],r,top:c[1]+r}}
-function fireAdd(){if(FIRE.logs.length>=FIRE_MAX){if(S.sound){try{ac();noise({d:.08,g:.03,f:350,q:.8,wet:.1})}catch(e){}}return false}
-  FIRE.logs.push({jit:(Math.random()-.5)*.35,tilt:(Math.random()-.5),burn:0,catch:0,nudge:0,seed:Math.floor(Math.random()*97),y:null});
-  if(S.sound){try{ac();noise({d:.18,g:.05,f:420,q:.8,wet:.2});noise({d:.08,g:.03,f:1800,t:.12,q:1,wet:.2})}catch(e){}}fireSparks(10+Math.round(FIRE.heat*8),.9);return true}
-function fireSparks(n,up=1,y=.3){for(let i=0;i<n;i++)FIRE.sparks.push({p:[(Math.random()-.5)*.35,y+Math.random()*.15,(Math.random()-.5)*.3],v:[(Math.random()-.5)*.5,(.6+Math.random()*1.1)*up,(Math.random()-.5)*.4],l:1,k:Math.random()*6})}
-function fireStart(){Object.assign(FIRE,{logs:[],heat:.5,coal:.7,sparks:[],bits:[],drag:null,poke:0,cat:null,air:0,breath:0,blowAt:0,lvl:0,yaw:0,ty:0,vy:0,out:false});
-  for(let i=0;i<3;i++)FIRE.logs.push({jit:(i-1)*.15,tilt:i-1,burn:.12+i*.04,catch:1,nudge:0,seed:i*13,y:null});
+/* ---- the logs' physics: two ends, a length, gravity; collisions with the ground, the stones and the other logs ---- */
+const v3=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len3=a=>Math.hypot(a[0],a[1],a[2]);
+function logDims(L){return{len:LOG_LEN*(1-L.burn*.32),r:LOG_R*(1-L.burn*.45)}}
+function fireNewLog(c,yaw,held){const d=[Math.cos(yaw),0,Math.sin(yaw)],L={burn:0,catch:0,seed:Math.floor(Math.random()*97),w:0,hl:0,yaw};const {len}=logDims(L);
+  L.a=v3(c,d,-len/2);L.b=v3(c,d,len/2);L.oa=[...L.a];L.ob=[...L.b];return L}
+/* the ground under a point: the coal bed in the middle, the flagstone round it, the room's floor beyond */
+const fireFloor=(x,z)=>{const r=Math.hypot(x,z);return r<.42?.1-r*.05:r<1.06?.05:-.02};
+/* push a point at s along the log by a vector, sharing it between the two ends */
+function logPush(L,s,dv){const w1=1-s,w2=s,n=w1*w1+w2*w2||1;L.a=v3(L.a,dv,w1/n);L.b=v3(L.b,dv,w2/n)}
+function segClosest(p1,q1,p2,q2){const d1=sub3(q1,p1),d2=sub3(q2,p2),r=sub3(p1,p2),a=dot3(d1,d1),e=dot3(d2,d2),f=dot3(d2,r);let s,t;const c=dot3(d1,r),b=dot3(d1,d2),den=a*e-b*b;
+  s=den>1e-9?Math.max(0,Math.min(1,(b*f-c*e)/den)):0;t=(b*s+f)/e;if(t<0){t=0;s=Math.max(0,Math.min(1,-c/a))}else if(t>1){t=1;s=Math.max(0,Math.min(1,(b-c)/a))}
+  return{s,t,c1:v3(p1,d1,s),c2:v3(p2,d2,t)}}
+function firePhys(h){const F=FIRE,Ls=F.logs;
+  for(const L of Ls){if(L===F.held)continue;const va=sub3(L.a,L.oa),vb=sub3(L.b,L.ob);L.oa=[...L.a];L.ob=[...L.b];L.a=v3(v3(L.a,va,.985),[0,-GRAV*h*h,0]);L.b=v3(v3(L.b,vb,.985),[0,-GRAV*h*h,0])}
+  for(let it=0;it<6;it++){for(const L of Ls){const {len,r}=logDims(L);L.r=r;
+      if(L!==F.held){const d=sub3(L.b,L.a),l=len3(d)||1,k=(l-len)/l/2;L.a=v3(L.a,d,k);L.b=v3(L.b,d,-k)}
+      if(L===F.held)continue;let ground=false;
+      for(let q=0;q<=4;q++){const s=q/4,c=v3(L.a,sub3(L.b,L.a),s),fl=fireFloor(c[0],c[2])+r;if(c[1]<fl){logPush(L,s,[0,fl-c[1],0]);ground=true}
+        for(const S0 of FIRE_STONES){const dd=sub3(c,S0.c),dl=len3(dd),m=S0.r+r;if(dl<m&&dl>1e-6){logPush(L,s,dd.map(x=>x/dl*(m-dl)))}}}
+      L.ground=ground}
+    for(let i=0;i<Ls.length;i++)for(let j=i+1;j<Ls.length;j++){const A=Ls[i],B=Ls[j],C=segClosest(A.a,A.b,B.a,B.b),d=sub3(C.c1,C.c2),dl=len3(d),m=(A.r||LOG_R)+(B.r||LOG_R);
+      if(dl<m&&dl>1e-6){const n=d.map(x=>x/dl),pen=m-dl,ka=A===F.held?0:B===F.held?1:.5,kb=1-ka;if(ka)logPush(A,C.s,n.map(x=>x*pen*ka));if(kb)logPush(B,C.t,n.map(x=>-x*pen*kb));A.touch=B.touch=1}}}
+  /* friction where they rest */
+  for(const L of Ls){if(L===F.held||!(L.ground||L.touch))continue;const fr=L.ground?.3:.45;for(const [p,o] of [[L.a,L.oa],[L.b,L.ob]]){o[0]+=(p[0]-o[0])*fr;o[2]+=(p[2]-o[2])*fr;if(L.touch)o[1]+=(p[1]-o[1])*.2}L.touch=0}
+  F.logs=Ls.filter(L=>L.a[1]>-1&&Math.hypot(L.a[0],L.a[2])<3)}
+/* how much of the fire a log is in: near the middle and low down it is in the heart of it */
+function fireIn(L){const c=v3(L.a,sub3(L.b,L.a),.5),r=Math.hypot(c[0],c[2]);return Math.max(0,Math.min(1,1-(r-.22)/.36))*Math.max(.25,Math.min(1,1-(c[1]-.2)/1.1))}
+function fireAdd(){if(FIRE.logs.length>=FIRE_MAX)return false;const L=fireNewLog([(Math.random()-.5)*.15,.75+FIRE.logs.length*.06,(Math.random()-.5)*.12],Math.random()*Math.PI,false);FIRE.logs.push(L);
+  if(S.sound){try{ac();noise({d:.18,g:.05,f:420,q:.8,wet:.2})}catch(e){}}return true}
+function fireSparks(n,up=1,y=.3,at=[0,0,0]){for(let i=0;i<n;i++)FIRE.sparks.push({p:[at[0]+(Math.random()-.5)*.35,y+Math.random()*.15,at[2]+(Math.random()-.5)*.3],v:[(Math.random()-.5)*.5,(.6+Math.random()*1.1)*up,(Math.random()-.5)*.4],l:1,k:Math.random()*6})}
+function fireStart(){Object.assign(FIRE,{logs:[],heat:.5,coal:.7,sparks:[],bits:[],held:null,poker:null,poke:0,cat:null,air:0,breath:0,lvl:0,yaw:0,ty:0,vy:0,acc:0,out:false});
+  /* three logs laid as a little tepee, already alight, and let settle */
+  for(let i=0;i<3;i++){const a=i*2.094+.4,c=[Math.cos(a)*.12,.3+i*.12,Math.sin(a)*.12],L=fireNewLog(c,a+Math.PI/2,false);L.catch=1;L.burn=.1+i*.04;FIRE.logs.push(L)}
+  for(let k=0;k<240;k++)firePhys(1/60);for(const L of FIRE.logs){L.oa=[...L.a];L.ob=[...L.b]}
   FIRE.coals=Array.from({length:16},(_,i)=>{const a=i*2.4+.3,r=.05+((i*37)%7)/7*.3;return{p:[Math.cos(a)*r,.07+((i*13)%3)*.012,Math.sin(a)*r*.85],s:.06+((i*11)%5)*.012,k:i}});
   B3.useStatic('fire',fireStatic);fireMicUI()}
-/* the fire's life, by the second */
+/* the fire's life, by the second: each log heated by where it lies (the heart of the fire first), catching, burning, cooling if taken out */
 function fireStep(dt,now){const F=FIRE;
-  /* air: the draught a blow brings, worth less the longer one blows without a pause; a weak fire smothered by a long hard blow */
-  const blowing=F.lvl>.12;if(blowing){F.breath+=dt;F.blowAt=now}else F.breath=Math.max(0,F.breath-dt*1.6);
-  const worth=Math.exp(-Math.max(0,F.breath-.6)/1.6),gust=blowing?Math.min(1,F.lvl*1.6)*worth:0;
-  F.air+=(gust-F.air)*(1-Math.exp(-dt*(gust>F.air?6:1.4)));
-  const smother=blowing&&F.breath>3.5&&F.heat<.4?Math.min(1,(F.breath-3.5)/2):0;
-  /* the logs catch from the heat round them (and faster with air), then burn down */
-  const lit=F.heat+F.coal*.25;
-  for(const L of F.logs){L.catch=Math.min(1,L.catch+dt*(.004+lit*.1+F.air*.25));if(L.catch>.2)L.burn+=dt/LOG_LIFE*(.35+.55*F.heat+.8*F.air)*L.catch}
-  for(let i=F.logs.length-1;i>=0;i--)if(F.logs[i].burn>=1){F.logs.splice(i,1);F.coal=Math.min(1.5,F.coal+.3);fireSparks(14,.7)}
-  /* coals: fed by the logs that fall apart, cooling slowly; faster with no flames over them */
-  F.coal=Math.max(0,F.coal-dt/COAL_LIFE*(F.logs.length?.3:1)*(1+F.air*.5));
-  const wood=F.logs.reduce((s,L)=>s+L.catch*(1-L.burn*.6),0);
+  const blowing=F.lvl>.12;if(blowing)F.breath+=dt;else F.breath=Math.max(0,F.breath-dt*1.6);
+  const worth=Math.exp(-Math.max(0,F.breath-.6)/1.6),gust=blowing?Math.min(1,F.lvl*1.6)*worth:0;F.air+=(gust-F.air)*(1-Math.exp(-dt*(gust>F.air?6:1.4)));
+  const smother=blowing&&F.breath>3.5&&F.heat<.4?Math.min(1,(F.breath-3.5)/2):0,lit=F.heat+F.coal*.3;
+  for(const L of F.logs){const w=L.a?fireIn(L):1;L.w=w;const here=lit*w;
+    L.catch=Math.max(0,Math.min(1,L.catch+dt*((.004+here*.12+F.air*.25*w)*(w>.05?1:0)-(w<.15?.01:0))));
+    L.hl=Math.min(1,L.catch*w*(.35+F.heat*.55+F.air*.4));if(L.catch>.2&&w>.05)L.burn+=dt/LOG_LIFE*(.3+.6*here+.8*F.air*w)*L.catch}
+  for(let i=F.logs.length-1;i>=0;i--)if(F.logs[i].burn>=1){const L=F.logs[i];if(F.held===L)F.held=null;F.logs.splice(i,1);F.coal=Math.min(1.5,F.coal+.3*Math.max(.3,L.w||1));fireSparks(14,.7)}
+  const inFire=F.logs.filter(L=>(L.w??1)>.15).length;F.coal=Math.max(0,F.coal-dt/COAL_LIFE*(inFire?.3:1)*(1+F.air*.5));
+  const wood=F.logs.reduce((s,L)=>s+L.catch*(1-L.burn*.6)*(L.w??1),0);
   const want=Math.max(0,Math.min(2.2,(wood*.32+F.coal*.22)*(.8+.9*F.air)+(F.poke>now?.12:0)-smother*.3));
-  F.heat+=(want-F.heat)*(1-Math.exp(-dt*(want>F.heat?.9:.25)));
-  F.out=F.heat<.03&&F.coal<.03}
-/* the microphone: an analyser on the phone, nothing recorded; blowing is loud and low and rushing, so the level is the low band's
-   energy above the room's own quiet (learnt in the first moments, and slowly after) */
+  F.heat+=(want-F.heat)*(1-Math.exp(-dt*(want>F.heat?.9:.25)));F.out=F.heat<.03&&F.coal<.03}
 async function fireMicOn(){const F=FIRE;if(F.mic)return true;
   try{const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const A=ac(),src=A.createMediaStreamSource(st),an=A.createAnalyser();
-    an.fftSize=1024;an.smoothingTimeConstant=.3;src.connect(an);const buf=new Uint8Array(an.frequencyBinCount),hz=A.sampleRate/an.fftSize;
-    F.mic={st,an,buf,hz,floor:.02,t0:performance.now()};nlog('break','microphone on');return true}
+    an.fftSize=1024;an.smoothingTimeConstant=.3;src.connect(an);F.mic={st,an,buf:new Uint8Array(an.frequencyBinCount),hz:A.sampleRate/an.fftSize,floor:.02,t0:performance.now()};nlog('break','microphone on');return true}
   catch(e){nlog('break','microphone refused');return false}}
 function fireMicOff(){const F=FIRE;if(!F.mic)return;try{F.mic.st.getTracks().forEach(t=>t.stop())}catch(e){}F.mic=null;F.lvl=0;fireMicUI()}
-function fireMicRead(){const M=FIRE.mic;if(!M){if(window.__fireBlow==null)FIRE.lvl=0;else FIRE.lvl=window.__fireBlow;return}M.an.getByteFrequencyData(M.buf);
+function fireMicRead(){const M=FIRE.mic;if(!M){FIRE.lvl=window.__fireBlow||0;return}M.an.getByteFrequencyData(M.buf);
   let lo=0,n=0,hi=0,m=0;for(let i=1;i<M.buf.length;i++){const f=i*M.hz,v=M.buf[i]/255;if(f<700){lo+=v;n++}else if(f<4000){hi+=v;m++}}lo/=n||1;hi/=m||1;
-  const e=lo*.75+hi*.25,learn=performance.now()-M.t0<1200;if(learn||e<M.floor)M.floor+=(e-M.floor)*(learn?.2:.02);
-  FIRE.lvl=Math.max(0,Math.min(1,(e-M.floor-.06)*3.2))}
+  const e=lo*.75+hi*.25,learn=performance.now()-M.t0<1200;if(learn||e<M.floor)M.floor+=(e-M.floor)*(learn?.2:.02);FIRE.lvl=Math.max(0,Math.min(1,(e-M.floor-.06)*3.2))}
 function fireMicUI(){const b=$('#brkAir');if(!b)return;b.hidden=BRK.scene!=='fire';b.classList.toggle('on',!!FIRE.mic);b.setAttribute('aria-pressed',String(!!FIRE.mic))}
 $('#brkAir')?.addEventListener('click',async e=>{e.stopPropagation();if(FIRE.mic){fireMicOff();return}const ok=await fireMicOn();fireMicUI();
   const t=$('#brkBlow');if(t){t.textContent=ok?'Blow':'No microphone';t.classList.remove('show');void t.offsetWidth;t.classList.add('show')}});
 function brkFrameFire(){const now=Date.now(),t=(now-BRK.t0)/1000,tm=performance.now()/1000,dt=Math.min(.1,tm-(BRK.tl||tm));BRK.tl=tm;const F=FIRE,X=BRK.x3;
   const ck=$('#brkClock'),txt=brkClk(t);if(ck.textContent!==txt)ck.textContent=txt;
-  fireMicRead();fireStep(dt,now);$('#brkAir')?.classList.toggle('puff',F.lvl>.12);
+  fireMicRead();fireStep(dt,now);F.acc=Math.min(.1,F.acc+dt);while(F.acc>=1/60){firePhys(1/60);F.acc-=1/60}$('#brkAir')?.classList.toggle('puff',F.lvl>.12);
   const glc=$('#brkGL'),W=glc.width,H=glc.height,d=W/innerWidth,intro=brkEase(t/2);
-  /* the camera: a gentle drift, and a turn given by a finger (eased, with a top speed) */
   F.vy=Math.max(-.8,Math.min(.8,F.vy))*Math.pow(.15,dt);if(!F.turning)F.ty+=F.vy*dt;F.yaw+=(F.ty-F.yaw)*(1-Math.exp(-dt*5));
   const yaw=F.yaw+Math.sin(tm*.06)*.08,pitch=.5,as=W/H,fy=34*Math.PI/180,hf=Math.atan(Math.tan(fy/2)*as),half=Math.min(innerWidth,520)/innerWidth;
   const D=Math.max(1.45/(Math.tan(hf)*half),1.3/Math.tan(fy/2))*(1+.1*(1-intro)),tgt=[0,.4,0];
@@ -10396,69 +10426,80 @@ function brkFrameFire(){const now=Date.now(),t=(now-BRK.t0)/1000,tm=performance.
   const PV=B3.mul(B3.persp(fy,as,.5,30),B3.look(eye,tgt,[0,1,0]));X.PV=PV;X.eye=eye;X.tgt=tgt;X.fy=fy;X.as=as;
   const proj=p=>{const x=PV[0]*p[0]+PV[4]*p[1]+PV[8]*p[2]+PV[12],y=PV[1]*p[0]+PV[5]*p[1]+PV[9]*p[2]+PV[13],w=PV[3]*p[0]+PV[7]*p[1]+PV[11]*p[2]+PV[15];return[(x/w*.5+.5)*W,(1-(y/w*.5+.5))*H,w]};X.proj=proj;
   const Dm=B3.mk(),Hh=F.heat,glow=Math.min(1,Hh*.8+F.coal*.25+F.air*.4);
-  /* the bed of coals: as many as there is coal, each glowing with the heat and the air, flickering on its own */
   const nc=Math.min(F.coals.length,Math.round(4+F.coal*5));for(let i=0;i<nc;i++){const c=F.coals[i],k=.5+.5*Math.sin(tm*(1.1+i*.13)+i*2),hot=Math.min(1,(Math.min(1,F.coal)*.6+Hh*.3+F.air*.6)*(.55+.45*k));
     const col=F.out?[.16,.15,.14]:fireCol([.12,.06,.05],[1,.45,.12],hot);B3.blob(Dm,c.p,c.s,c.s*.55,c.s*.85,col,c.k+40,hot>.3?-1:0,2,5,.25)}
-  /* the logs, in their layers */
-  X.logs=[];let top=.12;F.logs.forEach((L,i)=>{const P=fireLogPlace(L,i,now),g=Math.min(1,L.catch*(Hh*.7+F.air*.5+.15)*(.75+.25*Math.sin(tm*2.3+i)));fireLog(Dm,P.a,P.b,P.r,L.burn,F.out?0:g,L.seed);
-    X.logs.push([(P.a[0]+P.b[0])/2,(P.a[1]+P.b[1])/2,(P.a[2]+P.b[2])/2]);top=Math.max(top,P.top*(L.catch>.3?1:.6))});
-  /* the woodpile: always three on the sleepers (it is never empty) */
-  const pile=[[1.06,.1,0],[1.2,.1,0],[1.13,.21,0]];X.pile=[1.13,.15,0];for(const c of pile)fireLog(Dm,[c[0],c[1],c[2]-.3],[c[0],c[1],c[2]+.3],.065,0,0);
-  if(F.drag){const c=F.drag.p;fireLog(Dm,[c[0]-.3,c[1],c[2]-.05],[c[0]+.3,c[1],c[2]+.05],.065,0,0)}
-  /* the flames: faceted teardrops in four colours, as many and as tall as the fire is big, leaning and lifting with the air */
-  if(Hh>.05){const n=F.logs.length,spread=1+Math.min(1.2,n*.06),lean=F.air*.35,y0=Math.max(.13,top-.08),
-      spire=(x,z,r,h,col,ph)=>{r*=1.15;h*=1.3;if(h<.02)return;const tw=tm*1.1+ph,lx=Math.sin(tm*4.1+ph*2)*h*.13+Math.sin(tm*1.7+ph)*h*.07-lean*h*.4,lz=Math.cos(tm*3.6+ph*3)*h*.1-lean*h*.5;
-        const rings=[[0,.72],[.24,1],[.55,.6]].map(([fy2,fr],q)=>{const R=[];for(let k=0;k<6;k++){const a=tw+k/6*Math.PI*2+q*.5;R.push([x+Math.cos(a)*r*fr+lx*fy2,y0+h*fy2,z+Math.sin(a)*r*fr+lz*fy2])}return R}),T=[x+lx,y0+h,z+lz];
-        for(let q=0;q<2;q++)for(let k=0;k<6;k++){const j=(k+1)%6;B3.quad(Dm,rings[q][k],rings[q][j],rings[q+1][j],rings[q+1][k],col,-1)}for(let k=0;k<6;k++)B3.tri(Dm,rings[2][k],rings[2][(k+1)%6],T,col,-1)};
-    const fl=i=>(.74+.26*Math.sin(tm*(5.3+i*.7)+i*1.9)*Math.sin(tm*(2.1+i*.3)+i))*(1+F.air*.35*Math.sin(tm*13+i)),hS=Math.min(1.6,Hh);
-    const outer=Math.min(10,5+Math.floor(n/2));for(let i=0;i<outer;i++){const a=i/outer*Math.PI*2+.3;spire(Math.cos(a)*.13*spread,Math.sin(a)*.11*spread,.12,(.08+.42*hS)*fl(i),[.93,.33,.1],i)}
-    if(Hh>.15)for(let i=0;i<4;i++){const a=i/4*Math.PI*2+1;spire(Math.cos(a)*.07*spread,Math.sin(a)*.06*spread,.105,(.08+.55*hS)*fl(i+11),[.99,.56,.16],i+11)}
-    if(Hh>.3)for(let i=0;i<3;i++){const a=i/3*Math.PI*2+2;spire(Math.cos(a)*.03,Math.sin(a)*.025,.075,(.08+.6*hS)*fl(i+16),[1,.82,.3],i+16)}
-    if(Hh>.45)spire(0,0,.05,(.06+.36*hS)*fl(20),[1,.96,.78],20);
-    if(Math.random()<dt*Hh*6)F.bits.push({p:[(Math.random()-.5)*.2*spread,y0+.3+Hh*.45,(Math.random()-.5)*.18*spread],l:1,s:.03+Math.random()*.03,k:Math.random()*6})}
+  /* the logs where the physics has them */
+  for(const L of F.logs){const g=Math.min(1,L.hl*(.8+.2*Math.sin(tm*2.3+L.seed)));fireLog(Dm,L.a,L.b,L.r||logDims(L).r,L.burn,F.out?0:g,L.seed)}
+  /* the pile: as many as may still go on, up to three */
+  const pile=[[1.06,.1,0],[1.2,.1,0],[1.13,.21,0]],np=Math.min(3,FIRE_MAX-F.logs.length);X.pile=[1.13,.15,0];for(let i=0;i<np;i++){const c=pile[i];fireLog(Dm,[c[0],c[1],c[2]-.3],[c[0],c[1],c[2]+.3],.065,0,0)}
+  /* the flames: from the heart (the coals under the wood) up through the logs, and from every burning log, out of its upper side
+     and from between it and its neighbours: a covered fire burns from inside */
+  const spire=(x,y0,z,r,h,col,ph)=>{if(h<.025)return;const tw=tm*1.1+ph,lean=F.air*.35,lx=Math.sin(tm*4.1+ph*2)*h*.13+Math.sin(tm*1.7+ph)*h*.07-lean*h*.4,lz=Math.cos(tm*3.6+ph*3)*h*.1-lean*h*.5;
+      const rings=[[0,.72],[.24,1],[.55,.6]].map(([fy2,fr],q)=>{const R=[];for(let k=0;k<6;k++){const a=tw+k/6*Math.PI*2+q*.5;R.push([x+Math.cos(a)*r*fr+lx*fy2,y0+h*fy2,z+Math.sin(a)*r*fr+lz*fy2])}return R}),T=[x+lx,y0+h,z+lz];
+      for(let q=0;q<2;q++)for(let k=0;k<6;k++){const j=(k+1)%6;B3.quad(Dm,rings[q][k],rings[q][j],rings[q+1][j],rings[q+1][k],col,-1)}for(let k=0;k<6;k++)B3.tri(Dm,rings[2][k],rings[2][(k+1)%6],T,col,-1)},
+    fl=i=>(.74+.26*Math.sin(tm*(5.3+i*.7)+i*1.9)*Math.sin(tm*(2.1+i*.3)+i))*(1+F.air*.35*Math.sin(tm*13+i)),hS=Math.min(1.6,Hh),C3=[[.93,.33,.1],[.99,.56,.16],[1,.82,.3],[1,.96,.78]];
+  let tallest=.15;
+  if(Hh>.05){const n=5;for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.3,h=(.1+.35*hS)*fl(i);spire(Math.cos(a)*.1,.1,Math.sin(a)*.09,.11,h,C3[0],i);tallest=Math.max(tallest,.1+h)}
+    if(Hh>.25)for(let i=0;i<3;i++){const a=i/3*Math.PI*2+1,h=(.12+.45*hS)*fl(i+5);spire(Math.cos(a)*.05,.1,Math.sin(a)*.045,.085,h,C3[1],i+5)}
+    if(Hh>.5)spire(0,.1,0,.06,(.1+.4*hS)*fl(9),C3[2],9);
+    F.logs.forEach((L,li)=>{if(L.hl<.15||L===F.held)return;const k=L.hl;for(let q=0;q<2;q++){const s=.33+q*.34+Math.sin(li*1.7+q)*.06,c=v3(L.a,sub3(L.b,L.a),s),y0=c[1]+(L.r||.06)*.2,h=(.03+.22*k*(.6+.4*hS))*fl(li*3+q+11);
+        spire(c[0],y0,c[2],.04+.025*k,h,C3[k>.75?1:0],li*3+q+11);if(k>.7)spire(c[0],y0,c[2],.025,h*.6,C3[2],li*3+q+40);tallest=Math.max(tallest,y0+h)}});
+    if(Math.random()<dt*Hh*6)F.bits.push({p:[(Math.random()-.5)*.25,tallest*.8,(Math.random()-.5)*.22],l:1,s:.03+Math.random()*.03,k:Math.random()*6})}
   F.bits=F.bits.filter(q=>{q.l-=dt*1.6;q.p[1]+=dt*.5;q.p[0]+=Math.sin(tm*5+q.k)*dt*.12-F.air*dt*.2;if(q.l<=0)return false;const s2=q.s*q.l,c=q.p,col=q.l>.5?[1,.7,.2]:[.95,.38,.12];
     B3.tri(Dm,[c[0]-s2,c[1],c[2]-s2*.6],[c[0]+s2,c[1],c[2]-s2*.6],[c[0],c[1]+s2*2.2,c[2]],col,-1);B3.tri(Dm,[c[0]+s2,c[1],c[2]-s2*.6],[c[0],c[1],c[2]+s2],[c[0],c[1]+s2*2.2,c[2]],col,-1);B3.tri(Dm,[c[0],c[1],c[2]+s2],[c[0]-s2,c[1],c[2]-s2*.6],[c[0],c[1]+s2*2.2,c[2]],col,-1);return true});
-  /* the cat, after a quarter of an hour: it walks in, curls up beside the hearth, its side rising and falling */
   if(t>900){const f=brkEase((t-900)/6),cx=-.78+(1-f)*-1.2,cz=.78,br=1+Math.sin(tm*1.4)*.03,purr=F.cat&&now-F.cat<2500,ear=purr?Math.sin(tm*20)*.02:0,cc=[.86,.52,.26],cd=[.62,.34,.16];X.catP=[cx,.14,cz];
     B3.blob(Dm,[cx,.13,cz],.27*br,.13*br,.19,cc,71,0,3,8,.08);B3.blob(Dm,[cx+.24,.15,cz+.1],.11,.1,.1,cc,72,0,3,7,.06);
     B3.tri(Dm,[cx+.2,.22+ear,cz+.06],[cx+.24,.31,cz+.08],[cx+.27,.22,cz+.1],cd);B3.tri(Dm,[cx+.27,.22,cz+.13],[cx+.31,.31-ear,cz+.15],[cx+.33,.22,cz+.16],cd);
     let pr=[cx-.24,.07,cz+.05];for(let i=1;i<=5;i++){const a=i/5*Math.PI*.9,p=[cx-.24+Math.sin(a)*.18+.12*(i/5),.06,cz+.05+(1-Math.cos(a))*.13+(purr?Math.sin(tm*6+i)*.01:0)];B3.limb(Dm,pr,p,.035,.03,i>3?cd:cc,0,5);pr=p}}
   else X.catP=null;
-  BRK.tris=B3.draw(Dm,PV,tm,0,0,[0,.35+Hh*.15,0],Math.min(1.2,glow));
-  /* behind: the warm light of the fire on the room */
+  BRK.tris=B3.draw(Dm,PV,tm,0,0,[0,.3+Math.min(.6,tallest*.4),0],Math.min(1.2,glow));
   const sky=$('#brkSky').getContext('2d');sky.setTransform(1,0,0,1,0,0);sky.clearRect(0,0,W,H);const fc=proj([0,.35,0]),fl0=.85+.15*Math.sin(tm*7)*Math.sin(tm*3.1),R0=Math.max(W,H)*(.25+.2*Math.min(1.4,glow));
   const g1=sky.createRadialGradient(fc[0],fc[1],10,fc[0],fc[1],R0);g1.addColorStop(0,`rgba(255,150,60,${(.1+.2*Math.min(1.2,glow))*fl0*intro})`);g1.addColorStop(.5,`rgba(255,110,40,${(.03+.08*Math.min(1.2,glow))*fl0*intro})`);g1.addColorStop(1,'rgba(255,110,40,0)');sky.fillStyle=g1;sky.fillRect(0,0,W,H);
-  /* in front: a soft glow at the fire's foot, and sparks */
   const fx=brkCv.getContext('2d');fx.setTransform(1,0,0,1,0,0);fx.clearRect(0,0,W,H);fx.globalCompositeOperation='lighter';
   const base=proj([0,.3,0]),up=proj([0,1.3,0]),unit=Math.abs(base[1]-up[1]),gr=unit*(.4+.4*Math.min(1.5,Hh)),g5=fx.createRadialGradient(base[0],base[1],0,base[0],base[1],gr);
   g5.addColorStop(0,`rgba(255,150,60,${.2*Math.min(1,glow)})`);g5.addColorStop(1,'rgba(255,120,40,0)');fx.fillStyle=g5;fx.fillRect(base[0]-gr,base[1]-gr,gr*2,gr*2);fx.globalCompositeOperation='source-over';
-  if(Hh>.3&&Math.random()<dt*Hh*(2+F.air*6))fireSparks(1,1,Math.max(.3,top));
+  if(Hh>.3&&Math.random()<dt*Hh*(2+F.air*6))fireSparks(1,1,Math.max(.3,tallest*.7));
   F.sparks=F.sparks.filter(s=>{s.p=s.p.map((v,i)=>v+s.v[i]*dt);s.v[1]-=dt*.25;s.v[0]+=Math.sin(tm*3+s.k)*dt*.3-F.air*dt*.4;s.l-=dt*.55;if(s.l<=0)return false;const q=proj(s.p),r=(1.6+s.l*1.6)*d;
     fx.fillStyle=`rgba(255,${170+Math.round(60*s.l)},80,${s.l})`;fx.beginPath();fx.arc(q[0],q[1],r,0,7);fx.fill();return true});
-  /* sound: a crackle now and then, with the heat; a soft roar while air is going in */
   if(S.sound&&Math.random()<dt*(.2+Hh*1.2)){try{ac();noise({d:.02+Math.random()*.04,g:.008+Math.min(1.5,Hh)*.008,f:2200+Math.random()*2600,q:2,wet:.2})}catch(e){}}
   if(S.sound&&F.air>.15&&Math.random()<dt*4){try{ac();noise({d:.25,g:.01*F.air,f:260,q:.6,wet:.3})}catch(e){}}}
-/* the plane a dragged log moves on: the ray through the finger, met with a height above the hearth */
+/* the ray through a finger, met with a level */
 function fireRay(cx,cy,yPlane=.32){const X=BRK.x3,e=X.eye,c=X.tgt,f=[c[0]-e[0],c[1]-e[1],c[2]-e[2]],fl=Math.hypot(...f);f.forEach((v,i)=>f[i]=v/fl);
   let r=[-f[2],0,f[0]];const rl=Math.hypot(...r);r=r.map(v=>v/rl);const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
   const nx=(cx/innerWidth)*2-1,ny=1-(cy/innerHeight)*2,th=Math.tan(X.fy/2),dir=[0,1,2].map(i=>f[i]+r[i]*nx*th*X.as+u[i]*ny*th),k=(yPlane-e[1])/dir[1];return[e[0]+dir[0]*k,yPlane,e[2]+dir[2]*k]}
-/* what is under a finger, in screen points: the pile, a burning log, the fire, the cat */
-function fireHit(cx,cy){const X=BRK.x3;if(!X.proj)return null;const d=$('#brkGL').width/innerWidth,x=cx*d,y=cy*d,near=(p,r)=>{if(!p)return 9;const q=X.proj(p),R=r*$('#brkGL').width/(q[2]*.75);return Math.hypot(q[0]-x,q[1]-y)/R};
-  const o=[[near(X.catP,.32),'cat'],[near(X.pile,.42),'pile'],...(X.logs||[]).map((p,i)=>[near(p,.16),'log',i]),[near([0,.3,0],.62),'fire']].sort((a,b)=>a[0]-b[0]);return o[0][0]<1?o[0]:null}
+/* what is under a finger: a log (the nearest one drawn on top), the pile, the cat, the fire, the flagstone; nothing past the hearth */
+function fireHit(cx,cy){const X=BRK.x3;if(!X.proj)return null;const d=$('#brkGL').width/innerWidth,x=cx*d,y=cy*d,W=$('#brkGL').width;
+  const near=(p,r)=>{if(!p)return 9;const q=X.proj(p),R=r*W/(q[2]*.75);return Math.hypot(q[0]-x,q[1]-y)/R};
+  let best=null;FIRE.logs.forEach((L,i)=>{const A=X.proj(L.a),B=X.proj(L.b),ab=[B[0]-A[0],B[1]-A[1]],l2=ab[0]*ab[0]+ab[1]*ab[1]||1,s=Math.max(0,Math.min(1,((x-A[0])*ab[0]+(y-A[1])*ab[1])/l2)),px=A[0]+ab[0]*s,py=A[1]+ab[1]*s,R=Math.max(16*d,(L.r||.06)*1.8*W/(((A[2]+B[2])/2)*.75)),k=Math.hypot(x-px,y-py)/R;
+    if(k<1&&(!best||k<best[0]))best=[k,'log',i]});if(best)return best;
+  if(near(X.catP,.32)<1)return[0,'cat'];if(near(X.pile,.36)<1&&FIRE.logs.length<FIRE_MAX)return[0,'pile'];
+  const g=fireRay(cx,cy,.06),r=Math.hypot(g[0],g[2]);if(r<.42)return[0,'fire'];if(r<1.12)return[0,'ground'];return null}
 {let pd=null;
  const down=e=>{if(!BRK.on||BRK.scene!=='fire'||e.button>0||e.target.closest('button,.brk-line,.brk-rest'))return;const h=fireHit(e.clientX,e.clientY);if(!h)return;
-   e.stopPropagation();e.preventDefault();pd={x:e.clientX,y:e.clientY,lx:e.clientX,tl:performance.now(),h,moved:false,id:e.pointerId}};
- const move=e=>{if(!pd||e.pointerId!==pd.id)return;e.stopPropagation();const dx=e.clientX-pd.x,dy=e.clientY-pd.y;if(!pd.moved&&Math.hypot(dx,dy)>8){pd.moved=true;
-     if(pd.h[1]==='pile'){FIRE.drag={p:fireRay(e.clientX,e.clientY,.7)};if(S.sound){try{ac();noise({d:.06,g:.03,f:900,q:1,wet:.1})}catch(x){}}}else FIRE.turning=true}
-   if(!pd.moved)return;if(FIRE.drag){FIRE.drag.p=fireRay(e.clientX,e.clientY,.7);return}
+   e.stopPropagation();e.preventDefault();pd={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,tl:performance.now(),h,moved:false,id:e.pointerId}};
+ const carry=(cx,cy)=>{const L=FIRE.held;if(!L)return;const {len}=logDims(L),c=fireRay(cx,cy,.62),dd=[Math.cos(L.yaw),0,Math.sin(L.yaw)],now=performance.now(),dtt=Math.max(.008,(now-(L.ht||now))/1000);
+   const na=v3(c,dd,-len/2),nb=v3(c,dd,len/2);L.vel=sub3(na,L.a).map(v=>v/dtt);L.ht=now;L.a=na;L.b=nb;L.oa=[...na];L.ob=[...nb]};
+ const move=e=>{if(!pd||e.pointerId!==pd.id)return;e.stopPropagation();const dx=e.clientX-pd.x,dy=e.clientY-pd.y;
+   if(!pd.moved&&Math.hypot(dx,dy)>8){pd.moved=true;const k=pd.h[1];
+     if(k==='pile'){const L=fireNewLog(fireRay(e.clientX,e.clientY,.62),-FIRE.yaw,true);FIRE.logs.push(L);FIRE.held=L;if(S.sound){try{ac();noise({d:.06,g:.03,f:900,q:1,wet:.1})}catch(x){}}}
+     else if(k==='log'){const L=FIRE.logs[pd.h[2]];if(L){FIRE.held=L;const d2=sub3(L.b,L.a);L.yaw=Math.atan2(d2[2],d2[0]);if(L.hl>.3)fireSparks(8,.8,.3,v3(L.a,d2,.5))}}
+     else if(k==='fire')FIRE.poker=fireRay(e.clientX,e.clientY,.16);
+     else FIRE.turning=true}
+   if(!pd.moved)return;
+   if(FIRE.held){carry(e.clientX,e.clientY);return}
+   if(FIRE.poker){const p=fireRay(e.clientX,e.clientY,.16),dv=sub3(p,FIRE.poker);FIRE.poker=p;
+     /* the poker: what it touches is shoved along with it, and the coals flare where it stirs */
+     for(const L of FIRE.logs){for(let q=0;q<=4;q++){const s=q/4,c=v3(L.a,sub3(L.b,L.a),s);if(Math.hypot(c[0]-p[0],c[2]-p[2])<.1&&c[1]<.45){logPush(L,s,[dv[0]*.9,Math.max(0,Math.hypot(dv[0],dv[2])*.3),dv[2]*.9])}}}
+     FIRE.poke=Date.now()+800;if(Math.random()<.3)fireSparks(2,.8,.2,p);return}
    const now=performance.now(),dtt=Math.max(8,now-pd.tl)/1000,step=(e.clientX-pd.lx)*.006;FIRE.ty-=step;FIRE.vy=Math.max(-.8,Math.min(.8,-step/dtt));pd.lx=e.clientX;pd.tl=now};
- const up=e=>{if(!pd||e.pointerId!==pd.id)return;e.stopPropagation();const P=pd;pd=null;FIRE.turning=false;
-   if(FIRE.drag){const p=fireRay(e.clientX,e.clientY,.3);FIRE.drag=null;if(e.type==='pointerup'&&Math.hypot(p[0],p[2])<.8)fireAdd();else if(S.sound){try{ac();noise({d:.1,g:.03,f:300,q:.8,wet:.1})}catch(x){}}return}
+ const up=e=>{if(!pd||e.pointerId!==pd.id)return;e.stopPropagation();const P=pd;pd=null;FIRE.turning=false;FIRE.poker=null;
+   if(FIRE.held){const L=FIRE.held;FIRE.held=null;const v=(L.vel||[0,0,0]).map(x=>Math.max(-2,Math.min(2,x))),h=1/60;L.oa=v3(L.a,v,-h);L.ob=v3(L.b,v,-h);if(S.sound){try{ac();noise({d:.08,g:.03,f:500,q:.8,wet:.1})}catch(x){}}return}
    if(P.moved||e.type!=='pointerup')return;const h=P.h,now=Date.now();
    if(h[1]==='fire'){FIRE.poke=now+1500;fireSparks(18);if(S.sound){try{ac();for(let i=0;i<5;i++)noise({d:.03,g:.02,f:2500+Math.random()*2500,q:2,t:i*.05,wet:.2})}catch(x){}}}
-   else if(h[1]==='log'){const L=FIRE.logs[h[2]];if(L){L.nudge=now;L.jit+=(Math.random()-.5)*.4;FIRE.poke=now+1000;fireSparks(10);if(S.sound){try{ac();noise({d:.12,g:.04,f:700,q:.8,wet:.2});noise({d:.03,g:.02,f:3000,t:.1,q:2,wet:.2})}catch(x){}}}}
+   else if(h[1]==='log'){/* a tap turns the log a little where it lies, and it settles again */const L=FIRE.logs[h[2]];if(L){const c=v3(L.a,sub3(L.b,L.a),.5),d2=sub3(L.b,L.a),a=Math.atan2(d2[2],d2[0])+Math.PI/4,{len}=logDims(L),dd=[Math.cos(a),0,Math.sin(a)];
+       L.a=v3(v3(c,dd,-len/2),[0,.04,0]);L.b=v3(v3(c,dd,len/2),[0,.04,0]);L.oa=[...L.a];L.ob=[...L.b];FIRE.poke=now+800;if(L.hl>.2)fireSparks(10,.8,.3,c);if(S.sound){try{ac();noise({d:.12,g:.04,f:700,q:.8,wet:.2})}catch(x){}}}}
    else if(h[1]==='cat'){FIRE.cat=now;if(S.sound){try{ac();for(let i=0;i<10;i++)noise({d:.06,g:.012,f:140,q:3,t:i*.08,wet:.1})}catch(x){}}}
-   else if(h[1]==='pile'){fireAdd()}};
+   else if(h[1]==='pile'){/* the pile is carried, not tapped: it gives a little shake */if(S.sound){try{ac();noise({d:.06,g:.025,f:600,q:1,wet:.1})}catch(x){}}}};
  window.addEventListener('pointerdown',down,true);window.addEventListener('pointermove',move,true);window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',up,true);}
 
 
@@ -11623,7 +11664,7 @@ const DISC=[
   i:'<path d="M11 6h26v36H11z"/><path d="M15.500 6v36"/><rect x="20.500" y="14" width="12" height="12"/><path d="M20.500 18h12M20.500 22h12M24.500 14v12M28.500 14v12"/>'},
  {id:'window',web:1,n:'Behind the posters',r:'The posters in the bookstore are not all what they seem. Some of them lead somewhere.',h:'On the website, in the bookstore, <b>tap one of the invented posters</b> (the ones on the shelves, with the made-up names). It unrolls into a little window of its own: a perfume house, an arcade, a revue, a sleeper train. <b>Tap its picture</b> and it answers; its one button gives you a keepsake with your name on it. None of it is an advertisement, and nothing there is for sale.',
   i:'<rect x="8" y="7" width="32" height="34" rx="2"/><path d="M8 14h32"/><circle cx="12" cy="10.500" r=".9"/><circle cx="15.500" cy="10.500" r=".9"/><path d="M15 21l5 7 4-4 9 11H15z"/><circle cx="30" cy="21" r="2.500"/>'},
- {id:'breakroom',quiet:1,n:'The break room',r:'There is something under the book. It only shows when the book is shut and pushed out of the way.',h:'With the book closed, <b>swipe it up</b>: it slides away, and beneath it waits a quiet room for a break. Press <b>Start break</b> and a little fire is lit on a hearth. It lives on wood: <b>drag a log</b> from the woodpile onto it, as many as you like, and the flames grow; each burns down in about a quarter of an hour, and left alone the fire sinks to coals and goes out. <b>Tap the fire</b> to poke the coals, tap a log to nudge it. With the <b>bellows</b> you can blow on it, really blow, into the phone: short breaths, and let it breathe in between. Stay a while and someone comes to sit by it. <b>Swipe down</b> and the book comes back.',
+ {id:'breakroom',quiet:1,n:'The break room',r:'There is something under the book. It only shows when the book is shut and pushed out of the way.',h:'With the book closed, <b>swipe it up</b>: it slides away, and beneath it waits a quiet room for a break. Press <b>Start break</b> and a little fire is lit on a hearth. It lives on wood: <b>carry a log</b> from the woodpile and let it go where you like; logs fall, roll and stack, burn from the heart of the fire outwards, and fall into coals; left alone the fire goes out. <b>Drag through the fire</b> to poke it, pick a log up to move it, tap one to turn it, and slide across the stones to turn the hearth round. With the <b>bellows</b> you can blow on it, really blow, into the phone: short breaths, and let it breathe in between. Stay a while and someone comes to sit by it. <b>Swipe down</b> and the book comes back.',
   i:'<path d="M12 34h24l-3 7H15z"/><path d="M24 34c0-6-5-8-4-14s6-5 5-11"/><path d="M22 24c-4-1-7 0-9 2M25 16c3-1 6 0 8 2"/><ellipse cx="12" cy="25" rx="6" ry="3"/><ellipse cx="34" cy="17" rx="6" ry="3"/><ellipse cx="25" cy="8" rx="7" ry="3.500"/>'}];
 if(window.NinesApp||window.NINES_APP)for(let k=DISC.length-1;k>=0;k--)if(DISC[k].web)DISC.splice(k,1);   /* the poster windows live on the website only */
 const discState=()=>{const d=S.disc&&typeof S.disc==='object'?S.disc:(S.disc={f:{},t:{}});d.f=d.f||{};d.t=d.t||{};return d};
@@ -13912,11 +13953,13 @@ function foldSeam(){if(foldTest)return foldTest;
   const dp=navigator.devicePosture;if(dp&&dp.type==='folded'&&innerHeight>innerWidth*1.2)return{top:innerHeight/2,bottom:innerHeight/2};
   return null}
 try{navigator.devicePosture?.addEventListener('change',()=>{fit();setTimeout(fit,320)})}catch(e){}
+/* the stage measured as it stands, without the break room's push and turn (a turned box measures larger: the book would grow or shrink) */
+const stageRect=()=>{const e=$('#stage'),k1=e.style.translate,k2=e.style.rotate;if(!k1&&!k2)return e.getBoundingClientRect().toJSON();e.style.translate='none';e.style.rotate='none';const r=e.getBoundingClientRect().toJSON();e.style.translate=k1;e.style.rotate=k2;return r};
 function fit(){if(root.classList.contains('ov-fly'))return;   /* the book is flying in or out of the widget: measured when it lands */
-  let st=$('#stage').getBoundingClientRect().toJSON();
+  let st=stageRect();
   const phone=st.width<=600,spill=immersed?0:(phone?36:58)-(S.wide||S.flowers?0:4);   /* 4: the upright book's page block and bookmarks sit that much left of the board's middle; with the vase out, its corner keeps the old room */
   // a wide screen with room beside the book lets it reach down into the band the corner buttons use
-  {const roomy=document.body.classList.contains('roomy'),Hfull=st.height+(roomy?0:48),bw=.63*(Hfull-16+40);const want=!immersed&&!phone&&(st.width-bw)/2>=100;if(want!==roomy){document.body.classList.toggle('roomy',want);st=$('#stage').getBoundingClientRect().toJSON()}}   /* the stage is measured again right away rather than waiting for another pass that may never come */   // the ribbons' reach beyond the book, kept on both sides so the book stays centred
+  {const roomy=document.body.classList.contains('roomy'),Hfull=st.height+(roomy?0:48),bw=.63*(Hfull-16+40);const want=!immersed&&!phone&&(st.width-bw)/2>=100;if(want!==roomy){document.body.classList.toggle('roomy',want);st=stageRect()}}   /* the stage is measured again right away rather than waiting for another pass that may never come */   // the ribbons' reach beyond the book, kept on both sides so the book stays centred
   const W=st.width-(immersed?14:2*(spill+4)),H=st.height-(immersed?10:16),ex=2*(12+2),PX=immersed?28+6:12+6,PY=immersed?88+6:80+6,TWMIN=270,THMIN=160;
   // one portrait arrangement on every screen: puzzle above, instrument below.
   // The closed book's outer shape stays between RMIN (tall, phone) and RMAX (squarer, tablet):
@@ -17315,7 +17358,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 
 /* ================= boot ================= */
 function start(data){
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,firePhys,fireRay,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
