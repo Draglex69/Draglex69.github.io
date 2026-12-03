@@ -3370,7 +3370,7 @@ body.brk-on .app,body.brk-on button:not(.brk-end):not(.brk-stay):not(.brk-yes):n
 @media (prefers-reduced-motion:reduce){.brk-line,.brk-line span,.brk-line.going span{animation:none}}
 /* ---- the poster windows: an invented poster's own little world, unrolled out of the poster ---- */
 .pw{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
-.pw-dim{position:absolute;inset:0;background:rgba(6,5,10,.72)}
+.pw-dim{position:absolute;inset:0;z-index:0;background:rgba(6,5,10,.72)}.pw-win{z-index:1}
 .pw-win{position:relative;width:min(400px,100%);max-height:min(720px,100%);display:flex;flex-direction:column;border-radius:10px;overflow:hidden;background:#fbf6ea;color:#2a1a0c;
   box-shadow:0 0 0 1.5px var(--pl),0 0 0 5px var(--pb),0 0 0 6px var(--pl),0 24px 60px rgba(0,0,0,.6);transform-origin:50% 50%}
 .pw-bar{flex:none;display:flex;align-items:center;gap:6px;padding:9px 10px 9px 12px;background:var(--pb);color:var(--pl)}
@@ -3416,6 +3416,12 @@ body.brk-on .brk.fire~.app,body.brk-on:has(.brk.fire) .app{opacity:0!important}
 .brk-blow{min-height:1.2em;font:italic 20px var(--fell);color:#f3e2b4;letter-spacing:.04em;opacity:0;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .brk-blow.show{animation:blowHint 3.2s ease-out both}@keyframes blowHint{0%{opacity:0;transform:translateY(6px);filter:blur(3px)}18%{opacity:.9;transform:none;filter:none}70%{opacity:.75}100%{opacity:0;transform:translateY(-8px);filter:blur(4px)}}
 .brk-go.brk-go-ico{width:58px;height:46px;padding:0;display:grid;place-items:center}.brk-go.brk-go-ico svg{width:34px;height:28px;fill:none;stroke:#2a1a0c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* the offer under the question: hidden until the book has settled up, then it rises gently into view */
+.brk .brk-go{opacity:0;transform:translateY(8px);filter:blur(2px);pointer-events:none;transition:opacity .25s,transform .25s,filter .25s}
+.brk.offer .brk-go{opacity:1;transform:none;filter:none;pointer-events:auto;transition:opacity 1.4s cubic-bezier(.25,.6,.3,1),transform 1.4s cubic-bezier(.25,.6,.3,1),filter 1.4s}
+@media (prefers-reduced-motion:reduce){.brk .brk-go,.brk.offer .brk-go{transition:none;transform:none;filter:none}}
+/* at the fire every finger belongs to the game: no scrolling or zooming may take it (a carried log would be dropped) */
+html:has(body.brk-on),body.brk-on{touch-action:none}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -8374,7 +8380,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.82 · built 2026-12-03 07:53 UTC';
+const NINES_BUILD='1.0.82 · built 2026-12-03 08:25 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -9961,23 +9967,25 @@ function brkTween(to,v=0,done){cancelAnimationFrame(BRK.tw);const from=BRK.y||0,
 function brkEdge(){brkEl.style.setProperty('--brk-edge',(brkGeom().top+30)+'px')}
 /* the question under the book: before a break "Need a break?" and its button; after one, "Refreshed?" and a little log fire to go back to */
 const BRK_FIRE_ICO='<svg viewBox="0 0 40 32" aria-hidden="true"><path d="M20 3c4 5 7 8 7 13a7 7 0 0 1-14 0c0-3 2-5 3-7 0 3 1 4 2.5 4.5C18 10 18 7 20 3z"/><path d="M20 15c2 2 3 3.5 3 5.5a3 3 0 0 1-6 0c0-1.5 1-2.5 3-5.5z"/><path d="M6 26l28-5M6 21l28 5"/></svg>';
+/* the button under the question comes on its own, a moment after the book has settled up: the question first, then, calmly, the offer */
+function brkOffer(on,wait=0){clearTimeout(BRK.offT);if(!on){brkEl.classList.remove('offer');return}BRK.offT=setTimeout(()=>{if(BRK.up&&!BRK.on)brkEl.classList.add('offer')},reduced?0:wait)}
 function brkAsk(after){const q=$('.brk-q'),b=$('#brkGo');if(!q||!b)return;brkEl.classList.toggle('after',!!after);q.textContent=after?'Refreshed?':'Need a break?';
   b.innerHTML=after?BRK_FIRE_ICO:'Start break';b.setAttribute('aria-label',after?'Back to the fire':'Start break');b.classList.toggle('brk-go-ico',!!after)}
-function raiseBook(roll=true,v=0){if(opened||BRK.up||introOn())return;brkAsk(false);closePops?.();if(roll)brkRoll();BRK.up=true;BRK.shift=brkShift();brkEdge();brkEl.hidden=false;brkTween(BRK.shift,v);
+function raiseBook(roll=true,v=0){if(opened||BRK.up||introOn())return;brkAsk(false);closePops?.();if(roll)brkRoll();BRK.up=true;BRK.shift=brkShift();brkEdge();brkEl.hidden=false;brkOffer(false);brkTween(BRK.shift,v,()=>{if(BRK.up)brkOffer(true,1300)});
   document.body.classList.add('brk-up');brkEl.classList.add('hint');clearTimeout(BRK.hintT);BRK.hintT=setTimeout(()=>brkEl.classList.remove('hint'),3000);
   if(S.sound){try{ac();tone({f:180,f2:320,g:.05,d:.35,wet:.4})}catch(x){}}disc('breakroom');nlog('book','raised')}
-function lowerBook(v=0){if(!BRK.up)return;if(BRK.on)endBreak();BRK.up=false;document.body.classList.remove('brk-up');brkEl.classList.remove('hint');
+function lowerBook(v=0){if(!BRK.up)return;brkOffer(false);if(BRK.on)endBreak();BRK.up=false;document.body.classList.remove('brk-up');brkEl.classList.remove('hint');
   if(S.sound){try{ac();tone({f:300,f2:150,g:.05,d:.35,wet:.4})}catch(x){}}brkTween(0,v,()=>{if(!BRK.up){brkEl.hidden=true;brkEl.style.clipPath='';stageEl.style.rotate=''}})}
 {let g=null;
  const vel=G=>{const a=G.vs[0],b=G.vs[G.vs.length-1];return b&&a&&b[0]-a[0]>0?(b[1]-a[1])/(b[0]-a[0]):0};
  stageEl.addEventListener('pointerdown',e=>{if(e.button>0||opened||BRK.up||introOn()||stickering||!e.target.closest('#board'))return;g={x:e.clientX,y:e.clientY,mode:'up',live:false,vs:[[performance.now(),e.clientY]]}},true);
  window.addEventListener('pointerdown',e=>{if(!BRK.up||BRK.on||e.button>0||e.target.closest('button,a,input,textarea,[role=dialog],.gz,.shop,.veil'))return;BRK.shift=brkShift();g={x:e.clientX,y:e.clientY,mode:'down',live:false,vs:[[performance.now(),e.clientY]]}},true);
  window.addEventListener('pointermove',e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;g.vs.push([performance.now(),e.clientY]);if(g.vs.length>6)g.vs.shift();
-   if(!g.live){const want=g.mode==='up'?dy<-14:dy>14;if(want&&Math.abs(dy)>Math.abs(dx)*1.2){g.live=true;cancelAnimationFrame(BRK.tw);stageEl.style.willChange='translate, rotate';if(g.mode==='up'){brkRoll();BRK.shift=brkShift();brkEdge();brkEl.hidden=false}g.y0=BRK.y||0}else if(Math.hypot(dx,dy)>22)g=null;return}
+   if(!g.live){const want=g.mode==='up'?dy<-14:dy>14;if(want&&Math.abs(dy)>Math.abs(dx)*1.2){g.live=true;cancelAnimationFrame(BRK.tw);stageEl.style.willChange='translate, rotate';if(g.mode==='down')brkOffer(false);if(g.mode==='up'){brkRoll();BRK.shift=brkShift();brkEdge();brkEl.hidden=false}g.y0=BRK.y||0}else if(Math.hypot(dx,dy)>22)g=null;return}
    const y=g.mode==='up'?Math.max(0,Math.min(BRK.shift*1.06,g.y0-dy)):Math.max(-20,Math.min(BRK.shift*1.04,g.y0-dy));brkPut(y)},{passive:true});
  const end=e=>{if(!g)return;const G=g;g=null;if(!G.live)return;const dy=e.clientY-G.y,v=vel(G);
    if(G.mode==='up'){if(e.type!=='pointercancel'&&(-dy>BRK.shift*.25||v<-.45))raiseBook(false,v);else brkTween(0,v,()=>{if(!BRK.up){brkEl.hidden=true;brkEl.style.clipPath=''}})}
-   else{if(e.type!=='pointercancel'&&(dy>BRK.shift*.2||v>.45))lowerBook(v);else brkTween(BRK.shift,v)}};
+   else{if(e.type!=='pointercancel'&&(dy>BRK.shift*.2||v>.45))lowerBook(v);else brkTween(BRK.shift,v,()=>{if(BRK.up)brkOffer(true,700)})}};
  window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true);
 }
 document.addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,[contenteditable]'))return;
@@ -10000,7 +10008,7 @@ function startBreak(){if(BRK.on)return;BRK.on=true;BRK.t0=Date.now();BRK.last=0;
   try{navigator.wakeLock?.request('screen').then(l=>BRK.wake=l).catch(()=>{})}catch(x){}
   if(S.sound){try{ac();bell(392,0,.05)}catch(x){}}
   const loop=()=>{if(!BRK.on)return;BRK.raf=requestAnimationFrame(loop);const now=performance.now();if(now-BRK.last<33)return;BRK.last=now;try{BRK.mode3?(BRK.scene==='fire'?brkFrameFire():brkFrame3()):brkFrame()}catch(e){console.warn('break room',e);if(BRK.mode3){BRK.mode3=false;BRK.scene='tea';BRK.tree=brkTree(BRK.seed);BRK.petals=[];BRK.landed=[];brkEl.classList.add('flat');brkEl.classList.remove('fire')}}};loop();nlog('book','break')}
-function endBreak(){if(!BRK.on)return;BRK.on=false;brkAsk(true);setTimeout(brkClip,0);try{fireMicOff()}catch(e){}$('#brkLine').hidden=true;cancelAnimationFrame(BRK.raf);document.body.classList.remove('brk-on');try{BRK.wake?.release()}catch(x){}BRK.wake=null;
+function endBreak(){if(!BRK.on)return;BRK.on=false;brkAsk(true);brkOffer(false);brkOffer(true,1300);setTimeout(brkClip,0);try{fireMicOff()}catch(e){}$('#brkLine').hidden=true;cancelAnimationFrame(BRK.raf);document.body.classList.remove('brk-on');try{BRK.wake?.release()}catch(x){}BRK.wake=null;
   const s=Math.round((Date.now()-BRK.t0)/1000);try{S.breaks=S.breaks&&typeof S.breaks==='object'?S.breaks:{n:0,s:0,best:0};S.breaks.n++;S.breaks.s+=s;S.breaks.best=Math.max(S.breaks.best||0,s);save()}catch(x){}}
 function brkSize(){const d=Math.min(2,devicePixelRatio||1);for(const c of [brkCv,$('#brkSky'),$('#brkGL')]){c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d)}}
 const brkClk=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
@@ -10332,13 +10340,19 @@ function brkTap(cx,cy){const X=BRK.x3;if(!X.proj)return;const d=$('#brkGL').widt
    the coals flare and the flames lean and lift; it needs pauses, like breath, and one endless blow gives less and less.
    After a quarter of an hour a cat comes and curls up by the hearth. ---- */
 const FIRE={logs:[],heat:.55,coal:.6,coals:[],sparks:[],bits:[],held:null,poker:null,poke:0,cat:null,air:0,breath:0,lvl:0,mic:null,yaw:0,ty:0,vy:0,acc:0};
-const FIRE_MAX=12,LOG_LIFE=900,COAL_LIFE=600,LOG_LEN=.62,LOG_R=.068,GRAV=5.5;
+/* kinds of wood: a whole log, a half, a quarter (split on the block): thinner, quicker to catch and to burn */
+const WOOD={log:{r:1,size:1},half:{r:.74,size:.5},quarter:{r:.54,size:.25}},BLOCK={c:[0,0,1.16],r:.2,h:.32};
+const FIRE_MAX=20,LOG_LIFE=900,COAL_LIFE=600,LOG_LEN=.62,LOG_R=.068,GRAV=5.5;
 const fireCol=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
 const FIRE_STONES=Array.from({length:11},(_,i)=>{const a=i/11*Math.PI*2+.2;return{c:[Math.cos(a)*.62,.12,Math.sin(a)*.62*.9],r:.14+(i%3)*.012}});
 function fireStatic(){const m=B3.mk(),st=[[.52,.5,.46],[.42,.41,.38],[.6,.57,.52],[.36,.35,.33]];
-  B3.lathe(m,[[0,-.02],[1.05,-.02],[1.1,.02],[1.02,.05],[0,.05]],12,[.32,.29,.26]);
+  B3.lathe(m,[[0,-.02],[1.62,-.02],[1.7,.02],[1.62,.05],[0,.05]],16,[.32,.29,.26]);
   for(let i=0;i<11;i++){const a=i/11*Math.PI*2+.2,r=.62;B3.blob(m,[Math.cos(a)*r,.12,Math.sin(a)*r*.9],.15+(i%3)*.02,.11+(i%2)*.03,.13,st[i%4],i+3,0,3,6,.22)}
   for(const x of [1.02,1.24])B3.box(m,x-.04,0,-.34,x+.04,.05,.34,[.26,.17,.1]);
+  /* the chopping block: a short round of trunk, bark round it, its top pale with rings and old cuts */
+  const B=BLOCK.c,H=BLOCK.h,R=BLOCK.r;B3.lathe(m,[[R*1.08,-.02],[R*1.02,.04],[R,H-.02],[R*.98,H]],9,[.36,.24,.14],v=>[v[0]+B[0],v[1],v[2]+B[2]]);
+  B3.lathe(m,[[R*.98,H],[R*.7,H+.004],[R*.4,H+.006],[0,H+.007]],9,[.74,.58,.38],v=>[v[0]+B[0],v[1],v[2]+B[2]],[[.74,.58,.38],[.68,.52,.33],[.72,.56,.36]]);
+  for(const k of [-1,1])B3.box(m,B[0]-R*.6,H+.006,B[2]+k*.03-.004,B[0]+R*.6,H+.009,B[2]+k*.03+.004,[.5,.36,.22]);
   return m}
 function logFrame(a,b){const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d)||1,u=d.map(x=>x/l);const x=Math.abs(u[1])<.9?[0,1,0]:[1,0,0];
   let p=[x[1]*u[2]-x[2]*u[1],x[2]*u[0]-x[0]*u[2],x[0]*u[1]-x[1]*u[0]];const pl=Math.hypot(...p);p=p.map(q=>q/pl);const w=[u[1]*p[2]-u[2]*p[1],u[2]*p[0]-u[0]*p[2],u[0]*p[1]-u[1]*p[0]];return{u,p,w,l}}
@@ -10357,35 +10371,36 @@ function fireLog(m,a,b,r,bn,g,seed=0){const char=Math.min(1,bn*2.4),ash=Math.max
       B3.quad(m,at(t0,ang-wd),at(Math.min(.95,t0+len),ang-wd*.5),at(Math.min(.95,t0+len),ang+wd*.5),at(t0,ang+wd),hot2,-1)}}}
 /* ---- the logs' physics: two ends, a length, gravity; collisions with the ground, the stones and the other logs ---- */
 const v3=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len3=a=>Math.hypot(a[0],a[1],a[2]);
-function logDims(L){return{len:LOG_LEN*(1-L.burn*.32),r:LOG_R*(1-L.burn*.45)}}
-function fireNewLog(c,yaw,held){const d=[Math.cos(yaw),0,Math.sin(yaw)],L={burn:0,catch:0,seed:Math.floor(Math.random()*97),w:0,hl:0,yaw};const {len}=logDims(L);
+function logDims(L){const K=WOOD[L.kind||'log'];return{len:LOG_LEN*(1-L.burn*.32),r:LOG_R*(1-L.burn*.45)*K.r}}
+function fireNewLog(c,yaw,held,kind='log'){const d=[Math.cos(yaw),0,Math.sin(yaw)],L={burn:0,catch:0,seed:Math.floor(Math.random()*97),w:0,hl:0,yaw,kind};const {len}=logDims(L);
   L.a=v3(c,d,-len/2);L.b=v3(c,d,len/2);L.oa=[...L.a];L.ob=[...L.b];return L}
 /* the ground under a point: the coal bed in the middle, the flagstone round it, the room's floor beyond */
-const fireFloor=(x,z)=>{const r=Math.hypot(x,z);return r<.42?.1-r*.05:r<1.06?.05:-.02};
+const fireFloor=(x,z)=>{const r=Math.hypot(x,z);return r<.42?.1-r*.05:r<1.66?.05:-.02};
 /* push a point at s along the log by a vector, sharing it between the two ends */
 function logPush(L,s,dv){const w1=1-s,w2=s,n=w1*w1+w2*w2||1;L.a=v3(L.a,dv,w1/n);L.b=v3(L.b,dv,w2/n)}
 function segClosest(p1,q1,p2,q2){const d1=sub3(q1,p1),d2=sub3(q2,p2),r=sub3(p1,p2),a=dot3(d1,d1),e=dot3(d2,d2),f=dot3(d2,r);let s,t;const c=dot3(d1,r),b=dot3(d1,d2),den=a*e-b*b;
   s=den>1e-9?Math.max(0,Math.min(1,(b*f-c*e)/den)):0;t=(b*s+f)/e;if(t<0){t=0;s=Math.max(0,Math.min(1,-c/a))}else if(t>1){t=1;s=Math.max(0,Math.min(1,(b-c)/a))}
   return{s,t,c1:v3(p1,d1,s),c2:v3(p2,d2,t)}}
 function firePhys(h){const F=FIRE,Ls=F.logs;
-  for(const L of Ls){if(L===F.held)continue;const va=sub3(L.a,L.oa),vb=sub3(L.b,L.ob);L.oa=[...L.a];L.ob=[...L.b];L.a=v3(v3(L.a,va,.985),[0,-GRAV*h*h,0]);L.b=v3(v3(L.b,vb,.985),[0,-GRAV*h*h,0])}
+  for(const L of Ls){if(L===F.held||L.onBlock)continue;const va=sub3(L.a,L.oa),vb=sub3(L.b,L.ob);L.oa=[...L.a];L.ob=[...L.b];L.a=v3(v3(L.a,va,.985),[0,-GRAV*h*h,0]);L.b=v3(v3(L.b,vb,.985),[0,-GRAV*h*h,0])}
   for(let it=0;it<6;it++){for(const L of Ls){const {len,r}=logDims(L);L.r=r;
-      if(L!==F.held){const d=sub3(L.b,L.a),l=len3(d)||1,k=(l-len)/l/2;L.a=v3(L.a,d,k);L.b=v3(L.b,d,-k)}
-      if(L===F.held)continue;let ground=false;
+      if(L!==F.held&&!L.onBlock){const d=sub3(L.b,L.a),l=len3(d)||1,k=(l-len)/l/2;L.a=v3(L.a,d,k);L.b=v3(L.b,d,-k)}
+      if(L===F.held||L.onBlock)continue;let ground=false;
       for(let q=0;q<=4;q++){const s=q/4,c=v3(L.a,sub3(L.b,L.a),s),fl=fireFloor(c[0],c[2])+r;if(c[1]<fl){logPush(L,s,[0,fl-c[1],0]);ground=true}
-        for(const S0 of FIRE_STONES){const dd=sub3(c,S0.c),dl=len3(dd),m=S0.r+r;if(dl<m&&dl>1e-6){logPush(L,s,dd.map(x=>x/dl*(m-dl)))}}}
+        for(const S0 of FIRE_STONES){const dd=sub3(c,S0.c),dl=len3(dd),m=S0.r+r;if(dl<m&&dl>1e-6){logPush(L,s,dd.map(x=>x/dl*(m-dl)))}}
+        {const bx=c[0]-BLOCK.c[0],bz=c[2]-BLOCK.c[2],bd=Math.hypot(bx,bz);if(bd<BLOCK.r+r&&c[1]<BLOCK.h+r){if(c[1]>BLOCK.h-.04||bd<BLOCK.r*.5){logPush(L,s,[0,BLOCK.h+r-c[1],0]);ground=true}else logPush(L,s,[bx/bd*(BLOCK.r+r-bd),0,bz/bd*(BLOCK.r+r-bd)])}}}
       L.ground=ground}
     for(let i=0;i<Ls.length;i++)for(let j=i+1;j<Ls.length;j++){const A=Ls[i],B=Ls[j],C=segClosest(A.a,A.b,B.a,B.b),d=sub3(C.c1,C.c2),dl=len3(d),m=(A.r||LOG_R)+(B.r||LOG_R);
-      if(dl<m&&dl>1e-6){const n=d.map(x=>x/dl),pen=m-dl,ka=A===F.held?0:B===F.held?1:.5,kb=1-ka;if(ka)logPush(A,C.s,n.map(x=>x*pen*ka));if(kb)logPush(B,C.t,n.map(x=>-x*pen*kb));A.touch=B.touch=1}}}
+      if(dl<m&&dl>1e-6){const n=d.map(x=>x/dl),pen=m-dl,ka=A===F.held||A.onBlock?0:B===F.held||B.onBlock?1:.5,kb=1-ka;if(!ka&&!kb)continue;if(ka)logPush(A,C.s,n.map(x=>x*pen*ka));if(kb)logPush(B,C.t,n.map(x=>-x*pen*kb));A.touch=B.touch=1}}}
   /* friction where they rest */
-  for(const L of Ls){if(L===F.held||!(L.ground||L.touch))continue;const fr=L.ground?.3:.45;for(const [p,o] of [[L.a,L.oa],[L.b,L.ob]]){o[0]+=(p[0]-o[0])*fr;o[2]+=(p[2]-o[2])*fr;if(L.touch)o[1]+=(p[1]-o[1])*.2}L.touch=0}
+  for(const L of Ls){if(L===F.held||L.onBlock||!(L.ground||L.touch))continue;const fr=L.ground?.3:.45;for(const [p,o] of [[L.a,L.oa],[L.b,L.ob]]){o[0]+=(p[0]-o[0])*fr;o[2]+=(p[2]-o[2])*fr;if(L.touch)o[1]+=(p[1]-o[1])*.2}L.touch=0}
   F.logs=Ls.filter(L=>L.a[1]>-1&&Math.hypot(L.a[0],L.a[2])<3)}
 /* how much of the fire a log is in: near the middle and low down it is in the heart of it */
 function fireIn(L){const c=v3(L.a,sub3(L.b,L.a),.5),r=Math.hypot(c[0],c[2]);return Math.max(0,Math.min(1,1-(r-.22)/.36))*Math.max(.25,Math.min(1,1-(c[1]-.2)/1.1))}
 function fireAdd(){if(FIRE.logs.length>=FIRE_MAX)return false;const L=fireNewLog([(Math.random()-.5)*.15,.75+FIRE.logs.length*.06,(Math.random()-.5)*.12],Math.random()*Math.PI,false);FIRE.logs.push(L);
   if(S.sound){try{ac();noise({d:.18,g:.05,f:420,q:.8,wet:.2})}catch(e){}}return true}
 function fireSparks(n,up=1,y=.3,at=[0,0,0]){for(let i=0;i<n;i++)FIRE.sparks.push({p:[at[0]+(Math.random()-.5)*.35,y+Math.random()*.15,at[2]+(Math.random()-.5)*.3],v:[(Math.random()-.5)*.5,(.6+Math.random()*1.1)*up,(Math.random()-.5)*.4],l:1,k:Math.random()*6})}
-function fireStart(){Object.assign(FIRE,{logs:[],heat:.5,coal:.7,sparks:[],bits:[],held:null,poker:null,poke:0,cat:null,air:0,breath:0,lvl:0,yaw:0,ty:0,vy:0,acc:0,out:false});
+function fireStart(){Object.assign(FIRE,{chips:[],axe:null,logs:[],heat:.5,coal:.7,sparks:[],bits:[],held:null,poker:null,poke:0,cat:null,air:0,breath:0,lvl:0,yaw:0,ty:0,vy:0,acc:0,out:false});
   /* three logs laid as a little tepee, already alight, and let settle */
   for(let i=0;i<3;i++){const a=i*2.094+.4,c=[Math.cos(a)*.12,.3+i*.12,Math.sin(a)*.12],L=fireNewLog(c,a+Math.PI/2,false);L.catch=1;L.burn=.1+i*.04;FIRE.logs.push(L)}
   for(let k=0;k<240;k++)firePhys(1/60);for(const L of FIRE.logs){L.oa=[...L.a];L.ob=[...L.b]}
@@ -10396,12 +10411,12 @@ function fireStep(dt,now){const F=FIRE;
   const blowing=F.lvl>.12;if(blowing)F.breath+=dt;else F.breath=Math.max(0,F.breath-dt*1.6);
   const worth=Math.exp(-Math.max(0,F.breath-.6)/1.6),gust=blowing?Math.min(1,F.lvl*1.6)*worth:0;F.air+=(gust-F.air)*(1-Math.exp(-dt*(gust>F.air?6:1.4)));
   const smother=blowing&&F.breath>3.5&&F.heat<.4?Math.min(1,(F.breath-3.5)/2):0,lit=F.heat+F.coal*.3;
-  for(const L of F.logs){const w=L.a?fireIn(L):1;L.w=w;const here=lit*w;
-    L.catch=Math.max(0,Math.min(1,L.catch+dt*((.004+here*.12+F.air*.25*w)*(w>.05?1:0)-(w<.15?.01:0))));
-    L.hl=Math.min(1,L.catch*w*(.35+F.heat*.55+F.air*.4));if(L.catch>.2&&w>.05)L.burn+=dt/LOG_LIFE*(.3+.6*here+.8*F.air*w)*L.catch}
-  for(let i=F.logs.length-1;i>=0;i--)if(F.logs[i].burn>=1){const L=F.logs[i];if(F.held===L)F.held=null;F.logs.splice(i,1);F.coal=Math.min(1.5,F.coal+.3*Math.max(.3,L.w||1));fireSparks(14,.7)}
+  for(const L of F.logs){const K=WOOD[L.kind||'log'],w=L.a&&!L.onBlock?fireIn(L):L.onBlock?0:1;L.w=w;const here=lit*w;
+    L.catch=Math.max(0,Math.min(1,L.catch+dt*((.004+here*.12+F.air*.25*w)*(w>.05?1:0)/Math.sqrt(K.size)-(w<.15?.01:0))));
+    L.hl=Math.min(1,L.catch*w*(.35+F.heat*.55+F.air*.4));if(L.catch>.2&&w>.05)L.burn+=dt/(LOG_LIFE*Math.pow(K.size,.7))*(.3+.6*here+.8*F.air*w)*L.catch}
+  for(let i=F.logs.length-1;i>=0;i--)if(F.logs[i].burn>=1){const L=F.logs[i];if(F.held===L)F.held=null;F.logs.splice(i,1);F.coal=Math.min(1.5,F.coal+.3*WOOD[L.kind||'log'].size*Math.max(.3,L.w||1));fireSparks(14,.7)}
   const inFire=F.logs.filter(L=>(L.w??1)>.15).length;F.coal=Math.max(0,F.coal-dt/COAL_LIFE*(inFire?.3:1)*(1+F.air*.5));
-  const wood=F.logs.reduce((s,L)=>s+L.catch*(1-L.burn*.6)*(L.w??1),0);
+  const wood=F.logs.reduce((s,L)=>s+L.catch*(1-L.burn*.6)*(L.w??1)*Math.pow(WOOD[L.kind||'log'].size,.8),0);
   const want=Math.max(0,Math.min(2.2,(wood*.32+F.coal*.22)*(.8+.9*F.air)+(F.poke>now?.12:0)-smother*.3));
   F.heat+=(want-F.heat)*(1-Math.exp(-dt*(want>F.heat?.9:.25)));F.out=F.heat<.03&&F.coal<.03}
 async function fireMicOn(){const F=FIRE;if(F.mic)return true;
@@ -10429,7 +10444,8 @@ function brkFrameFire(){const now=Date.now(),t=(now-BRK.t0)/1000,tm=performance.
   const nc=Math.min(F.coals.length,Math.round(4+F.coal*5));for(let i=0;i<nc;i++){const c=F.coals[i],k=.5+.5*Math.sin(tm*(1.1+i*.13)+i*2),hot=Math.min(1,(Math.min(1,F.coal)*.6+Hh*.3+F.air*.6)*(.55+.45*k));
     const col=F.out?[.16,.15,.14]:fireCol([.12,.06,.05],[1,.45,.12],hot);B3.blob(Dm,c.p,c.s,c.s*.55,c.s*.85,col,c.k+40,hot>.3?-1:0,2,5,.25)}
   /* the logs where the physics has them */
-  for(const L of F.logs){const g=Math.min(1,L.hl*(.8+.2*Math.sin(tm*2.3+L.seed)));fireLog(Dm,L.a,L.b,L.r||logDims(L).r,L.burn,F.out?0:g,L.seed)}
+  fireAxe(Dm,now);
+  for(const L of F.logs){const g=Math.min(1,L.hl*(.8+.2*Math.sin(tm*2.3+L.seed)));if(L.kind&&L.kind!=='log'){fireSplitDraw(Dm,L,g,F.out);continue}fireLog(Dm,L.a,L.b,L.r||logDims(L).r,L.burn,F.out?0:g,L.seed)}
   /* the pile: as many as may still go on, up to three */
   const pile=[[1.06,.1,0],[1.2,.1,0],[1.13,.21,0]],np=Math.min(3,FIRE_MAX-F.logs.length);X.pile=[1.13,.15,0];for(let i=0;i<np;i++){const c=pile[i];fireLog(Dm,[c[0],c[1],c[2]-.3],[c[0],c[1],c[2]+.3],.065,0,0)}
   /* the flames: from the heart (the coals under the wood) up through the logs, and from every burning log, out of its upper side
@@ -10468,12 +10484,49 @@ function fireRay(cx,cy,yPlane=.32){const X=BRK.x3,e=X.eye,c=X.tgt,f=[c[0]-e[0],c
   let r=[-f[2],0,f[0]];const rl=Math.hypot(...r);r=r.map(v=>v/rl);const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
   const nx=(cx/innerWidth)*2-1,ny=1-(cy/innerHeight)*2,th=Math.tan(X.fy/2),dir=[0,1,2].map(i=>f[i]+r[i]*nx*th*X.as+u[i]*ny*th),k=(yPlane-e[1])/dir[1];return[e[0]+dir[0]*k,yPlane,e[2]+dir[2]*k]}
 /* what is under a finger: a log (the nearest one drawn on top), the pile, the cat, the fire, the flagstone; nothing past the hearth */
+/* standing a piece of wood up on the block, end down, ready for the axe */
+function fireStand(L){const {len}=logDims(L),B=BLOCK.c,h=Math.min(len,.42);L.onBlock=true;L.a=[B[0],BLOCK.h+.002,B[2]];L.b=[B[0],BLOCK.h+.002+h,B[2]];L.oa=[...L.a];L.ob=[...L.b];L.standH=h;
+  if(S.sound){try{ac();noise({d:.07,g:.04,f:380,q:1.2,wet:.1})}catch(e){}}}
+/* the axe: it rests against the block; a tap on the wood standing there swings it down and the wood splits in two, the halves
+   falling to either side. A whole log gives two halves, a half two quarters; a quarter is small enough already */
+function fireChop(L){const F=FIRE;if(!L||!L.onBlock||F.axe&&Date.now()-F.axe.t<700)return;F.axe={t:Date.now(),L};
+  setTimeout(()=>{if(!F.logs.includes(L))return;const next=L.kind==='half'?'quarter':L.kind==='quarter'?null:'half';
+    if(S.sound){try{ac();noise({d:.05,g:.07,f:220,q:1,wet:.15});noise({d:.025,g:.05,f:2600,q:2,t:.01,wet:.15});if(next)noise({d:.18,g:.04,f:700,q:.7,t:.04,wet:.2})}catch(e){}}
+    for(let i=0;i<10;i++)F.chips.push({p:[BLOCK.c[0],BLOCK.h+.25,BLOCK.c[2]],v:[(Math.random()-.5)*1.6,.6+Math.random()*1.2,(Math.random()-.5)*1.2],l:1});
+    if(!next)return;const i=F.logs.indexOf(L);F.logs.splice(i,1);const R=[Math.cos(F.yaw),0,-Math.sin(F.yaw)];
+    for(const k of [-1,1]){const c=v3(v3(BLOCK.c,R,k*.32),[0,BLOCK.h+.12,0]),P=fireNewLog(c,Math.atan2(-R[2],R[0])+Math.PI/2+(Math.random()-.5)*.4,false,next);P.burn=L.burn;P.catch=L.catch*.5;P.seed=L.seed+k;
+      P.oa=v3(P.a,R,-k*.012);P.ob=v3(P.b,R,-k*.012);F.logs.push(P)}},260)}
+function fireAxe(Dm,now){const F=FIRE,B=BLOCK.c,R=[Math.cos(F.yaw),0,-Math.sin(F.yaw)],t=F.axe?(now-F.axe.t)/1000:9,
+    /* idle: leaning on the block's side; swinging: raised behind, down onto the block's top, then back */
+    k=t<.18?t/.18:t<.3?1-((t-.18)/.12)*1.0:t<.7?Math.min(1,(t-.3)/.4):9,
+    idle=t>=.7,raise=t<.18?brkEase(t/.18):t<.3?1-brkEase((t-.18)/.12):0;
+  let hand,head;if(idle){hand=v3(v3(B,R,BLOCK.r+.22),[0,.5,0]);head=v3(v3(B,R,BLOCK.r+.04),[0,.06,0])}
+  else{const top=[B[0],BLOCK.h+.28,B[2]];hand=v3(top,[0,.5+raise*.2,0]);head=v3(top,[R[0]*-.0,raise*.55-.02,R[2]*-.0]);head=v3(head,v3([0,0,0],R,raise*-.25))}
+  B3.limb(Dm,hand,head,.018,.022,[.55,.4,.24],0,5);const d=sub3(head,hand),dl=len3(d)||1,u=d.map(x=>x/dl),side=[u[2],0,-u[0]],sl=Math.hypot(side[0],side[2])||1,sd=side.map(x=>x/sl);
+  const h0=v3(head,u,-.02),blade=v3(h0,sd,.12),back=v3(h0,sd,-.05);B3.limb(Dm,back,blade,.03,.045,[.45,.47,.5],0,4);B3.limb(Dm,v3(blade,u,-.03),v3(blade,u,.03),.012,.012,[.78,.8,.82],0,4);
+  F.chips=F.chips||[];F.chips=F.chips.filter(c=>{c.p=v3(c.p,c.v,1/60);c.v[1]-=.06;c.l-=1/60*.9;if(c.p[1]<fireFloor(c.p[0],c.p[2])+.01){c.p[1]=fireFloor(c.p[0],c.p[2])+.01;c.v=[0,0,0]}if(c.l<=0)return false;
+    const s=.018;B3.tri(Dm,[c.p[0]-s,c.p[1],c.p[2]],[c.p[0]+s,c.p[1],c.p[2]+s*.5],[c.p[0],c.p[1]+s*.6,c.p[2]-s],[.85,.7,.48]);return true})}
+/* a split piece: its cross-section a half or a quarter of the round, bark on the curve and pale wood on the flat faces; the flat
+   side turned down when it lies, as split wood does; charred and glowing as it burns */
+function fireSplitDraw(Dm,L,g,out){const {r}=logDims(L),a=L.a,b=L.b,F0=logFrame(a,b),char=Math.min(1,L.burn*2.4),ash=Math.max(0,(L.burn-.45)/.55),R=r/WOOD[L.kind].r;
+  let bark=fireCol([.42,.27,.15],[.07,.05,.05],char);bark=fireCol(bark,[.58,.55,.52],ash*.75);let cut=fireCol([.82,.66,.44],[.12,.07,.05],char);
+  const hotK=out?0:g*Math.min(1,char*1.5+.2);bark=fireCol(bark,[1,.42,.1],hotK*.35);cut=fireCol(cut,[1,.45,.12],hotK*.7);
+  /* the profile in the log's own round: an arc (half: 180 degrees, quarter: 90) and the centre, turned so the arc is on top */
+  const span=L.kind==='half'?Math.PI:Math.PI/2,n=L.kind==='half'?5:3;let up=[0,1,0];const pu=dot3(up,F0.p),wu=dot3(up,F0.w),mid=Math.atan2(wu,pu);
+  const pts=[];for(let i=0;i<=n;i++){const t=mid-span/2+span*i/n;pts.push([Math.cos(t)*R,Math.sin(t)*R])}
+  const cen=[-Math.cos(mid)*R*(L.kind==='half'?.05:.1),-Math.sin(mid)*R*(L.kind==='half'?.05:.1)];
+  const at=(o,q)=>[o[0]+F0.p[0]*q[0]+F0.w[0]*q[1],o[1]+F0.p[1]*q[0]+F0.w[1]*q[1],o[2]+F0.p[2]*q[0]+F0.w[2]*q[1]];
+  for(let i=0;i<n;i++)B3.quad(Dm,at(a,pts[i]),at(b,pts[i]),at(b,pts[i+1]),at(a,pts[i+1]),bark);
+  B3.quad(Dm,at(a,pts[n]),at(b,pts[n]),at(b,cen),at(a,cen),cut);B3.quad(Dm,at(a,cen),at(b,cen),at(b,pts[0]),at(a,pts[0]),cut);
+  for(const o of [a,b])for(let i=0;i<n;i++)B3.tri(Dm,at(o,cen),at(o,pts[i]),at(o,pts[i+1]),cut);
+  if(hotK>.2)B3.quad(Dm,at(a,[cen[0]*1.3,cen[1]*1.3]),at(b,[cen[0]*1.3,cen[1]*1.3]),at(b,pts[n]),at(a,pts[n]),fireCol([.3,.05,.02],[1,.5,.12],hotK),-1)}
 function fireHit(cx,cy){const X=BRK.x3;if(!X.proj)return null;const d=$('#brkGL').width/innerWidth,x=cx*d,y=cy*d,W=$('#brkGL').width;
   const near=(p,r)=>{if(!p)return 9;const q=X.proj(p),R=r*W/(q[2]*.75);return Math.hypot(q[0]-x,q[1]-y)/R};
   let best=null;FIRE.logs.forEach((L,i)=>{const A=X.proj(L.a),B=X.proj(L.b),ab=[B[0]-A[0],B[1]-A[1]],l2=ab[0]*ab[0]+ab[1]*ab[1]||1,s=Math.max(0,Math.min(1,((x-A[0])*ab[0]+(y-A[1])*ab[1])/l2)),px=A[0]+ab[0]*s,py=A[1]+ab[1]*s,R=Math.max(16*d,(L.r||.06)*1.8*W/(((A[2]+B[2])/2)*.75)),k=Math.hypot(x-px,y-py)/R;
-    if(k<1&&(!best||k<best[0]))best=[k,'log',i]});if(best)return best;
+    if(k<1&&(!best||k<best[0]))best=[k,L.onBlock&&s>.6?'chop':'log',i]});if(best)return best;
+  if(near([BLOCK.c[0],BLOCK.h,BLOCK.c[2]],BLOCK.r*1.1)<1)return[0,'block'];
   if(near(X.catP,.32)<1)return[0,'cat'];if(near(X.pile,.36)<1&&FIRE.logs.length<FIRE_MAX)return[0,'pile'];
-  const g=fireRay(cx,cy,.06),r=Math.hypot(g[0],g[2]);if(r<.42)return[0,'fire'];if(r<1.12)return[0,'ground'];return null}
+  const g=fireRay(cx,cy,.06),r=Math.hypot(g[0],g[2]);if(r<.42)return[0,'fire'];if(r<1.7)return[0,'ground'];return null}
 {let pd=null;
  const down=e=>{if(!BRK.on||BRK.scene!=='fire'||e.button>0||e.target.closest('button,.brk-line,.brk-rest'))return;const h=fireHit(e.clientX,e.clientY);if(!h)return;
    e.stopPropagation();e.preventDefault();pd={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,tl:performance.now(),h,moved:false,id:e.pointerId}};
@@ -10482,7 +10535,7 @@ function fireHit(cx,cy){const X=BRK.x3;if(!X.proj)return null;const d=$('#brkGL'
  const move=e=>{if(!pd||e.pointerId!==pd.id)return;e.stopPropagation();const dx=e.clientX-pd.x,dy=e.clientY-pd.y;
    if(!pd.moved&&Math.hypot(dx,dy)>8){pd.moved=true;const k=pd.h[1];
      if(k==='pile'){const L=fireNewLog(fireRay(e.clientX,e.clientY,.62),-FIRE.yaw,true);FIRE.logs.push(L);FIRE.held=L;if(S.sound){try{ac();noise({d:.06,g:.03,f:900,q:1,wet:.1})}catch(x){}}}
-     else if(k==='log'){const L=FIRE.logs[pd.h[2]];if(L){FIRE.held=L;const d2=sub3(L.b,L.a);L.yaw=Math.atan2(d2[2],d2[0]);if(L.hl>.3)fireSparks(8,.8,.3,v3(L.a,d2,.5))}}
+     else if(k==='log'||k==='chop'){const L=FIRE.logs[pd.h[2]];if(L){L.onBlock=false;FIRE.held=L;const d2=sub3(L.b,L.a);L.yaw=Math.atan2(d2[2],d2[0]);if(L.hl>.3)fireSparks(8,.8,.3,v3(L.a,d2,.5))}}
      else if(k==='fire')FIRE.poker=fireRay(e.clientX,e.clientY,.16);
      else FIRE.turning=true}
    if(!pd.moved)return;
@@ -10493,11 +10546,15 @@ function fireHit(cx,cy){const X=BRK.x3;if(!X.proj)return null;const d=$('#brkGL'
      FIRE.poke=Date.now()+800;if(Math.random()<.3)fireSparks(2,.8,.2,p);return}
    const now=performance.now(),dtt=Math.max(8,now-pd.tl)/1000,step=(e.clientX-pd.lx)*.006;FIRE.ty-=step;FIRE.vy=Math.max(-.8,Math.min(.8,-step/dtt));pd.lx=e.clientX;pd.tl=now};
  const up=e=>{if(!pd||e.pointerId!==pd.id)return;e.stopPropagation();const P=pd;pd=null;FIRE.turning=false;FIRE.poker=null;
-   if(FIRE.held){const L=FIRE.held;FIRE.held=null;const v=(L.vel||[0,0,0]).map(x=>Math.max(-2,Math.min(2,x))),h=1/60;L.oa=v3(L.a,v,-h);L.ob=v3(L.b,v,-h);if(S.sound){try{ac();noise({d:.08,g:.03,f:500,q:.8,wet:.1})}catch(x){}}return}
+   if(FIRE.held){const L=FIRE.held;FIRE.held=null;const g0=fireRay(e.clientX,e.clientY,BLOCK.h);
+     if(e.type==='pointerup'&&Math.hypot(g0[0]-BLOCK.c[0],g0[2]-BLOCK.c[2])<BLOCK.r*1.6&&!FIRE.logs.some(o=>o.onBlock)&&L.kind!=='quarter'){fireStand(L);return}
+     const v=(L.vel||[0,0,0]).map(x=>Math.max(-2,Math.min(2,x))),h=1/60;L.oa=v3(L.a,v,-h);L.ob=v3(L.b,v,-h);if(S.sound){try{ac();noise({d:.08,g:.03,f:500,q:.8,wet:.1})}catch(x){}}return}
    if(P.moved||e.type!=='pointerup')return;const h=P.h,now=Date.now();
    if(h[1]==='fire'){FIRE.poke=now+1500;fireSparks(18);if(S.sound){try{ac();for(let i=0;i<5;i++)noise({d:.03,g:.02,f:2500+Math.random()*2500,q:2,t:i*.05,wet:.2})}catch(x){}}}
    else if(h[1]==='log'){/* a tap turns the log a little where it lies, and it settles again */const L=FIRE.logs[h[2]];if(L){const c=v3(L.a,sub3(L.b,L.a),.5),d2=sub3(L.b,L.a),a=Math.atan2(d2[2],d2[0])+Math.PI/4,{len}=logDims(L),dd=[Math.cos(a),0,Math.sin(a)];
        L.a=v3(v3(c,dd,-len/2),[0,.04,0]);L.b=v3(v3(c,dd,len/2),[0,.04,0]);L.oa=[...L.a];L.ob=[...L.b];FIRE.poke=now+800;if(L.hl>.2)fireSparks(10,.8,.3,c);if(S.sound){try{ac();noise({d:.12,g:.04,f:700,q:.8,wet:.2})}catch(x){}}}}
+   else if(h[1]==='chop'){fireChop(FIRE.logs[h[2]])}
+   else if(h[1]==='block'){if(S.sound){try{ac();noise({d:.05,g:.03,f:320,q:1.2,wet:.1})}catch(x){}}}
    else if(h[1]==='cat'){FIRE.cat=now;if(S.sound){try{ac();for(let i=0;i<10;i++)noise({d:.06,g:.012,f:140,q:3,t:i*.08,wet:.1})}catch(x){}}}
    else if(h[1]==='pile'){/* the pile is carried, not tapped: it gives a little shake */if(S.sound){try{ac();noise({d:.06,g:.025,f:600,q:1,wet:.1})}catch(x){}}}};
  window.addEventListener('pointerdown',down,true);window.addEventListener('pointermove',move,true);window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',up,true);}
@@ -11664,7 +11721,7 @@ const DISC=[
   i:'<path d="M11 6h26v36H11z"/><path d="M15.500 6v36"/><rect x="20.500" y="14" width="12" height="12"/><path d="M20.500 18h12M20.500 22h12M24.500 14v12M28.500 14v12"/>'},
  {id:'window',web:1,n:'Behind the posters',r:'The posters in the bookstore are not all what they seem. Some of them lead somewhere.',h:'On the website, in the bookstore, <b>tap one of the invented posters</b> (the ones on the shelves, with the made-up names). It unrolls into a little window of its own: a perfume house, an arcade, a revue, a sleeper train. <b>Tap its picture</b> and it answers; its one button gives you a keepsake with your name on it. None of it is an advertisement, and nothing there is for sale.',
   i:'<rect x="8" y="7" width="32" height="34" rx="2"/><path d="M8 14h32"/><circle cx="12" cy="10.500" r=".9"/><circle cx="15.500" cy="10.500" r=".9"/><path d="M15 21l5 7 4-4 9 11H15z"/><circle cx="30" cy="21" r="2.500"/>'},
- {id:'breakroom',quiet:1,n:'The break room',r:'There is something under the book. It only shows when the book is shut and pushed out of the way.',h:'With the book closed, <b>swipe it up</b>: it slides away, and beneath it waits a quiet room for a break. Press <b>Start break</b> and a little fire is lit on a hearth. It lives on wood: <b>carry a log</b> from the woodpile and let it go where you like; logs fall, roll and stack, burn from the heart of the fire outwards, and fall into coals; left alone the fire goes out. <b>Drag through the fire</b> to poke it, pick a log up to move it, tap one to turn it, and slide across the stones to turn the hearth round. With the <b>bellows</b> you can blow on it, really blow, into the phone: short breaths, and let it breathe in between. Stay a while and someone comes to sit by it. <b>Swipe down</b> and the book comes back.',
+ {id:'breakroom',quiet:1,n:'The break room',r:'There is something under the book. It only shows when the book is shut and pushed out of the way.',h:'With the book closed, <b>swipe it up</b>: it slides away, and beneath it waits a quiet room for a break. Press <b>Start break</b> and a little fire is lit on a hearth. It lives on wood: <b>carry a log</b> from the woodpile and let it go where you like; logs fall, roll and stack, burn from the heart of the fire outwards, and fall into coals; left alone the fire goes out. <b>Drag through the fire</b> to poke it, pick a log up to move it, tap one to turn it, and slide across the stones to turn the hearth round. Stand a log on the <b>chopping block</b> and tap its top: the axe splits it, and the halves can be split again, into kindling that catches quickly. With the <b>bellows</b> you can blow on it, really blow, into the phone: short breaths, and let it breathe in between. Stay a while and someone comes to sit by it. <b>Swipe down</b> and the book comes back.',
   i:'<path d="M12 34h24l-3 7H15z"/><path d="M24 34c0-6-5-8-4-14s6-5 5-11"/><path d="M22 24c-4-1-7 0-9 2M25 16c3-1 6 0 8 2"/><ellipse cx="12" cy="25" rx="6" ry="3"/><ellipse cx="34" cy="17" rx="6" ry="3"/><ellipse cx="25" cy="8" rx="7" ry="3.500"/>'}];
 if(window.NinesApp||window.NINES_APP)for(let k=DISC.length-1;k>=0;k--)if(DISC[k].web)DISC.splice(k,1);   /* the poster windows live on the website only */
 const discState=()=>{const d=S.disc&&typeof S.disc==='object'?S.disc:(S.disc={f:{},t:{}});d.f=d.f||{};d.t=d.t||{};return d};
@@ -12290,15 +12347,18 @@ function posterWindow(el){const id=el.dataset.poster,a=ADS.find(x=>x.id===id)||X
       <p class="pw-foot">Invented by the bookstore · not an advertisement · nothing here is for sale</p></div></div>`;
   document.body.appendChild(v);const win=v.querySelector('.pw-win'),W=win.getBoundingClientRect();
   /* out of the poster: from its place and size on the shelf to the middle, unrolling from the top */
-  if(!reduced){const sx=r.width/W.width,sy=r.height/W.height,tx=r.left+r.width/2-(W.left+W.width/2),ty=r.top+r.height/2-(W.top+W.height/2);
-    win.animate([{transform:`translate(${tx}px,${ty}px) scale(${sx},${sy})`,clipPath:'inset(0 0 92% 0 round 6px)',opacity:.6},{transform:`translate(${tx*.15}px,${ty*.15-10}px) scale(1.02)`,clipPath:'inset(0 0 25% 0 round 10px)',opacity:1,offset:.55},{transform:'none',clipPath:'inset(0 0 0 0 round 10px)',opacity:1}],{duration:680,easing:'cubic-bezier(.25,.8,.3,1)'});
-    v.querySelector('.pw-dim').animate([{opacity:0},{opacity:1}],{duration:400,fill:'backwards'})}
+  /* it grows out of the poster: from the poster's place and width, one even scale (never squashed), fading in as it leaves it;
+     transform and opacity only, so the phone draws it on the graphics chip without a dropped frame */
+  if(!reduced){const s0=Math.max(.12,r.width/W.width),tx=r.left+r.width/2-(W.left+W.width/2),ty=r.top+r.height/2-(W.top+W.height/2);
+    win.style.willChange='transform,opacity';
+    win.animate([{transform:`translate(${tx}px,${ty}px) scale(${s0})`,opacity:0},{opacity:1,offset:.3},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.2,.9,.25,1)',fill:'backwards'}).finished.then(()=>{win.style.willChange=''},()=>{});
+    v.querySelector('.pw-dim').animate([{opacity:0},{opacity:1}],{duration:320,easing:'ease-out',fill:'backwards'})}
   if(S.sound){try{ac();tone({f:392,f2:523,g:.03,d:.3,wet:.4})}catch(e){}}
   disc('window');nlog('shop','poster window '+id);
   const close=()=>{if(v._closing)return;v._closing=1;cancelAnimationFrame(fxRaf);const R2=el.isConnected?el.getBoundingClientRect():r,W2=win.getBoundingClientRect();
     if(reduced){v.remove();return}const tx=R2.left+R2.width/2-(W2.left+W2.width/2),ty=R2.top+R2.height/2-(W2.top+W2.height/2);
     v.querySelector('.pw-dim').animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'});
-    win.animate([{transform:'none',clipPath:'inset(0 0 0 0 round 10px)',opacity:1},{transform:`translate(${tx}px,${ty}px) scale(${R2.width/W2.width},${R2.height/W2.height})`,clipPath:'inset(0 0 88% 0 round 6px)',opacity:.3}],{duration:420,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'}).finished.then(()=>v.remove(),()=>v.remove())};
+    win.animate([{transform:'none',opacity:1},{opacity:1,offset:.6},{transform:`translate(${tx}px,${ty}px) scale(${Math.max(.12,R2.width/W2.width)})`,opacity:0}],{duration:380,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'}).finished.then(()=>v.remove(),()=>v.remove())};
   v.querySelector('.pw-dim').onclick=close;v.querySelector('.pw-x').onclick=close;v.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
   /* the picture answers a tap: mist, stars, notes, bubbles, snow, steam, confetti or speed, in the poster's own colours */
   const hero=v.querySelector('.pw-hero'),cv=hero.querySelector('.pw-fx'),g=cv.getContext('2d'),parts=[];let fxRaf=0,last=0;
@@ -12672,7 +12732,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();if(!adsOff())a
        over=Math.abs(dx*k)>max?dx-Math.sign(dx)*max/k:0;turnTo(g.st,g.mouse?Math.max(-30,Math.min(30,r0.x-dy*.5)):r0.x,r0.y+turn,false)}
      if(g.st)over=0;   /* a drag that turns a thing never moves the shop */
      g.off=over;body.style.transition='none';body.style.transform=over?`translateX(${over*.85}px)`:'';body.style.opacity=over?String(1-Math.min(.5,Math.abs(over)/700)):''});
-   const end=e=>{if(!g||e.pointerId!==g.id)return;if(g.mode==='p'){const pz=g.pz,sh=g.sh,tap=e.type==='pointerup'&&g.m<8&&performance.now()-g.t0<450;g=null;pz._peel=null;if(tap&&pwOpenable(pz))setTimeout(()=>posterWindow(pz),40);pz.classList.remove('straining');tearEnd(pz);pz.style.removeProperty('--strain');sh.style.transition='transform .35s cubic-bezier(.3,1.6,.5,1)';sh.style.transform='';setTimeout(()=>{if(!sh.style.transform)pz.classList.remove('peeling');sh.style.transition=''},360);return}
+   const end=e=>{if(!g||e.pointerId!==g.id)return;if(g.mode==='p'){const pz=g.pz,sh=g.sh,tap=e.type==='pointerup'&&g.m<8&&performance.now()-g.t0<450;g=null;pz._peel=null;if(tap&&pwOpenable(pz))requestAnimationFrame(()=>posterWindow(pz));pz.classList.remove('straining');tearEnd(pz);pz.style.removeProperty('--strain');sh.style.transition='transform .35s cubic-bezier(.3,1.6,.5,1)';sh.style.transform='';setTimeout(()=>{if(!sh.style.transform)pz.classList.remove('peeling');sh.style.transition=''},360);return}
      clearTimeout(g.lp);const G=g;g=null;if(G.held)v._swiped=performance.now();
      if(G.st){const r0=rest(G.st);turnTo(G.st,r0.x,r0.y,true)}
      if(G.mode==='h'){v._swiped=performance.now();const fast=Math.abs(G.vx)>.55&&Math.abs(G.off)>24;
@@ -13955,11 +14015,17 @@ function foldSeam(){if(foldTest)return foldTest;
 try{navigator.devicePosture?.addEventListener('change',()=>{fit();setTimeout(fit,320)})}catch(e){}
 /* the stage measured as it stands, without the break room's push and turn (a turned box measures larger: the book would grow or shrink) */
 const stageRect=()=>{const e=$('#stage'),k1=e.style.translate,k2=e.style.rotate;if(!k1&&!k2)return e.getBoundingClientRect().toJSON();e.style.translate='none';e.style.rotate='none';const r=e.getBoundingClientRect().toJSON();e.style.translate=k1;e.style.rotate=k2;return r};
+/* a phone browser's bars (the address bar, the navigation bar) come and go and change the page's height by a little: the book
+   keeps one size for a width, the one for the shortest height seen, so it never grows and shrinks with them; a real change
+   (turning the phone, a fold opened, a window resized more than a bar's worth) still refits */
+const stageFit=()=>{const r=stageRect(),w=Math.round(r.width),bar=Math.max(170,(fit.h||0)*.22);
+  if(fit.w!==w||!fit.h||Math.abs(r.height-fit.h)>bar){fit.w=w;fit.h=r.height}else if(r.height<fit.h)fit.h=r.height;
+  if(r.height>fit.h){const d=r.height-fit.h;r.top+=d/2;r.y=r.top;r.bottom-=d/2;r.height=fit.h}return r};
 function fit(){if(root.classList.contains('ov-fly'))return;   /* the book is flying in or out of the widget: measured when it lands */
-  let st=stageRect();
+  let st=stageFit();
   const phone=st.width<=600,spill=immersed?0:(phone?36:58)-(S.wide||S.flowers?0:4);   /* 4: the upright book's page block and bookmarks sit that much left of the board's middle; with the vase out, its corner keeps the old room */
   // a wide screen with room beside the book lets it reach down into the band the corner buttons use
-  {const roomy=document.body.classList.contains('roomy'),Hfull=st.height+(roomy?0:48),bw=.63*(Hfull-16+40);const want=!immersed&&!phone&&(st.width-bw)/2>=100;if(want!==roomy){document.body.classList.toggle('roomy',want);st=stageRect()}}   /* the stage is measured again right away rather than waiting for another pass that may never come */   // the ribbons' reach beyond the book, kept on both sides so the book stays centred
+  {const roomy=document.body.classList.contains('roomy'),Hfull=st.height+(roomy?0:48),bw=.63*(Hfull-16+40);const want=!immersed&&!phone&&(st.width-bw)/2>=100;if(want!==roomy){document.body.classList.toggle('roomy',want);st=stageFit()}}   /* the stage is measured again right away rather than waiting for another pass that may never come */   // the ribbons' reach beyond the book, kept on both sides so the book stays centred
   const W=st.width-(immersed?14:2*(spill+4)),H=st.height-(immersed?10:16),ex=2*(12+2),PX=immersed?28+6:12+6,PY=immersed?88+6:80+6,TWMIN=270,THMIN=160;
   // one portrait arrangement on every screen: puzzle above, instrument below.
   // The closed book's outer shape stays between RMIN (tall, phone) and RMAX (squarer, tablet):
@@ -17358,7 +17424,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 
 /* ================= boot ================= */
 function start(data){
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,firePhys,fireRay,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
