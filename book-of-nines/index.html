@@ -6,6 +6,19 @@
 <script>/* opened from the home-screen widget: see-through from the very first paint (no intro, no backdrop) */if(/[?&]overlay=1/.test(location.search)&&window.NinesApp)document.documentElement.classList.add("overlay")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>/* in the Android app the page is an app, not a web page: it cannot be pinched or double-tapped bigger (the book has its own magnifier) */if(window.NinesApp){document.querySelector('meta[name="viewport"]').content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover";document.documentElement.classList.add("app")}</script>
+<script>/* slow devices (an old tablet, a budget phone): the book notices and draws less, with the same look: html.lite, window.NINES_LITE,
+   liteDPR(max) for the canvases that are drawn again every frame. Decided for each device (the automatic tests start full, unless ?lite=1) (kept in this browser, never in the save,
+   which travels to other devices): a quick measure of the processor before anything else, then the frames themselves while things
+   move (PerfWatch, in the book). A decision is kept a week, then looked at again. ?lite=1 or ?lite=0 forces it, for testing. */
+(function(){var K='nines.lite',st=null,lite=false,why='';try{st=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  var f=/[?&]lite=([01])\b/.exec(location.search),best=1e9;
+  for(var r=0;r<3;r++){var t0=performance.now(),a=0;for(var i=0;i<100000;i++)a+=Math.sqrt(i*a%97+i);best=Math.min(best,performance.now()-t0)}
+  window.NINES_BENCH=+best.toFixed(2);
+  if(f){lite=f[1]==='1';why='asked'}else if(/[?&]test\b/.test(location.search)){why='test'}else if(st&&Date.now()-st.t<6048e5){lite=!!st.on;why=st.why||'kept'}else if(best>6.5){lite=true;why='processor'}
+  window.NINES_LITE=lite;window.NINES_LITE_WHY=why;if(lite)document.documentElement.classList.add('lite');
+  window.liteDPR=function(max){var d=window.devicePixelRatio||1;return Math.min(max||2,window.NINES_LITE?Math.min(d,1.25):d)};
+  window.setLite=function(on,why){on=!!on;window.NINES_LITE=on;window.NINES_LITE_WHY=why||'';document.documentElement.classList.toggle('lite',on);
+    try{localStorage.setItem(K,JSON.stringify({on:on,t:Date.now(),why:why||''}))}catch(e){}try{window.dispatchEvent(new CustomEvent('nines-lite',{detail:on}))}catch(e){}}})()</script>
 <title>The Book of Nines — An Interactive Sudoku Codex</title>
 <meta name="google-adsense-account" content="ca-pub-6323573559644791">
 <meta name="description" content="Open an antique book of ninety-nine Sudoku puzzles, tear off a daily page, and challenge friends through the wireless fax.">
@@ -291,9 +304,9 @@ body.kbd button:focus-visible,body.kbd .cover:focus-visible{outline:3px solid va
 .board.col .tcell{padding-top:6px}
 .pcell{position:relative;perspective:2200px}
 /* a page being turned rises off the book: it passes over the instrument, not under it */
-.board>.pcell.turning,.board>.pcell:has(>.turn-stage,>.flipper){z-index:5}
+.board>.pcell.turning,.board>.pcell.pturn{z-index:5}
 /* the book clips itself 60px beyond its edge (for the cover's swing); a page being turned may reach further, over the background */
-.board:has(>.pcell.turning),.board:has(>.pcell>.turn-stage),.board:has(>.pcell>.flipper){clip-path:none!important}
+.board.pturn{clip-path:none!important}   /* while a page turns (set by the script)  */
 .board.shake{animation:bump .5s}
 @keyframes bump{20%{transform:rotate(-1deg) scale(1.015)}45%{transform:rotate(.8deg)}70%{transform:rotate(-.4deg)}}
 .paper{background:var(--paper)}
@@ -316,7 +329,8 @@ body.kbd button:focus-visible,body.kbd .cover:focus-visible{outline:3px solid va
 .gridwrap{position:relative;width:var(--gs,297px);height:var(--gs,297px);flex:0 0 auto}
 .grid{position:absolute;inset:0;border-radius:4px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));
   box-shadow:0 0 0 4px var(--ink)}
-.cell{position:relative;display:grid;place-items:center;cursor:pointer;color:var(--ink);min-width:0;min-height:0;
+.cell{position:relative;display:grid;place-items:center;cursor:pointer;color:var(--ink);min-width:0;min-height:0;contain:size layout style;   /* a square's own size comes from the grid: a number written in it lays out only the square, not the page */
+  
   border-right:1.5px solid var(--paperLo);border-bottom:1.5px solid var(--paperLo);transition:background-color .12s}
 .cell.c2,.cell.c5{border-right:3px solid var(--ink)} .cell.c8{border-right:0}
 .cell.r2,.cell.r5{border-bottom:3px solid var(--ink)} .cell.r8{border-bottom:0}
@@ -346,9 +360,10 @@ svg.shp{fill:currentColor}
 .pop .g{animation:pop .38s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:scale(.2) rotate(-14deg)}60%{transform:scale(1.22) rotate(4deg)}100%{transform:none}}
 @keyframes jitter{0%,100%{transform:none}25%{transform:translateX(-3px)}50%{transform:translateX(3px)}75%{transform:translateX(-3px)}}
-.flash{animation:flash .7s ease-out both;animation-delay:var(--d,0s)}
+.flash::before{content:"";position:absolute;inset:0;background:var(--gold);opacity:0;pointer-events:none;will-change:opacity;animation:flash .7s ease-out both;animation-delay:var(--d,0s)}
+.cell>.g{position:relative}   /* the number stands over the gold of a finished line (the gold fades on its own layer: nothing to paint again) */
 .flash .g,.wave .g{animation:hop .5s cubic-bezier(.3,1.7,.5,1) both;animation-delay:var(--d,0s)}
-@keyframes flash{0%{background:var(--gold)}100%{background:transparent}}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
 @keyframes hop{0%{transform:none}40%{transform:translateY(-24%) scale(1.18) rotate(-6deg)}100%{transform:none}}
 
 /* solved */
@@ -1028,8 +1043,8 @@ body.radio-side .radiobtn{left:auto;margin-left:0;right:max(11px,env(safe-area-i
 .turn-leaf{position:absolute;left:0;top:0;transform-style:preserve-3d}
 .turn-strip{position:absolute;top:0;height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
 .turn-sf,.turn-sb{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}.turn-sb{transform:rotateY(180deg)}
-.turn-sf>i,.turn-sb>i{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
-.turn-cast{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(15,8,0,.42),rgba(15,8,0,.2) 62%,transparent)}
+.turn-sf>i,.turn-sb>i{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;will-change:opacity}   /* the shade of a strip changes every frame: on its own layer, so the page copy under it is not painted again */
+.turn-cast{position:absolute;left:0;top:0;bottom:0;transform-origin:0 0;will-change:transform,opacity;background:linear-gradient(90deg,rgba(15,8,0,.42),rgba(15,8,0,.2) 62%,transparent)}
 .turn-blank{position:absolute!important;left:0;top:0;margin:0}.turn-floor{z-index:0}
 .turn-vf{position:absolute!important;left:0;top:0;margin:0;box-sizing:border-box}.turn-bf{z-index:0}
 .turn-stage.vturn{transform:scaleX(-1);perspective:2200px;z-index:8}
@@ -1879,7 +1894,7 @@ body.vin3d .mb-vin .v-side{transform:perspective(200px) rotateX(14deg);box-shado
 body.immersed .vinyl-big{display:none!important}
 @media (prefers-reduced-motion:reduce){.vinyl-big{animation:none}}
 /* the stage spans the screen: its empty part lets taps through to what lies behind it (the big record) */
-body:has(#vinylBig:not([hidden])) #stage{pointer-events:none}body:has(#vinylBig:not([hidden])) #stage>*{pointer-events:auto}
+body.vinyl-big-on #stage{pointer-events:none}body.vinyl-big-on #stage>*{pointer-events:auto}
 .vinpos{flex-wrap:wrap;gap:6px 10px}.vinpos .mag-choice{display:inline-flex;gap:6px}.vinpos .mag-choice button{margin:0}
 html,body{overflow-x:hidden}
 /* little room under the book: the record stands just left of the bar instead of inside it */
@@ -2488,11 +2503,11 @@ body.tc-picking .app,body.tc-picking .veil,body.tc-picking .toast{cursor:crossha
 @property --dr{syntax:'<number>';inherits:false;initial-value:-30}
 /* only the top sheet dies, not the pages beneath it: a grey wash inside the page itself (it is clipped to the page),
    blended so it takes the colour out of everything under it. It spreads from the middle of the page to its edges */
-#page::before{content:"";display:block!important;position:absolute;inset:0;z-index:40;pointer-events:none;/* (the paper's own ::before is switched off elsewhere; this one is the death) */-webkit-backdrop-filter:grayscale(.92) brightness(.94);backdrop-filter:grayscale(.92) brightness(.94);--dr:-30;opacity:0;
+#page::before{content:"";display:block!important;position:absolute;inset:0;z-index:40;pointer-events:none;/* (the paper's own ::before is switched off elsewhere; this one is the death) */--dr:-30;opacity:0;
   -webkit-mask:radial-gradient(circle at 50% 46%,#000 calc(var(--dr) * 1%),transparent calc(var(--dr) * 1% + 26%));mask:radial-gradient(circle at 50% 46%,#000 calc(var(--dr) * 1%),transparent calc(var(--dr) * 1% + 26%));
   transition:--dr 3.6s cubic-bezier(.55,0,.75,.9),opacity .4s}
 #page::after{z-index:41}
-#page.dead::before{--dr:110;opacity:1}
+#page.dead::before{--dr:110;opacity:1;-webkit-backdrop-filter:grayscale(.92) brightness(.94);backdrop-filter:grayscale(.92) brightness(.94)}   /* the grey wash only on a dead page: an idle backdrop filter is drawn again whenever anything behind it moves */
 #page.dead{--deadDim:1}
 #page.dead .grid,#page.dead .lives{transition:opacity 2.8s .4s;opacity:.86}
 @media (prefers-reduced-motion:reduce){#page::before{transition:none}}
@@ -3403,7 +3418,7 @@ body.brk-on .app,body.brk-on button:not(.brk-end):not(.brk-stay):not(.brk-yes):n
 /* the fire: no dark cover, the room behind stays as it is and answers to a finger (the fire takes only the touches that land on it) */
 .brk.fire::before{background:radial-gradient(78% 58% at 50% 50%,rgba(8,6,5,0) 22%,rgba(8,6,5,.38) 55%,rgba(6,4,3,.82) 100%)}   /* a shadow round the edges, so the eye goes to the fire in the middle and its light */
 body.brk-on .brk.fire .brk-gl{pointer-events:none}
-body.brk-on .brk.fire~.app,body.brk-on:has(.brk.fire) .app{opacity:0!important}
+body.brk-on .brk.fire~.app,body.brk-on.brk-fire .app{opacity:0!important}
 .st-tea{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* the bellows by the fire: a small round button; on, it is gilt, and puffs while it hears a blow; "Blow" appears and fades */
 .brk-row{display:flex;align-items:center;gap:12px}
@@ -3421,7 +3436,7 @@ body.brk-on .brk.fire~.app,body.brk-on:has(.brk.fire) .app{opacity:0!important}
 .brk.offer .brk-go{opacity:1;transform:none;filter:none;pointer-events:auto;transition:opacity 1.4s cubic-bezier(.25,.6,.3,1),transform 1.4s cubic-bezier(.25,.6,.3,1),filter 1.4s}
 @media (prefers-reduced-motion:reduce){.brk .brk-go,.brk.offer .brk-go{transition:none;transform:none;filter:none}}
 /* at the fire every finger belongs to the game: no scrolling or zooming may take it (a carried log would be dropped) */
-html:has(body.brk-on),body.brk-on{touch-action:none}
+html.brk-on,body.brk-on{touch-action:none}   /* classes set by the script, not :has(): a :has() on the whole page makes every small change anywhere restyle everything */
 /* the cursor choice is only for a computer with a mouse: on a touch screen it is not shown */
 @media (hover:none),(pointer:coarse){.cur-grp{display:none}}
 /* the Patron's Counter: the sticker pack and the cursor pack beside No ads */
@@ -3429,6 +3444,9 @@ html:has(body.brk-on),body.brk-on{touch-action:none}
 .pc-art .pc-pic{width:100%;height:auto;display:block}
 a.pc-buy{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .pc-wa{min-width:150px}
+/* a light book (a slow device, see PerfWatch): the same look with less to draw. The ever-glowing lamps and screens hold still */
+html.lite .shopbtn .win,html.lite .shopbtn .lamp,html.lite .tvbtn .glow{animation:none}
+html.lite .stage::after{animation:none;opacity:.85}   /* the lamp's slow flicker over the whole screen: the screen drawn again sixty times a second, for ever */
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -6891,7 +6909,7 @@ function PainterlyRenderer() {
 
   R.init = (canvas) => { cv = canvas; ctx = cv.getContext('2d'); };
   R.resize = (w, h, world) => {
-    dpr = Math.min(MAXDPR, window.devicePixelRatio || 1); W = w; H = h;
+    dpr = Math.min(MAXDPR, window.liteDPR ? window.liteDPR(MAXDPR) : (window.devicePixelRatio || 1)); W = w; H = h;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     if (!caust) caust = makeCaustic();
     bg = makeBg(world); vig = makeVignette(); makePads(world); makeMotes();
@@ -7260,7 +7278,7 @@ function PixelRenderer() {
 
   R.init = (canvas) => { cv = canvas; ctx = cv.getContext('2d'); low = document.createElement('canvas'); lctx = low.getContext('2d'); };
   R.resize = (w, h, world) => {
-    dpr = Math.min(MAXDPR, window.devicePixelRatio || 1); W = w; H = h;
+    dpr = Math.min(MAXDPR, window.liteDPR ? window.liteDPR(MAXDPR) : (window.devicePixelRatio || 1)); W = w; H = h;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     cv.style.imageRendering = 'pixelated';
     px = clamp(Math.round(Math.min(w, h) / 150), 3, 8);
@@ -7536,7 +7554,7 @@ function InkRenderer() {
 
   R.init = (canvas) => { cv = canvas; ctx = cv.getContext('2d'); };
   R.resize = (w, h, world) => {
-    dpr = Math.min(MAXDPR, window.devicePixelRatio || 1); W = w; H = h;
+    dpr = Math.min(MAXDPR, window.liteDPR ? window.liteDPR(MAXDPR) : (window.devicePixelRatio || 1)); W = w; H = h;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     bg = makeBg(world); vig = makeVignette(); makeScene(world);
   };
@@ -8062,7 +8080,7 @@ const Toys=(()=>{
       const buf=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b};
       return{...pt,n,bp:buf(P),bn:buf(Nn),bc:buf(C)}});
     return{prog,U,A,parts,target:scene.target,halfW:scene.halfW,halfH:scene.halfH}}
-  function frame(now){if(!st)return;const {gl,cv,sc}=st;const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+  function frame(now){if(!st)return;const {gl,cv,sc}=st;const w=cv.clientWidth,h=cv.clientHeight,dpr=window.liteDPR?liteDPR(2):Math.min(2,devicePixelRatio||1);
     if(!w||!h){st.raf=requestAnimationFrame(frame);return}
     if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
     const t=(st.still?5:(now-st.t0)/1000);
@@ -8388,7 +8406,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.83 · built 2026-12-03 14:51 UTC';
+const NINES_BUILD='1.0.83 · built 2026-12-04 08:26 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -8412,6 +8430,25 @@ new MutationObserver(ms=>{for(const m of ms){for(const n of m.addedNodes)if(n.no
 nlog('start',`${NINES_BUILD||'dev'} · window ${innerWidth}x${innerHeight}`);
 const root=document.documentElement;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* PerfWatch: while something moves (the cover, a page turning, a line flashing, the seal, the bookstore opening, the fire), the
+   frames are timed; when too many come late on this device, the book turns light (see the head: setLite). It only ever turns
+   light by itself: a light book that runs well stays light for the week, so it does not go back and forth. */
+const PerfWatch=(()=>{let until=0,raf=0,last=0,slow=0,n=0,score=0,wins=0;const log=[];
+  const off=()=>/[?&]lite=[01]\b/.test(location.search)||/[?&]test\b/.test(location.search)&&!window.__perfWatch;
+  const end=()=>{raf=0;last=0;if(n>=20){const sh=slow/n;score=wins?score*.6+sh*.4:sh;wins++;log.push(+sh.toFixed(2));if(log.length>12)log.shift();
+      if(!window.NINES_LITE&&wins>=2&&score>.22)setLite(true,'frames')}slow=n=0};
+  const tick=t=>{if(last){const d=t-last;if(d<1500){n++;if(d>40)slow++;if(d>100)slow++}}last=t;if(t<until&&!document.hidden)raf=requestAnimationFrame(tick);else end()};
+  return{watch(ms=1200){if(off()||document.hidden)return;until=Math.max(until,performance.now()+ms);if(!raf)raf=requestAnimationFrame(tick)},get score(){return score},get log(){return log.slice()},get wins(){return wins}}})();
+/* quietJobs: work that can wait (pictures drawn ahead), done one job at a time while the player is not touching the screen and
+   nothing on it is moving; anything else postpones it */
+let lastTouch=0;for(const t of ['pointerdown','pointermove','keydown','wheel'])addEventListener(t,()=>{lastTouch=performance.now()},{capture:true,passive:true});
+const stillNow=()=>performance.now()-lastTouch>(NINES_LITE?2500:1200)&&!document.hidden&&!(typeof flipping!=='undefined'&&flipping)&&!(typeof BRK!=='undefined'&&BRK.on)&&!board.classList.contains('opening')&&
+  !document.getAnimations().some(a=>a.playState==='running'&&a.effect&&isFinite(a.effect.getComputedTiming().endTime));
+function quietJobs(jobs){const idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8,didTimeout:false}),80));
+  const next=d=>{if(!jobs.length)return;if(!stillNow()||d.timeRemaining()<6){setTimeout(()=>idle(next,{timeout:4000}),NINES_LITE?700:300);return}
+    try{jobs.shift()()}catch(e){}if(jobs.length)setTimeout(()=>idle(next,{timeout:4000}),NINES_LITE?250:40)};idle(next,{timeout:4000})}
+/* the canvases that are drawn every frame size themselves again when the book turns light */
+addEventListener('nines-lite',()=>{try{sizeBG()}catch(e){}try{if(BRK.on)brkSize()}catch(e){}});
 
 /* ================= data ================= */
 const CH=[['Gentle',46,41],['Mild',39,36],['Moderate',35,32],['Tough',31,29],['Fiendish',28,26],['Diabolical',26,24]];
@@ -9257,6 +9294,11 @@ const SCN=[{id:'still',label:'Still',icon:spr('moon')},{id:'retro',label:'Retro'
   {id:'night',label:'Night sky',icon:spr('stars')},{id:'paris',label:'Paris',icon:spr('eiffel')},{id:'macedonia',label:'Macedonia',icon:spr('sunrays')},{id:'apero',label:'Apéritif',icon:spr('coupe')},{id:'nyc',label:'New York',icon:spr('skyline')},{id:'lunar',label:'On the Moon',icon:spr('earth')},{id:'soiree',label:'Soirée',icon:spr('lamp')},{id:'heraldry',label:'Heraldry',icon:spr('fleur')},{id:'confetti',label:'Confetti',icon:spr('confetti')},{id:'snowfall',label:'Snowfall',icon:spr('stars')},{id:'xsugar',label:'Sugar and holly',icon:spr('stars')},{id:'xparade',label:'Christmas parade',icon:spr('stars')},{id:'roses',label:'Roses (touch to bloom)',icon:spr('rose')},{id:'roseprint',label:'Rose print',icon:spr('rose')},{id:'koi',label:'Koi pond',icon:spr('waves')},{id:'koipx',label:'Pixel koi pond',icon:spr('waves')},{id:'koiink',label:'Ink koi pond',icon:spr('waves')}];
 /* ================= DOM build ================= */
 const gridEl=$('#grid'),handEl=$('#hand'),pageEl=$('#page'),board=$('#board'),pcell=$('#pcell'),coverEl=$('#cover');
+/* while a page turns (a turn stage or a flipper is on the page's cell, or the cell is marked turning) the cell rises and the book stops
+   clipping: kept as classes by watching the cell's own children, not by a :has() rule, which costs a restyle on every change */
+{const sync=()=>{const on=pcell.classList.contains('turning')||[...pcell.children].some(c=>c.classList.contains('turn-stage')||c.classList.contains('flipper'));
+  if(pcell.classList.contains('pturn')!==on){pcell.classList.toggle('pturn',on);board.classList.toggle('pturn',on)}};
+ new MutationObserver(sync).observe(pcell,{childList:true,attributes:true,attributeFilter:['class']})}
 const cells=[];
 for(let i=0;i<81;i++){const d=document.createElement('div');d.className=`cell r${RW[i]} c${CL[i]}`;d.dataset.i=i;d.setAttribute('role','gridcell');gridEl.appendChild(d);cells.push(d)}
 const cards=[];
@@ -9301,7 +9343,7 @@ function setCoins(n){
   const t=String(Math.max(0,Math.min(g?9999:999,n))).padStart(N,'0');
   if(n>=9999&&!S.itself&&!S.itselfSaid){S.itselfSaid=1;if(n>(S.coinPeak|0))S.coinPeak=n;S.relSeen=S.relSeen||{};S.relSeen['bk:itself']=adDay();S.relNews=[...(S.relNews||[]),'bk:itself'];save();setTimeout(()=>toast('9,999 coins! The Book Itself has come into the shop.',4600),1500)}
   if(n>=999&&!S.odo4&&!S.giltSaid){S.giltSaid=1;if(n>(S.coinPeak|0))S.coinPeak=n;S.relSeen=S.relSeen||{};S.relSeen['in:gilt4']=adDay();S.relNews=[...(S.relNews||[]),'in:gilt4'];save();setTimeout(()=>toast('999 coins! A Gilt counter has come into the shop.',4200),900)}   /* the first time the counter runs full */box.querySelectorAll('.strip').forEach((st,k)=>st.style.setProperty('--d',t[k]));box.setAttribute('aria-label',n+' coins')}
-function steam(n=10){if(reduced)return;const b=board.getBoundingClientRect(),st=$('#stage').getBoundingClientRect();
+function steam(n=10){if(reduced)return;if(NINES_LITE)n=Math.ceil(n/2);const b=board.getBoundingClientRect(),st=$('#stage').getBoundingClientRect();
   for(let k=0;k<n;k++){const e=document.createElement('i');e.className='steam';const x=b.left-st.left+b.width*(.15+Math.random()*.7),y=b.top-st.top+4;
     e.style.left=x+'px';e.style.top=y+'px';const sz=5+Math.random()*7;e.style.width=e.style.height=sz+'px';$('#stage').appendChild(e);
     e.animate([{transform:'translate(-50%,0) scale(.4)',opacity:0},{opacity:.75,offset:.2},{transform:`translate(calc(-50% + ${(Math.random()-.5)*60}px),-${70+Math.random()*80}px) scale(1.6)`,opacity:0}],
@@ -9456,8 +9498,8 @@ function afterPlace(i,v,hinted){
   if(box.c.every(j=>G.vals[j]===G.sol[j])&&!(G.boxes&bit)){G.boxes|=bit;if(multi){attack=MP.room?.mode==='duel';if(attack)mpEvent('box',{box:BX[i]})}else if(!G.failed){reward=mult;S.coins+=reward}}
   const done=UOF[i].filter(u=>u.c.every(j=>G.vals[j]===G.sol[j]));
   if(done.length&&!isSolved()){
-    setTimeout(()=>sfx.unit(done.length),90);
-    done.forEach(u=>u.c.forEach((j,k)=>{const c=cells[j];c.style.setProperty('--d',(k*.035)+'s');c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1100)}));
+    setTimeout(()=>sfx.unit(done.length),90);PerfWatch.watch(1300);
+    {const fl=[];done.forEach(u=>u.c.forEach((j,k)=>{const c=cells[j];c.style.setProperty('--d',(k*.035)+'s');c.classList.remove('flash');fl.push(c)}));void gridEl.offsetWidth;fl.forEach(c=>{c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1100)})}   /* one layout for the line, not one for each square */
     chip(i,attack?'Box! · 1 damage transmitted':reward?`Box! +${reward} coin${reward===1?'':'s'} · ×${mult}`:done.map(u=>u.t).join(' + ')+'!');steam(4+done.length*3);if(done.some(u=>u.t==='Box'))Drama.go('box');
   }
   render();save();if(reward)animateBoxCoins(BX[i],reward);
@@ -9524,7 +9566,7 @@ function animateBoxCoins(boxIndex,amount){
     };
   }
 }
-function solved(){
+function solved(){PerfWatch.watch(2500);
   if(!G.failed)Drama.go('done');
   if(playMode==='daily'){if(giftKey(dailyKey))giftPuzzleSolved();else solveDaily();return}
   if(playMode==='multi'){solveMulti();return}
@@ -9536,7 +9578,8 @@ function solved(){
   S.maxPage=Math.max(S.maxPage,S.page+1);versoBadge();
   if(!zeroWas&&zeroOpen())setTimeout(()=>toast('All ninety-nine pages solved. Page 0 has opened at the front of the book.',6000),2600);
   boost=5;
-  for(let i=0;i<81;i++){const el=cells[i];el.style.setProperty('--d',((RW[i]+CL[i])*.04)+'s');el.classList.remove('wave');void el.offsetWidth;el.classList.add('wave')}
+  /* the wave over the whole page: all the squares are reset, the page laid out once, then all start (not 81 layouts, one for each) */
+  for(let i=0;i<81;i++){const el=cells[i];el.style.setProperty('--d',((RW[i]+CL[i])*.04)+'s');el.classList.remove('wave')}void gridEl.offsetWidth;for(let i=0;i<81;i++)cells[i].classList.add('wave');
   sfx.solve();render();steam(18);
   const here=[playMode,S.block,S.page];
   setTimeout(()=>{if(playMode!==here[0]||S.block!==here[1]||S.page!==here[2]||!G.done)return;showSolved(true,reward)},700);
@@ -9624,7 +9667,7 @@ function flipBack(p){
   if(flipping)return;
   if(reduced){sfx.flip();loadPage(p);return}
   if(turnStyle()!=='classic'){turnAuto(false,p);return}
-  flipping=true;
+  flipping=true;PerfWatch.watch(1000);
   const strip=n=>{n.removeAttribute('id');n.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return n};
   const under=strip(pageEl.cloneNode(true));under.classList.add('face','under');   // the current page stays put underneath
   loadPage(p);sfx.flip();
@@ -9672,7 +9715,7 @@ function flipTo(p){
   if(flipping)return;
   if(reduced){sfx.flip();loadPage(p);return}
   if(turnStyle()!=='classic'){turnAuto(true,p);return}
-  flipping=true;
+  flipping=true;PerfWatch.watch(1000);
   const fl=document.createElement('div');fl.className='flipper';
   const front=pageEl.cloneNode(true);front.removeAttribute('id');front.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));front.classList.add('face');
   const shade=document.createElement('div');shade.className='shade';front.appendChild(shade);
@@ -9720,7 +9763,7 @@ function turnQuote(T,no){T.faces=T.faces||{};if(T.faces[no])return T.faces[no];c
 /* a page not yet read, for the riffle: paper, the frame of a grid and its page number */
 function turnBlank(T,no){const g=gridEl.getBoundingClientRect(),pr=pageEl.getBoundingClientRect(),sc=pr.width/pageEl.offsetWidth||1,bl=document.createElement('div');bl.className='turn-blank paper leaf';bl.style.cssText=`width:${T.W}px;height:${T.H}px`;
   bl.innerHTML=`<i class="tb-grid" style="left:${(g.left-pr.left)/sc}px;top:${(g.top-pr.top)/sc}px;width:${g.width/sc}px;height:${g.height/sc}px"></i><span class="tb-no">- ${no} -</span>`;return bl}
-function turnOpen(fwd,target,style){const W=pageEl.offsetWidth,H=pageEl.offsetHeight;
+function turnOpen(fwd,target,style){const W=pageEl.offsetWidth,H=pageEl.offsetHeight;PerfWatch.watch(1600);
   const keep={page:S.page,hist:G.hist,fut:G.fut,sel:G.sel,hl:G.hl};flipping=true;closePops();
   const T={fwd,target,style,W,H,keep,t:fwd?0:1,under:null,done:false,host:pcell,mir:false,leafNo:fwd?S.page:target};
   T.faceOf=no=>turnBlank(T,no);if(versoOK())T.backOf=no=>turnQuote(T,no);
@@ -9747,7 +9790,7 @@ function foldBuild(T){const {W,H,stage}=T,D=T.D=2*(W+H);
   T.flap=tdiv('turn-flap',stage);T.clipF=tdiv('turn-hp',T.flap);T.clipF.style.cssText=`width:${D}px;height:${2*D}px`;T.innF=tdiv('turn-in',T.clipF);
   const back=tdiv('turn-back paper leaf',T.innF);back.style.cssText=`width:${W}px;height:${H}px`;
   {const bf=T.backOf?.(T.leafNo);if(bf){const n=bf.cloneNode(true);n.classList.add('turn-bf');back.appendChild(tmir(n,!T.mir))}}   /* the fold shows the back mirrored: drawn mirrored it reads */
-  T.roll=tdiv('turn-roll',back);T.roll.style.height=2*D+'px';
+  T.roll=tdiv('turn-roll',back);T.roll.style.height=2*D+'px';T.roll.style.width='100px';T.band.style.width='100px';   /* both stretched by a transform, not resized: nothing to lay out again each frame */
   T.esr=tdiv('turn-es r',T.innS);T.esr.style.cssText=`left:${W}px;top:-36px;width:36px;height:${H+72}px`;T.esh=tdiv('turn-es h',T.innS);
   foldCorner(T,H)}
 function foldCorner(T,cy){T.C={x:T.W,y:cy};T.esh.style.cssText=`left:0;width:${T.W+36}px;height:36px;top:${cy?T.H:-36}px`;T.esh.classList.toggle('up',!cy)}
@@ -9761,8 +9804,8 @@ function foldDraw(T,P){const {W,H,C,D}=T;
   T.clipA.style.transform=hp(a);T.innA.style.transform=inn(a);
   T.flap.style.transform=T.shf.style.transform=`matrix(${(1-2*nx*nx).toFixed(6)},${(-2*nx*ny).toFixed(6)},${(-2*nx*ny).toFixed(6)},${(1-2*ny*ny).toFixed(6)},${(k*nx).toFixed(2)},${(k*ny).toFixed(2)})`;
   T.clipF.style.transform=T.clipS.style.transform=hp(b);T.innF.style.transform=T.innS.style.transform=inn(b);
-  T.roll.style.transform=hp(b);T.roll.style.width=dep.toFixed(1)+'px';
-  T.band.style.transform=hp(b);T.band.style.width=tclamp(dep*.75,10,120).toFixed(1)+'px';
+  T.roll.style.transform=hp(b)+` scaleX(${(dep/100).toFixed(4)})`;
+  T.band.style.transform=hp(b)+` scaleX(${(tclamp(dep*.75,10,120)/100).toFixed(4)})`;
   const t=T.t=tclamp((W-P.x)/(2*W),0,1),lift=tclamp(dep/26,0,1);
   T.flap.style.opacity=T.shf.style.opacity=(lift*(t>.93?Math.max(0,(1-t)/.07):1)).toFixed(3);T.band.style.opacity=(lift*(1-t*.55)).toFixed(3)}
 /* the path the corner takes when the turn plays by itself */
@@ -9789,10 +9832,11 @@ function leafMake(T,N,make,back){const {W,H}=T,w=W/N,root=tdiv('turn-leaf');root
     const b=tdiv('turn-sb paper',s),bs=document.createElement('i');if(back)b.appendChild(back(k,k*w,(k+1)*w+.7));b.appendChild(bs);strips.push({s,f,b,fs,bs});par=s}
   return{el:root,N,strips,th:0,
     /* th: the turn at the spine; lag: how far the free edge trails it; flut: a flutter of the free edge */
-    set(th,lag=0,flut=0){this.th=th;let prev=0;root.style.opacity=th>171?Math.max(0,(180-th)/9).toFixed(3):'';   /* a leaf lying flat beyond the spine fades as a whole: never cut */
+    set(th,lag=0,flut=0){this.th=th;let prev=0;const op=th>171?Math.max(0,(180-th)/9).toFixed(3):'';if(root._o!==op)root.style.opacity=root._o=op;   /* a leaf lying flat beyond the spine fades as a whole: never cut */
+      /* only what changed is written: every write is work for the browser, and an old device has little to spare */
       for(let k=0;k<N;k++){const x=(k+.5)/N,st=strips[k],ph=tclamp(th-lag*Math.pow(x,1.7)+flut*x*x,0,180);
-      st.s.style.transform=`rotateY(${(prev-ph).toFixed(2)}deg)`;prev=ph;const sn=Math.sin(ph*RAD),al=1;
-      st.fs.style.opacity=ph<90?(.5*Math.pow(sn,1.5)).toFixed(3):0;st.bs.style.opacity=ph>=90?(.05+.3*sn).toFixed(3):0;st.f.style.opacity=st.b.style.opacity=al.toFixed(3)}}}}
+      const tr=`rotateY(${(prev-ph).toFixed(2)}deg)`;if(st._t!==tr)st.s.style.transform=st._t=tr;prev=ph;const sn=Math.sin(ph*RAD);
+      const fo=ph<90?(.5*Math.pow(sn,1.5)).toFixed(3):'0',bo=ph>=90?(.05+.3*sn).toFixed(3):'0';if(st._f!==fo)st.fs.style.opacity=st._f=fo;if(st._b!==bo)st.bs.style.opacity=st._b=bo}}}}
 /* a copy of the page for each strip, holding only the cells that strip shows */
 function leafOfPage(T,src,N,no){const cs=[...src.querySelectorAll('.grid .cell')],html=cs.map(c=>c.innerHTML),ok=cs.length===(T.cb||[]).length;if(ok)cs.forEach(c=>{c.textContent=''});
   const bf=T.backOf?.(no??T.leafNo);
@@ -9800,11 +9844,11 @@ function leafOfPage(T,src,N,no){const cs=[...src.querySelectorAll('.grid .cell')
   if(ok)cs.forEach((c,i)=>{c.innerHTML=html[i]});return leaf}
 /* a further leaf for the riffle: the face of page no (a blank page in the book, a quotation among the backs), and its back */
 function leafBlank(T,no,N){const el=T.faceOf(no);if(!N)return tmir(el,T.mir);const bf=T.backOf?.(no);return leafMake(T,N,tslice(T,el,T.mir),bf?tsliceB(T,bf,T.mir):null)}
-function bendBuild(T){T.rect=tdiv('turn-rect',T.stage);T.cast=tdiv('turn-cast',T.rect);T.leaf=leafOfPage(T,T.src,T.style==='riffle'?7:10);T.stage.appendChild(T.leaf.el);
+function bendBuild(T){T.rect=tdiv('turn-rect',T.stage);T.cast=tdiv('turn-cast',T.rect);T.cast.style.width=T.W+'px';T.leaf=leafOfPage(T,T.src,T.style==='riffle'?(NINES_LITE?4:7):(NINES_LITE?5:10));   /* a light book: half the strips, each a copy of the page */T.stage.appendChild(T.leaf.el);
   {const h=HEAVY[T.style];T.B0=h?h[2]:30;T.kv=h?h[3]:46}T.th=T.fwd?0:180;T.om=0;bendDraw(T,T.th,0)}
 /* th in degrees, om in degrees a millisecond */
 function bendDraw(T,th,om,flut=0){T.th=th;T.t=th/180;const lag=tclamp(T.B0*Math.sin(2*th*RAD)+T.kv*om,-80,80);T.leaf.set(th,lag,flut);
-  const c=Math.cos(tclamp(th-lag*.6,0,180)*RAD);T.cast.style.width=(T.W*(Math.max(0,c)+.1)).toFixed(1)+'px';T.cast.style.opacity=(Math.sin(th*RAD)*(th<90?1:.5)).toFixed(3)}
+  const c=Math.cos(tclamp(th-lag*.6,0,180)*RAD);T.cast.style.transform=`scaleX(${(Math.max(0,c)+.1).toFixed(4)})`;T.cast.style.opacity=(Math.sin(th*RAD)*(th<90?1:.5)).toFixed(3)}
 const bendAim=(T,dx)=>{const u=tclamp(Math.abs(dx)/(T.W*.9),0,1);return T.fwd?Math.acos(1-2*u)/RAD:Math.acos(-1+2*u)/RAD};
 function bendMove(T,p,now){const aim=bendAim(T,T.fwd?Math.min(0,p.x-T.g.x):Math.max(0,p.x-T.g.x));T.aim=aim;if(T.loop)return;T.loop=true;let last=now||performance.now();
   /* the sheet follows the finger: closely (bend) or with weight (heavy) */
@@ -9832,11 +9876,11 @@ function rifBuild(T){bendBuild(T);let seq=[T.target];
   if(T.seqOf)seq=T.seqOf();else if(T.fwd){for(let p=T.target+1;seq.length<24&&unlocked(p);p++)seq.push(p)}else{for(let p=previousUnlocked(T.target);p&&seq.length<24;p=previousUnlocked(p))seq.push(p)}
   T.seq=seq;T.max=seq.length;T.leaves=[{leaf:T.leaf,p:0}];T.count=0}
 function rifLeaf(T,j){let leaf;
-  if(T.fwd){if(j===1&&!T.verso){const src=turnCopy();T.cb=turnCells();leaf=leafOfPage(T,src,7,T.seq[0])}else leaf=leafBlank(T,T.seq[j-1],5);
+  if(T.fwd){if(j===1&&!T.verso){const src=turnCopy();T.cb=turnCells();leaf=leafOfPage(T,src,NINES_LITE?4:7,T.seq[0])}else leaf=leafBlank(T,T.seq[j-1],NINES_LITE?3:5);
     /* the floor: the page the fan has uncovered so far */
     const fl=leafBlank(T,T.seq[j],0);fl.classList.add('turn-floor');if(T.floor)T.floor.replaceWith(fl);else T.stage.insertBefore(fl,T.rect.nextSibling);T.floor=fl;
     T.stage.insertBefore(leaf.el,T.leaves[j-1].leaf.el);leaf.set(0)}
-  else{leaf=leafBlank(T,T.seq[j],5);T.stage.appendChild(leaf.el);leaf.set(180)}
+  else{leaf=leafBlank(T,T.seq[j],NINES_LITE?3:5);T.stage.appendChild(leaf.el);leaf.set(180)}
   T.leaves[j]={leaf,p:0}}
 /* ps: how far each leaf is turned, 0 to 1 */
 function rifSet(T,ps){let over=0;for(let j=0;j<T.leaves.length;j++){const L=T.leaves[j],p=tclamp(ps[j]||0,0,1),was=L.p;L.p=p;
@@ -9893,7 +9937,7 @@ const coverKF=(a0=0)=>{const row=isRow();return a0>-120?[{transform:`rotateY(${a
 function openPrep(){opened=true;const gen=++bookGen;if(stickering)renderStickers();
   if(S.sound){ac();sfx.creak()}
   coverEl.getAnimations().forEach(a=>a.cancel());coverEl.hidden=false;
-  board.style.transitionDuration=(reduced?10:OPEN_MS)+'ms';board.classList.add('opening');board.classList.remove('shut');
+  board.style.transitionDuration=(reduced?10:OPEN_MS)+'ms';board.classList.add('opening');board.classList.remove('shut');PerfWatch.watch(OPEN_MS+300);
   $('#openHint').hidden=true;return gen}
 function openDone(gen){if(gen!==bookGen)return;
   coverEl.animate([{opacity:1},{opacity:0}],{duration:reduced?10:260,fill:'forwards'})   /* the open cover blinks back once and fades, with the bell: the book's little flourish */.onfinish=()=>{if(gen===bookGen)coverEl.hidden=true};
@@ -10011,14 +10055,14 @@ $('#brkStay').addEventListener('click',()=>{$('#brkRest').hidden=true;$('#brkEnd
 $('#brkYes').addEventListener('click',()=>{$('#brkRest').hidden=true;$('#brkEnd').hidden=false;endBreak()});
 if(/[?&]test\b/.test(location.search))window.__brkSet=t=>{BRK.t0=Date.now()-t*1000};
 
-function startBreak(){if(BRK.on)return;BRK.on=true;BRK.t0=Date.now();BRK.last=0;BRK.seed=(Math.floor(Date.now()/864e5)%997)+7;BRK.petals=[];BRK.landed=[];BRK.flies=[];if(B3.ok==null)B3.init($('#brkGL'));BRK.mode3=!!B3.ok&&!window.__brk2d;BRK.scene=BRK.mode3&&S.brkScene!=='tea'?'fire':'tea';BRK.tree=BRK.mode3?brkTree3(BRK.seed):brkTree(BRK.seed);BRK.x3={yaw:0,ty:0,vy:0,fill:0,drag:false};BRK.tl=0;brkEl.classList.toggle('flat',!BRK.mode3);brkEl.classList.toggle('fire',BRK.scene==='fire');$('#brkAir').hidden=BRK.scene!=='fire';if(BRK.mode3){if(BRK.scene==='fire')fireStart();else B3.tea()}if(!S.brkLine)brkLineShow();else $('#brkLine').hidden=true;$('#brkRest').hidden=true;$('#brkEnd').hidden=false;
-  document.body.classList.add('brk-on');brkClip();brkSize();$('#brkClock').textContent='0:00';
+function startBreak(){if(BRK.on)return;PerfWatch.watch(5000);BRK.on=true;BRK.t0=Date.now();BRK.last=0;BRK.seed=(Math.floor(Date.now()/864e5)%997)+7;BRK.petals=[];BRK.landed=[];BRK.flies=[];if(B3.ok==null)B3.init($('#brkGL'));BRK.mode3=!!B3.ok&&!window.__brk2d;BRK.scene=BRK.mode3&&S.brkScene!=='tea'?'fire':'tea';BRK.tree=BRK.mode3?brkTree3(BRK.seed):brkTree(BRK.seed);BRK.x3={yaw:0,ty:0,vy:0,fill:0,drag:false};BRK.tl=0;brkEl.classList.toggle('flat',!BRK.mode3);brkEl.classList.toggle('fire',BRK.scene==='fire');document.body.classList.toggle('brk-fire',BRK.scene==='fire');$('#brkAir').hidden=BRK.scene!=='fire';if(BRK.mode3){if(BRK.scene==='fire')fireStart();else B3.tea()}if(!S.brkLine)brkLineShow();else $('#brkLine').hidden=true;$('#brkRest').hidden=true;$('#brkEnd').hidden=false;
+  document.body.classList.add('brk-on');document.documentElement.classList.add('brk-on');brkClip();brkSize();$('#brkClock').textContent='0:00';
   try{navigator.wakeLock?.request('screen').then(l=>BRK.wake=l).catch(()=>{})}catch(x){}
   if(S.sound){try{ac();bell(392,0,.05)}catch(x){}}
   const loop=()=>{if(!BRK.on)return;BRK.raf=requestAnimationFrame(loop);const now=performance.now();if(now-BRK.last<33)return;BRK.last=now;try{BRK.mode3?(BRK.scene==='fire'?brkFrameFire():brkFrame3()):brkFrame()}catch(e){console.warn('break room',e);if(BRK.mode3){BRK.mode3=false;BRK.scene='tea';BRK.tree=brkTree(BRK.seed);BRK.petals=[];BRK.landed=[];brkEl.classList.add('flat');brkEl.classList.remove('fire')}}};loop();nlog('book','break')}
-function endBreak(){if(!BRK.on)return;BRK.on=false;brkAsk(true);brkOffer(false);brkOffer(true,1300);setTimeout(brkClip,0);try{fireMicOff()}catch(e){}try{fireSndHush()}catch(e){}$('#brkLine').hidden=true;cancelAnimationFrame(BRK.raf);document.body.classList.remove('brk-on');try{BRK.wake?.release()}catch(x){}BRK.wake=null;
+function endBreak(){if(!BRK.on)return;BRK.on=false;brkAsk(true);brkOffer(false);brkOffer(true,1300);setTimeout(brkClip,0);try{fireMicOff()}catch(e){}try{fireSndHush()}catch(e){}$('#brkLine').hidden=true;cancelAnimationFrame(BRK.raf);document.body.classList.remove('brk-on');document.documentElement.classList.remove('brk-on');try{BRK.wake?.release()}catch(x){}BRK.wake=null;
   const s=Math.round((Date.now()-BRK.t0)/1000);try{S.breaks=S.breaks&&typeof S.breaks==='object'?S.breaks:{n:0,s:0,best:0};S.breaks.n++;S.breaks.s+=s;S.breaks.best=Math.max(S.breaks.best||0,s);save()}catch(x){}}
-function brkSize(){const d=Math.min(2,devicePixelRatio||1);for(const c of [brkCv,$('#brkSky'),$('#brkGL')]){c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d)}}
+function brkSize(){const d=liteDPR(2);for(const c of [brkCv,$('#brkSky'),$('#brkGL')]){c.width=Math.round(innerWidth*d);c.height=Math.round(innerHeight*d)}}
 const brkClk=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 
 /* the tree is laid out once per break (one tree a day): a curved trunk, tiers of branches, pads of leaves, blossoms; each part has its own time */
@@ -10820,7 +10864,7 @@ function openTree(){if(!xtOut())return;document.querySelector('.xt-veil')?.remov
   const shakeIt=()=>{disc('tree');U.shook=(performance.now()-t0)/1000;try{sfx.thud()}catch(x){}try{navigator.vibrate?.(12)}catch(x){}xtRing()};
   const up=()=>{if(U.pick){U.pick=null;shakeIt();return}const d=U.drag;U.drag=null;if(!d)return;if(!d.moved&&performance.now()-d.t<350)shakeIt()};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{U.drag=null;U.pick=null});
-  const frame=now=>{if(!v.isConnected)return;const k=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
+  const frame=now=>{if(!v.isConnected)return;const k=liteDPR(2),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
     const tt=(now-t0)/1000;if(!U.drag&&Math.abs(U.vel)>.0005){U.yaw+=U.vel;U.vel*=.94}else if(!U.drag)U.vel=0;
     const ts=tt-U.shook,shake=ts>=0&&ts<.6?Math.sin(ts*34)*.06*(1-ts/.6):0,th=tt-U.hop,hop=th>=0&&th<.35?Math.sin(th/.35*Math.PI)*.05:0,swing=Math.min(.5,Math.abs(U.vel)*6)+(ts>=0&&ts<1.4?(1-ts/1.4)*.35:0);
     if(!C&&!U.pick)U.sway=reduced?0:Math.sin(tt*.5)*.12;   /* it holds still while something is carried to it */
@@ -10865,7 +10909,7 @@ function openGlobe(){document.querySelector('.xg-veil')?.remove();const v=docume
     const sp=Math.hypot(dx,dy);if(sp>14){disc('globe');stir(Math.min(.9,sp*.012));if(sp>26)tink()}});   /* a quick movement is a shake */
   const up=()=>{const d=U.drag;U.drag=null;if(d&&!d.moved&&performance.now()-d.t<350){stir(1.5);try{sfx.thud();setTimeout(tink,90)}catch(x){}try{navigator.vibrate?.(12)}catch(x){}}};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{U.drag=null});
-  const frame=now=>{if(!v.isConnected)return;const k=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
+  const frame=now=>{if(!v.isConnected)return;const k=liteDPR(2),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
     const dt=Math.min(.05,(now-last)/1000);last=now;
     /* which way is down, as the globe sees it: gravity turned back through the globe's own turning */
     const cp=Math.cos(-U.pitch),sp=Math.sin(-U.pitch),cy=Math.cos(-U.yaw),sy=Math.sin(-U.yaw);let g=[0,-1,0];g=[g[0],cp*g[1]-sp*g[2],sp*g[1]+cp*g[2]];g=[cy*g[0]+sy*g[2],g[1],-sy*g[0]+cy*g[2]];
@@ -10928,7 +10972,7 @@ function openToy(kind){document.querySelector('.xy-veil')?.remove();const T=TOY_
     if(!(drag&&drag(dx,dy))){U.yaw=Math.max(-1.3,Math.min(1.3,U.yaw+dx*.01));U.pitch=Math.max(-.2,Math.min(.5,U.pitch+dy*.006))}});
   const up=e=>{const d=U.drag;U.drag=null;if(d&&!d.moved&&performance.now()-d.t<400){const r=cv.getBoundingClientRect(),k=cv.width/(r.width||1);tap((e.clientX-r.left)*k,(e.clientY-r.top)*k)}};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{U.drag=null});
-  const frame=now=>{if(!v.isConnected)return;const k=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
+  const frame=now=>{if(!v.isConnected)return;const k=liteDPR(2),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
     const dt=Math.min(.05,(now-last)/1000);last=now;step(dt,now);if(cv.width)hit=Xmas.toyLive(cv,kind,{yaw:U.yaw,pitch:U.pitch},st);raf=requestAnimationFrame(frame)};
   raf=requestAnimationFrame(frame);v._st=st;v._tap=(x,y)=>tap(x,y);v._hit=()=>hit;return v}
 /* ---- the poets' things: two quills and two holders, given one by one. A pen lies on the shelf, or is in a holder (any pen fits any holder).
@@ -10961,7 +11005,7 @@ function openQuill(o='quill'){document.querySelector('.xq-veil')?.remove();const
   cv.addEventListener('pointerdown',e=>{U.drag={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,t:performance.now(),moved:false};try{cv.setPointerCapture(e.pointerId)}catch(x){}});
   cv.addEventListener('pointermove',e=>{const d=U.drag;if(!d)return;if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>6)d.moved=true;U.yaw+=(e.clientX-d.lx)*.011;U.pitch=Math.max(-.5,Math.min(.6,U.pitch+(e.clientY-d.ly)*.008));d.lx=e.clientX;d.ly=e.clientY});
   cv.addEventListener('pointerup',()=>{const d=U.drag;U.drag=null;if(d&&!d.moved&&performance.now()-d.t<350)write()});cv.addEventListener('pointercancel',()=>{U.drag=null});
-  const frame=now=>{if(!v.isConnected)return;const k=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*k),hh=Math.round(cv.clientHeight*k);if(w&&hh&&(cv.width!==w||cv.height!==hh)){cv.width=w;cv.height=hh}
+  const frame=now=>{if(!v.isConnected)return;const k=liteDPR(2),w=Math.round(cv.clientWidth*k),hh=Math.round(cv.clientHeight*k);if(w&&hh&&(cv.width!==w||cv.height!==hh)){cv.width=w;cv.height=hh}
     if(cv.width)Xmas.live(cv,'pens',{holder:h,pen:p,yaw:U.yaw,pitch:U.pitch,write:(now-U.w0)/1000});raf=requestAnimationFrame(frame)};
   raf=requestAnimationFrame(frame);v._U=U;v._write=write;v._what={h,p};return v}
 /* the poets' things are handed out from the Design page: each press is one more to give away (the first stays on the commode) */
@@ -11622,7 +11666,7 @@ function gzxOpen(key,src,over){
   let rx=rest.x,ry=rest.y,zm=1,vy=0,drag=null,pinch=null,hold=0,lastTap=0,tL=0,drawn='',dirty=true;const pts=new Map();
   /* a plushie: its model, drawn again at each turn */
   let cv=null;if(plush){cv=document.createElement('canvas');o.appendChild(cv);o.classList.add('live')}
-  const drawPlush=()=>{const n=Math.round(o.offsetWidth*Math.min(2,devicePixelRatio||1));if(!n)return;if(cv.width!==n)cv.width=cv.height=n;
+  const drawPlush=()=>{const n=Math.round(o.offsetWidth*liteDPR(2));if(!n)return;if(cv.width!==n)cv.width=cv.height=n;
     if(x3)Xmas.live(cv,x3,{yaw:ry*Math.PI/180,pitch:rx*Math.PI/300,t:performance.now()/1000});
     else{const was=Xmas.look;if(it.look)Xmas.look=()=>it.look;try{PlushCast.render3D(cv,it.plush,{yaw:.45+ry*Math.PI/180,pitch:.1+rx*Math.PI/360})}finally{Xmas.look=was}}};
   /* a scene: a small live window of it */
@@ -12419,7 +12463,7 @@ function posterWindow(el){const id=el.dataset.poster,a=ADS.find(x=>x.id===id)||X
     for(let i=0;i<n;i++){const an=Math.random()*Math.PI*2,sp=.4+Math.random()*1.4;parts.push({x,y,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp-(k==='bubbles'||k==='steam'||k==='notes'?1.1:0),l:1,s:2+Math.random()*4,c:cols[i%3],r:Math.random()*6,k})}
     if(S.sound){try{ac();const f={mist:880,stars:1320,notes:523,bubbles:660,snow:1568,steam:392,confetti:784,speed:220,spark:1175}[k]||880;tone({f,f2:f*1.5,g:.025,d:.25,wet:.45});tone({f:f*1.26,g:.015,d:.2,t:.08,wet:.45})}catch(e){}}
     if(!fxRaf)fxRaf=requestAnimationFrame(step)};
-  const step=now=>{const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const step=now=>{const dpr=liteDPR(2),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
     g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
     for(const p of parts){p.x+=p.vx*2;p.y+=p.vy*2;p.l-=.012;if(p.k==='snow'){p.vy=Math.abs(p.vy)*.98+.04;p.vx+=Math.sin(now/300+p.r)*.02}else if(p.k==='confetti'){p.vy+=.05}else if(p.k==='speed'){p.vx*=1.06;p.vy*=.9}else{p.vx*=.98;p.vy*=.98}
       g.globalAlpha=Math.max(0,p.l);g.fillStyle=p.c;g.strokeStyle=p.c;
@@ -12547,7 +12591,7 @@ function shopGive(lines){const D=shopDeals(),L=lines.map(([key,n])=>[shopItem(ke
   return{total,plush,books,count:L.reduce((a,[,n])=>a+n,0),rc}}
 
 const SHOP_TURN_MARGIN=14;   /* px round a thing in the shop where a drag still turns it */
-function openShop(tab,door){window.shopOpenedAt=performance.now();if(!adsOff())adsBegin();koiLive();
+function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watch(1500);if(!adsOff())adsBegin();koiLive();
   if(!door)storeDoor();closePops();if(stickering)endEdit();   /* the sticker box floats above everything: it is put away rather than left lying over the shop's tabs */
   const tabs=()=>SHOP_TABS.filter(t=>!t[3]||S.flowers);
   shopCat();const news=releaseOn?(S.relNews||[]).map(shopItem).filter(it=>it&&!it.hid):[];
@@ -13046,8 +13090,8 @@ function openPlush(want,from,back){   /* from 'shelf': held from the Commode She
       flap:st>=1&&t<A.flapTo?Math.sin(t/45)*.6:0,tip:st>=1&&t<(A.tipTo||0)?Math.sin(Math.PI*(1-(A.tipTo-t)/800)):0,yaw:A.yaw+(S.p3&&st>=1?Math.sin(A.t*.5)*.18:0),pitch:A.pitch};if(C.drama)pose.room=1.16;
     if(dr){const w0=pose.wob,s0=pose.squish;Object.assign(pose,dr);pose.wob=w0+(dr.wob||0);pose.squish=s0+(dr.squish||0);if(dr.mouth===false&&st>=3&&t<A.mouthTo)pose.mouth=(t/110|0)%2===0}   /* the snow boy overdoes it */
     const css=cv.clientWidth||200;
-    if(S.p3){const n=Math.min(720,Math.round(css*Math.min(2.5,devicePixelRatio||1)));if(cv.width!==n){cv.width=cv.height=n}PlushCast.render3D(cv,id,pose)}   /* drawn at the screen's own resolution, so the model is crisp rather than upscaled */
-    else{const n=Math.min(640,Math.round(css*Math.min(2.5,devicePixelRatio||1)));if(cv.width!==n){cv.width=cv.height=n}g.clearRect(0,0,n,n);PlushCast.draw2D(g,id,pose,n,n)}};
+    if(S.p3){const n=Math.min(720,Math.round(css*liteDPR(2.5)));if(cv.width!==n){cv.width=cv.height=n}PlushCast.render3D(cv,id,pose)}   /* drawn at the screen's own resolution, so the model is crisp rather than upscaled */
+    else{const n=Math.min(640,Math.round(css*liteDPR(2.5)));if(cv.width!==n){cv.width=cv.height=n}g.clearRect(0,0,n,n);PlushCast.draw2D(g,id,pose,n,n)}};
   const tick=setInterval(()=>{if(!v.isConnected){clearInterval(tick);return}if(!document.hidden){lifeAdd(id,LIFE_MINUTE/2);showLife()}},30000);   /* time together counts, half a minute at a time */
   requestAnimationFrame(frame);
   if(S.sound)setTimeout(()=>{if(v.isConnected&&S.sound)tone({f:110,f2:70,type:'sine',d:.22,g:.12,wet:.1})},reduced?0:620);   // the soft landing on the cushion
@@ -13863,7 +13907,7 @@ $('#woods').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)r
 $('#uis').addEventListener('click',e=>{const b=e.target.closest('.gl');if(!b)return;S.ui=b.dataset.u;sfx.toggle();render();save()});
 $('#scenes').addEventListener('click',e=>{const b=e.target.closest('.gl');if(!b)return;if(!sceneOwned(b.dataset.s)){sfx.tick();toast(`${b.title} is sold in the bookstore, under Scenes.`);openShop('scenes');return}setScene(b.dataset.s);sfx.toggle();render();save()});
 $('#glyphs').addEventListener('click',e=>{const b=e.target.closest('.gl');if(!b)return;S.glyph=b.dataset.g;sfx.toggle();render();save();
-  cells.forEach((c,i)=>{if(G.vals[i]){c.style.setProperty('--d',((RW[i]+CL[i])*.02)+'s');c.classList.remove('wave');void c.offsetWidth;c.classList.add('wave');setTimeout(()=>c.classList.remove('wave'),900)}})});
+  {const on=cells.filter((c,i)=>G.vals[i]);on.forEach(c=>{const i=cells.indexOf(c);c.style.setProperty('--d',((RW[i]+CL[i])*.02)+'s');c.classList.remove('wave')});void gridEl.offsetWidth;on.forEach(c=>{c.classList.add('wave');setTimeout(()=>c.classList.remove('wave'),900)})}});
 /* the back button (Android's, or the browser's): while anything is open over the book, one history entry stands in for it, and going back closes the topmost
    thing instead of leaving the game. Not inside another page (the Claude edition): there the history is not ours */
 if(window.top===window&&!window.claude&&history.pushState){let armed=false,eating=false;
@@ -14227,7 +14271,7 @@ function grain(c){for(let i=0,k=W*H/260;i<k;i++){c.fillStyle=i%3?'rgba(90,55,20,
 function vignette(c,a){const g=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.3,W/2,H/2,Math.hypot(W,H)*.6);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${a})`);c.fillStyle=g;c.fillRect(0,0,W,H)}
 function washBG(c,top,bottom){const n=night(),g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top||(n?'#2c2436':'#efe0bd'));g.addColorStop(1,bottom||(n?'#1a1522':'#d9c393'));c.fillStyle=g;c.fillRect(0,0,W,H);
   for(let i=0;i<7;i++){const x=lr(0,W),y=lr(0,H),r=lr(.08,.25)*Math.max(W,H),rg=c.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,n?'rgba(0,0,0,.18)':'rgba(150,100,40,.13)');rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(x-r,y-r,r*2,r*2)}}
-function sizeBG(){DPR=Math.min(devicePixelRatio||1,1.5);W=cv.width=Math.ceil(innerWidth*DPR);H=cv.height=Math.ceil(innerHeight*DPR);buildScene()}
+function sizeBG(){DPR=liteDPR(1.5);W=cv.width=Math.ceil(innerWidth*DPR);H=cv.height=Math.ceil(innerHeight*DPR);buildScene()}
 function buildScene(){if(!W)return;const t=PAL2[S.pal-1].tones;P={};FR=[];PAT=[];koiLeave();
   if(S.scene==='garden')S.scene='cloth';const id=SCENE_FN[S.scene]?S.scene:'woods';const seed=(W*31+H)^(SCN.findIndex(x=>x.id===id)+1);
   const frames=1;
@@ -15224,7 +15268,7 @@ const mediaWide=()=>innerWidth>innerHeight;
    wide screens: split to the left and right of the book; with plenty of room on the right a big record stands half behind the book,
      otherwise a little record takes the stop button's place;
    tall screens: under the book; with room enough below, the bar grows and a little record turns around the play button. */
-function mediaPlace(){const b=$('#mediaBar'),big=$('#vinylBig'),bigBox=big?.querySelector('button');if(!b||b.hidden){if(big)big.hidden=true;return}
+function mediaPlace(){const b=$('#mediaBar'),big=$('#vinylBig'),bigBox=big?.querySelector('button');if(!b||b.hidden){if(big){big.hidden=true;document.body.classList.remove('vinyl-big-on')}return}
   const se=document.scrollingElement;if(se&&se.scrollLeft)se.scrollLeft=0;   /* nothing here may ever push the screen sideways */
   const bd=$('#board').getBoundingClientRect(),cv=$('#cover')?.getBoundingClientRect(),sideL=bd.left,sideR=innerWidth-bd.right,below=innerHeight-Math.max(bd.bottom,cv&&cv.height?cv.bottom:0);   /* the shut cover stands a little proud of the book */
   const wide=mediaWide()&&!immersed&&Math.min(sideL,sideR)>=96;b.classList.toggle('split',wide);
@@ -15243,7 +15287,7 @@ function mediaPlace(){const b=$('#mediaBar'),big=$('#vinylBig'),bigBox=big?.quer
     const roomy=below>=100;b.classList.toggle('tall-vin',vin&&!immersed&&roomy);b.classList.toggle('tall-vin-left',vin&&!immersed&&!roomy);   /* room below the book: the record sits in the bar around play; little room: beside the bar, on its left */
     /* under the book: in the middle of the room left below it */
     const h=b.offsetHeight||40,ins=parseFloat(getComputedStyle(root).getPropertyValue('--sa-b'))||0;b.style.bottom=Math.round(ins+Math.max(2,(below-ins-h)/2))+'px'}   /* exactly halfway between the book and the bottom edge */
-  if(big){big.hidden=!bigOn;big.classList.toggle('playing',b.classList.contains('playing'))}
+  if(big){big.hidden=!bigOn;document.body.classList.toggle('vinyl-big-on',!!bigOn);big.classList.toggle('playing',b.classList.contains('playing'))}
   vinylRun()}
 /* the records turn while the music plays (about 33 turns a minute) and stand still when it stops; a finger can turn them, like a DJ */
 const VIN={a:0,last:0,raf:0,drag:null};
@@ -15256,7 +15300,7 @@ document.addEventListener('pointermove',e=>{const d=VIN.drag;if(!d)return;const 
 const vinylEnd=()=>{const d=VIN.drag;if(!d)return;VIN.drag=null;if(d.moved&&d.el){d.el.dataset.scratched=performance.now()}};
 document.addEventListener('pointerup',vinylEnd);document.addEventListener('pointercancel',vinylEnd);
 addEventListener('resize',()=>requestAnimationFrame(()=>requestAnimationFrame(mediaPlace)));
-function mediaShow(){const b=$('#mediaBar'),s=MEDIA.state;if(!b)return;const on=!!(s&&s.access&&s.active);if(!on&&$('#vinylBig'))$('#vinylBig').hidden=true;if(b.hidden===on){b.hidden=!on;requestAnimationFrame(()=>{fit();requestAnimationFrame(mediaPlace)})}if(!on)return;mediaPlace();
+function mediaShow(){const b=$('#mediaBar'),s=MEDIA.state;if(!b)return;const on=!!(s&&s.access&&s.active);if(!on&&$('#vinylBig')){$('#vinylBig').hidden=true;document.body.classList.remove('vinyl-big-on')};if(b.hidden===on){b.hidden=!on;requestAnimationFrame(()=>{fit();requestAnimationFrame(mediaPlace)})}if(!on)return;mediaPlace();
   b.classList.toggle('playing',!!s.playing);$('#vinylBig')?.classList.toggle('playing',!!s.playing);b.querySelectorAll('[data-media="toggle"]').forEach(tg=>tg.setAttribute('aria-label',s.playing?'Pause':'Play'));vinylRun();
   const what=[s.title,s.artist].filter(Boolean).join(' · ');b.title=what?(what+(s.app?' ('+s.app+')':'')):(s.app||'');b.setAttribute('aria-label',what?'Now playing: '+what:'Music playing in another app')}
 window.ninesMedia=st=>{if(MEDIA.preview){MEDIA.real=st;return}MEDIA.state=st&&typeof st==='object'?st:null;if(MEDIA.state?.access&&!S.mediaAsked){S.mediaAsked=1;try{save()}catch(e){}}mediaShow();shopHushNow()};
@@ -16330,7 +16374,7 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
       const up=e=>{const d=U.drag;U.drag=null;if(!d)return;if(d.item!=null){if(!d.moved&&performance.now()-d.t<350)benchTap(d.item);kick();return}if(!d.moved&&performance.now()-d.t<350){const tn=(performance.now()-t0)/1000;if(IT){if(!(tn-showAt>=0&&tn-showAt<SHOW-1.4)){showAt=tn;try{setTimeout(()=>sfx.lid(),120)}catch(x){}}}else{U.shook=tn;try{sfx.thud()}catch(x){}}try{navigator.vibrate?.(12)}catch(x){}}kick()};
       cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{U.drag=null})}
     const draw=now=>{running=true;if(!cv.isConnected){gl.getExtension('WEBGL_lose_context')?.loseContext();return}
-      const k=Math.min(2,devicePixelRatio||1),w=Math.round(el.clientWidth*k),h=Math.round(el.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
+      const k=liteDPR(2),w=Math.round(el.clientWidth*k),h=Math.round(el.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
       gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       let t=FILM!=null?FILM:(now-t0)/1000;if(reduced&&o.open&&FILM==null)t=9;
       /* opening: a shake, the lid pops up and tips off backwards, then the box keeps turning slowly */
@@ -16429,7 +16473,7 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
     cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{U.drag=null});
     const SPOT=[[-.17,.12],[.15,-.1],[.02,.16],[-.1,-.16],[.19,.1],[-.2,-.02]];
     const draw=now=>{running=true;if(!cv.isConnected){gl.getExtension('WEBGL_lose_context')?.loseContext();return}
-      const k=Math.min(2,devicePixelRatio||1),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
+      const k=liteDPR(2),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
       gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const t=(now-t0)/1000;
       if(!U.drag&&Math.abs(U.vel)>.0005){U.yaw+=U.vel;U.vel*=.93}else if(!U.drag)U.vel=0;
       const ts=t-U.shook,tap=ts>=0&&ts<.5?Math.sin(ts*40)*.07*(1-ts/.5):0,hop=ts>=0&&ts<.5?Math.sin(ts/.5*Math.PI)*.06:0,td=t-U.drop,sq=td>=0&&td<.4?Math.sin(td/.4*Math.PI)*.08:0;
@@ -16514,7 +16558,7 @@ const Gift3D=(()=>{const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),
     cv.addEventListener('mousedown',e=>e.preventDefault());   /* the finger's after-click would take the pen out of the name field again */
     cv.addEventListener('pointerup',upL);cv.addEventListener('pointercancel',()=>{if(U.drag){U.drag=null;settle(Math.round((flip+U.yaw)/PI)*PI,(performance.now()-t0)/1000);kick()}});
     const draw=now=>{running=true;if(!cv.isConnected){gl.getExtension('WEBGL_lose_context')?.loseContext();return}
-      const k=Math.min(2,devicePixelRatio||1),w=Math.round(el.clientWidth*k),h=Math.round(el.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
+      const k=liteDPR(2),w=Math.round(el.clientWidth*k),h=Math.round(el.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
       gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const T=LF!=null?LF:(now-t0)/1000,tn=T-nod,ts=T-spin;
       const hop=tn>=0&&tn<.3?Math.sin(tn/.3*Math.PI)*.03:0,turn=ts>=0&&ts<.9?(1-Math.pow(1-ts/.9,3))*Math.PI*2:0;   /* a keystroke gives it a little hop; the name set down turns it once round */
       const tf=T-flipAt,fl=flNow(T),to=T-opened;
@@ -17521,7 +17565,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 
 /* ================= boot ================= */
 function start(data){
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
@@ -17583,9 +17627,14 @@ function runEntrance(){
 if(OVERLAY)overlayEnter();else{runEntrance();
   /* the widget's picture is drawn when the book is at rest, never in the middle of the cover's swing */
   /* the shop's pictures are drawn ahead while the book is idle (the plushies one at a time), so the shop opens without drawing them */
-  setTimeout(()=>{const ids=PlushCast.CAST.map(C=>C.id),idle=window.requestIdleCallback||(f=>setTimeout(()=>f({timeRemaining:()=>8}),60));
-    const next=d=>{while(ids.length&&d.timeRemaining()>4)try{plushArt(ids.shift())}catch(e){}if(ids.length)idle(next,{timeout:2000});else idle(()=>{try{shopCat();wbArt()}catch(e){}},{timeout:3000})};   /* then the rest of the shop's pictures, once */idle(next,{timeout:2000})},6000);
-  setTimeout(function snap(){if(board.classList.contains('opening')||coverEl.getAnimations().some(a=>a.playState==='running'))return setTimeout(snap,800);(window.requestIdleCallback||setTimeout)(()=>bookSnap(),{timeout:1500})},4200)}
+  /* Quiet work: pictures drawn ahead of need, one at a time, only while the player is not touching the book and nothing is moving.
+     On a fast phone each is a moment; on an old one a single picture can take a few tenths of a second, which must never land in
+     the middle of a page turn or a tap. */
+  setTimeout(()=>{const ids=PlushCast.CAST.map(C=>C.id),jobs=[...ids.map(id=>()=>plushArt(id)),
+    /* the bookstore's other pictures one by one (each is kept once drawn), so that drawing the catalogue at the end is only text */
+    ...Object.keys(Commode.ORN).map(id=>()=>Commode.ORN[id].svg),...Flora.FLOWERS.map(F=>()=>floraArt('f',F.id)),...Flora.VASES.map(V=>()=>floraArt('v',V.id)),()=>Xmas.objArt('hat'),
+    ()=>shopCat(),()=>wbArt()];quietJobs(jobs)},6000);
+  setTimeout(()=>quietJobs([()=>bookSnap()]),4200)}
 })();
 </script>
 <script>
