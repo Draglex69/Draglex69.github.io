@@ -3533,6 +3533,9 @@ body.immersed .appmini{display:none!important}body.stickering.tray-top .appmini{
 /* the Christmas cursors on the shop's shelf: the nib and the mitten on fir green */
 .cur-swatch{position:relative;display:block;width:52px;height:52px;border-radius:6px;background:radial-gradient(120% 120% at 30% 20%,#2f6a52,#143328);box-shadow:inset 0 0 0 1.5px rgba(233,196,106,.55),0 2px 0 rgba(0,0,0,.3)}
 .cur-swatch img{position:absolute;width:30px;height:30px}.cur-swatch img:first-child{left:3px;top:3px}.cur-swatch img:last-child{right:2px;bottom:2px}
+/* the Game Boy link (gbalink.js): its window, a card like the multiplayer one */
+.gbl-card{width:min(520px,calc(100% - 8px))}.gbl-rows{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:5px}.gbl-rows li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;background:var(--paper2);border-radius:4px;font:600 13px var(--deco)}.gbl-rows li span{font-weight:500;opacity:.75;text-align:right}.gbl-rows li.on span{color:var(--hint);opacity:1}.gbl-rows li.on b::before{content:'';display:inline-block;width:7px;height:7px;margin:0 7px 1px 0;border-radius:50%;background:var(--hint)}
+.gbl-how{margin:12px 2px 0;font-size:13.5px;line-height:1.45}.gbl-how summary{cursor:pointer;font:600 12px var(--deco)}.gbl-how p{margin:7px 0 0}.gbl-log{min-height:3.2em;margin:10px 0 0;padding:7px 9px;border-radius:4px;background:rgba(0,0,0,.06);font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap;color:var(--ink);opacity:.8}.gbl-log:empty{display:none}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -8762,7 +8765,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.86 · built 2026-12-05 23:01 UTC';
+const NINES_BUILD='1.0.86 · built 2026-12-05 23:51 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -16208,7 +16211,7 @@ function mpSetup(){
   if(faxUi()){if(!wifiOK)MP.direct=false;if(window.NINES_APP&&!window.NINES_API)MP.direct=true;faxSetup();return}
   const name=(S.owner||'Player').replace(/[<>"]/g,'').slice(0,18),party=MP.choice==='party';
   if(!wifiOK)MP.direct=false;if(window.NINES_APP&&!window.NINES_API)MP.direct=true;   /* a Play app built without a server address has direct play only */
-  const v=mpDialog(`<div class="mp-title"><h2>Multiplayer</h2><button type="button" class="wifi-sign${MP.direct?' on':''}" id="mpWifi" ${wifiOK?'':'hidden'} aria-pressed="${!!MP.direct}" aria-label="Wi-Fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.5 8.5 0 0 1 12 0M9 16.4a4 4 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.5" fill="currentColor" stroke="none"/></svg></button></div><p class="mp-status" id="mpVia">${MP.direct?'Direct play: two phones on the same Wi-Fi, no internet needed. One hosts, the other joins by scanning a code.':'Create a room, then send its four-character code to another player.'}</p><div class="mp-modes">${[['duel','Duel','One puzzle. Boxes damage your rival.'],['bo3','Best of Three',S.bo3hud==='sword'?'Three sheets. Push the sword to their heart.':'Three sheets. Push the bomb to your opponent.'],['party','Party','2–8 players. Print as many sheets as time allows.']].map(([id,t,d])=>`<button class="mp-mode ${MP.choice===id?'selected':''}" data-mode="${id}"><b>${t}</b><span>${d}</span><i class="mp-sym sym-${id}" aria-hidden="true">${MP_SYM[id]}</i></button>`).join('')}</div><div class="mp-form"><label>Your name<span class="mp-row"><input id="mpName" maxlength="18" value="${name}" autocomplete="nickname">${MP.direct?'':'<button type="button" class="px close mp-ico" id="mpCreate"><span>Create room</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5v-9L12 4l8.5 7.5v9z"/><path d="M9.5 20.5v-5.5h5v5.5"/><path d="M18.5 2.2v4.6M16.2 4.5h4.6"/></svg></button>'}</span></label><label id="mpMinutes" ${party?'':'hidden'}>Match length<select id="mpTime"><option value="3" ${MP.minutes!==5&&MP.minutes!==10?'selected':''}>3 minutes</option><option value="5" ${MP.minutes===5?'selected':''}>5 minutes</option><option value="10" ${MP.minutes===10?'selected':''}>10 minutes</option></select></label></div>${MP.direct?`<div class="mp-actions"><button class="px close" id="mpHostDirect">Host a match</button><button class="px close" id="mpJoinDirect">Join a match</button></div>`:`<div class="mp-form"><label>Or join with a room code<span class="mp-row"><input id="mpCode" maxlength="4" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" placeholder="AB12" style="text-align:center;letter-spacing:.28em;text-transform:uppercase"><button type="button" class="px close mp-ico" id="mpJoin"><span>Join room</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3.5h6.5v17H13"/><path d="M3 12h11M10 8l4 4-4 4"/></svg></button></span></label></div>`}<div class="fax-print"><h3 class="lib-h pg-h">Print a page<button type="button" class="pg-tog" id="pgTog" aria-expanded="false" aria-controls="pgBody" aria-label="Print a page from another player’s code" title="Print a page from another player’s code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9"/><path d="M6 17H4.5A1.5 1.5 0 0 1 3 15.5v-5A1.5 1.5 0 0 1 4.5 9h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H18"/><path d="M7 14h10v6.5H7z"/><path d="M9.5 16.5h5M9.5 18.5h3"/><circle cx="17.6" cy="11.7" r=".8" fill="currentColor" stroke="none"/></svg></button><b></b></h3><div class="pg-body" id="pgBody" inert><div class="pg-in"><label class="paste-label">Paste the page code (NP-PAGE.…)<span class="mp-row mp-pg"><textarea class="savecode" id="pgPaste" spellcheck="false" placeholder="NP-PAGE.…"></textarea><span class="mp-col"><button type="button" class="px close mp-cam" id="pgScan" aria-label="Scan with the camera" title="Scan with the camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.6l1.6-2.2h5.6L16.4 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button type="button" class="px close" id="pgUse">Print it</button></span></span></label><video id="pgVideo" playsinline muted hidden></video></div></div></div><p class="mp-status mp-error" id="mpError" aria-live="polite"></p><p class="privacy-link"><button type="button" class="linkish" data-privacy>What your friends and the server see</button></p><div class="mp-foot"><button class="px close" id="mpClose">Back</button></div>`);
+  const v=mpDialog(`<div class="mp-title"><h2>Multiplayer</h2><button type="button" class="wifi-sign${MP.direct?' on':''}" id="mpWifi" ${wifiOK?'':'hidden'} aria-pressed="${!!MP.direct}" aria-label="Wi-Fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5a13 13 0 0 1 18 0M6 13a8.5 8.5 0 0 1 12 0M9 16.4a4 4 0 0 1 6 0"/><circle cx="12" cy="19.4" r="1.5" fill="currentColor" stroke="none"/></svg></button></div><p class="mp-status" id="mpVia">${MP.direct?'Direct play: two phones on the same Wi-Fi, no internet needed. One hosts, the other joins by scanning a code.':'Create a room, then send its four-character code to another player.'}</p><div class="mp-modes">${[['duel','Duel','One puzzle. Boxes damage your rival.'],['bo3','Best of Three',S.bo3hud==='sword'?'Three sheets. Push the sword to their heart.':'Three sheets. Push the bomb to your opponent.'],['party','Party','2–8 players. Print as many sheets as time allows.']].map(([id,t,d])=>`<button class="mp-mode ${MP.choice===id?'selected':''}" data-mode="${id}"><b>${t}</b><span>${d}</span><i class="mp-sym sym-${id}" aria-hidden="true">${MP_SYM[id]}</i></button>`).join('')}</div><div class="mp-form"><label>Your name<span class="mp-row"><input id="mpName" maxlength="18" value="${name}" autocomplete="nickname">${MP.direct?'':'<button type="button" class="px close mp-ico" id="mpCreate"><span>Create room</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5v-9L12 4l8.5 7.5v9z"/><path d="M9.5 20.5v-5.5h5v5.5"/><path d="M18.5 2.2v4.6M16.2 4.5h4.6"/></svg></button>'}</span></label><label id="mpMinutes" ${party?'':'hidden'}>Match length<select id="mpTime"><option value="3" ${MP.minutes!==5&&MP.minutes!==10?'selected':''}>3 minutes</option><option value="5" ${MP.minutes===5?'selected':''}>5 minutes</option><option value="10" ${MP.minutes===10?'selected':''}>10 minutes</option></select></label></div>${MP.direct?`<div class="mp-actions"><button class="px close" id="mpHostDirect">Host a match</button><button class="px close" id="mpJoinDirect">Join a match</button></div>`:`<div class="mp-form"><label>Or join with a room code<span class="mp-row"><input id="mpCode" maxlength="4" autocapitalize="characters" autocomplete="one-time-code" spellcheck="false" placeholder="AB12" style="text-align:center;letter-spacing:.28em;text-transform:uppercase"><button type="button" class="px close mp-ico" id="mpJoin"><span>Join room</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3.5h6.5v17H13"/><path d="M3 12h11M10 8l4 4-4 4"/></svg></button></span></label></div>`}<div class="fax-print"><h3 class="lib-h pg-h">Print a page<button type="button" class="pg-tog" id="pgTog" aria-expanded="false" aria-controls="pgBody" aria-label="Print a page from another player’s code" title="Print a page from another player’s code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3.5h10V9"/><path d="M6 17H4.5A1.5 1.5 0 0 1 3 15.5v-5A1.5 1.5 0 0 1 4.5 9h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H18"/><path d="M7 14h10v6.5H7z"/><path d="M9.5 16.5h5M9.5 18.5h3"/><circle cx="17.6" cy="11.7" r=".8" fill="currentColor" stroke="none"/></svg></button><b></b></h3><div class="pg-body" id="pgBody" inert><div class="pg-in"><label class="paste-label">Paste the page code (NP-PAGE.…)<span class="mp-row mp-pg"><textarea class="savecode" id="pgPaste" spellcheck="false" placeholder="NP-PAGE.…"></textarea><span class="mp-col"><button type="button" class="px close mp-cam" id="pgScan" aria-label="Scan with the camera" title="Scan with the camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.6l1.6-2.2h5.6L16.4 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button type="button" class="px close" id="pgUse">Print it</button></span></span></label><video id="pgVideo" playsinline muted hidden></video></div></div></div><p class="mp-status mp-error" id="mpError" aria-live="polite"></p><p class="privacy-link"><button type="button" class="linkish" data-privacy>What your friends and the server see</button>${typeof GbaLink!=='undefined'&&GbaLink.available()?' · <button type="button" class="linkish" data-gbalink>Game Boy link</button>':''}</p><div class="mp-foot"><button class="px close" id="mpClose">Back</button></div>`);
   const printPage=code=>{try{const rec=readPageCode(code);const id=addPage(rec,'received');try{faxPrint(rec.grid,rec.title)}catch(e){}sfx.stamp();$('#faxBtn').classList.add('printing');setTimeout(()=>$('#faxBtn').classList.remove('printing'),800);v.remove();MP.overlay=null;toast(`“${rec.title}” from ${rec.by} is on the Pages shelf.`);switchBlock(id)}catch(e){v.querySelector('#mpError').textContent=e.message}};
   v.querySelector('#pgTog').onclick=()=>{const t=v.querySelector('#pgTog'),b=v.querySelector('#pgBody'),open=t.getAttribute('aria-expanded')!=='true';t.setAttribute('aria-expanded',open);b.classList.toggle('open',open);b.inert=!open;sfx.tick();
     if(open)setTimeout(()=>b.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'}),reduced?0:280);else{stopScan();v.querySelector('#pgVideo').hidden=true}};   /* the page section folds out of its printer sign, and back */
@@ -16234,7 +16237,7 @@ const FX_MODES=[['duel','Duel'],['bo3','Best of 3'],['party','Party']];
 /* the machine itself; keys = the big keys on the right ({id,label,cls}), pad = the keypad types a code */
 function faxShell({lcd,keys,setup}){
   return`<div class="fx2" role="dialog" aria-label="Multiplayer"><div class="fx2-out" aria-hidden="true"></div><div class="fx2-slot" aria-hidden="true"><i></i></div>
-  <div class="fx2-body"><div class="fx2-head"><span class="fx2-brand"><b>NINES</b><em>tele·fax</em></span><span class="fx2-hr"><button type="button" class="fx2-priv" data-privacy>Privacy</button><i class="fx2-led${MP.room?' on':''}" aria-hidden="true"></i></span></div>
+  <div class="fx2-body"><div class="fx2-head"><span class="fx2-brand"><b>NINES</b><em>tele·fax</em></span><span class="fx2-hr">${typeof GbaLink!=='undefined'&&GbaLink.available()?'<button type="button" class="fx2-priv" data-gbalink>Game Boy</button>':''}<button type="button" class="fx2-priv" data-privacy>Privacy</button><i class="fx2-led${MP.room?' on':''}" aria-hidden="true"></i></span></div>
   <div class="fx2-lcd" aria-live="polite">${lcd}</div>
   ${setup?`<div class="fx2-modes" role="radiogroup" aria-label="Kind of match">${FX_MODES.map(([id,t])=>`<button type="button" class="fx2-mode${MP.choice===id?' on':''}" data-mode="${id}" role="radio" aria-checked="${MP.choice===id}"><i></i>${t}</button>`).join('')}</div>`:''}
   <div class="fx2-main"><div class="fx2-pad" role="group" aria-label="Keypad">${FAX_KEYS.map(([k,l])=>`<button type="button" class="fkey" data-key="${k}" aria-label="${k}"${setup?'':' disabled'}><b>${k}</b><small>${l}</small></button>`).join('')}</div>
@@ -18033,6 +18036,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 
 /* ================= boot ================= */
 function start(data){
+  window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
   if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},XShows,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
@@ -18104,6 +18108,191 @@ if(OVERLAY)overlayEnter();else{runEntrance();
     ()=>shopCat(),()=>wbArt()];quietJobs(jobs)},6000);
   setTimeout(()=>quietJobs([()=>bookSnap()]),4200)}
 })();
+</script>
+<script>
+/* gbalink.js */
+/* gbalink.js: the Game Boy link. A real Game Boy Advance running The Book of Nines (gba/ in the repo) plays online
+   matches through this book: a 3.3 V USB-serial adapter wired to its link port (GBA SO to the adapter's RX, SI to TX,
+   GND to GND) is plugged into the phone (the Android app reads it over USB) or a computer (Chrome's Web Serial).
+   The Game Boy sends text lines and this bridge plays in the rooms for it, through the same rooms API as the fax,
+   sending the room's state back down. It is the browser twin of gba/bridge/nines-bridge.mjs (mGBA on a computer);
+   the lines are described there. The pages come from generatedPuzzle, exactly as multiPuzzle makes them.
+   GbaLink.core() has no page or DOM in it, so the headless test (gba/tools/headless) runs it in Node. */
+const GbaLink=(()=>{
+  const BAUD=9600;
+  const ascii=s=>String(s).normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7e]/g,'?');
+
+  /* ---------- the bridge itself: lines from the Game Boy in, lines to it out ----------
+     o = {api: '…/api/multiplayer', generate(seed,diff), send(line), name(), log(text), changed()} */
+  function core(o){
+    const H={code:null,pid:null,key:null,eid:0,q:[],sending:null,room:null,offset:0,sent:'',timer:null,clock:null};
+    const st={heard:0,lines:0,error:'',room:null};
+    let queue=Promise.resolve(),buf='';
+    const changed=()=>{st.room=H.room;try{o.changed&&o.changed()}catch(e){}};
+    async function http(path,body){
+      let res;
+      try{res=await fetch(o.api+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined)}
+      catch(e){const err=new Error('The rooms did not answer. Check the internet connection.');err.offline=true;throw err}
+      let data={};try{data=await res.json()}catch(e){}
+      if(!res.ok){const err=new Error(data.error||(res.status===429||res.status>=500?'The rooms are busy. Try again in a few minutes.':'The rooms did not answer.'));err.gone=res.status===404||res.status===403||res.status===410;throw err}
+      return data;
+    }
+    function tellRoom(force){
+      const r=H.room;if(!r)return;
+      const idx=id=>r.players.findIndex(p=>p.id===id);
+      const secs=r.status==='playing'&&r.mode==='party'?Math.max(0,Math.ceil((r.endsAt-(Date.now()+H.offset))/1000)):0;
+      const winner=r.winner==null?-1:r.winner==='draw'?9:idx(r.winner);
+      const lines=r.players.map((p,i)=>['PL',i,p.hearts,p.damage,p.page,p.done.reduce((m,d,k)=>m|(d?1<<k:0),0),p.solves,p.score,p.out?1:0,ascii(p.name)].join(' '));
+      lines.push(['ROOM',r.code,r.mode,r.minutes,r.status,secs,idx(H.pid),idx(r.host),winner,r.sword,r.players.length].join(' '));
+      const all=lines.join('\n');
+      if(force||all!==H.sent){H.sent=all;o.send(all)}
+    }
+    function seen(d){
+      if(d&&d.room){H.room=d.room;if(d.serverTime)H.offset=d.serverTime-Date.now()}
+      if(d&&Number.isInteger(d.ack)){if(d.ack>H.eid)H.eid=d.ack;H.q=H.q.filter(e=>e.eid>d.ack)}
+      tellRoom(false);changed();return d;
+    }
+    /* moves are kept until the server has them and sent in order; the server ignores a number it has already seen */
+    function flush(){
+      if(H.sending)return H.sending;
+      H.sending=(async()=>{try{while(H.q.length){const e=H.q[0];seen(await http(`/rooms/${H.code}/event`,{playerId:H.pid,key:H.key,eid:e.eid,type:e.type,...e.extra}));if(H.q[0]===e)H.q.shift()}}finally{H.sending=null}})();
+      return H.sending;
+    }
+    function fail(e){st.error=e.message;o.send('ERR '+ascii(e.message));o.log&&o.log(e.message);changed()}
+    async function poll(){
+      if(!H.code)return;
+      try{if(H.q.length)await flush();seen(await http(`/rooms/${H.code}?playerId=${encodeURIComponent(H.pid)}&key=${encodeURIComponent(H.key)}`))}
+      catch(e){if(e.gone){fail(e);forget()}}
+    }
+    function forget(){clearInterval(H.timer);clearInterval(H.clock);Object.assign(H,{code:null,pid:null,key:null,eid:0,q:[],sending:null,room:null,sent:'',timer:null,clock:null});changed()}
+    function enter(d,code){
+      forget();Object.assign(H,{code:d.room.code||code,pid:d.playerId,key:d.key});st.error='';
+      seen(d);tellRoom(true);
+      H.timer=setInterval(poll,1000);
+      H.clock=setInterval(()=>{if(H.room?.mode==='party'&&H.room.status==='playing')tellRoom(false)},250);
+    }
+    async function leave(){if(H.code&&H.pid){const code=H.code,body={playerId:H.pid,key:H.key};forget();try{await http(`/rooms/${code}/leave`,body)}catch(e){}}}
+    async function event(type,extra){
+      if(!H.code)return;H.q.push({eid:++H.eid,type,extra});
+      try{await flush()}catch(e){if(e.gone){fail(e);forget()}}
+    }
+    async function command(line){
+      const [word,...rest]=line.trim().split(/\s+/);
+      st.lines++;
+      try{
+        switch(word){
+          case'HELLO':st.heard=Date.now();o.send('BRIDGE ok');if(H.room)tellRoom(false);changed();break;
+          case'CREATE':{const mode=['duel','bo3','party'].includes(rest[0])?rest[0]:'duel';
+            enter(await http('/rooms',{mode,minutes:+rest[1]||3,name:o.name(),tag:''}));o.log&&o.log(`Opened room ${H.code}.`);break}
+          case'JOIN':{const code=String(rest[0]||'').toUpperCase();
+            enter(await http(`/rooms/${encodeURIComponent(code)}/join`,{name:o.name(),tag:''}),code);o.log&&o.log(`Joined room ${code}.`);break}
+          case'START':if(H.code)seen(await http(`/rooms/${H.code}/start`,{playerId:H.pid,key:H.key}));break;
+          case'BOX':await event('box',{box:+rest[0]||0});break;
+          case'SOLVE':await event('solve',{page:+rest[0]||0});break;
+          case'FORFEIT':await event('forfeit',{});break;
+          case'PAGE':{const page=Math.max(0,+rest[0]||0),r=H.room;
+            if(r){const z=o.generate((r.seed^Math.imul(page+1,0x9e3779b1))>>>0,r.mode==='party'?1+(page%4):2);o.send(`GRID ${page} ${z.puz.join('')} ${z.sol.join('')}`)}break}
+          case'LEAVE':await leave();o.log&&o.log('Left the room.');break;
+        }
+      }catch(e){fail(e)}
+    }
+    return{
+      /* bytes from the Game Boy, as a string of character codes 0-255 */
+      input(text){buf+=text;let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+1);if(line.trim())queue=queue.then(()=>command(line))}if(buf.length>4096)buf=''},
+      state:()=>st,
+      close(){leave()},
+    };
+  }
+
+  /* ---------- the cable: the Android app's USB serial, or Chrome's Web Serial on a computer ---------- */
+  const W=typeof window==='undefined'?null:window;
+  const viaApp=()=>!!W?.NinesApp?.gbaLinkOpen;
+  const viaWebSerial=()=>!!W?.navigator?.serial;
+  const available=()=>viaApp()||viaWebSerial();
+  const L={on:false,cable:'',port:null,writer:null,bridge:null,wake:null,log:[],view:null};
+  function note(t){L.log.push(t);if(L.log.length>6)L.log.shift();redraw()}
+  function write(line){
+    const text=line+'\n';
+    try{
+      if(viaApp())W.NinesApp.gbaLinkWrite(text);
+      else if(L.writer)L.writer.write(Uint8Array.from(text,c=>c.charCodeAt(0)&255)).catch(()=>{});
+    }catch(e){}
+  }
+  function bridge(){
+    if(!L.bridge)L.bridge=core({api:(W.NINES_API||'')+'api/multiplayer',generate:(s,d)=>W.ninesGbaHost.generate(s,d),send:write,
+      name:()=>{try{return W.ninesGbaHost.name()||'Game Boy'}catch(e){return'Game Boy'}},log:note,changed:redraw});
+    return L.bridge;
+  }
+  async function keepAwake(on){
+    try{if(on&&!L.wake&&navigator.wakeLock)L.wake=await navigator.wakeLock.request('screen');if(!on&&L.wake){L.wake.release();L.wake=null}}catch(e){}
+  }
+  /* the app calls these */
+  if(W){
+    W.gbaLinkIn=text=>{if(L.on)bridge().input(text)};
+    W.gbaLinkState=s=>{
+      const m={open:'The adapter is ready.',closed:'The adapter is closed.',detached:'The adapter was unplugged.',denied:'The phone was not allowed to use the adapter.',none:'No USB-serial adapter is plugged in.'};
+      if(s==='open'){L.on=true;L.cable='open';keepAwake(true)}else if(s!=='asking'){L.on=false;L.cable=s;keepAwake(false)}
+      note(m[s]||String(s).replace(/^error:/,'Adapter error: '));
+    };
+  }
+  async function connect(){
+    if(viaApp()){note('Looking for the adapter...');let r='';try{r=W.NinesApp.gbaLinkOpen(BAUD)}catch(e){r='error:'+e.message}if(r&&r!=='asking')W.gbaLinkState(r);else if(r==='asking')note('Allow the app to use the adapter.');return}
+    if(viaWebSerial()){
+      try{
+        const port=await navigator.serial.requestPort();
+        await port.open({baudRate:BAUD,dataBits:8,parity:'none',stopBits:1,flowControl:'none'});
+        L.port=port;L.writer=port.writable.getWriter();L.on=true;L.cable='open';note('The adapter is ready.');keepAwake(true);
+        (async()=>{const reader=port.readable.getReader();try{while(true){const{value,done}=await reader.read();if(done)break;if(value)bridge().input(String.fromCharCode(...value))}}catch(e){note('The adapter was unplugged.')}finally{try{reader.releaseLock()}catch(e){}L.on=false;L.cable='closed';redraw()}})();
+      }catch(e){if(e.name!=='NotFoundError')note('Adapter error: '+e.message)}
+    }
+  }
+  async function disconnect(){
+    if(L.bridge){L.bridge.close();L.bridge=null}
+    if(viaApp()){try{W.NinesApp.gbaLinkClose()}catch(e){}}
+    if(L.port){try{L.writer?.releaseLock();await L.port.close()}catch(e){}L.port=null;L.writer=null}
+    L.on=false;L.cable='closed';keepAwake(false);note('Disconnected.');
+  }
+
+  /* ---------- the window ---------- */
+  const MODES={duel:'Duel',bo3:'Best of three',party:'Party'};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function status(){
+    const st=L.bridge?.state(),r=st?.room,gb=st&&st.heard&&Date.now()-st.heard<5000;
+    const row=(k,v,on)=>`<li class="${on?'on':''}"><b>${k}</b><span>${v}</span></li>`;
+    return`<ul class="gbl-rows">${row('Cable',L.on?'Ready':'Not connected',L.on)}${row('Game Boy',!L.on?'-':gb?'Connected':'Waiting: Start, then Online match',gb)}${
+      row('Room',r?`${esc(r.code)} · ${MODES[r.mode]||r.mode} · ${r.status==='lobby'?'waiting':r.status==='playing'?'playing':'over'} · ${r.players.length} ${r.players.length===1?'player':'players'}`:'-',!!r)}</ul>`;
+  }
+  function redraw(){
+    const v=L.view;if(!v||!v.isConnected){L.view=null;return}
+    v.querySelector('#gblStatus').innerHTML=status();
+    v.querySelector('#gblLog').textContent=L.log.join('\n');
+    v.querySelector('#gblGo').hidden=L.on;v.querySelector('#gblStop').hidden=!L.on;
+  }
+  function open(){
+    if(!W)return;
+    document.querySelectorAll('.veil').forEach(v=>v.remove());
+    const v=document.createElement('div');v.className='veil gbl-veil';
+    const how=viaApp()?'Plug the adapter into the phone (USB-C, with an OTG adapter if needed).':'Plug the adapter into this computer; Chrome asks which port to use.';
+    v.innerHTML=`<div class="toc paper mp-card gbl-card" role="dialog" aria-label="Game Boy link">
+      <div class="mp-title"><h2>Game Boy link</h2></div>
+      <p class="mp-status">A Game Boy Advance with The Book of Nines plays online matches through this book: in the same rooms, against the same pages.</p>
+      <div id="gblStatus"></div>
+      <div class="mp-actions"><button class="px close" id="gblGo">Connect the cable</button><button class="px close" id="gblStop" hidden>Disconnect</button></div>
+      <details class="gbl-how"><summary>The cable</summary><p>A 3.3 V USB-serial adapter (CP2102, FT232 or CH340) and a link cable cut open: the Game Boy's <b>SO</b> to the adapter's <b>RX</b>, <b>SI</b> to <b>TX</b>, <b>GND</b> to <b>GND</b>. Never 5 V. ${how}</p><p>On the Game Boy: Start, then Online match. Keep this window's screen on while you play.</p></details>
+      <pre class="gbl-log" id="gblLog" aria-live="polite"></pre>
+      <div class="mp-foot"><button class="px close" id="gblClose">Back</button></div></div>`;
+    document.body.appendChild(v);L.view=v;
+    v.addEventListener('click',e=>{if(e.target===v)v.remove()});
+    v.querySelector('#gblClose').onclick=()=>v.remove();
+    v.querySelector('#gblGo').onclick=()=>{connect();if(typeof sfx!=='undefined')sfx.tick?.()};
+    v.querySelector('#gblStop').onclick=()=>disconnect();
+    if(!L.tick)L.tick=setInterval(redraw,1000);   // "Game Boy: connected" follows its hello every second
+    redraw();
+  }
+  return{core,available,open,get active(){return L.on}};
+})();
+if(typeof module==='object'&&module.exports)module.exports=GbaLink;
+else if(typeof document!=='undefined')document.addEventListener('click',e=>{if(e.target.closest?.('[data-gbalink]')){e.stopPropagation();GbaLink.open()}},true);
 </script>
 <script>
 /* offline app shell: only where the hosted service worker exists */
