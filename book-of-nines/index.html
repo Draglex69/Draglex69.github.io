@@ -3574,7 +3574,7 @@ body.immersed .appmini{display:none!important}body.stickering.tray-top .appmini{
 .cut-cats .cut-bg{background:none}
 .cut-band{position:absolute;top:-6%;bottom:-6%;box-shadow:0 0 0 3px #2b2b3a}
 .cut-clock .cut-bg{background:radial-gradient(90% 70% at 50% 40%,#3b4b5a,#1a2129 85%)}
-.cut-gear{position:absolute;transform-style:preserve-3d}.cut-gear .g3{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}.cut-gear svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.cut-gear{position:absolute}.cut-gear .g3{position:absolute;inset:0;will-change:transform}.cut-gear img{position:absolute;inset:0;display:block;width:100%;height:100%;backface-visibility:hidden}
 .cut-brass{position:absolute;inset:0;background:#8a6420;opacity:0}
 .cut-sky .cut-bg{background:linear-gradient(180deg,#060a20,#111b47 55%,#283070 88%,#3d3a80)}
 .cut-black{position:absolute;inset:0;background:#060a20}
@@ -6008,16 +6008,21 @@ const WAY={
  /* the gears: five thick brass gears, in 3D, turn in from the middle and the corners until they cover the game, then turn away.
     Each is a stack of flat slices (the front face, then darker ones behind it), tilted towards the viewer: real depth, and only
     transforms to animate, so it stays smooth (no filters) */
- clock(el,stage,W,H){const M=Math.max(W,H),NL=LITE?3:8,spots=[[.5,.5,.6,14,-12],[0,0,.5,24,20],[1,0,.5,24,-20],[0,1,.5,-24,20],[1,1,.5,-24,-20]],cover=mk('cut-brass',el);
-  const face=(i,k)=>{const front=!k,c=front?(i?'#c99a3c':'#ddb050'):`hsl(38,52%,${f(31-k/NL*12)}%)`;
-    return`<svg viewBox="-50 -50 100 100" style="transform:translateZ(${-k}px)"><path d="${gear3d(49,16)}" fill="${c}" fill-rule="evenodd"${front?' stroke="#6a4612" stroke-width=".7"':''}/>${front?'<circle r="36" fill="none" stroke="#fff1c0" stroke-width=".6" opacity=".45"/><circle r="12.5" fill="none" stroke="#6a4612" stroke-width="1.2"/><circle r="5" fill="#4a2e0c"/><path d="M-40 -20A45 45 0 0 1 -14 -43" fill="none" stroke="#fff6da" stroke-width="2" stroke-linecap="round" opacity=".55"/>':''}</svg>`};
-  const g=spots.map(([x,y,s,rx,ry],i)=>{const d=mk('cut-gear',el),sz=M*s*2,th=sz*.085;d.style.cssText=`left:${f(x*W-sz/2)}px;top:${f(y*H-sz/2)}px;width:${f(sz)}px;height:${f(sz)}px;transform:perspective(${Math.round(M*1.4)}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-    const sp=mk('g3',d);sp.innerHTML=Array.from({length:NL},(_,k)=>k).reverse().map(k=>face(i,k)).join('').replace(/translateZ\((-?\d+)px\)/g,(m,k)=>`translateZ(${f(k*th/(NL-1))}px)`);return sp});
+ clock(el,stage,W,H){const M=Math.max(W,H),spots=[[.5,.5,.6,14,-12],[0,0,.5,24,20],[1,0,.5,24,-20],[0,1,.5,-24,20],[1,1,.5,-24,-20]],cover=mk('cut-brass',el);
+  /* each gear is ONE flat picture, drawn once: its front face over its own darker body, offset as if seen a little from the side, so it
+     looks thick; turning and tilting it only moves the picture. A gear that has left is taken off the screen entirely. (Before: eight
+     live SVG layers per gear in 3D, left lying about, had the phone drawing 40 huge layers every frame for the whole scene.) */
+  const face=i=>{const G=gear3d(49,16),body=[[5,6.5,'#4e3612'],[3.4,4.4,'#6e4e1a'],[1.8,2.3,'#8a6422']].map(([x,y,c])=>`<path transform="translate(${x} ${y})" d="${G}" fill="${c}" fill-rule="evenodd"/>`).join('');
+    return'data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-52 -52 110 110" width="440" height="440">${body}<path d="${G}" fill="${i?'#c99a3c':'#ddb050'}" fill-rule="evenodd" stroke="#6a4612" stroke-width=".7"/><circle r="36" fill="none" stroke="#fff1c0" stroke-width=".6" opacity=".45"/><circle r="12.5" fill="none" stroke="#6a4612" stroke-width="1.2"/><circle r="5" fill="#4a2e0c"/><path d="M-40 -20A45 45 0 0 1 -14 -43" fill="none" stroke="#fff6da" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>`)};
+  const g=spots.map(([x,y,s,rx,ry],i)=>{const d=mk('cut-gear',el),sz=M*s*2;d.style.cssText=`left:${f(x*W-sz/2)}px;top:${f(y*H-sz/2)}px;width:${f(sz)}px;height:${f(sz)}px;transform:perspective(${Math.round(M*1.4)}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    const sp=mk('g3',d);sp.innerHTML=`<img alt="" src="${face(i)}">`;return sp});
   const spin=i=>i%2?-200:200,S3=(sc,deg)=>`scale3d(${sc||.002},${sc||.002},${sc||.002}) rotateZ(${deg}deg)`;   /* never 0: a flat matrix in a 3D stack can stop the whole scene being drawn */
+  const shown=on=>g.forEach(d=>{d.parentNode.style.display=on?'':'none'});
   const inn=(d,i,dl,ms=520)=>an(d,[{transform:S3(0,spin(i))},{transform:S3(1.04,-8*Math.sign(spin(i))),offset:.8},{transform:S3(1,0)}],ms,{delay:dl,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});
   const out=(d,i,dl)=>an(d,[{transform:S3(1,0)},{transform:S3(0,-spin(i))}],560,{delay:dl,easing:'cubic-bezier(.6,0,.8,.4)'});
   stage.style.opacity=0;g.forEach((d,i)=>inn(d,i,i*55));an(cover,[{opacity:0},{opacity:1}],120,{delay:600});setTimeout(()=>{stage.style.opacity=1},740);an(cover,[{opacity:1},{opacity:0}],220,{delay:780});g.forEach((d,i)=>out(d,i,780+i*35));
-  return()=>{g.forEach((d,i)=>an(d,[{transform:S3(0,-spin(i))},{transform:S3(1,0)}],440,{delay:i*35,easing:'cubic-bezier(.2,.8,.3,1)'}));an(cover,[{opacity:0},{opacity:1}],100,{delay:500});
+  setTimeout(()=>{shown(false);cover.style.display='none'},780+4*35+600);
+  return()=>{shown(true);cover.style.display='';g.forEach((d,i)=>an(d,[{transform:S3(0,-spin(i))},{transform:S3(1,0)}],440,{delay:i*35,easing:'cubic-bezier(.2,.8,.3,1)'}));an(cover,[{opacity:0},{opacity:1}],100,{delay:500});
     setTimeout(()=>{stage.style.opacity=0},620);an(cover,[{opacity:1},{opacity:0}],160,{delay:640});g.forEach((d,i)=>out(d,i,660+i*35));return{reveal:660,total:1400}}},
  /* the light goes out: the dark closes in a circle on the square of the last number; the night it leaves is the scene's sky */
  sky(el,stage,W,H,from){const[fx,fy]=from,R=Math.hypot(Math.max(fx,W-fx),Math.max(fy,H-fy))+20,blk=mk('cut-black',el);
@@ -9931,7 +9936,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.87 · built 2026-12-07 09:23 UTC';
+const NINES_BUILD='1.0.88 · built 2026-12-07 10:25 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
