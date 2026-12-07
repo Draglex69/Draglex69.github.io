@@ -2532,6 +2532,24 @@ body.tc-picking .app,body.tc-picking .veil,body.tc-picking .toast{cursor:crossha
 body .board[data-cover="frost"]{--leather:#4f6f96;--leatherHi:#7d9cc0;--leatherLo:#2b4466;background:radial-gradient(38% 30% at 0 0,rgba(240,248,255,.42),transparent 70%),radial-gradient(38% 30% at 100% 100%,rgba(240,248,255,.36),transparent 70%),radial-gradient(26% 20% at 100% 0,rgba(240,248,255,.24),transparent 70%),linear-gradient(115deg,transparent 32%,rgba(255,255,255,.18) 46%,rgba(255,255,255,.04) 54%,transparent 66%),linear-gradient(160deg,#7d9cc0,#4f6f96 45%,#2b4466)}
 body .board[data-cover="frost"] .cf{background-image:radial-gradient(40% 30% at 0 0,rgba(240,248,255,.5),transparent 70%),radial-gradient(40% 30% at 100% 100%,rgba(240,248,255,.42),transparent 70%),radial-gradient(28% 22% at 100% 0,rgba(240,248,255,.28),transparent 70%),radial-gradient(28% 22% at 0 100%,rgba(240,248,255,.22),transparent 70%),linear-gradient(115deg,transparent 32%,rgba(255,255,255,.2) 46%,rgba(255,255,255,.05) 54%,transparent 66%),linear-gradient(160deg,#7d9cc0,#4f6f96 45%,#2b4466)}
 .style-swatch.frost{background:radial-gradient(60% 45% at 0 0,rgba(240,248,255,.6),transparent 70%),radial-gradient(60% 45% at 100% 100%,rgba(240,248,255,.5),transparent 70%),linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 45%,transparent 62%),linear-gradient(160deg,#7d9cc0,#4f6f96 45%,#2b4466)}
+/* Snow White (Christmas Eve's present, behind door 24): warm white linen, a relief of tiny snowflakes that shows only in the light,
+   the title, the emblem and the gilt lines stamped in pale silver with a faint gold edge */
+body .board[data-cover="snowwhite"]{--leather:#f6f1e6;--leatherHi:#fffdf8;--leatherLo:#d9cfbd;--gild:#c9ccd3;--sw-flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 56 56'%3E%3Cdefs%3E%3Cg id='f'%3E%3Cpath d='M0-5.5V5.5M-4.8-2.75L4.8 2.75M-4.8 2.75L4.8-2.75M0-3.6l-1.3-1.3M0-3.6l1.3-1.3M0 3.6l-1.3 1.3M0 3.6l1.3 1.3' stroke-width='.9' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3C/defs%3E%3Cg stroke='%23a08a64' opacity='.09'%3E%3Cuse href='%23f' x='14.6' y='14.6'/%3E%3Cuse href='%23f' x='42.6' y='42.6'/%3E%3Cuse href='%23f' x='42.6' y='12.6' transform='scale(.7) translate(18 5)'/%3E%3C/g%3E%3Cg stroke='%23ffffff' opacity='.75'%3E%3Cuse href='%23f' x='14' y='14'/%3E%3Cuse href='%23f' x='42' y='42'/%3E%3Cuse href='%23f' x='42' y='12' transform='scale(.7) translate(18 5)'/%3E%3C/g%3E%3C/svg%3E");
+  --sw-linen:repeating-linear-gradient(0deg,rgba(150,128,92,.045) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(150,128,92,.038) 0 1px,transparent 1px 3px);
+  background:radial-gradient(120% 90% at 28% 18%,rgba(255,255,255,.9),transparent 58%),var(--sw-flake) 0 0/64px 64px,var(--sw-linen),linear-gradient(160deg,#fffdf8,#f6f1e6 45%,#e7dfcf)}
+body .board[data-cover="snowwhite"] .cf{background-image:radial-gradient(110% 80% at 30% 20%,rgba(255,255,255,.85),transparent 60%),radial-gradient(90% 70% at 85% 95%,rgba(190,170,135,.16),transparent 70%),var(--sw-flake),var(--sw-linen),linear-gradient(160deg,#fffdf8,#f6f1e6 45%,#e9e1d1);background-size:auto,auto,64px 64px,auto,auto}
+body .board[data-cover="snowwhite"] .cf .sub,body .board[data-cover="snowwhite"] .cf h1,body .board[data-cover="snowwhite"] .cf .tiny{color:#b9bdc6;text-shadow:0 1px 0 #fff,0 -.5px 0 rgba(201,160,80,.55),0 .5px 1px rgba(120,96,50,.25)}
+body .board[data-cover="snowwhite"] .cf .kanji{color:#c3c6ce;text-shadow:0 1px 0 #fff,0 -.5px 0 rgba(201,160,80,.5)}
+body .board[data-cover="snowwhite"] .cf .emblem{filter:grayscale(1) brightness(1.5) contrast(.78) drop-shadow(0 -.6px 0 rgba(201,160,80,.65)) drop-shadow(0 1px 0 #fff) drop-shadow(0 1.5px 1px rgba(120,96,50,.22))}
+body .board[data-cover="snowwhite"] .cf .emblem::before{background:repeating-conic-gradient(rgba(170,176,188,.38) 0 1deg,transparent 1deg 7.5deg)}
+body .board[data-cover="snowwhite"] .cf .spine{background:linear-gradient(90deg,rgba(150,128,92,.22),rgba(150,128,92,.06))}
+body .board[data-cover="snowwhite"] .brass,body .board[data-cover="snowwhite"] .strap::after{background:linear-gradient(135deg,#ffffff,#c9ccd3 50%,#8e939e);box-shadow:0 0 0 .5px rgba(201,160,80,.6)}
+body .board[data-cover="snowwhite"]{box-shadow:inset 0 0 0 1.5px #c9ccd3,inset 0 0 0 4px rgba(150,128,92,.12),inset 0 0 0 5px rgba(201,160,80,.28),0 6px 0 var(--leatherLo),0 22px 44px rgba(0,0,0,.55)}
+body .board[data-cover="snowwhite"] .cf .frame{border-color:#c4c8d0;box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(201,160,80,.3),0 1px 0 #fff}
+body .board[data-cover="snowwhite"] .cf .fan{filter:grayscale(1) brightness(1.3) drop-shadow(0 -.5px 0 rgba(201,160,80,.5));opacity:.75}
+body .board[data-cover="snowwhite"] .open-hint{color:#a7abb5;text-shadow:0 1px 0 #fff}
+.style-swatch.snowwhite{background:radial-gradient(90% 70% at 25% 20%,#fff,transparent 60%),repeating-linear-gradient(0deg,rgba(150,128,92,.06) 0 1px,transparent 1px 3px),linear-gradient(160deg,#fffdf8,#f2ece0 50%,#e2d9c7);box-shadow:inset 0 0 0 1px #c9ccd3,inset 0 0 0 2px rgba(201,160,80,.35)}
+.adv-sc2{position:absolute;right:-6%;bottom:-4%;width:36%}.adv-sc2 .scene-swatch{display:block;width:100%;aspect-ratio:3/4;border-radius:2px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 /* the snow globe: its flakes fall for ever */
 .o-snow circle{transform-box:fill-box;animation:oSnow 3.4s linear infinite}
 @keyframes oSnow{0%{transform:translateY(-5px);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(13px);opacity:0}}
@@ -9936,7 +9954,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.88 · built 2026-12-07 10:25 UTC';
+const NINES_BUILD='1.0.88 · built 2026-12-07 22:55 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -10115,6 +10133,7 @@ const STYLES=[
   {id:'onyx',cat:'cover',name:'Onyx',price:28,blurb:'Black calf, polished black as onyx.'},
   {id:'midnight',cat:'cover',name:'Midnight',price:100,blurb:'Deep blue leather, flecked with stars.'},
   {id:'frost',cat:'cover',name:'Frost',price:0,adv:1,blurb:'Silver-blue leather with frost ferns at its corners. Only from behind an Advent door.'},
+  {id:'snowwhite',cat:'cover',name:'Snow White',price:0,adv:1,blurb:'Snow-white linen with tiny snowflakes pressed into it, the title stamped in silver. Christmas Eve\'s present, from behind the last Advent door.'},
   {id:'oxblood',cat:'cover',name:'Oxblood',price:80,blurb:'Dark red calf, polished to a glow.'},{id:'pink',cat:'cover',name:'Sorority pink',price:80,blurb:'Hot pink patent, glossy as a fresh manicure, with every corner in gold. Being pink is not a crime.'},
   {id:'jade',cat:'cover',name:'Jade silk',price:400,blurb:'Green silk that catches the light.'},
 ];
@@ -17093,19 +17112,21 @@ function leaveDaily(calendar=true){
    (while the day is still playable, as every daily page). Behind each: coins, a winter sticker, or something rarer;
    none of it is ever sold. A one-off thing already owned (a second December) becomes thirty coins instead. */
 const ADVENT=[null,{o:'xb-violet'},{s:'w-flake'},{o:'xb-rose'},{s:'x-snowman'},{s:'w-mitten'},{o:'xbell-gold'},{s:'w-holly'},{o:'xb-pearl'},{s:'w-bauble'},{o:'xb-teal'},{s:'w-bell'},{o:'snowglobe'},
-  {s:'w-ginger'},{o:'xkey'},{o:'xcane'},{s:'x-santa'},{s:'w-cane'},{y:'frost'},{s:'x-deer'},{s:'w-gift'},{s:'w-star'},{s:'x-sock'},{s:'w-sled'},{sc:'snowfall',c:999}];   /* no coins behind the doors, but a purse of 999 with the last one */
+  {s:'w-ginger'},{o:'xkey'},{o:'xcane'},{s:'x-santa'},{s:'w-cane'},{y:'frost'},{s:'x-deer'},{s:'w-gift'},{s:'w-star'},{s:'x-sock'},{s:'w-sled'},{sc:'snowfall',y:'snowwhite',c:999}];   /* no coins behind the doors, but a purse of 999 with the last one; and on Christmas Eve the Snow White cover too */
 /* the Sundays of Advent that fall on a door, and how many candles each brings for the wreath: one, and with it any that were due before the first of December */
 function advSundays(y){const dow=new Date(y,11,25).getDay(),fourth=new Date(y,11,25-(dow||7)),out={};let due=0;
   for(let k=3;k>=0;k--){const s=new Date(fourth.getFullYear(),11,fourth.getDate()-7*k);if(s.getMonth()===11&&s.getDate()<=24){out[s.getDate()]=1+due;due=0}else due++}return out}
 const ADV_SPARE='w-flake';   /* what a door holds when its prize is owned already */
 const adventDay=key=>{const[,m,d]=(key||'').split('-').map(Number);return m===12&&d>=1&&d<=24?d:0};
 function adventGiftOf(d,key){const g0=ADVENT[d];if(!g0)return null;const g={...g0},y=+(key||'').slice(0,4)||midDate().getFullYear(),ac=advSundays(y)[d];
-  if(g.o&&ornOwned(g.o)||g.y&&S.styles?.[g.y]||g.sc&&S.scenes?.[g.sc]){delete g.o;delete g.y;delete g.sc;g.s=ADV_SPARE}
+  if(g.o&&ornOwned(g.o))delete g.o;if(g.y&&S.styles?.[g.y])delete g.y;if(g.sc&&S.scenes?.[g.sc])delete g.sc;   /* what is owned already is not given twice */
+  if((g0.o||g0.y||g0.sc)&&!(g.o||g.y||g.sc))g.s=ADV_SPARE
   if(ac&&(S.advC|0)<4)g.ac=Math.min(ac,4-(S.advC|0));return g}
 function adventInfo(g){const I=adventInfo0(g),more=[];if(!(g.s||g.o||g.y||g.sc))return I;
   if(g.ac){more.push(g.ac>1?'two Advent candles':'an Advent candle');I.art+=`<span class="adv-extra"><img alt="" src="${Xmas.toyArt('xadvent',{n:g.ac,lit:(1<<g.ac)-1})}"></span>`;I.note=(I.note?I.note+'; ':'')+(g.ac>1?'the candles stand on the Advent wreath, on the Commode Shelf':'the candle stands on the Advent wreath, on the Commode Shelf')}
+  if(g.y&&g.sc){const sc=adventInfo0({sc:g.sc});more.unshift(sc.name);I.art+=`<span class="adv-extra adv-sc2">${sc.mini}</span>`;I.note+='; and Snowfall, a scene behind the book'}   /* two prizes behind one door: the cover first, the scene beside it */
   if(g.c){more.push(`${g.c} coins`);I.art+=`<span class="adv-extra adv-purse">${coinSVG('advx')}<b>${g.c}</b></span>`}
-  if(more.length)I.name+=' and '+more.join(' and ');return I}
+  if(more.length){const all=[I.name,...more];I.name=all.slice(0,-1).join(', ')+' and '+all.at(-1)}return I}   /* 'Snow White, Snowfall and 999 coins' */
 function adventInfo0(g){
   if(g.c&&!(g.s||g.o||g.y||g.sc))return{name:`${g.c} coins`,art:`<span class="adv-coin">${coinSVG('adv')}</span>`,mini:coinSVG('advm'),to:'#coins'};
   if(g.s){const st=STK.find(x=>x.id===g.s)||STK.find(x=>x.id===ADV_SPARE);return{name:st.name,art:stickSVG(st),mini:stickSVG(st),to:'#libBtn',note:'a winter sticker, now in your sticker drawer'}}
