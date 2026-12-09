@@ -3625,6 +3625,13 @@ body.immersed .appmini{display:none!important}body.stickering.tray-top .appmini{
 @keyframes cfflash{0%{opacity:.8}100%{opacity:0}}
 @keyframes cfring{0%{opacity:1;transform:scale(.2)}100%{opacity:.9;transform:scale(1)}}
 @keyframes cfring2{0%{opacity:.8;transform:scale(.2)}100%{opacity:.45;transform:scale(2.1)}}
+
+/* developer only: the catalogue close-up's two buttons */
+.gzx-dev{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:8px auto 0;padding:6px 8px;border:1px dashed rgba(200,40,58,.6);border-radius:6px;font:600 11px var(--deco,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:#c8283a}
+.gzx-dev button{font:600 12px var(--deco,sans-serif);padding:5px 10px;border-radius:4px;border:1px solid #c8283a;background:#fff4ec;color:#8a1a24;cursor:pointer}.gzx-dev button:disabled{opacity:.6;cursor:default}
+/* developer only: 'Behind the doors' keeps all twenty-four on its page (compact lines; it scrolls if the page is very small) */
+.gz-advdev{font-size:.84em;line-height:1.15;gap:1px 8px;max-height:calc(100% - 9.5em);overflow-y:auto;overscroll-behavior:contain}
+.gz-advdev li{min-width:0;display:block;overflow-wrap:anywhere}.gz-advdev .adv-mini{width:18px;height:18px;vertical-align:middle;margin-right:3px}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -9954,7 +9961,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.88 · built 2026-12-07 22:55 UTC';
+const NINES_BUILD='1.0.88 · built 2026-12-09 00:18 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -13133,6 +13140,7 @@ function relIn(key){if(!releaseOn)return true;const late=REL_LATE[key];if(late!=
 /* the shop's stock for this book: unreleased things stay in the back room (a thing already owned is always shown) */
 function relApply(L){const today=relToday(),fresh=[];
   for(const it of L){it.base=it.price;it.price=relPrice(it.key,it.price);const owned=it.own||(it.have|0)>0;
+    if(S.devOpen?.[it.key]&&!it.adv&&!it.given){it.hid=false;it.soon=false;continue}   /* let into the shop early by the developer (the catalogue's close-up, developer option on) */
     if(!relIn(it.key)&&!owned){it.hid=true;it.soon=true;continue}
     if(releaseOn&&(it.xm||REL_LATE[it.key]!=null)&&!it.hid&&!owned&&S.relSeen?.[it.key]==null){S.relSeen=S.relSeen||{};S.relSeen[it.key]=today;fresh.push(it)}   /* the Christmas shelf: news the day a thing comes in */
     if(releaseOn&&REL_SLOT[it.key]&&!(S.relKnown&&REL_SLOT[it.key]<=S.relKnown)&&S.relSeen?.[it.key]==null){S.relSeen=S.relSeen||{};S.relSeen[it.key]=today;fresh.push(it)}}
@@ -13270,6 +13278,12 @@ function gzClose(){if(GZ.T)turnClose(GZ.T,false);gzxClose(true);gzEl.hidden=true
 const GZX={el:null,key:()=>{}};
 /* which of the Christmas things are real models (drawn live, turned by hand): the tree, what hangs on it, the candle, the key, the snow globe, the gingerbread house, the Santa hat */
 const x3Of=key=>{const k=key==='hat:santa'?'hat':key.startsWith('or:')?key.slice(3):'';return k&&typeof Xmas==='object'&&Xmas.isLive(k)?k:''};
+/* developer only (the catalogue's close-up): let a thing into the shop now, whatever its release week or Christmas date; or simply have
+   it, free (then it can be wrapped in a gift like anything owned). Players never see the buttons; the choice is kept in the save */
+function gzxDev(key,what){S.devOpen=S.devOpen||{};S.devOpen[key]=1;const it=shopItem(key);
+  if(what==='give'){if(!it||!(it.many||!it.own)){toast('Already yours.');save();return false}it.give();sfx.coin();toast(`${it.name} is yours.`)}
+  else{sfx.toggle();toast(`${it?.name||'It'} is in the shop now.`)}
+  save();return true}
 function gzxOpen(key,src,over){
   const it=over||GZ.D?.by[key];if(!it||GZX.el||GZ.T)return;
   const x3=x3Of(key),orn=key.startsWith('or:')&&!x3,kind=x3?'plush':orn?'cut':it.k3||'flat',plush=kind==='plush',scn=key.startsWith('sc:')?key.slice(3):null,live=scn&&(DRAFTS.scenes?.[scn]||DRAFTS.byId?.[scn]);
@@ -13281,6 +13295,7 @@ function gzxOpen(key,src,over){
   v.innerHTML=`<div class="gzx-dim"></div><div class="gzx-card"><div class="gzx-stage k-${kind}${orn?' orn':''}"><i class="gzx-floor" aria-hidden="true"></i><div class="gzx-obj">${body}</div></div>
     <div class="gzx-cap"><span class="gzx-kind">${escH(kd)}${need?` · ${need} pages`:''}</span><b>${escH(it.name)}</b><p>${escH(shopDesc(it))}</p>
     <div class="gzx-row">${it.given?'<span class="gz-pr">Not for sale</span>':it.adv?`<span class="gz-pr">Door ${it.adv}</span>`:it.set?`<button type="button" class="st-sw${it.on()?' on':''}" data-stash-sw="${it.id}">${it.on()?'Switch off':'Switch on'}</button>`:`<span class="gz-pr"><i class="coin"></i>${it.base!=null&&it.price!==it.base?`<s>${it.base}</s>`:''}${it.price}</span>`}<span class="gz-when ${wc}">${escH(wt)}</span></div></div>
+    ${devOn&&!it.adv&&!it.given&&!it.set?`<div class="gzx-dev"><span>Developer</span><button type="button" data-gzx-dev="open"${S.devOpen?.[key]?' disabled':''}>${S.devOpen?.[key]?'In the shop now':'Into the shop now'}</button><button type="button" data-gzx-dev="give">Give it to me</button></div>`:''}
     <button type="button" class="gzx-back">Back</button></div>`;
   gzEl.appendChild(v);GZX.el=v;GZX.src=src;sfx.leaf?.('lift');
   const o=v.querySelector('.obj'),stg=v.querySelector('.gzx-stage'),wrap=v.querySelector('.gzx-obj'),rest=plush?{x:0,y:0}:kind==='book'?{x:-4,y:-24}:{x:-8,y:-20},LIM=kind==='flat'?32:null;
@@ -13322,6 +13337,7 @@ function gzxOpen(key,src,over){
   stg.addEventListener('pointerup',lift);stg.addEventListener('pointercancel',lift);
   stg.addEventListener('wheel',e=>{e.preventDefault();zoomTo(zm*(1-e.deltaY*.0015))},{passive:false});
   v.querySelector('.gzx-dim').addEventListener('click',()=>gzxClose());v.querySelector('.gzx-back').addEventListener('click',()=>gzxClose());
+  v.querySelectorAll('[data-gzx-dev]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();if(gzxDev(key,b.dataset.gzxDev)){const o=v.querySelector('[data-gzx-dev="open"]');if(o){o.disabled=true;o.textContent='In the shop now'}}}));
   v.addEventListener('click',e=>{if(e.target===v||e.target.classList.contains('gzx-card'))gzxClose()});
   GZX.key=e=>{const k=e.key;if(k==='Escape'||k==='Backspace'){gzxClose();e.preventDefault();return}
     if(k==='ArrowLeft'||k==='ArrowRight'){ry+=k==='ArrowLeft'?-30:30;clampLim();hold=performance.now()+2500;dirty=true;e.preventDefault()}
