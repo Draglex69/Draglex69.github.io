@@ -3656,6 +3656,24 @@ body.immersed .appmini{display:none!important}body.stickering.tray-top .appmini{
 /* at ease the hand moves in frames, like an old game's cursor: it stands, then stands 3 px down its finger's line, .6 s each; nothing glides */
 @keyframes thbob{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--bx,3px),var(--by,3px))}}
 .th-rip{position:fixed;z-index:2147483100;left:0;top:0;width:62px;height:62px;border-radius:50%;pointer-events:none;opacity:0;border:2.5px solid #e6b94f;box-shadow:0 0 0 1px rgba(26,15,6,.55),inset 0 0 0 1px rgba(26,15,6,.45);transform:translate(-50%,-50%) scale(.22)}
+/* the concert on the television (concert.js): on the glass under the menu of channels; while it is watched the menu is away */
+.tv-live{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:inherit;opacity:.28;transition:opacity .5s;cursor:pointer;background:#0b0a10}
+.tv-screen.watching .tv-live{opacity:1}.tv-screen.watching .tv-grid{opacity:0;pointer-events:none}.tv-grid{transition:opacity .35s}
+.tv-dead .tv-live{display:none}
+.tv-concert{position:absolute;inset:0;overflow:hidden;background:#0b0a10}
+.tv-concert .cc-stage{position:absolute;left:50%;top:50%;width:var(--xs);height:var(--xs);transform:translate(-50%,-50%)}
+.tv-concert svg.cc-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.tv-concert::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.42) 100%)}
+.tv-concert .cc-third{position:absolute;z-index:1;left:7%;bottom:7%;display:flex;align-items:center;gap:calc(var(--xs)*.022);padding:calc(var(--xs)*.014) calc(var(--xs)*.03) calc(var(--xs)*.014) calc(var(--xs)*.016);border-radius:99px;background:rgba(8,7,12,.66);box-shadow:inset 0 0 0 1px rgba(233,196,106,.55)}
+.tv-concert .cc-third i{font:400 calc(var(--xs)*.05)/1 Limelight,serif;font-style:normal;color:#1a1410;background:linear-gradient(180deg,#fbe3a0,#d9a441);width:calc(var(--xs)*.078);height:calc(var(--xs)*.078);border-radius:50%;display:grid;place-items:center}
+.tv-concert .cc-third b{display:block;font:400 calc(var(--xs)*.044)/1.1 Limelight,serif;letter-spacing:.03em;color:#ffe9a8;white-space:nowrap}
+.tv-concert .cc-third small{display:block;font:italic calc(var(--xs)*.032)/1.15 var(--fell);color:#efe4cc;opacity:.9;white-space:nowrap}
+.tv-ch[data-ch="5"]{box-shadow:inset 0 0 0 1.5px #e9c46a}
+/* the little set in the corner while the concert is on: a warm glass, a grand and a moon on it */
+.tvbtn .mini{display:none;fill:#0b0a10;stroke:#0b0a10;stroke-width:1;stroke-linecap:round}.tvbtn .mini circle{fill:#fff1c4;stroke:none}
+.tvbtn.live .mini{display:block}.tvbtn.live .glow{fill:#e9c46a;opacity:.5;animation:tvwarm 3.2s ease-in-out infinite}@keyframes tvwarm{0%,100%{opacity:.42}50%{opacity:.62}}
+html.lite .tvbtn.live .glow{animation:none}
+.tvbtn:not(.live) .glow{animation:none;opacity:.08}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -3768,7 +3786,7 @@ body.immersed .appmini{display:none!important}body.stickering.tray-top .appmini{
  <div class="match-hud" id="matchHud" aria-live="polite"></div>
  <button class="cu datebtn calobj" id="dateBtn" aria-label="Daily puzzle calendar" title="Puzzle of the day"></button>
  <button class="cu faxbtn faxobj" id="faxBtn" aria-label="Multiplayer" title="Multiplayer"></button>
- <button class="tvbtn" id="tvBtn" aria-label="Television: watch a channel" title="Television"><svg viewBox="0 0 58 56" aria-hidden="true"><defs><linearGradient id="tvwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8744a"/><stop offset="1" stop-color="#5a3a22"/></linearGradient></defs><path class="ant" d="M24 14 14 3M34 14 44 3"/><circle class="tip" cx="14" cy="3" r="2"/><circle class="tip" cx="44" cy="3" r="2"/><rect class="body" x="4" y="13" width="50" height="36" rx="7"/><rect class="screen" x="9" y="18" width="30" height="26" rx="6"/><ellipse class="glow" cx="24" cy="31" rx="11" ry="9"/><circle class="knob" cx="46.5" cy="24" r="3.2"/><circle class="knob" cx="46.5" cy="34" r="3.2"/><path class="leg" d="M43 42h6M43 45h6"/><path class="leg" d="M14 49v4M44 49v4"/></svg></button>
+ <button class="tvbtn" id="tvBtn" aria-label="Television: watch a channel" title="Television"><svg viewBox="0 0 58 56" aria-hidden="true"><defs><linearGradient id="tvwood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8744a"/><stop offset="1" stop-color="#5a3a22"/></linearGradient></defs><path class="ant" d="M24 14 14 3M34 14 44 3"/><circle class="tip" cx="14" cy="3" r="2"/><circle class="tip" cx="44" cy="3" r="2"/><rect class="body" x="4" y="13" width="50" height="36" rx="7"/><rect class="screen" x="9" y="18" width="30" height="26" rx="6"/><ellipse class="glow" cx="24" cy="31" rx="11" ry="9"/><g class="mini"><circle cx="31.500" cy="24" r="2.200"/><path d="M14.500 35.500h14c2.200 0 3.600-1 3.600-2.400 0-1.500-1.800-2.200-3.600-2.200-1.600 0-2.300-1-3.900-1h-7.300c-1.600 0-2.800 1.200-2.800 2.800z"/><path d="M16.500 35.500v4M29.500 35v4.500M23 35.500v3"/></g><circle class="knob" cx="46.5" cy="24" r="3.2"/><circle class="knob" cx="46.5" cy="34" r="3.2"/><path class="leg" d="M43 42h6M43 45h6"/><path class="leg" d="M14 49v4M44 49v4"/></svg></button>
  <button class="sproutbtn" id="sproutBtn" aria-label="Growth: stretch goals and contact" title="Growth" hidden><svg viewBox="0 0 40 44" aria-hidden="true"><path class="stem" d="M20 42V24"/><path class="leaf" d="M20 30c-1-8-7-12-14-12 0 8 5 13 14 12Z"/><path class="leaf" d="M20 25c1-8 7-12 14-12 0 8-5 13-14 12Z"/><path class="soil" d="M8 42h24"/></svg></button>
  <button class="vasebtn" id="vaseBtn" aria-label="Flowers in a vase" title="Flowers" hidden><canvas width="120" height="144" aria-hidden="true"></canvas></button>
  <button class="plushbtn" id="plushBtn" aria-label="Your plushie" title="Plushie" hidden><canvas width="60" height="60" aria-hidden="true"></canvas></button>
@@ -4953,6 +4971,8 @@ return{CAST,STORY_UNLOCK,AFFINITY,SPOTS,get,say,petReaction,spotReaction,draw2D,
    Struck and plucked instruments and the drum kit are short recordings of single notes; blown and bowed ones are an attack and a loop,
    held for as long as the note lasts. Nothing here knows about the shop: Carols (in the game) does the playlists and the fading.
    CarolSynth.read(arrayBuffer)      a MIDI file as notes with their times in seconds: {notes:[{t,d,ch,key,vel,prog}],cc:[{t,ch,cc,v}],dur,duration}
+                                     (with the sustain pedal held: a note lasts till the pedal comes up)
+   CarolSynth.bars(arrayBuffer)      its bars, each a list of the times of its pulses (quarters; dotted quarters in 6/8, 9/8, 12/8)
    CarolSynth.bank(arrayBuffer)      the bank: its index and its sound files, still packed
    CarolSynth.ready(ctx,bank,song)   unpacks the sounds this song needs (a promise)
    CarolSynth.play(ctx,out,bank,song,{when,from,verb,gain,onended})   plays it, note by note as its time comes; returns {stop(),time}
@@ -4981,7 +5001,27 @@ const CarolSynth=(()=>{
       else if(st===0xb0)cc.push({t:now,ch,cc:e[4],v:e[5]});
       else if(st===0x90&&e[5]>0)(on[ch+':'+e[4]]=on[ch+':'+e[4]]||[]).push([now,e[5],prog[ch]||0]);
       else{const q=on[ch+':'+e[4]];if(q&&q.length){const [t0,v,pg]=q.shift();notes.push({t:t0,d:Math.max(.02,now-t0),ch,key:e[4],vel:v,prog:pg})}}}
+    /* the sustain pedal (controller 64): a note let go while the pedal is down sounds on until the pedal comes up */
+    const ped={};for(const c of cc)if(c.cc===64)(ped[c.ch]=ped[c.ch]||[]).push(c);
+    for(const n of notes){const P=ped[n.ch];if(!P)continue;const off=n.t+n.d;let down=false,k=0;for(;k<P.length&&P[k].t<=off;k++)down=P[k].v>=64;
+      if(down){for(;k<P.length&&P[k].v>=64;k++);n.d=(k<P.length?P[k].t:off+4)-n.t}}
     notes.sort((a,b)=>a.t-b.t);const dur=notes.reduce((m,n)=>Math.max(m,n.t+n.d),0)+1.6;return{notes,cc,dur,duration:dur}}
+  /* ---- its bars: every tempo change kept (a played piece breathes), the time signatures honoured ---- */
+  function bars(ab){const d=new Uint8Array(ab),u32=p=>((d[p]<<24)|(d[p+1]<<16)|(d[p+2]<<8)|d[p+3])>>>0,u16=p=>(d[p]<<8)|d[p+1];
+    const ntr=u16(10),div=u16(12)||480,tempo=[],sig=[];let p=8+u32(4),end=0;
+    for(let ti=0;ti<ntr&&p+8<=d.length;ti++){const len=u32(p+4),e=Math.min(d.length,p+8+len);let i=p+8,tick=0,rs=0;p=e;
+      const vl=()=>{let v=0,b;do{b=d[i++];v=(v<<7)|(b&127)}while(b&128&&i<e);return v};
+      while(i<e){tick+=vl();const b=d[i];
+        if(b===0xff){const ty=d[i+1];i+=2;const n=vl();if(ty===0x51&&n===3)tempo.push([tick,(d[i]<<16)|(d[i+1]<<8)|d[i+2]]);if(ty===0x58&&n>=2)sig.push([tick,d[i],1<<d[i+1]]);i+=n}
+        else if(b===0xf0||b===0xf7){i++;i+=vl()}
+        else{if(b&128){rs=b;i++}const st=rs&0xf0;i+=st===0xc0||st===0xd0?1:2}}
+      end=Math.max(end,tick)}
+    tempo.sort((a,b)=>a[0]-b[0]);sig.sort((a,b)=>a[0]-b[0]);if(!sig.length||sig[0][0]>0)sig.unshift([0,4,4]);
+    const sec=T=>{let s=0,pt=0,us=500000;for(const [tk,u] of tempo){if(tk>=T)break;s+=(tk-pt)*us/div/1e6;pt=tk;us=u}return s+(T-pt)*us/div/1e6};
+    const out=[];let T=0,si=0;
+    while(T<end-1){while(si+1<sig.length&&sig[si+1][0]<=T)si++;const [num,den]=[sig[si][1],sig[si][2]],len=num*div*4/den,pulse=den===8&&num%3===0?div*1.5:div*4/den,b=[];
+      for(let k=0;k<Math.round(len/pulse);k++)b.push(sec(T+k*pulse));out.push(b);T+=len}
+    return out}
   /* ---- the bank ---- */
   function bank(ab){const d=new Uint8Array(ab),magic='N9BK1\n';for(let i=0;i<6;i++)if(d[i]!==magic.charCodeAt(i))throw new Error('not a bank');
     const n=(d[6]|(d[7]<<8)|(d[8]<<16)|(d[9]<<24))>>>0,i=JSON.parse(new TextDecoder().decode(d.subarray(10,10+n)));return{i,ab,base:10+n,buf:new Map(),wait:new Map()}}
@@ -5033,7 +5073,280 @@ const CarolSynth=(()=>{
     tick();timer=setInterval(tick,250);
     return{stop(){if(done)return;done=true;clearInterval(timer);S.kill()},get time(){return ctx.currentTime-t0},get voices(){return S.live.size}}}
   function lay(ctx,out,B,song,{verb=null,gain=1,until=1e9}={}){const S=stage(ctx,out,B,song,verb,gain);for(const e of song.cc)S.control(e,Math.max(0,e.t));let n=0;for(const x of song.notes)if(x.t<until){S.note(x,x.t+.05);n++}return n}
-  return{read,bank,ready,play,lay,GAIN}})();
+  return{read,bars,bank,ready,play,lay,GAIN}})();
+</script>
+<script>
+/* concert.js */
+/* The concert on channel 5: Nine Quiet Pages, played at night on a grand stage. One vector scene that moves by itself (SMIL), in the
+   manner of the Christmas programmes (xshows.js): its picture is the square 0 0 100 100, the hall running out beyond it on every side.
+   A tall arched window on the night sky behind the stage, velvet curtains with gold cords, a chandelier, footlights, a spotlight with
+   dust in it, a black grand with its lid up and a candelabrum on it, and the pianist in tails, swaying a bar at a time; the hall's
+   front row in silhouette. No pictures, no emoji.
+   Concert.svg()        the scene as an <svg class="xs-art"> string
+   Concert.html(w,h)    the scene on the set's glass with its lower third (w, h: the part of the glass that is seen, in px)
+   Concert.still(el)    stops it, for people who asked for less motion
+   Concert.BAR          seconds for one sway: about one bar of the piece */
+const Concert=(()=>{
+  const f=n=>+(+n).toFixed(2),rnd=seed=>()=>((seed=(seed*16807)%2147483647)/2147483647),BAR=3.9;
+  const GOLD='#e9c46a',GOLD2='#a87628',GOLD3='#fff1c4',WINE='#5a1220',WINE2='#3a0a14',WINE3='#7c1c2e',INK='#0b0a10';
+  const WIDE='x="-220" y="-220" width="540" height="540"';
+  function art(){const r=rnd(2029);
+    const stars=Array.from({length:34},()=>{const x=f(34+r()*32),y=f(8+r()*40),s=f(.18+r()*.3);return`<circle cx="${x}" cy="${y}" r="${s}" fill="#fff6dc"><animate attributeName="opacity" values="1;.25;1" dur="${f(2+r()*3.5)}s" begin="-${f(r()*4)}s" repeatCount="indefinite"/></circle>`}).join('');
+    const dust=Array.from({length:16},()=>{const x=f(30+r()*34),y=f(22+r()*44),d=f(7+r()*8);return`<circle cx="${x}" cy="${y}" r="${f(.14+r()*.2)}" fill="#fff3cf" opacity="0"><animate attributeName="opacity" values="0;.75;0" dur="${d}s" begin="-${f(r()*d)}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${f(-3+r()*6)} ${f(-5-r()*5)}" dur="${d}s" begin="-${f(r()*d)}s" repeatCount="indefinite"/></circle>`}).join('');
+    /* a curtain: folds of velvet, a gold cord gathering it, a tassel */
+    const curtain=(side)=>{const m=side<0?'':'transform="translate(100 0) scale(-1 1)"';
+      return`<g ${m}><path d="M-220-220H19C22-150 24-60 20-10C17 20 9 36 3 50C-2 62-3 74 0 86H-220z" fill="url(#cc-vel)"/>
+        ${[-150,-110,-74,-44,-20,-2,10].map((x,i)=>`<path d="M${x}-220C${x+4}-120 ${x+6}-40 ${f(x*.55+ (i>4?3:-4))} 50L${f(x*.5-2)} 86" fill="none" stroke="${i%2?WINE3:WINE2}" stroke-width="${i%2?1.2:2.2}" opacity="${i%2?.5:.75}"/>`).join('')}
+        <path d="M-220 46C-120 50-40 52 4 49" fill="none" stroke="${WINE2}" stroke-width="3" opacity=".6"/>
+        <path d="M-14 46.500C-7 49.500-1 50.300 3.600 49.300" fill="none" stroke="url(#cc-gold)" stroke-width="1.600" stroke-linecap="round"/><path d="M-14 48.300C-7 51.200-1 52 3.300 51" fill="none" stroke="${GOLD2}" stroke-width=".5" stroke-linecap="round"/>
+        <g><path d="M3.400 49.600c1.500.9 1.900 2.300 1.400 3.500" fill="none" stroke="${GOLD}" stroke-width=".6"/><circle cx="4.700" cy="53.800" r="1.050" fill="url(#cc-gold)"/><path d="M3.800 54.600l-.4 4.600M4.700 54.800v4.900M5.600 54.600l.4 4.600" stroke="${GOLD}" stroke-width=".5" stroke-linecap="round"/>
+          <animateTransform attributeName="transform" type="rotate" values="-3 3.400 49.600;3 3.400 49.600;-3 3.400 49.600" dur="6s" repeatCount="indefinite"/></g></g>`};
+    /* the chandelier: three tiers of drops, every candle with its own shimmer */
+    const lights=[[-9,0],[-4.500,1.200],[0,1.600],[4.500,1.200],[9,0],[-6,-4.400],[0,-3.800],[6,-4.400]];
+    const chand=`<g transform="translate(50 6)"><path d="M0-40V-9" stroke="${GOLD2}" stroke-width=".5"/><circle r="16" fill="url(#cc-glow)" opacity=".55"><animate attributeName="opacity" values=".55;.42;.55" dur="4.300s" repeatCount="indefinite"/></circle>
+      <path d="M-10.500 0Q0 5 10.500 0M-7.300-4.400Q0-.6 7.300-4.400M-3.600-8.200Q0-6.400 3.600-8.200" fill="none" stroke="url(#cc-gold)" stroke-width=".7"/><path d="M0-9.500V2.400" stroke="${GOLD}" stroke-width=".7"/><path d="M-1.300 2.400h2.600L0 5.200z" fill="${GOLD3}"/>
+      ${lights.map(([x,y],k)=>`<path d="M${x} ${y}v-1.900" stroke="${GOLD3}" stroke-width=".55"/><ellipse cx="${x}" cy="${f(y-2.700)}" rx=".5" ry=".95" fill="#fff6d2"><animate attributeName="ry" values=".95;.7;1.050;.95" dur="${f(.7+k*.11)}s" repeatCount="indefinite"/></ellipse><path d="M${x} ${f(y+.2)}l-.5 1.500h1z" fill="${GOLD3}" opacity=".8"/>`).join('')}</g>`;
+    /* the footlights along the stage's edge */
+    const foot=Array.from({length:15},(_,k)=>{const x=f(-34+k*12);return`<g transform="translate(${x} 80.600)"><circle r="3.400" fill="url(#cc-glow)" opacity=".5"><animate attributeName="opacity" values=".5;.36;.5" dur="${f(3+k%4*.6)}s" begin="-${k*.4}s" repeatCount="indefinite"/></circle><path d="M-1.300 .9a1.300 1.300 0 0 1 2.600 0z" fill="${GOLD3}"/><rect x="-1.700" y=".9" width="3.400" height=".8" rx=".2" fill="${GOLD2}"/></g>`}).join('');
+    /* the hall's front row */
+    const row=Array.from({length:13},(_,k)=>{const x=f(-22+k*12+(k%2?2:0)),s=f(.9+((k*7)%5)*.06);return`<g transform="translate(${x} 101) scale(${s})"><circle cy="-9.500" r="3.100"/><path d="M-6.500 4c0-6 2.500-10 6.500-10s6.500 4 6.500 10z"/>${k%3===1?'<path d="M-3.300-11.600q3.300-3.400 6.600 0l-.6 1.200q-2.700-1.700-5.400 0z"/>':''}<animateTransform attributeName="transform" additive="sum" type="rotate" values="0;${k%2?1.4:-1.4};0" dur="${f(7+k%3)}s" repeatCount="indefinite"/></g>`}).join('');
+    const T=`dur="${BAR}s" repeatCount="indefinite"`;
+    return`<defs>
+      <linearGradient id="cc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#040714"/><stop offset=".6" stop-color="#0f1a44"/><stop offset="1" stop-color="#2a2f6a"/></linearGradient>
+      <linearGradient id="cc-vel" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="22" y2="0"><stop offset="0" stop-color="${WINE2}"/><stop offset=".55" stop-color="${WINE}"/><stop offset=".85" stop-color="${WINE3}"/><stop offset="1" stop-color="${WINE2}"/></linearGradient>
+      <linearGradient id="cc-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${GOLD3}"/><stop offset=".45" stop-color="${GOLD}"/><stop offset="1" stop-color="${GOLD2}"/></linearGradient>
+      <linearGradient id="cc-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0b14"/><stop offset="1" stop-color="#1d1426"/></linearGradient>
+      <linearGradient id="cc-floor" gradientUnits="userSpaceOnUse" x1="0" y1="74" x2="0" y2="88"><stop offset="0" stop-color="#3a2416"/><stop offset=".5" stop-color="#24150d"/><stop offset="1" stop-color="#120a06"/></linearGradient>
+      <linearGradient id="cc-spot" gradientUnits="userSpaceOnUse" x1="24" y1="-20" x2="52" y2="76"><stop offset="0" stop-color="#fff1c4" stop-opacity=".5"/><stop offset="1" stop-color="#fff1c4" stop-opacity=".06"/></linearGradient>
+      <radialGradient id="cc-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe59a" stop-opacity=".9"/><stop offset=".4" stop-color="#ffd97a" stop-opacity=".35"/><stop offset="1" stop-color="#ffd97a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="cc-pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></radialGradient>
+      <clipPath id="cc-win"><path d="M33 62V20a17 17 0 0 1 34 0v42z"/></clipPath></defs>
+    <rect ${WIDE} fill="url(#cc-wall)"/>
+    <!-- the back wall: gilt panels either side of the great window -->
+    ${[-52,-22,8,76,106,136].map(x=>`<rect x="${x}" y="6" width="20" height="54" rx="1" fill="none" stroke="${GOLD2}" stroke-width=".45" opacity=".55"/><path d="M${x+10} 12l3 5-3 5-3-5z" fill="none" stroke="${GOLD2}" stroke-width=".4" opacity=".5"/>`).join('')}
+    <g clip-path="url(#cc-win)"><rect x="30" y="0" width="40" height="64" fill="url(#cc-sky)"/>${stars}
+      <circle cx="59" cy="17" r="9" fill="#fff6dc" opacity=".08"/><circle cx="59" cy="17" r="4.600" fill="#f6edc8"/><circle cx="61" cy="15.700" r="3.900" fill="#0b1436"/>
+      <path d="M30 56q6-5 11-2t9-3 9 3 11-3v14H30z" fill="#0a1030"/><path d="M38 54v-6l1.500-2 1.500 2v6M52 52v-9l1-1.500 1 1.500v9M60 54v-5h3v5" fill="#0a1030"/>
+      ${[[39.500,50.500],[53,46],[61,51.500],[45,56],[57,57]].map(([x,y],k)=>`<rect x="${x-.35}" y="${y}" width=".7" height=".9" fill="#ffd97a"><animate attributeName="opacity" values="1;1;.2;1" keyTimes="0;.7;.75;1" dur="${5+k}s" repeatCount="indefinite"/></rect>`).join('')}
+      <path d="M50 3v59M41.500 6.500v55.500M58.500 6.500v55.500M33 22h34M33 42h34" stroke="${GOLD2}" stroke-width=".45" opacity=".8"/></g>
+    <path d="M33 62V20a17 17 0 0 1 34 0v42" fill="none" stroke="url(#cc-gold)" stroke-width="1.300"/><path d="M31 62V20a19 19 0 0 1 38 0v42" fill="none" stroke="${GOLD2}" stroke-width=".4"/>
+    <path d="M50 1l1.600 2.200L50 5.400 48.400 3.200z" fill="url(#cc-gold)"/><rect x="29.500" y="61.500" width="41" height="1.600" fill="url(#cc-gold)"/>
+    ${chand}
+    <!-- the stage -->
+    <rect x="-220" y="74" width="540" height="14" fill="url(#cc-floor)"/><path d="M-220 74h540" stroke="${GOLD2}" stroke-width=".4" opacity=".7"/>
+    ${[-60,-30,0,30,60,90,120,150].map(x=>`<path d="M${x} 74L${f(50+(x-50)*1.5)} 88" stroke="#000" stroke-width=".3" opacity=".35"/>`).join('')}
+    <ellipse cx="52" cy="78" rx="30" ry="4.200" fill="url(#cc-pool)"><animate attributeName="opacity" values="1;.85;1" dur="5s" repeatCount="indefinite"/></ellipse>
+    <path d="M18-30L34 76H74z" fill="url(#cc-spot)" opacity=".55"><animate attributeName="opacity" values=".55;.46;.55" dur="5s" repeatCount="indefinite"/></path>
+    ${dust}
+    <!-- the grand: its reflection first, then the case, the lid up on its stick, the gilt of the frame inside -->
+    <g opacity=".22" transform="translate(0 149.600) scale(1 -1)"><path d="M40 55.500h44.500c2.500 0 3.500 2.600 1.500 4.200-3 2.300-8 3.300-15 3.300H40z" fill="${INK}"/><path d="M43 63v11M81 62.500v11.500M61 63v11" stroke="${INK}" stroke-width="1.600"/></g>
+    <path d="M42.500 55.500L80 31.500c1.600-1 3.300-.6 4 .8l2.300 4.600L46 56z" fill="#16141c" stroke="#000" stroke-width=".4"/><path d="M45 54.600L80.600 32.600" stroke="#3a3648" stroke-width=".5"/><path d="M76.500 55.500L79.200 36" stroke="#2a2630" stroke-width=".7" stroke-linecap="round"/>
+    <path d="M44 55.300h39l-1.200-1.800H46z" fill="url(#cc-gold)" opacity=".9"/>
+    <path d="M36.500 55.500h48c2.700 0 3.800 2.800 1.600 4.500-3.200 2.400-8.500 3.500-16 3.500H38.500c-1.200 0-2-.8-2-2z" fill="${INK}" stroke="#000" stroke-width=".4"/>
+    <path d="M39 57h44.500" stroke="#3a3648" stroke-width=".5" stroke-linecap="round"/><path d="M40 61.800h28" stroke="#24212e" stroke-width=".4"/>
+    <rect x="34.500" y="57.200" width="6.500" height="1.500" rx=".3" fill="#fbf3e2"/><path d="M35.600 57.200v.9M36.700 57.200v.9M37.800 57.200v.9M38.900 57.200v.9M40 57.200v.9" stroke="${INK}" stroke-width=".35"/><rect x="34.300" y="58.700" width="7" height="1.100" rx=".3" fill="${INK}"/>
+    <path d="M43 63.500v8.500l-1 2.200h3l-1-2.200zM81 63v9l-1 2.200h3l-1-2.200z" fill="${INK}"/><path d="M60 63.500v7.500M63 63.500v7.500M58.800 71h5.400l.8 1.800h-7z" stroke="${INK}" stroke-width=".7" fill="${GOLD2}"/><path d="M42.200 73.800h2.600M80.200 73.800h2.600" stroke="${GOLD}" stroke-width=".5"/>
+    <!-- a candelabrum on the piano -->
+    <g transform="translate(66 55.300)"><path d="M0 0v-5.500M-3-3.600q3 2.200 6 0M-3-3.600v-1.500M3-3.600v-1.500" fill="none" stroke="url(#cc-gold)" stroke-width=".6"/><path d="M-1.400 0h2.800l-.6-1h-1.600z" fill="${GOLD}"/>
+      ${[[-3,-5.100],[0,-5.500],[3,-5.100]].map(([x,y],k)=>`<rect x="${x-.3}" y="${y-1.700}" width=".6" height="1.700" fill="#fbf3e2"/><circle cx="${x}" cy="${y-2.700}" r="2.400" fill="url(#cc-glow)" opacity=".7"/><path d="M${x} ${y-3.700}q.8 1.100 0 2-.8-.9 0-2z" fill="#ffd97a"><animateTransform attributeName="transform" type="scale" values="1 1;1.100 .85;.92 1.120;1 1" dur="${f(.6+k*.17)}s" repeatCount="indefinite" additive="sum"/></path>`).join('')}</g>
+    <!-- the bench and the pianist: tails, white tie, swaying a bar at a time, the hands going over the keys -->
+    <path d="M24 64.200h10.500v1.600H24z" fill="#3a1a20"/><path d="M25 65.800v8.200M33.500 65.800v8.200" stroke="${INK}" stroke-width=".9"/><path d="M24 64.200h10.500" stroke="${GOLD2}" stroke-width=".4"/>
+    <path d="M30 63.600h7.200c1 0 1.500.6 1.500 1.400l-.4 8.200h2.300c.7 0 1 .4 1 .9H37l-.6-7.900H30z" fill="${INK}"/>
+    <g><animateTransform attributeName="transform" type="rotate" values="-2.500 29.500 64;3.500 29.500 64;-1 29.500 64;2 29.500 64;-2.500 29.500 64" keyTimes="0;.28;.5;.76;1" ${T}/>
+      <path d="M27.500 62.500c-1.500 3.500-2 7-1.600 10.500l2.400-.4c0-3 .6-6 1.700-9z" fill="${INK}"/>
+      <path d="M26.800 64.200c-.8-5.500.2-10.500 2.600-14.200l4.200 1.200c.7 4.300.3 8.700-.8 12.800z" fill="#14121a"/><path d="M31.600 50.400l1.700 3.200-.4 4.500" fill="none" stroke="#fbf3e2" stroke-width=".7"/><path d="M31.300 50.600l1 .9-.9.700z" fill="#fbf3e2"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="0 30.800 49;7 30.800 49;-3 30.800 49;4 30.800 49;0 30.800 49" keyTimes="0;.28;.5;.76;1" ${T}/>
+        <path d="M30 50.300l.5-2.300h1.800l.3 2.400z" fill="#d9b08c"/><circle cx="31.300" cy="45.800" r="2.700" fill="#e0b996"/><path d="M28.600 45.600c-.3-2.600 1.300-4 3.200-3.900 1.600.1 2.800 1.100 2.800 2.700-1.600-.9-3.300-.7-4.400.4-.3.900-.3 1.900.1 3.100-1 0-1.600-.9-1.700-2.300z" fill="#2a1a12"/></g>
+      <g><animateTransform attributeName="transform" type="rotate" values="0 31 52;-5 31 52;2 31 52;-3 31 52;0 31 52" keyTimes="0;.28;.5;.76;1" ${T}/>
+        <path d="M30.400 51.200c1.800 1.400 2.900 3.400 3.300 5.800l-1.900.6c-.7-1.900-1.700-3.500-3-4.600z" fill="#1c1a24"/>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;.5 -.9;0 0;-.3 -.5;.6 0;0 -.8;0 0" dur="${f(BAR/2)}s" repeatCount="indefinite"/>
+          <path d="M32 57.300l5.200-.9.3 1.500-5.100 1.100z" fill="#1c1a24"/><path d="M36.900 56.300l.9-.1.300 1.500-.9.200z" fill="#fbf3e2"/><path d="M37.700 56.200c.9-.3 1.900-.1 2.300.5.300.6-.1 1.100-.9 1.200l-1.200.1z" fill="#e0b996"/></g></g>
+      <g opacity=".9"><animateTransform attributeName="transform" type="translate" values=".4 -.6;0 0;.5 -.9;0 0;-.2 -.5;.4 -.6" dur="${f(BAR/2)}s" repeatCount="indefinite"/><path d="M38.800 56.900c.8-.3 1.700-.2 2.100.3.300.5 0 1-.7 1.100l-1.300.1z" fill="#d2a985"/></g></g>
+    ${foot}
+    ${curtain(-1)}${curtain(1)}
+    <!-- the valance: scallops of velvet, a gold fringe -->
+    <path d="M-220-220h540V-6${Array.from({length:37},(_,k)=>`q-7.500 9-15 0`).join('')}z" transform="translate(-10 0)" fill="${WINE}"/><path d="M310-6${Array.from({length:37},(_,k)=>`q-7.500 9-15 0`).join('')}" transform="translate(-10 0)" fill="none" stroke="url(#cc-gold)" stroke-width=".8"/>
+    <path d="M-220-9.500h540" stroke="${WINE2}" stroke-width="2" opacity=".6"/>
+    <rect x="-220" y="88" width="540" height="240" fill="#0c0a12"/><path d="M-220 88h540" stroke="#000" stroke-width=".6" opacity=".6"/>
+    <g fill="#050408">${row}</g>`}
+  const svg=()=>`<svg class="xs-art cc-art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art()}</svg>`;
+  /* on the glass: the scene's square as tall as the glass (the curtains run out to its sides), the title small in a corner */
+  const html=(w,h)=>{const side=Math.max(60,Math.min(w*1.1,h));
+    return`<div class="tv-concert" style="--xs:${side.toFixed(1)}px"><div class="cc-stage">${svg()}</div><div class="cc-third"><i>5</i><div><b>Nine Quiet Pages</b><small>Alexander Tea, piano</small></div></div></div>`};
+  const still=el=>{el&&el.querySelectorAll('svg.cc-art').forEach(v=>{try{v.pauseAnimations()}catch(e){}})};
+  return{svg,html,still,BAR}})();
+</script>
+<script>
+/* brushes.js */
+/* ASMR brush beds for under the music, drawn with Web Audio from noise, no recordings. In the game: 'rock' under Nine Quiet Pages
+   (PageMusic, in the book); the others are the tries it was chosen from (tools/brush/render.mjs plays any of them).
+   Brushes.play(ctx, kind, out, t0, dur, {bpm}) schedules one of them into any AudioContext (or OfflineAudioContext); 'rock' returns how
+   many bars it laid down (o.upto: at most so many figures; o.st: an object kept between calls, so it can be laid down bar by bar as the
+   music goes).
+   kinds: jazz (wire brushes on a snare), paint (dry brush on rough paper), pages (paper rustling), broom (horsehair on wood),
+   reeds (wind through dry grass), dust (someone in a bookshop dusting the books with a soft brush),
+   shelf (the owner's pick of both: the jazz brush's wire sound, played like the dusting: flicks in little groups, pauses;
+   o.taps adds now and then the brush's soft tap on the drumhead), step (the same wire brush in time: short, short, long,
+   1-1-2 beats, over and over), hush (the owner's pick, 10 Dec 2026: 'shelf' with taps, softer and slower, and now and then the
+   We Will Rock You figure as an accent, the owner's way: tap, tap, brush), rock (the owner's pick, 10 Dec 2026: tap, tap, brush
+   all the time, in time with the music; every few bars someone cleaning a spot instead: flicks on the offbeats, again quicker, quicker
+   still, then back). All six come out at about the same level, about -36 dBFS; set the level with the out node. */
+(function(root){
+const R=(a,b)=>a+Math.random()*(b-a);
+const NB=typeof WeakMap!=='undefined'?new WeakMap():null;
+function noiseBuf(ctx,sec,kind){const key=kind+sec,m=NB&&(NB.get(ctx)||(NB.set(ctx,{}),NB.get(ctx)));if(m&&m[key])return m[key];   /* made once for each context */
+  const n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,n,ctx.sampleRate);
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);let b0=0,b1=0,b2=0,last=0;
+    for(let i=0;i<n;i++){const w=Math.random()*2-1;
+      if(kind==='pink'){b0=.99765*b0+w*.099;b1=.963*b1+w*.2965;b2=.57*b2+w*1.0526;d[i]=(b0+b1+b2+w*.1848)*.18}
+      else if(kind==='grain'){/* paper tooth: noise whose loudness jumps grain by grain */ if(i%Math.floor(ctx.sampleRate*.004)===0)last=Math.pow(Math.random(),2.2);d[i]=w*last}
+      else d[i]=w*.5}}
+  if(m)m[key]=b;return b}
+function src(ctx,buf,t0,dur){const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.loopStart=0;s.loopEnd=buf.duration;s.start(t0,R(0,buf.duration*.8));s.stop(t0+dur);return s}
+function filt(ctx,type,f,q,g){const b=ctx.createBiquadFilter();b.type=type;b.frequency.value=f;if(q!=null)b.Q.value=q;if(g!=null)b.gain.value=g;return b}
+function chain(...n){for(let i=0;i<n.length-1;i++)n[i].connect(n[i+1]);return n[n.length-1]}
+function env(p,t,a,h,r,peak){p.setValueAtTime(0,t);p.linearRampToValueAtTime(peak,t+a);p.setValueAtTime(peak,t+a+h);p.linearRampToValueAtTime(0,t+a+h+r)}
+function pan(ctx,v){const p=ctx.createStereoPanner?ctx.createStereoPanner():ctx.createGain();if(p.pan)p.pan.value=v;return p}
+
+const K={
+  /* wire brushes on a snare: a slow circle each beat that swells and fades, a soft tap of the drumhead on 2 and 4 */
+  jazz(ctx,out,t0,dur,o){const beat=60/(o.bpm||72),nb=noiseBuf(ctx,4,'white');
+    const g=ctx.createGain();g.gain.value=0;chain(src(ctx,nb,t0,dur),filt(ctx,'highpass',1800,.6),filt(ctx,'peaking',4200,1.2,4),filt(ctx,'lowpass',9000,.5),g,out);
+    for(let t=t0,i=0;t<t0+dur-beat;t+=beat,i++){const p=g.gain,peak=i%2?.16:.22;p.setValueAtTime(.03,t);p.linearRampToValueAtTime(peak,t+beat*.55);p.linearRampToValueAtTime(.035,t+beat*.98)
+      if(i%2===1){/* the tap: a short dull thump with the snare wires' hiss */const th=ctx.createOscillator(),tg=ctx.createGain();th.frequency.setValueAtTime(190,t);th.frequency.exponentialRampToValueAtTime(140,t+.12);
+        tg.gain.setValueAtTime(0,t);tg.gain.linearRampToValueAtTime(.05,t+.004);tg.gain.exponentialRampToValueAtTime(.0005,t+.18);chain(th,tg,out);th.start(t);th.stop(t+.2);
+        const hg=ctx.createGain();env(hg.gain,t,.003,.01,.09,.09);chain(src(ctx,nb,t,.15),filt(ctx,'bandpass',5200,.9),hg,out)}}},
+  /* a dry, wide brush stroking rough paper: long strokes of uneven length with the paper's tooth in them, some pause between */
+  paint(ctx,out,t0,dur){const nb=noiseBuf(ctx,5,'grain');let t=t0+R(0,.3),side=-.3;
+    while(t<t0+dur-1){const len=R(1.1,2.6),g=ctx.createGain(),p=pan(ctx,side);side=-side*R(.6,1);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(R(.22,.3),t+len*.18);g.gain.linearRampToValueAtTime(R(.16,.22),t+len*.75);g.gain.linearRampToValueAtTime(0,t+len);
+      const f=filt(ctx,'bandpass',R(2600,3400),.7);f.frequency.setValueAtTime(f.frequency.value,t);f.frequency.linearRampToValueAtTime(f.frequency.value*R(.75,1.25),t+len);
+      chain(src(ctx,nb,t,len+.05),filt(ctx,'highpass',900,.5),f,g,p,out);t+=len+R(.35,1.4)}},
+  /* paper: now and then a page is lifted, turned and laid down, a crisp rustle that settles; nothing in time with the music */
+  pages(ctx,out,t0,dur){const nb=noiseBuf(ctx,4,'white'),cb=crackle(ctx,4);let t=t0+R(.3,1.2);
+    while(t<t0+dur-1.5){const p=pan(ctx,R(-.5,.5)),len=R(.9,1.4);
+      const g=ctx.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.18);g.gain.linearRampToValueAtTime(.2,t+len*.55);g.gain.linearRampToValueAtTime(.05,t+len*.8);g.gain.linearRampToValueAtTime(0,t+len);
+      const f=filt(ctx,'bandpass',2200,.8);f.frequency.setValueAtTime(1600,t);f.frequency.linearRampToValueAtTime(3800,t+len*.6);f.frequency.linearRampToValueAtTime(2000,t+len);
+      chain(src(ctx,nb,t,len),f,g,p,out);
+      const cg=ctx.createGain();env(cg.gain,t+.05,.05,len*.6,.25,.16);chain(src(ctx,cb,t,len),filt(ctx,'highpass',2500,.7),cg,p);
+      /* laid down: a soft flap */const lg=ctx.createGain();env(lg.gain,t+len-.05,.006,.02,.2,.12);chain(src(ctx,nb,t+len-.05,.3),filt(ctx,'lowpass',900,.8),lg,p);
+      t+=len+R(2.4,5.5)}},
+  /* a horsehair brush pushed over wood, back and forth: lower and warmer, the board answering a little */
+  broom(ctx,out,t0,dur,o){const beat=60/(o.bpm||72),nb=noiseBuf(ctx,4,'pink');let t=t0,i=0;
+    while(t<t0+dur-beat){const len=beat*2*R(.9,1.05),g=ctx.createGain(),p=pan(ctx,i%2?.25:-.25);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+len*.15);g.gain.linearRampToValueAtTime(.38,t+len*.7);g.gain.linearRampToValueAtTime(0,t+len*.97);
+      const f=filt(ctx,'bandpass',i%2?950:1150,.55);f.frequency.setValueAtTime(f.frequency.value*.8,t);f.frequency.linearRampToValueAtTime(f.frequency.value*1.2,t+len);
+      chain(src(ctx,nb,t,len),f,filt(ctx,'peaking',310,4,5),filt(ctx,'lowpass',3200,.5),g,p,out);t+=len;i++}},
+  /* a bookshop: someone dusts the shelf with a soft brush, a few quick flicks along the spines and tops, a pause, a book touched
+     and set back, the next stretch of shelf a little further along */
+  dust(ctx,out,t0,dur){const nb=noiseBuf(ctx,4,'pink'),gb=noiseBuf(ctx,4,'grain');let t=t0+R(.2,.8),x=-.6;
+    while(t<t0+dur-1){const n=Math.floor(R(3,7)),p=pan(ctx,x);
+      for(let i=0;i<n;i++){const len=R(.22,.5),g=ctx.createGain(),f=filt(ctx,'bandpass',R(2400,3600),.8);
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(R(.3,.45),t+len*.3);g.gain.exponentialRampToValueAtTime(.002,t+len);
+        f.frequency.setValueAtTime(f.frequency.value*.8,t);f.frequency.linearRampToValueAtTime(f.frequency.value*1.25,t+len);
+        chain(src(ctx,i%2?gb:nb,t,len+.05),filt(ctx,'highpass',1200,.6),f,g,p);t+=len*R(.75,1.1)}
+      if(Math.random()<.45){/* a book is touched and set back: a soft hollow knock of board on wood */const k=t+R(.25,.6),o=ctx.createOscillator(),kg=ctx.createGain(),kf=filt(ctx,'lowpass',700,1);
+        o.type='triangle';o.frequency.setValueAtTime(R(150,210),k);o.frequency.exponentialRampToValueAtTime(95,k+.1);kg.gain.setValueAtTime(0,k);kg.gain.linearRampToValueAtTime(.09,k+.004);kg.gain.exponentialRampToValueAtTime(.0004,k+.16);
+        chain(o,kf,kg,p);o.start(k);o.stop(k+.2);const sg=ctx.createGain();env(sg.gain,k,.003,.01,.06,.05);chain(src(ctx,nb,k,.1),filt(ctx,'bandpass',1800,1),sg,p);t=k+.2}
+      p.connect(out);x=Math.max(-.7,Math.min(.7,x+R(.15,.35)*(x>.5?-3:1)));t+=R(1.2,3.2)}},
+  /* the sound of the jazz brush (wire on a drumhead), the way of the dusting: quick flicks in little groups along the shelf, a pause,
+     a little further along; o.taps: now and then the brush comes down on the head, a soft tap */
+  shelf(ctx,out,t0,dur,o){const nb=noiseBuf(ctx,4,'white');let t=t0+R(.2,.8),x=-.5;
+    while(t<t0+dur-1){const n=Math.floor(R(3,7)),p=pan(ctx,x);p.connect(out);
+      for(let i=0;i<n;i++){const len=R(.26,.55),g=ctx.createGain(),f=filt(ctx,'peaking',R(3800,4600),1.2,4);
+        g.gain.setValueAtTime(.0005,t);g.gain.linearRampToValueAtTime(R(.3,.42),t+len*.45);g.gain.exponentialRampToValueAtTime(.002,t+len);
+        chain(src(ctx,nb,t,len+.05),filt(ctx,'highpass',1800,.6),f,filt(ctx,'lowpass',9000,.5),g,p);t+=len*R(.8,1.05)}
+      if(o.taps&&Math.random()<.4){const k=t+R(.2,.45),th=ctx.createOscillator(),tg=ctx.createGain();th.frequency.setValueAtTime(190,k);th.frequency.exponentialRampToValueAtTime(140,k+.12);
+        tg.gain.setValueAtTime(0,k);tg.gain.linearRampToValueAtTime(.05,k+.004);tg.gain.exponentialRampToValueAtTime(.0005,k+.18);chain(th,tg,p);th.start(k);th.stop(k+.2);
+        const hg=ctx.createGain();env(hg.gain,k,.003,.01,.09,.09);chain(src(ctx,nb,k,.15),filt(ctx,'bandpass',5200,.9),hg,p);t=k+.2}
+      x=Math.max(-.6,Math.min(.6,x+R(.15,.3)*(x>.45?-3:1)));t+=R(1.2,3)}},
+  /* the jazz brush in time with the music: short, short, long (1, 1 and 2 beats), bar after bar; the two short ones flick from either
+     side, the long one sweeps across */
+  step(ctx,out,t0,dur,o){const beat=60/(o.bpm||72),nb=noiseBuf(ctx,4,'white');let t=t0;
+    const flick=(t,len,side,peak,sweep)=>{const g=ctx.createGain(),p=pan(ctx,side),f=filt(ctx,'peaking',4200,1.2,4);p.connect(out);
+      g.gain.setValueAtTime(.0005,t);g.gain.linearRampToValueAtTime(peak,t+len*(sweep?.6:.35));g.gain.exponentialRampToValueAtTime(.002,t+len);
+      if(sweep&&p.pan){p.pan.setValueAtTime(-.35,t);p.pan.linearRampToValueAtTime(.35,t+len)}
+      chain(src(ctx,nb,t,len+.05),filt(ctx,'highpass',1800,.6),f,filt(ctx,'lowpass',9000,.5),g,p)};
+    while(t<t0+dur-beat*4){flick(t,beat*.8,-.3,R(.3,.36));flick(t+beat,beat*.8,.3,R(.28,.34));flick(t+beat*2,beat*1.9,0,R(.36,.42),true);t+=beat*4}},
+  /* 'shelf' with its taps, but softer and slower: less hiss up top, each flick fading in instead of striking; and every few bars,
+     in time with the music, the We Will Rock You figure as an accent: tap, tap (the brush's tips set lightly on the head), brush (one sweep) */
+  hush(ctx,out,t0,dur,o){const beat=60/(o.bpm||72),nb=noiseBuf(ctx,4,'white');
+    const flick=(t,len,p,peak)=>{const g=ctx.createGain(),f=filt(ctx,'peaking',R(3200,3800),.9,2);
+      g.gain.setValueAtTime(.0005,t);g.gain.linearRampToValueAtTime(peak,t+len*.55);g.gain.exponentialRampToValueAtTime(.002,t+len);
+      chain(src(ctx,nb,t,len+.05),filt(ctx,'highpass',1300,.5),f,filt(ctx,'lowpass',5600,.5),g,p)};
+    /* a tap: the wire tips set down on the head, short and light, with only a breath of the drum under it */
+    const tap=(k,p,v)=>{const g=ctx.createGain();g.gain.setValueAtTime(0,k);g.gain.linearRampToValueAtTime(.3*v,k+.003);g.gain.exponentialRampToValueAtTime(.002,k+.07);
+      chain(src(ctx,nb,k,.09),filt(ctx,'highpass',1500,.5),filt(ctx,'peaking',3600,1,3),filt(ctx,'lowpass',6500,.5),g,p);
+      const th=ctx.createOscillator(),tg=ctx.createGain();th.frequency.setValueAtTime(180,k);th.frequency.exponentialRampToValueAtTime(130,k+.08);
+      tg.gain.setValueAtTime(0,k);tg.gain.linearRampToValueAtTime(.012*v,k+.004);tg.gain.exponentialRampToValueAtTime(.0003,k+.12);chain(th,tg,p);th.start(k);th.stop(k+.14)};
+    /* the brush: one sweep across the head, a little fuller than the flicks */
+    const sweep=(k,p)=>{const g=ctx.createGain();g.gain.setValueAtTime(.0005,k);g.gain.linearRampToValueAtTime(.3,k+beat*.3);g.gain.exponentialRampToValueAtTime(.002,k+beat*1.3);
+      chain(src(ctx,nb,k,beat*1.4),filt(ctx,'highpass',1200,.5),filt(ctx,'peaking',3300,.9,2.5),filt(ctx,'lowpass',5600,.5),g,p)};
+    let bar=t0,x=-.4,next=t0+beat*4*Math.floor(R(2,4));
+    while(bar<t0+dur-beat*4){const p=pan(ctx,x);p.connect(out);
+      if(bar>=next){/* the accent: tap, tap, brush */tap(bar,p,1);tap(bar+beat,p,1);sweep(bar+beat*2,p);next=bar+beat*4*Math.floor(R(3,6))}
+      else{let t=bar+R(0,.3);const n=Math.floor(R(2,5));
+        for(let i=0;i<n&&t<bar+beat*3.6;i++){const len=R(.45,.8);flick(t,len,p,R(.2,.28));t+=len*R(.9,1.15)}
+        if(o.taps!==false&&Math.random()<.3){const k=Math.min(t+R(.2,.4),bar+beat*3.7);tap(k,p,.6)}}
+      x=Math.max(-.5,Math.min(.5,x+R(.12,.25)*(x>.35?-3:1)));bar+=beat*4}},
+  /* the owner's rhythm (Brush 18's spacing): tap, tap, brush on three beats running, a beat's rest, bar after bar, following the
+     piece's own beats; played in slow motion, like a tape run slower (the owner, 10 Dec 2026): every sound swells in and dies away
+     about SLOW times as long, and sits DEEP lower, warmer and softer: 'taaap, taaap, brusssshhh'. In the rest beat, about every fourth
+     bar, a short accent (never the same twice running); about once a minute, three bars of someone scrubbing a spot */
+  rock(ctx,out,t0,dur,o){const beat=60/(o.bpm||72),nb=noiseBuf(ctx,4,'white'),pb=noiseBuf(ctx,4,'pink'),SLOW=1.8,DEEP=.68;
+    /* the clock: pulse number -> time, and the bars. o.bars: the piece's own bars, each a list of its pulse times (a 4/4 bar four
+       quarters, a 9/8 bar three dotted quarters: from its MIDI file, tools/brush/bars.py); o.beats: beat times from a recording,
+       four to a bar; else a steady o.bpm, four to a bar */
+    let B=o.beats,BS=null;if(o.bars){B=[];BS=[];for(const b of o.bars){BS.push(B.length);B.push(...b)}BS.push(B.length)}
+    const TB=x=>{if(!B)return t0+x*beat;const n=Math.floor(x),f=x-n;if(n<0)return B[0]+x*(B[1]-B[0]);
+      if(n>=B.length-1){const d=B[B.length-1]-B[B.length-2];return B[B.length-1]+(x-B.length+1)*d}return B[n]+f*(B[n+1]-B[n])},
+      NB=B?B.length:Math.floor(dur/beat);
+    if(!BS){BS=[];for(let k=0;k<=NB;k+=4)BS.push(k)}
+    /* a tap: only the brush set on the head, no drum under it */
+    const tap=(k,p,v)=>{const hg=ctx.createGain();env(hg.gain,k,.006*SLOW*2,.01*SLOW,.12*SLOW,.055*v);chain(src(ctx,pb,k,.2*SLOW+.05),filt(ctx,'bandpass',2600*DEEP,.8),hg,p)};
+    /* the brush after the two taps: soft, swelling a little, a long 'brusssshhh' */
+    const slap=(k,p)=>{const g=ctx.createGain();g.gain.setValueAtTime(0,k);g.gain.linearRampToValueAtTime(.15,k+.035*SLOW);g.gain.exponentialRampToValueAtTime(.002,k+.3*SLOW);
+      chain(src(ctx,nb,k,.34*SLOW),filt(ctx,'highpass',900*DEEP,.5),filt(ctx,'peaking',2800*DEEP,.8,2),filt(ctx,'lowpass',5200*DEEP,.5),g,p);tap(k,p,.35)};
+    /* a scrubbing stroke: quick to bite, quick to go (in slow motion: a little less quick) */
+    const scrub=(t,len,p,peak)=>{len*=SLOW;const g=ctx.createGain(),f=filt(ctx,'peaking',R(3000,3800)*DEEP,.9,2.5);
+      g.gain.setValueAtTime(.0005,t);g.gain.linearRampToValueAtTime(peak,t+len*.3);g.gain.exponentialRampToValueAtTime(.002,t+len);
+      chain(src(ctx,nb,t,len+.03),filt(ctx,'highpass',1300*DEEP,.5),f,filt(ctx,'lowpass',6000*DEEP,.5),g,p)};
+    /* the short accents, in the bar's rest beat; never the same twice running */
+    let side=1;const pa=pan(ctx,0);pa.connect(out);
+    const st2=(b,v,len)=>{const sp=pan(ctx,side*R(.08,.2));side=-side;sp.connect(pa);scrub(TB(b)+R(-.012,.012),len,sp,.3*v*R(.88,1.08))};
+    const ACC={double:b=>{st2(b,.5,.12);st2(b+.5,.6,.12)},swish:b=>st2(b,.6,.3),three:b=>{st2(b,.45,.09);st2(b+.25,.52,.09);st2(b+.5,.6,.1)},single:b=>st2(b+.25,.45,.14)};
+    const ST=o.st||{};if(ST.i==null){ST.i=0;ST.next=o.first!=null?o.first:Math.floor(R(10,16));ST.last=''}
+    const upto=o.upto==null?1e9:o.upto;let k=0;const p=pan(ctx,0);p.connect(out);
+    while(k<upto&&k+1<BS.length&&TB(BS[k+1])<=t0+dur+.01){const x=BS[k],n=BS[k+1]-x;
+      if(ST.i>=ST.next&&k+3<BS.length&&TB(BS[k+3])<=t0+dur+.01){/* someone scrubbing a spot, three bars (Brush 18): they stop and look; try
+           it, wait, harder; again, much quicker; a short fast scrub, a short last stroke, and rest. Loose in time and strength: alive.
+           The plan is in quarter beats over three 4/4 bars (0 to 12), laid over however many pulses these three bars have */
+        const u=(BS[k+3]-x)/12,q=pan(ctx,R(-.3,.3)),j=()=>R(-.012,.012);q.connect(out);let sd=1;
+        const st=(b,v,len)=>{const sp=pan(ctx,sd*R(.05,.15));sd=-sd;sp.connect(q);scrub(TB(x+b*u)+j(),len,sp,.34*v*R(.88,1.08))};
+        st(3.5,.5,.22);st(4.5,.55,.22);st(6,.8,.24);
+        for(let m=0;m<4;m++)st(7+m/4,.65+m*.06,.1);
+        for(let m=0;m<6;m++)st(8.5+m/8,.6+m*.07,.07);
+        st(9.5,1,.12);
+        k+=3;ST.i+=3;ST.next=ST.i+Math.floor(R(12,17));continue}
+      if(n>=3){tap(TB(x),p,1);tap(TB(x+1),p,1);slap(TB(x+2),p)}   /* a 4/4 bar: tap, tap, brush and a rest; a 9/8 bar: tap, tap, brush */
+      if(n>=4&&Math.random()<.25){const ks=Object.keys(ACC).filter(q=>q!==ST.last),q=ks[Math.floor(Math.random()*ks.length)];ST.last=q;ACC[q](x+3)}
+      k++;ST.i++}
+    return k},
+  /* wind through dry grass: always there, breathing slowly, with the odd tiny crackle of a stalk */
+  reeds(ctx,out,t0,dur){const nb=noiseBuf(ctx,6,'pink'),cb=crackle(ctx,6,.0009);
+    for(const [side,f0] of [[-.6,3400],[.6,4300]]){const g=ctx.createGain(),p=pan(ctx,side),f=filt(ctx,'bandpass',f0,.5);chain(src(ctx,nb,t0,dur),filt(ctx,'highpass',1400,.5),f,g,p,out);
+      g.gain.setValueAtTime(0,t0);let t=t0;g.gain.linearRampToValueAtTime(.12,t0+1.5);t+=1.5;
+      while(t<t0+dur-2){const len=R(1.8,3.6);g.gain.linearRampToValueAtTime(R(.07,.2),t+len);f.frequency.linearRampToValueAtTime(f0*R(.8,1.2),t+len);t+=len}
+      g.gain.linearRampToValueAtTime(0,t0+dur)}
+    const cg=ctx.createGain();cg.gain.value=.25;chain(src(ctx,cb,t0,dur),filt(ctx,'bandpass',5200,.8),cg,out)}
+};
+function crackle(ctx,sec,rate=.004){const n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(1,n,ctx.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++)if(Math.random()<rate){const a=R(.2,1)*(Math.random()<.5?-1:1),l=Math.floor(R(8,40));for(let j=0;j<l&&i+j<n;j++)d[i+j]+=a*Math.exp(-j/6)*(Math.random()*2-1)}
+  return b}
+/* each bed's own level, so all six sit at about the same loudness (-36 dBFS alone, measured with render.mjs) */
+const LEVEL={jazz:.5,paint:1,pages:1.3,broom:.33,reeds:.8,dust:1.35,shelf:.8,step:.75,hush:.9,rock:.4};   /* rock: softened four times more (the owner: -4 dB, -5 dB, -3 dB, -3 dB) */
+root.Brushes={kinds:Object.keys(K),play(ctx,kind,out,t0,dur,o={}){const g=ctx.createGain();g.gain.value=LEVEL[kind]||1;g.connect(out);return K[kind](ctx,g,t0,dur,o)}};
+})(typeof window!=='undefined'?window:globalThis);
 </script>
 <script>
 /* pad.js */
@@ -9986,7 +10299,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-10 14:45 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-10 19:35 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -10638,6 +10951,51 @@ function carolPaint(){const box=$('#carolLists');if(!box)return;const V=Carols.v
   box.innerHTML=Object.entries(V).map(([id,L])=>`<div class="carol-list${L.playing?' playing':''}"><p class="carol-h"><b>${L.label}</b> <i>${L.hours}${L.now?' · now':''}</i></p><ol>${L.songs.map((s,k)=>`<li class="${carolOff()[s.file]?'off':''}"><button type="button" class="carol-s${k===L.pos&&!carolOff()[s.file]?(L.playing?' on':' next'):''}${k<L.pos?' done':''}" data-carol="${id}" data-ci="${s.i}"${carolOff()[s.file]?' disabled':''}><span class="carol-n">${k+1}</span><span class="carol-t">${s.name}</span><i>${s.take}</i></button><button type="button" class="carol-sw${carolOff()[s.file]?'':' on'}" data-carol-sw="${s.file}" role="switch" aria-checked="${!carolOff()[s.file]}" aria-label="${s.name}, ${s.take}: ${carolOff()[s.file]?'switched off':'in the playlist'}"><i></i></button></li>`).join('')}</ol></div>`).join('')+
     `<div class="carol-ctl"><button type="button" class="namebtn" id="carolPrev">Previous</button><button type="button" class="namebtn" id="carolPlay">${pl?'Stop':'Play'}</button><button type="button" class="namebtn" id="carolNext">Next</button></div>`}
 Carols.listen(carolPaint);
+/* Nine Quiet Pages (written and played by Alexander Tea): the music of the book, everywhere but the bookshop, whose own tunes and carols
+   stay. His MIDI file, played on the GeneralUser concert grand (music/pages/pages.bank: tools/carolbank/bake.py with PIANO_LEN=8, only
+   the notes the piece uses, each ringing up to eight seconds), his sustain pedal held, a little of the room; under it the 'rock' brush
+   (brushes.js) following his own bars, 4/4 and 9/8: tap, tap, brush, now and then an accent, about once a minute someone scrubbing a
+   spot, new on every round. It loops. It is the sound of the television's concert (channel 5, concert.js): it plays whenever the set is
+   on, the set's window open or not, from the moment the book is opened; the set's power knob switches it off, and the set remembers
+   (S.tvOn===false). It steps aside, fading out and picking up where it was, while something else has the sound: the shop, the carols,
+   the radio, a broadcast on another channel, a scene after a solved page, another app's music; and while the book is shut, hidden or
+   silent. Loaded in the background the first time it is wanted; packed into the Claude edition. In ?test it stays away unless
+   window.__pagesOn. */
+const PAGES_PACK=null;
+const PageMusic=(()=>{
+  const BASE=Carols.BASE.replace(/carols\/$/,'pages/'),FILE='nine-quiet-pages';
+  const LEVEL=.28,BRUSH=.555;   /* the piano a touch under the carols in the shop; the brush 30 dB under the piano (the owner's choice, by ear) */
+  let mg=null,pg=null,bg=null,song=null,bars=null,bank=null,loadP=null,node=null,on=false,seq=0,t0=0,pos=0,bk=0,bst={},timer=0,watch=0,fail=0;
+  const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+  const fetchAB=async u=>{const r=await fetch(u);if(!r.ok)throw new Error('missing');return r.arrayBuffer()};
+  const load=()=>loadP||(loadP=Promise.all([PAGES_PACK?b64(PAGES_PACK.bank):fetchAB(BASE+'pages.bank'),PAGES_PACK?b64(PAGES_PACK.mid):fetchAB(BASE+FILE+'.mid')])
+    .then(async([b,m])=>{const B=CarolSynth.bank(b),sg=CarolSynth.read(m);bars=CarolSynth.bars(m);await CarolSynth.ready(AC,B,sg);bank=B;song=sg;return true})
+    .catch(e=>{loadP=null;fail=performance.now();throw e}));
+  const wire=()=>{if(mg)return;mg=AC.createGain();mg.gain.value=0;mg.connect(master);const w=AC.createGain();w.gain.value=.35;mg.connect(w);w.connect(verb)};
+  const where=()=>node?Math.max(0,AC.currentTime-t0):pos;
+  /* the brush, laid down a few bars at a time just ahead of the music (three figures at most, a scrub may need three bars more) */
+  function lay(){if(!node||!bars||!bg)return;const now=AC.currentTime;
+    while(bk<bars.length&&t0+bars[bk][0]<now+3){const chunk=bars.slice(bk,bk+6).map(b=>b.map(t=>t+t0));if(!chunk.length)break;
+      const n=Brushes.play(AC,'rock',bg,0,1e9,{bars:chunk,upto:Math.min(3,chunk.length-1),st:bst});bk+=Math.max(1,n);if(chunk.length<2)bk=bars.length}}
+  function sound(from){halt();const T=AC.currentTime+.08,my=seq;t0=T-from;
+    pg=AC.createGain();pg.gain.value=1;pg.connect(mg);bg=AC.createGain();bg.gain.value=BRUSH;bg.connect(mg);
+    bk=0;while(bk<bars.length&&bars[bk][bars[bk].length-1]<from)bk++;   /* the brush picks up at the next bar */
+    node=CarolSynth.play(AC,pg,bank,song,{when:T,from,gain:bank.i.trim?.[FILE]||1,onended:()=>{if(my!==seq||!on)return;node=null;pos=0;bst={};sound(0)}});   /* the end: round again */
+    clearInterval(timer);timer=setInterval(lay,500);lay()}
+  function halt(){clearInterval(timer);timer=0;if(node){try{node.stop()}catch(e){}pos=where();node=null}
+    for(const g of [pg,bg])if(g){const x=g;try{x.gain.setTargetAtTime(0,AC.currentTime,.03)}catch(e){}setTimeout(()=>{try{x.disconnect()}catch(e){}},400)}pg=bg=null}
+  function start(){if(on)return;on=true;const my=++seq;wire();
+    load().then(()=>{if(my!==seq||!on)return;const T=AC.currentTime;mg.gain.cancelScheduledValues(T);mg.gain.setValueAtTime(0,T);mg.gain.linearRampToValueAtTime(LEVEL,T+2.5);
+      sound(song&&pos<song.dur-1?pos:0)}).catch(()=>{if(my===seq)on=false})}
+  function stop(f=1){if(!on)return;on=false;const my=++seq,T=AC.currentTime;try{mg.gain.cancelScheduledValues(T);mg.gain.setValueAtTime(mg.gain.value,T);mg.gain.linearRampToValueAtTime(0,T+f)}catch(e){}
+    setTimeout(()=>{if(my===seq&&!on)halt()},f*1000+80)}
+  /* whether it should sound now: something else has the sound, or the book is shut */
+  const elsewhere=()=>!!(RADIO.id||ShopTunes.now()||document.querySelector('.shop-veil')||TVB.busy||Cutscenes.busy||shopHush());
+  const wanted=()=>S.sound!==false&&S.tvOn!==false&&opened&&!document.hidden&&!!AC&&AC.state==='running'&&!elsewhere()&&
+    !(/[?&]test\b/.test(location.search)&&!window.__pagesOn)&&!(fail&&performance.now()-fail<60000);
+  function check(){const w=wanted();if(w&&!on)start();else if(!w&&on)stop(elsewhere()?.8:1.2)}
+  watch=setInterval(check,400);
+  return{check,stop,get on(){return on},get time(){return where()},get loaded(){return!!song},get bars(){return bars},get song(){return song},get brushAt(){return bk},LEVEL,BRUSH}})();
 /* the sound of paying, chosen in Design: five of them */
 const PAY_SOUNDS={
   register:{label:'Cash register',play(){noise({f:2400,q:5,d:.02,g:.09,wet:0});noise({f:2000,q:5,t:.07,d:.02,g:.08,wet:0});   /* two keys, then the bell and the drawer */
@@ -15044,7 +15402,7 @@ function normaliseSave(d){
   const top=(d.block||'nines')===n.block?d:obj(obj(d.shelf).nines),lim=PAGE_LIMIT(n.block);if(top!==d)delete n.shelf.nines;
   n.nv=2;n.page=Number.isInteger(+top.page)&&(+top.page>0||(isVol(n.block)&&+top.page===0))?Math.min(lim,+top.page):1;n.maxPage=Number.isInteger(+top.maxPage)?Math.max(n.page,Math.min(lim+1,+top.maxPage)):n.page;
   for(const k of ['showFoot','showLeft','loading','leather','p3','qtab','plhearts','pllife','plspots','pengu','sndbtn','fsbtn','flowers','radio','sprout','wide','savePage'])if(typeof d[k]==='boolean')n[k]=d[k];
-  if(d.mediaAsked)n.mediaAsked=1;n.rw={};for(const k of Object.keys(d.rw&&typeof d.rw==='object'?d.rw:{}))if(/^\d{1,2}$/.test(k))n.rw[k]=1;if(d.vinPos==='in'||d.vinPos==='side')n.vinPos=d.vinPos;if(d.nutLook==='soldier')n.nutLook='soldier';if(d.brkLine)n.brkLine=1;if(d.curFrost)n.curFrost=1;if(d.cut==='off'||(typeof Cutscenes==='object'&&Cutscenes.list.some(x=>x.id===d.cut)))n.cut=d.cut;if(d.cutAt>0)n.cutAt=(d.cutAt|0)%1000;if(d.cuts&&typeof d.cuts==='object'){n.cuts={};for(const x of (typeof Cutscenes==='object'?Cutscenes.list:[]))if(d.cuts[x.id]>0)n.cuts[x.id]=Math.min(99,d.cuts[x.id]|0)}if(d.cursor==='gilt'||(d.cursor==='frost'&&d.curFrost))n.cursor=d.cursor;if(d.hand==='off')n.hand='off';if(d.brkScene==='tea')n.brkScene='tea';if(d.breaks&&typeof d.breaks==='object')n.breaks={n:Math.max(0,+d.breaks.n||0),s:Math.max(0,+d.breaks.s||0),best:Math.max(0,+d.breaks.best||0)};if(d.penIn&&typeof d.penIn==='object'){n.penIn={};for(const p of ['quill','quill2'])if(d.penIn[p]===0||d.penIn[p]==='inkpot'||d.penIn[p]==='penrest')n.penIn[p]=d.penIn[p]}if(d.unstash&&typeof d.unstash==='object'){const u={};for(const k of Object.keys(d.unstash))if(STASHED[k]&&d.unstash[k])u[k]=1;if(Object.keys(u).length)n.unstash=u}if(d.handGrid===true)n.handGrid=true;if(d.vinOn===1)n.vinOn=1;if(d.ripped&&Number.isInteger(+d.ripped.d)&&d.ripped.s&&typeof d.ripped.s==='object'&&!Array.isArray(d.ripped.s)){n.ripped={d:+d.ripped.d,s:{}};for(const [k,v] of Object.entries(d.ripped.s).slice(0,80))if(/^[a-z0-9:]{1,40}$/i.test(k)&&Number.isInteger(v)&&v>=0&&v<WALL_ART.length)n.ripped.s[k]=v}if(d.shopMotion===1)n.shopMotion=1;if(d.type&&typeof d.type==='object')n.type=typeClean(d.type);if(Array.isArray(d.typeP)){n.typeP=d.typeP.filter(p=>p&&typeof p.n==='string'&&p.t&&typeof p.t==='object').slice(0,12).map(p=>({n:p.n.slice(0,28),t:typeClean(p.t)}));if(!n.typeP.length)delete n.typeP}if(d.typeUI&&typeof d.typeUI==='object'){n.typeUI={};if(/^[tblrf]$/.test(d.typeUI.d))n.typeUI.d=d.typeUI.d;for(const k of ['sv','sh','x','y','w','h'])if(Number.isFinite(+d.typeUI[k])&&d.typeUI[k]!==null)n.typeUI[k]=Math.round(+d.typeUI[k]*10)/10;if(d.typeUI.m)n.typeUI.m=1}if(d.mig43)n.mig43=1;if(d.mig48)n.mig48=1;if(d.mig55)n.mig55=1;if(d.odo4)n.odo4=1;if(d.gzShop)n.gzShop=1;if(d.itself&&Number.isFinite(+d.itself.at))n.itself={at:+d.itself.at};if(d.itselfSaid)n.itselfSaid=1;if(Number.isFinite(+d.named)&&d.named)n.named=+d.named;if(d.tutOwn)n.tutOwn=1;if(d.gzOwn)n.gzOwn=1;if(d.giltSaid)n.giltSaid=1;if(d.odo4On===0)n.odo4On=0;if(Number.isFinite(+d.coinPeak)&&d.coinPeak!==null)n.coinPeak=Math.max(0,Math.min(1e9,+d.coinPeak|0));if(Number.isFinite(d.relKnown))n.relKnown=Math.max(0,Math.min(999,d.relKnown|0));if(Number.isFinite(d.relT0))n.relT0=d.relT0|0;if(d.relSeen&&typeof d.relSeen==='object'){n.relSeen={};for(const [k,v] of Object.entries(d.relSeen))if(/^[a-z]+:[\w-]+$/.test(k)&&Number.isFinite(v))n.relSeen[k]=v|0}if(Array.isArray(d.relNews))n.relNews=d.relNews.filter(k=>typeof k==='string').slice(0,40);if(d.imprint==='blind')n.imprint='blind';{const r=d.rate;if(r&&typeof r==='object'){if(r.st==='done')n.rate={st:'done',how:['go','did','later'].includes(r.how)?r.how:'did'};else if(r.st==='later')n.rate={st:'later',n:Math.min(2,Math.max(1,r.n|0)),at:Math.max(0,+r.at||0)}}}{const D=d.disc,ok=new Set(DISC.map(x=>x.id)),o={f:{},t:{}};if(D&&typeof D==='object'){for(const[k,v]of Object.entries(D.f&&typeof D.f==='object'?D.f:{}))if(ok.has(k)&&Number.isFinite(+v)&&+v>0)o.f[k]=+v;for(const k of Object.keys(D.t&&typeof D.t==='object'?D.t:{}))if(ok.has(k))o.t[k]=1;if(D.intro)o.intro=1}n.disc=o}if(/^(classic|curl|bend|ear|heavy|lite|riffle)$/.test(d.turn))n.turn=d.turn;if(d.koiMsg===1)n.koiMsg=1;if(d.selDay&&Number.isInteger(+d.selDay.d)&&Array.isArray(d.selDay.k))n.selDay={d:+d.selDay.d,k:d.selDay.k.filter(k=>typeof k==='string'&&k.length<60).slice(0,6)};if(d.mpUi==='fax')n.mpUi='fax';if(d.calIcon==='wall'||d.calIcon==='stand')n.calIcon=d.calIcon;if(d.faxIcon==='desk'||d.faxIcon==='bake')n.faxIcon=d.faxIcon;if(/^(fine|burl|knotty|oak|weathered)$/.test(d.cmTex||''))n.cmTex=d.cmTex;if(d.vin3d===1)n.vin3d=1;if(d.pxStyle==='chalk'||d.pxStyle==='pastel')n.pxStyle=d.pxStyle;if(typeof d.nameFont==='string'&&/^[a-z]{2,12}$/.test(d.nameFont))n.nameFont=d.nameFont;if(Number.isFinite(+d.nameInk)&&d.nameInk!==null)n.nameInk=Math.max(0,Math.min(100,Math.round(+d.nameInk)));if(d.mbAlpha!==undefined&&d.mbAlpha!==null&&Number.isFinite(+d.mbAlpha))n.mbAlpha=Math.max(0,Math.min(100,Math.round(+d.mbAlpha)));
+  if(d.mediaAsked)n.mediaAsked=1;n.rw={};for(const k of Object.keys(d.rw&&typeof d.rw==='object'?d.rw:{}))if(/^\d{1,2}$/.test(k))n.rw[k]=1;if(d.vinPos==='in'||d.vinPos==='side')n.vinPos=d.vinPos;if(d.nutLook==='soldier')n.nutLook='soldier';if(d.brkLine)n.brkLine=1;if(d.curFrost)n.curFrost=1;if(d.cut==='off'||(typeof Cutscenes==='object'&&Cutscenes.list.some(x=>x.id===d.cut)))n.cut=d.cut;if(d.cutAt>0)n.cutAt=(d.cutAt|0)%1000;if(d.cuts&&typeof d.cuts==='object'){n.cuts={};for(const x of (typeof Cutscenes==='object'?Cutscenes.list:[]))if(d.cuts[x.id]>0)n.cuts[x.id]=Math.min(99,d.cuts[x.id]|0)}if(d.cursor==='gilt'||(d.cursor==='frost'&&d.curFrost))n.cursor=d.cursor;if(d.hand==='off')n.hand='off';if(d.tvOn===false)n.tvOn=false;if(d.brkScene==='tea')n.brkScene='tea';if(d.breaks&&typeof d.breaks==='object')n.breaks={n:Math.max(0,+d.breaks.n||0),s:Math.max(0,+d.breaks.s||0),best:Math.max(0,+d.breaks.best||0)};if(d.penIn&&typeof d.penIn==='object'){n.penIn={};for(const p of ['quill','quill2'])if(d.penIn[p]===0||d.penIn[p]==='inkpot'||d.penIn[p]==='penrest')n.penIn[p]=d.penIn[p]}if(d.unstash&&typeof d.unstash==='object'){const u={};for(const k of Object.keys(d.unstash))if(STASHED[k]&&d.unstash[k])u[k]=1;if(Object.keys(u).length)n.unstash=u}if(d.handGrid===true)n.handGrid=true;if(d.vinOn===1)n.vinOn=1;if(d.ripped&&Number.isInteger(+d.ripped.d)&&d.ripped.s&&typeof d.ripped.s==='object'&&!Array.isArray(d.ripped.s)){n.ripped={d:+d.ripped.d,s:{}};for(const [k,v] of Object.entries(d.ripped.s).slice(0,80))if(/^[a-z0-9:]{1,40}$/i.test(k)&&Number.isInteger(v)&&v>=0&&v<WALL_ART.length)n.ripped.s[k]=v}if(d.shopMotion===1)n.shopMotion=1;if(d.type&&typeof d.type==='object')n.type=typeClean(d.type);if(Array.isArray(d.typeP)){n.typeP=d.typeP.filter(p=>p&&typeof p.n==='string'&&p.t&&typeof p.t==='object').slice(0,12).map(p=>({n:p.n.slice(0,28),t:typeClean(p.t)}));if(!n.typeP.length)delete n.typeP}if(d.typeUI&&typeof d.typeUI==='object'){n.typeUI={};if(/^[tblrf]$/.test(d.typeUI.d))n.typeUI.d=d.typeUI.d;for(const k of ['sv','sh','x','y','w','h'])if(Number.isFinite(+d.typeUI[k])&&d.typeUI[k]!==null)n.typeUI[k]=Math.round(+d.typeUI[k]*10)/10;if(d.typeUI.m)n.typeUI.m=1}if(d.mig43)n.mig43=1;if(d.mig48)n.mig48=1;if(d.mig55)n.mig55=1;if(d.odo4)n.odo4=1;if(d.gzShop)n.gzShop=1;if(d.itself&&Number.isFinite(+d.itself.at))n.itself={at:+d.itself.at};if(d.itselfSaid)n.itselfSaid=1;if(Number.isFinite(+d.named)&&d.named)n.named=+d.named;if(d.tutOwn)n.tutOwn=1;if(d.gzOwn)n.gzOwn=1;if(d.giltSaid)n.giltSaid=1;if(d.odo4On===0)n.odo4On=0;if(Number.isFinite(+d.coinPeak)&&d.coinPeak!==null)n.coinPeak=Math.max(0,Math.min(1e9,+d.coinPeak|0));if(Number.isFinite(d.relKnown))n.relKnown=Math.max(0,Math.min(999,d.relKnown|0));if(Number.isFinite(d.relT0))n.relT0=d.relT0|0;if(d.relSeen&&typeof d.relSeen==='object'){n.relSeen={};for(const [k,v] of Object.entries(d.relSeen))if(/^[a-z]+:[\w-]+$/.test(k)&&Number.isFinite(v))n.relSeen[k]=v|0}if(Array.isArray(d.relNews))n.relNews=d.relNews.filter(k=>typeof k==='string').slice(0,40);if(d.imprint==='blind')n.imprint='blind';{const r=d.rate;if(r&&typeof r==='object'){if(r.st==='done')n.rate={st:'done',how:['go','did','later'].includes(r.how)?r.how:'did'};else if(r.st==='later')n.rate={st:'later',n:Math.min(2,Math.max(1,r.n|0)),at:Math.max(0,+r.at||0)}}}{const D=d.disc,ok=new Set(DISC.map(x=>x.id)),o={f:{},t:{}};if(D&&typeof D==='object'){for(const[k,v]of Object.entries(D.f&&typeof D.f==='object'?D.f:{}))if(ok.has(k)&&Number.isFinite(+v)&&+v>0)o.f[k]=+v;for(const k of Object.keys(D.t&&typeof D.t==='object'?D.t:{}))if(ok.has(k))o.t[k]=1;if(D.intro)o.intro=1}n.disc=o}if(/^(classic|curl|bend|ear|heavy|lite|riffle)$/.test(d.turn))n.turn=d.turn;if(d.koiMsg===1)n.koiMsg=1;if(d.selDay&&Number.isInteger(+d.selDay.d)&&Array.isArray(d.selDay.k))n.selDay={d:+d.selDay.d,k:d.selDay.k.filter(k=>typeof k==='string'&&k.length<60).slice(0,6)};if(d.mpUi==='fax')n.mpUi='fax';if(d.calIcon==='wall'||d.calIcon==='stand')n.calIcon=d.calIcon;if(d.faxIcon==='desk'||d.faxIcon==='bake')n.faxIcon=d.faxIcon;if(/^(fine|burl|knotty|oak|weathered)$/.test(d.cmTex||''))n.cmTex=d.cmTex;if(d.vin3d===1)n.vin3d=1;if(d.pxStyle==='chalk'||d.pxStyle==='pastel')n.pxStyle=d.pxStyle;if(typeof d.nameFont==='string'&&/^[a-z]{2,12}$/.test(d.nameFont))n.nameFont=d.nameFont;if(Number.isFinite(+d.nameInk)&&d.nameInk!==null)n.nameInk=Math.max(0,Math.min(100,Math.round(+d.nameInk)));if(d.mbAlpha!==undefined&&d.mbAlpha!==null&&Number.isFinite(+d.mbAlpha))n.mbAlpha=Math.max(0,Math.min(100,Math.round(+d.mbAlpha)));
   n.flora={fl:{},vz:{},cur:null,arr:{},seed:{}};{const f=obj(d.flora),fid=Flora.FLOWERS.map(x=>x.id),vid=Flora.VASES.map(x=>x.id);
     for(const [id,c] of Object.entries(obj(f.fl)))if(fid.includes(id)&&Number.isInteger(+c)&&+c>0)n.flora.fl[id]=Math.min(999,+c);
     for(const id of Object.keys(obj(f.vz)))if(vid.includes(id))n.flora.vz[id]=1;
@@ -18943,8 +19301,10 @@ const CHANNELS=[
   {n:'Pencil Hour',s:'Pencil Hour',c:'#4f8a6a',i:'<path d="m5 19 2-6L16 4l4 4-9 9-6 2Z"/><path d="m14 6 4 4"/>'},
   {n:'Nine o\u2019Clock News',s:'News',c:'#3f62a8',i:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>'},
   {n:'Stationery Show',s:'Stationery',c:'#b8402e',i:'<path d="M6 4h12v16l-3-2-3 2-3-2-3 2Z"/><path d="M9 9h6M9 13h4"/>'},
-  {n:'Walnut Theatre',s:'Theatre',c:'#7a4f9a',i:'<path d="M4 6h16v10H4zM8 16v3M16 16v3M6 19h12"/>'},
-  {n:'Ink & Ivory',s:'Ink & Ivory',c:'#2f6a5a',i:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/>'},
+  /* 5, in the middle: the concert, Nine Quiet Pages (concert.js): what the set shows, and plays, whenever it is on. Not a broadcast:
+     it pays nothing and counts for nothing. It took Walnut Theatre's place, which took Ink & Ivory's, which went (10 Dec 2026) */
+  {n:'Nine Quiet Pages',s:'Concert',c:'#1c1a3e',live:1,i:'<path d="M3 14.500h13.500c2.500 0 4.500-1.300 4.500-3.300 0-2.400-2.400-3.400-4.700-3.400-2 0-2.800-1.300-4.800-1.300H6.500c-2 0-3.500 1.500-3.500 3.500z"/><path d="M5 14.500V19M19 13.500V19M12 14.500v3.500M10 18h4"/><path d="M6.500 10.500h5"/>'},
+  {n:'Walnut Theatre',s:'Theatre',c:'#7a4f9a',x:5,i:'<path d="M4 6h16v10H4zM8 16v3M16 16v3M6 19h12"/>'},
   {n:'Fax Report',s:'Fax Report',c:'#c06a8e',i:'<path d="M8 10V4h8v6M6 10h12a2 2 0 0 1 2 2v6H4v-6a2 2 0 0 1 2-2Z"/><path d="M8 14h8"/>'},
   {n:'The Late Page',s:'Late Page',c:'#a07850',i:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h8"/>'},
   {n:'Night Broadcast',s:'Night',c:'#2a3550',i:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'},
@@ -19126,7 +19486,9 @@ const TVS=[
   {id:'dream',name:'Dreamland',perk:'Clouds drift across the screen while it rests, and a plushie watching grows closer to you.'},
   {id:'deco',name:'Radiovision',perk:'Art Deco, with tonight’s moon and the date on the side.'}];
 const tvModel=()=>TVS.find(m=>m.id===S.tvm)||TVS[0];
-function applyTV(){const M=tvModel(),b=$('#tvBtn');b.innerHTML=`<svg viewBox="0 0 58 56" aria-hidden="true">${TVI[M.id]}</svg>`;b.dataset.tvm=M.id;b.title=`Television · ${M.name}`;
+function applyTV(){const M=tvModel(),b=$('#tvBtn');b.innerHTML=`<svg viewBox="0 0 58 56" aria-hidden="true">${TVI[M.id]}</svg>`;
+  {const gl=b.querySelector('.glow');if(gl){const cx=+gl.getAttribute('cx'),cy=+gl.getAttribute('cy'),k=(+gl.getAttribute('rx')||11)/11;   /* the concert on its little glass: a grand and a moon (shown while the set is on: .tvbtn.live) */
+    gl.insertAdjacentHTML('afterend',`<g class="mini" transform="translate(${cx} ${cy}) scale(${k}) translate(-24 -31)"><circle cx="31.5" cy="24.5" r="2.1"/><path d="M14.5 35.500h14c2.200 0 3.600-1 3.600-2.400 0-1.500-1.800-2.200-3.600-2.200-1.600 0-2.300-1-3.900-1h-7.300c-1.600 0-2.800 1.200-2.800 2.800z"/><path d="M16.500 35.500v4M29.500 35v4.500M23 35.500v3"/></g>`)}}b.dataset.tvm=M.id;b.title=`Television · ${M.name}`;
   const row=$('#tvChoice');if(row&&!row.children.length)row.innerHTML=TVS.map(m=>`<button type="button" data-tvm="${m.id}" aria-label="${m.name}"><svg viewBox="0 0 58 56" aria-hidden="true">${TVI[m.id].replace(/id="(tvi-[a-z]+)"/g,'id="$1-p"').replace(/url\(#(tvi-[a-z]+)\)/g,'url(#$1-p)')}</svg><span>${m.name}</span></button>`).join('');
   row?.querySelectorAll('[data-tvm]').forEach(x=>x.classList.toggle('selected',x.dataset.tvm===M.id));const note=$('#tvPerk');if(note)note.textContent=`${M.name}: ${M.perk}`}
 /* the moon tonight, drawn lit on the right while it waxes and on the left while it wanes */
@@ -19188,7 +19550,7 @@ function tvPet(v){const el=v.querySelector('.tv-pet'),ps=plushState(),id=ps.cur;
   const tick=setInterval(()=>{if(!v.isConnected){clearInterval(tick);return}if(document.hidden)return;const M=tvModel();lifeAdd(id,LIFE_MINUTE/2*(M.id==='console'?2:1));if(M.id==='dream')plushGain(id,1.5)},30000);   /* the console is a family set; Dreamland is restful */
   requestAnimationFrame(frame)}
 function openTV(){
-  closePops();const ch=S.tv||1,M=tvModel();
+  closePops();const ch=5,M=tvModel();   /* the set is on the concert whenever it is on; S.tv is only where the dial last stood */
   const pw='<button type="button" class="tv-knob tv-power" id="tvOff" aria-label="Switch the television off" title="Switch off"></button>';
   const side={walnut:pw+'<i class="tv-knob" aria-hidden="true"></i><i class="tv-grill" aria-hidden="true"></i>',trinitron:'<button type="button" class="tv-dial" id="tvDial" aria-label="Turn the channel dial" title="Channel dial"></button>'+pw+'<i class="tv-grill" aria-hidden="true"></i>',
     portable:'<span class="tv-clock" id="tvClock" role="timer" aria-label="Clock"></span>'+pw+'<i class="tv-dots" aria-hidden="true"></i>',console:pw+'<i class="tv-knob" aria-hidden="true"></i>',
@@ -19198,7 +19560,15 @@ function openTV(){
   const extra={teletext:'<div class="tv-ttx" id="tvTtx" hidden></div>',arcade:'<div class="tv-hs" id="tvHs" hidden></div>',dream:'<div class="tv-sky" aria-hidden="true"><i class="cl a"></i><i class="cl b"></i><i class="cl c"></i><i class="mn"></i></div>'}[M.id]||'';
   const v=mpDialog(`<h2>Television</h2><div class="tv-set">${M.id==='walnut'||M.id==='trinitron'?`<svg class="tv-ant" id="tvAnt" viewBox="0 0 120 40" aria-label="Antenna: drag to adjust the picture" role="img"><path id="antL" d="M60 38 20 4"/><path id="antR" d="M60 38l40-34"/><circle cx="20" cy="4" r="3.5"/><circle cx="100" cy="4" r="3.5"/><circle cx="60" cy="38" r="4"/></svg>`:''}<div class="tv-body"><div class="tv-screen" id="tvScreen" aria-live="polite"><div class="tv-static" id="tvStatic"></div>${extra}<div class="tv-grid" role="group" aria-label="Channels">${CHANNELS.map((c,i)=>`<button type="button" class="tv-ch ${i+1===ch?'on':''}" data-ch="${i+1}" style="--c1:${c.c}" aria-label="Channel ${i+1}: ${c.n}" title="${c.n}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.i}</svg><span>${i+1} · ${c.s}</span></button>`).join('')}</div><div class="tv-show" id="tvShow" hidden></div><div class="tv-slot" id="tvSlot"></div></div><div class="tv-side">${side}</div></div><div class="tv-legs" aria-hidden="true"><i></i><i></i></div><div class="popcorn" aria-hidden="true"><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><span class="box"></span></div>${plushState().cur?`<div class="tv-pet" role="button" aria-label="${PlushCast.get(plushState().cur).name}, watching with you" title="${PlushCast.get(plushState().cur).name}"><canvas width="160" height="160"></canvas></div>`:''}</div><p class="mp-status mp-error" id="tvMsg" aria-live="polite"></p><p class="mp-status tv-left" id="tvLeft">${tvLeftText()}</p>`,'tv-card tvm-'+M.id+(plushState().cur?' with-pet':''));
   tvPet(v);
-  v.classList.add('tv-on');sfx.tvOn();
+  v.classList.add('tv-on');
+  /* the concert: on the glass whenever the set is on (the menu of channels comes with a tap on the glass, and goes again with tile 5);
+     behind the menu it plays on, dimmed. The set remembers whether it was on (S.tvOn): opened switched off, it is dark */
+  const scr0=v.querySelector('#tvScreen'),live=document.createElement('div');live.className='tv-live';live.id='tvLive';scr0.insertBefore(live,scr0.querySelector('.tv-grid'));
+  const menuFirst=/[?&]test\b/.test(location.search)&&!window.__pagesOn;   /* the tests that know nothing of the concert find the menu, as before, and a set that forgets it was switched off */
+  const watch=on=>{if(on&&menuFirst)return;scr0.classList.toggle('watching',!!on);if(!live.firstChild){const sr=scr0.getBoundingClientRect(),A=innerWidth/innerHeight,a=sr.width/(sr.height||1);
+    live.innerHTML=Concert.html(sr.width*.96,sr.height*.96);if(reduced)Concert.still(live)}};
+  v._watch=watch;live.addEventListener('click',()=>{if(v.dataset.busy||v.dataset.dead)return;sfx.tick();watch(false);if(PAD.active)padFocus(v.querySelector('[data-ch="5"]'),'dialog')});
+  if(S.tvOn===false&&!menuFirst){v.dataset.dead='1';v.classList.add('tv-dead')}else{sfx.tvOn();setTimeout(()=>{if(v.isConnected&&!v.dataset.dead)watch(true)},reduced?0:60)}
   if(M.id==='walnut'){const ant=v.querySelector('#tvAnt'),scr=v.querySelector('#tvScreen'),L=v.querySelector('#antL'),R=v.querySelector('#antR');let a={l:-40,r:40},drag=null;const home={l:-40,r:40};
    const draw=()=>{const rad=d=>d*Math.PI/180;L.setAttribute('d',`M60 38 L${60+38*Math.sin(rad(a.l))} ${38-34*Math.cos(rad(a.l))}`);R.setAttribute('d',`M60 38 L${60+38*Math.sin(rad(a.r))} ${38-34*Math.cos(rad(a.r))}`);
      const off=(Math.abs(a.l-home.l)+Math.abs(a.r-home.r))/120,fz=Math.min(1,off),sk=(a.l+a.r)/80;scr.style.setProperty('--fz',(.35+fz*.6).toFixed(2));scr.style.setProperty('--sk',sk.toFixed(2));scr.classList.toggle('fuzz',off>.08);scr.classList.toggle('roll',off>.75);
@@ -19228,7 +19598,7 @@ function openTV(){
        setTimeout(()=>{k.classList.add('gone');setTimeout(()=>k.remove(),1300)},2600+Math.random()*2000)}
      if(taps>=6&&!reduced)buzz('damage')})}
   /* each set's own controls */
-  {const tiles=()=>[...v.querySelectorAll('[data-ch]')],dial=v.querySelector('#tvDial');let turns=(S.tv||1)-1;if(dial)dial.style.transform=`rotate(${turns*40}deg)`;
+  {const tiles=()=>[...v.querySelectorAll('[data-ch]')],dial=v.querySelector('#tvDial');let turns=4;if(dial)dial.style.transform=`rotate(${turns*40}deg)`;
    const turn=d=>{const t=tiles();let i=t.findIndex(x=>x.classList.contains('on'));i=((i<0?0:i)+d+t.length)%t.length;t.forEach((x,k)=>x.classList.toggle('on',k===i));S.tv=i+1;save();sfx.tick();
      turns+=d;if(dial)dial.style.transform=`rotate(${turns*40}deg)`;if(PAD.active)padFocus(t[i],'dialog')};
    if(dial)dial.addEventListener('click',()=>turn(1));if(M.id==='arcade')v._step=turn;
@@ -19241,20 +19611,25 @@ function openTV(){
      scr.addEventListener('pointerdown',e=>{if(scr.classList.contains('resting')){e.preventDefault();e.stopPropagation();scr.classList.remove('resting');scr._woke=performance.now()}rest()},true);
      scr.addEventListener('click',e=>{if(scr._woke&&performance.now()-scr._woke<500){e.preventDefault();e.stopPropagation()}},true);rest()}}
   const st=v.querySelector('#tvStatic');st.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="3" height="3"><rect width="1" height="1" fill="#9fb" x="0" y="0"/><rect width="1" height="1" fill="#fff" x="2" y="1"/><rect width="1" height="1" fill="#687" x="1" y="2"/></svg>')}")`;
-  const leave=()=>{if(v.dataset.off)return;v.dataset.off='1';clearTimeout(tvTimer);if(!v.dataset.dead)sfx.tvOff();v.classList.remove('tv-on');v.classList.add('tv-off');setTimeout(()=>{v.remove();if(MP.overlay===v)MP.overlay=null},reduced?0:900)};
+  const leave=()=>{if(v.dataset.off)return;v.dataset.off='1';clearTimeout(tvTimer);sfx.tick();   /* leaving the set is not switching it off: it plays on */
+    v.classList.remove('tv-on');v.classList.add('tv-off');setTimeout(()=>{v.remove();if(MP.overlay===v)MP.overlay=null},reduced?0:900)};
   v.addEventListener('click',e=>{if(e.target===v){e.stopImmediatePropagation();if(v._carried&&performance.now()-v._carried<600)return;leave()}},true);   /* letting go of a piece of popcorn is not a tap on the backdrop */
   v.querySelector('#tvOff').onclick=()=>{if(v.dataset.off)return;const scr=v.querySelector('#tvScreen');
-    if(!v.dataset.dead){v.dataset.dead='1';clearTimeout(tvTimer);sfx.tvOff();scr.classList.add('tube-off');setTimeout(()=>{v.classList.add('tv-dead');scr.classList.remove('tube-off')},reduced?0:420)}
-    else{delete v.dataset.dead;v.classList.remove('tv-dead');scr.classList.add('tube-on');sfx.tvOn();setTimeout(()=>scr.classList.remove('tube-on'),700)}};
+    if(v.dataset.busy)return;   /* not in the middle of a broadcast */
+    if(!v.dataset.dead){v.dataset.dead='1';clearTimeout(tvTimer);sfx.tvOff();scr.classList.add('tube-off');setTimeout(()=>{v.classList.add('tv-dead');scr.classList.remove('tube-off')},reduced?0:420);if(!menuFirst)S.tvOn=false}
+    else{delete v.dataset.dead;v.classList.remove('tv-dead');scr.classList.add('tube-on');sfx.tvOn();setTimeout(()=>scr.classList.remove('tube-on'),700);delete S.tvOn;watch(true)}
+    save();tvLamp();PageMusic.check()};   /* switched off, the music goes with the picture; and the set remembers */
   v.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',async()=>{
     if(v.dataset.busy)return;const n=+b.dataset.ch,show=v.querySelector('#tvShow'),msg=v.querySelector('#tvMsg');
+    if(CHANNELS[n-1].live){sfx.tick();msg.textContent='';v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x===b));watch(true);return}   /* 5: back to the concert */
     S.tv=n;save();v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x===b));
     if(!tvLeft()){msg.textContent='';v.querySelector('#tvLeft').innerHTML=TV_ENOUGH;sfx.tick();return}   /* the day's broadcasts are watched */
     if(!NinesAds.ready()){nlog('tv',`channel ${n}: no ad loaded yet`);adsBegin();msg.textContent='Tuning in… nothing is on the air yet. Try again in a moment.';return}
     nlog('tv',`channel ${n}: tuning in (${tvLeft()} left today)`);
-    v.dataset.busy='1';sfx.tick();show.hidden=false;{const xa=NinesAds.standIn()&&carolTime();   /* at Christmas, where there is no real commercial, the channel's own Christmas programme (xshows.js) */
+    v.dataset.busy='1';TVB.busy=true;PageMusic.check();sfx.tick();show.hidden=false;   /* a broadcast: the concert waits */
+    {const xa=NinesAds.standIn()&&carolTime();   /* at Christmas, where there is no real commercial, the channel's own Christmas programme (xshows.js) */
       const sr=v.querySelector('#tvScreen').getBoundingClientRect(),A=innerWidth/innerHeight,a=sr.width/(sr.height||1);   /* the set is leaned into until its glass fills the view: only the middle of the glass is seen, and the programme keeps to that */
-      show.classList.toggle('xshow',!!xa);show.innerHTML=xa?XShows.html(n,CHANNELS[n-1],sr.width*Math.min(1,A/a)*.92,sr.height*Math.min(1,a/A)*.84):`<b>CH ${n}</b><small>${CHANNELS[n-1].n} · broadcast in progress…</small><div class="bar"><i id="tvBar"></i></div>`;if(xa&&reduced)XShows.still(show)}
+      show.classList.toggle('xshow',!!xa);show.innerHTML=xa?XShows.html(CHANNELS[n-1].x||n,CHANNELS[n-1],sr.width*Math.min(1,A/a)*.92,sr.height*Math.min(1,a/A)*.84):`<b>CH ${n}</b><small>${CHANNELS[n-1].n} · broadcast in progress…</small><div class="bar"><i id="tvBar"></i></div>`;if(xa&&reduced)XShows.still(show)}
     await tvBuzz(v);   /* the set changes channel with a buzz and a burst of snow */
     await tvZoom(v,1);   /* then into the set, then the programme */
     let paid=false,thanks=false,was=S.coins;
@@ -19265,10 +19640,14 @@ function openTV(){
     if(thanks&&v.isConnected&&!v.dataset.off){show.classList.remove('xshow');show.innerHTML=`<b>CH ${n}</b><small>Thanks for watching ${CHANNELS[n-1].n}.</small>`;v.querySelector('#tvLeft').innerHTML=tvLeft()?tvLeftText():TV_ENOUGH}   /* said once the room is steady, so nothing shifts while it zooms out */
     tvUnzoom(v);   /* whatever the timing on the phone, the room is back at its own size before the coins come */
     if(paid)await tvCoins(v,n,was);
-    delete v.dataset.busy;tvTimer=setTimeout(()=>{if(show.isConnected)show.hidden=true},2200);
+    delete v.dataset.busy;TVB.busy=false;PageMusic.check();tvTimer=setTimeout(()=>{if(show.isConnected){show.hidden=true;v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.dataset.ch==='5'));if(!v.dataset.dead)watch(true)}},2200);   /* and after it, the concert again */
   }));
 }
 $('#tvBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();if(!adsOff())adsBegin();openTV()});
+/* the little set in the corner: lit warm, a grand on its screen, while the concert is on */
+const TVB={busy:false};
+function tvLamp(){$('#tvBtn').classList.toggle('live',S.tvOn!==false)}
+tvLamp();
 /* before a broadcast: the room leans into the set until its screen is the whole view, the tube buzzes and snows, and only
    then the programme (the ad) begins; afterwards the screen draws back into the set. Returns a promise. */
 /* changing channel on an old set: a crackle of snow and a buzz, the picture rolls once, then it settles */
@@ -19407,7 +19786,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 /* ================= boot ================= */
 function start(data){
   window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},PageMusic,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
