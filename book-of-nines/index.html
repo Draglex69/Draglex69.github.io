@@ -3653,7 +3653,6 @@ body.immersed .appmini{display:none!important}body.stickering.tray-top .appmini{
 .taphand.down .th-rest{opacity:0}.taphand.down .th-press{opacity:1}
 .taphand.down .th-turn{filter:drop-shadow(.5px 1px .6px rgba(20,10,0,.45))}
 .taphand.up .th-bob{animation:thbob 1.2s steps(1,end) infinite}
-.taphand.still .th-bob{animation:none}
 /* at ease the hand moves in frames, like an old game's cursor: it stands, then stands 3 px down its finger's line, .6 s each; nothing glides */
 @keyframes thbob{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--bx,3px),var(--by,3px))}}
 .th-rip{position:fixed;z-index:2147483100;left:0;top:0;width:62px;height:62px;border-radius:50%;pointer-events:none;opacity:0;border:2.5px solid #e6b94f;box-shadow:0 0 0 1px rgba(26,15,6,.55),inset 0 0 0 1px rgba(26,15,6,.45);transform:translate(-50%,-50%) scale(.22)}
@@ -9987,7 +9986,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-10 14:32 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-10 14:45 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -15579,7 +15578,7 @@ const handNow=()=>(/[?&]test\b/.test(location.search)&&!window.__handOn)||S.hand
 const TapHand=(()=>{let el=null,rip=null,down=false,pid=null,upT=0;
   const pic=p=>{const d=HAND_3D[p];return`<img class="th-pic th-${p}" alt="" draggable="false" src="${d.src}" style="width:${d.w}px;height:${d.h}px;left:${-d.hx}px;top:${-d.hy}px;transform-origin:${d.hx}px ${d.hy}px">`};
   let padK='',padP=null,pokeT=0;const PD=['pd-r','pd-l','pd-u','pd-d','pd-x'];
-  const build=()=>{if(el)return;el=document.createElement('div');el.className='taphand'+(reduced||window.NINES_LITE?' still':'');el.setAttribute('aria-hidden','true');
+  const build=()=>{if(el)return;el=document.createElement('div');el.className='taphand';   /* the idle runs on slow devices and with less motion asked for too: two frames, 3 px, it costs nothing (the owner missed it) */el.setAttribute('aria-hidden','true');
     el.innerHTML=`<div class="th-flip"><div class="th-bob"><div class="th-turn">${pic('rest')}${pic('press')}${pic('right')}${pic('left')}</div></div></div>`;
     rip=document.createElement('i');rip.className='th-rip';rip.setAttribute('aria-hidden','true');document.body.append(rip,el)};
   const gone=()=>{clearTimeout(upT);clearTimeout(pokeT);el?.remove();rip?.remove();el=rip=null;down=false;padK='';padP=null};
