@@ -3763,6 +3763,7 @@ body.tvgame .mediabar,body.tvgame .appbar,body.tvgame .ratebtn{display:none!impo
 /* a skeleton's number held over its head; when it breaks, the two halves fly apart */
 .tvg-num{position:absolute;left:50%;top:-92%;transform:translateX(-50%);font:600 calc(var(--gs,297px)/9*.82)/1 var(--pix,var(--fell,serif));font-variant-numeric:lining-nums;color:#2a1608;text-shadow:-2px 0 #fff6dc,2px 0 #fff6dc,0 -2px #fff6dc,0 2px #fff6dc,-1.5px -1.5px #fff6dc,1.5px -1.5px #fff6dc,-1.5px 1.5px #fff6dc,1.5px 1.5px #fff6dc,0 4px 3px rgba(0,0,0,.45);pointer-events:none;   /* the number alone, no card: dark ink, a pale edge so it reads over anything */animation:tvgnumup .35s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes tvgnumup{from{top:30%;opacity:.4}}
+.tvg-num.lower{top:-8%;transition:top .3s cubic-bezier(.5,0,.9,.4)}   /* brought down to the knee, to be broken */
 .tvg-num.fly{position:absolute;left:0;top:0;transform:none;margin:-.5em 0 0 -.3em;z-index:3}
 .tvg-num.broken{animation:tvgsnapL .55s cubic-bezier(.3,0,.8,.5) forwards;clip-path:inset(0 50% 0 0)}.tvg-num.broken.r{animation-name:tvgsnapR;clip-path:inset(0 0 0 50%)}
 @keyframes tvgsnapL{25%{transform:translateX(-50%) translateY(14px)}to{transform:translate(-170%,160%) rotate(-80deg);opacity:0}}@keyframes tvgsnapR{25%{transform:translateX(-50%) translateY(14px)}to{transform:translate(70%,160%) rotate(80deg);opacity:0}}
@@ -3780,9 +3781,7 @@ body.tvgame .mediabar,body.tvgame .appbar,body.tvgame .ratebtn{display:none!impo
 body.tvgame .head .tag{display:none}   /* a magic sheet does not say how hard it is */
 /* a charge shows in the ink itself, no light round it: a charged box's numbers turn gold; a finished sheet's grid lines turn gold and all its numbers orange-red. A gentle shimmer: the colour breathes a little lighter and back */
 #grid .cell[data-tvg="hot"]{color:#c8950a;text-shadow:0 0 3px rgba(255,200,40,.45);animation:tvghot 1.2s ease-in-out infinite}@keyframes tvghot{50%{color:#efc23a;text-shadow:0 0 4px rgba(255,214,60,.9),0 0 9px rgba(255,190,30,.55)}}
-#grid .cell[data-tvg="hot"] .gn{animation:tvgpulse 1.2s ease-in-out infinite}@keyframes tvgpulse{0%,100%{transform:translateY(.02em) scale(1)}50%{transform:translateY(.02em) scale(1.14)}}   /* charged: the numbers swell a little and back */
 #grid .cell[data-tvg="blaze"]{color:#d8431a;text-shadow:0 0 3px rgba(255,90,30,.45);animation:tvgblazeg 1.4s ease-in-out infinite}@keyframes tvgblazeg{50%{color:#f0662a;text-shadow:0 0 4px rgba(255,110,40,.9),0 0 9px rgba(255,70,20,.55)}}
-#grid .cell[data-tvg="blaze"] .gn{animation:tvgpulse 1.4s ease-in-out infinite}
 #grid[data-tvg="blaze"] .cell.c2,#grid[data-tvg="blaze"] .cell.c5{border-right-color:#c8950a}#grid[data-tvg="blaze"] .cell.r2,#grid[data-tvg="blaze"] .cell.r5{border-bottom-color:#c8950a}   /* only the big grid: the lines between the boxes */@keyframes tvgblaze{50%{color:#f0662a}}
 #lines[data-tvg="blaze"] path.th{stroke:#c8950a;opacity:1!important;animation:tvglinegold 1.6s ease-in-out infinite}@keyframes tvglinegold{50%{stroke:#e9b92c}}html.lite #lines[data-tvg] path{animation:none}
 .daily-magic #grid[data-tvg="blaze"]{box-shadow:0 0 0 4px #c8950a;animation:tvggridhot 1.6s ease-in-out infinite}@keyframes tvggridhot{50%{box-shadow:0 0 0 4px #e9b92c}}   /* the outer frame, gold */
@@ -10435,7 +10434,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-11 16:56 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-11 17:44 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -11432,7 +11431,9 @@ const TVGame=(()=>{
   const span=(a,z)=>{const r1=cells[a].getBoundingClientRect(),r2=cells[z].getBoundingClientRect();return{left:r1.left,top:r1.top,width:r2.right-r1.left,height:r2.bottom-r1.top}};
   function paintCharges(){for(let i=0;i<81;i++){const v=gridCharged?'blaze':charged.has(BX[i])?'hot':'';if(v)cells[i].dataset.tvg=v;else delete cells[i].dataset.tvg}
     const ln=document.getElementById('lines');if(gridCharged){gridEl.dataset.tvg='blaze';ln&&(ln.dataset.tvg='blaze')}else{delete gridEl.dataset.tvg;ln&&delete ln.dataset.tvg}}   /* the grid's lines are drawn in #lines */
-  function chargeBox(b){if(charged.has(b))return;charged.add(b);paintCharges();S8.charge()}
+  /* a box once finished is sealed for its sheet: its numbers are right and stay; neither you nor a creature can take one out, also after its charge is thrown */
+  const sealed=new Set(),isSealed=i=>i>=0&&sealed.has(BX[i]);
+  function chargeBox(b){sealed.add(b);if(charged.has(b))return;charged.add(b);paintCharges();S8.charge()}
   function dropCharge(b){if(charged.delete(b))paintCharges()}
   function clearCharges(){charged.clear();gridCharged=false;paintCharges();nameSheet(false)}
   /* the energy leaves the page for your wizard, and his staff sends it on */
@@ -11469,13 +11470,15 @@ const TVGame=(()=>{
   function sheetDone(){if(!on||ending||gridCharged||sheetFin)return;sheetFin=true;clearMinions();if(!charged.size)revive()}
   function revive(){if(!on||ending||gridCharged||!sheetFin||charged.size)return;gridCharged=true;paintCharges();S8.gridCharge();nameSheet(true)}
   /* ---------- his side: skeletons and embers on the page ---------- */
-  function targets(){const t=[];for(let i=0;i<81;i++)if(G.vals[i]&&!minions.some(m=>m.to===i))t.push(i);return t}   /* any number, printed ones too */
+  function targets(){const t=[];for(let i=0;i<81;i++)if(G.vals[i]&&!isSealed(i)&&!minions.some(m=>m.to===i))t.push(i);return t}   /* any number, printed ones too, but none of a sealed box */
+  /* n of them, spread over the page: one from each box in turn, so a crowd is never all in one place */
+  function spread(n){const by=new Map();for(const i of targets()){const b=BX[i];(by.get(b)||by.set(b,[]).get(b)).push(i)}const boxes=[...by.keys()].sort(()=>Math.random()-.5),out=[];
+    while(out.length<n&&boxes.length)for(let k=0;k<boxes.length&&out.length<n;k++){const L=by.get(boxes[k]);out.push(L.splice(ri(0,L.length-1),1)[0]);if(!L.length){boxes.splice(k,1);k--}}return out}
   /* the foe's attacks come in batches: 5 to 8 at once, now and then (rarely) only 1 or 2; between them a long breath.
      Each goes for a different square, a number you wrote if there are enough of them */
   let small=false,pending=0,windN=0;
   function spawn(go){if(!G.puz||G.done||spent)return 0;const n=Math.min(10-minions.length,windN||(small?ri(1,2):ri(5,8)));windN=0;if(n<=0)return 0;cast=1.4;S8.spawn();
-    const mine=targets(),pick=[];while(pick.length<n&&mine.length)pick.push(mine.splice(ri(0,mine.length-1),1)[0]);
-    const rest=[...Array(81).keys()].filter(i=>!pick.includes(i)&&!minions.some(m=>m.to===i));while(pick.length<n&&rest.length)pick.push(rest.splice(ri(0,rest.length-1),1)[0]);
+    const pick=spread(n);if(!pick.length)return 0;   /* nothing left to take: no attack */
     /* in time with the music: the crowd sets off on the next bar's first beat, one on every half beat (a small attack, one per beat);
        embers land three beats after they leave the mouth, skeletons two, so they hit the page on the beat too */
     const g=Tune.grid(),T=now(),bar=g.beat*4;let t1=g.at0+Math.ceil((T-g.at0+.15)/bar)*bar;if(t1-T>bar*.6)t1=g.at0+Math.ceil((T-g.at0+.15)/g.beat)*g.beat;if(go)t1=T+.03;   /* after its wind-up the attack is already on the beat */
@@ -11493,9 +11496,11 @@ const TVGame=(()=>{
      carries a shovel and digs much faster. Skeletons never leave of their own accord: done with one number, they go for
      another ---------- */
   const TUG=(m)=>m.shovel?1.1:3.0,HOLD=(m)=>m.shovel?2.4:4.6;
-  function skelTarget(m){const busy=new Set(minions.filter(x=>x!==m&&x.kind==='skeleton').map(x=>x.to)),t=[];for(let i=0;i<81;i++)if(G.vals[i]&&!busy.has(i))t.push(i);return t.length?t[ri(0,t.length-1)]:-1}
+  function skelTarget(m){const others=minions.filter(x=>x!==m&&x.kind==='skeleton'&&x.to>=0),busy=new Set(others.map(x=>x.to)),inBox=new Map();for(const x of others)inBox.set(BX[x.to],(inBox.get(BX[x.to])||0)+1);
+    const here=m.home??m.to,hr=here>=0?Math.floor(here/9):4,hc=here>=0?here%9:4;let best=-1,bs=1e9;
+    for(let i=0;i<81;i++){if(!G.vals[i]||isSealed(i)||busy.has(i))continue;const sc=Math.hypot(Math.floor(i/9)-hr,i%9-hc)+3.5*(inBox.get(BX[i])||0)+Math.random()*1.5;if(sc<bs){bs=sc;best=i}}return best}
   function pull(m){const i=m.to;if(!(G.vals[i]>0)){m.to=skelTarget(m);m.phase=m.to<0?'idle':'come';return}
-    m.num=G.vals[i];m.given=!!G.puz[i];m.hadCharge=charged.has(BX[i]);dropCharge(BX[i]);if(m.given)G.puz[i]=0;apply([{i,v:0,n:0}],false);
+    if(isSealed(i)){m.to=skelTarget(m);m.phase=m.to<0?'idle':'come';return}m.num=G.vals[i];m.given=!!G.puz[i];m.hadCharge=charged.has(BX[i]);dropCharge(BX[i]);if(m.given)G.puz[i]=0;apply([{i,v:0,n:0}],false);
     const c=cells[i];c.classList.remove('tvg-tug');render();save();S8.tear();
     const n=document.createElement('b');n.className='tvg-num';n.textContent=m.num;m.e.appendChild(n);m.phase='hold';m.at=now();m.hx=m.x;m.hy=m.y}
   function dropBack(m){if(m.num==null)return;const i=m.home??m.to,num=m.num,given=m.given,had=m.hadCharge;m.num=null;m.e.querySelector('.tvg-num')?.remove();
@@ -11524,7 +11529,7 @@ const TVGame=(()=>{
     const m={e,kind,to,hp:kind==='skeleton'?2:1,born:now(),x:0,y:0,phase:'come',at:0,f:0,late:R(0,1.4),shovel:!!shovel&&kind==='skeleton',num:null};if(m.shovel){const sv=document.createElement('i');sv.className='tvg-shovel';e.appendChild(sv);e.classList.add('digger');e.setAttribute('aria-label','A skeleton with a shovel: it digs fast, tap it twice')}
     const g=gridEl.getBoundingClientRect(),r=cells[to].getBoundingClientRect();
     const rz=kind==='skeleton'&&risers.length?risers.shift():null,o=rz?onScreen(rz.x,rz.y-8):onScreen(MOUTH.x,MOUTH.y),cs=g.width/9;m.sx=m.x=o.x-cs*.475;m.sy=m.y=o.y-cs*.5;if(rz)m.rush=true;
-    if(kind==='skeleton'){const side=ri(0,2);m.lx=side===0?g.left-cs*.6:side===1?g.right-cs*.4:R(g.left,g.right-cs);m.ly=side===2?g.top-cs*.9:R(g.top,g.top+g.height*.55);m.phase='leap';m.speed=Math.max(26,cs/1.15)}
+    if(kind==='skeleton'){m.lx=r.left+r.width/2-cs*.475;m.ly=r.top+r.height/2-cs*.62;m.phase='leap';m.speed=cs*2.6}   /* it lands on its number and sets to work; between numbers it runs */
     else m.speed=1;
     e.style.transform=`translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px) scale(${m.rush?.5:.3})`
     paintMin(m);e.addEventListener('pointerdown',ev=>grabMin(m,ev));e.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()});
@@ -11536,18 +11541,18 @@ const TVGame=(()=>{
   function bones(m){for(let k=0;k<6;k++){const b=document.createElement('i');b.className='tvg-bone';b.style.left=m.x+R(4,18)+'px';b.style.top=m.y+R(4,20)+'px';b.style.setProperty('--dx',R(-30,30)+'px');b.style.setProperty('--dy',R(-26,10)+'px');b.style.setProperty('--r',R(-200,200)+'deg');layer.appendChild(b);setTimeout(()=>b.remove(),900)}}
   function minionsStep(T,dt){const cs=gridEl.getBoundingClientRect().width/9;
     for(const m of minions){const r=cells[Math.max(0,m.to)].getBoundingClientRect(),tx=r.left+r.width/2-cs*.475,ty=r.top+r.height/2-cs*.62;
-      if(m.phase==='leap'){m.k=(m.k||0)+dt/(Tune.grid().beat*2);const k=Math.min(1,m.k);m.x=m.sx+(m.lx-m.sx)*k;m.y=m.sy+(m.ly-m.sy)*(m.rush?k:k*k)-Math.sin(k*Math.PI)*cs*(m.rush?.5:1.2);m.f=Math.floor(T*12);m.sc=(m.rush?.5:.35)+(m.rush?.5:.65)*k;if(k>=1){m.phase='come';m.sc=1;m.k=0;S8.step()}}
+      if(m.phase==='leap'){m.k=(m.k||0)+dt/(Tune.grid().beat*2);const k=Math.min(1,m.k);m.x=m.sx+(m.lx-m.sx)*k;m.y=m.sy+(m.ly-m.sy)*(m.rush?k:k*k)-Math.sin(k*Math.PI)*cs*(m.rush?.5:1.2);m.f=Math.floor(T*12);m.sc=(m.rush?.5:.35)+(m.rush?.5:.65)*k;if(k>=1){m.phase='come';m.sc=1;m.k=0;m.x=m.lx;m.y=m.ly;S8.step()}}
       else if(m.phase==='held'||m.phase==='gone'){}
-      else if(m.kind==='skeleton'&&m.phase==='idle'){if(T-(m.look||0)>1){m.look=T;m.to=skelTarget(m);if(m.to>=0)m.phase='come'}}
-      else if(m.kind==='skeleton'&&m.phase==='tug'){const q=(T-m.at)/TUG(m);m.f=Math.floor(T*(m.shovel?14:9));m.jx=Math.round(Math.sin(T*(m.shovel?40:26))*(1+q*1.5));m.x=tx+m.jx;m.y=ty+Math.abs(Math.sin(T*13))*1.5;if(!(G.vals[m.to]>0)){cells[m.to].classList.remove('tvg-tug');m.e.classList.remove('ripping');m.to=skelTarget(m);m.phase=m.to<0?'idle':'come'}else if(q>=1){m.e.classList.remove('ripping');m.home=m.to;pull(m)}}
-      else if(m.kind==='skeleton'&&m.phase==='hold'){const q=(T-m.at)/HOLD(m);m.f=Math.floor(T*4);m.x=m.hx+Math.sin(T*1.7+m.born)*cs*.6;m.y=m.hy-Math.abs(Math.sin(T*4))*2;if(q>=1){m.phase='break';m.at=T;smash(m)}}
+      else if(m.kind==='skeleton'&&m.phase==='idle'){if(T-(m.look||0)>.3){m.look=T;m.to=skelTarget(m);if(m.to>=0)m.phase='come'}}
+      else if(m.kind==='skeleton'&&m.phase==='tug'){const q=(T-m.at)/TUG(m);m.f=Math.floor(T*(m.shovel?14:9));m.jx=Math.round(Math.sin(T*(m.shovel?40:26))*(1+q*1.5));m.x=tx+m.jx;m.y=ty+Math.abs(Math.sin(T*13))*1.5;if(!(G.vals[m.to]>0)||isSealed(m.to)){cells[m.to].classList.remove('tvg-tug');m.e.classList.remove('ripping');m.to=skelTarget(m);m.phase=m.to<0?'idle':'come'}else if(q>=1){m.e.classList.remove('ripping');m.home=m.to;pull(m)}}
+      else if(m.kind==='skeleton'&&m.phase==='hold'){const q=(T-m.at)/HOLD(m);m.f=0;m.x=m.hx;m.y=m.hy;if(q>.86&&!m.low){m.low=true;m.e.querySelector('.tvg-num')?.classList.add('lower')}if(q>=1){m.low=false;m.phase='break';m.at=T;smash(m)}}
       else if(m.kind==='skeleton'&&m.phase==='break'){m.f=1}
-      else if(m.phase==='come'){if(m.kind==='skeleton'){const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy);if(m.to<0||!(G.vals[m.to]>0)){m.to=skelTarget(m);if(m.to<0){m.phase='idle';continue}}else if(d<2){m.phase='tug';m.at=T;m.e.classList.add('ripping');cells[m.to].classList.add('tvg-tug');S8.strain()}else{const s=Math.min(d,m.speed*dt);m.x+=dx/d*s;m.y+=dy/d*s}{const g=Tune.grid();m.f=Math.floor((T-g.at0)/(g.beat/2))}}
+      else if(m.phase==='come'){if(m.kind==='skeleton'){const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy);if(m.to<0||!(G.vals[m.to]>0)||isSealed(m.to)){m.to=skelTarget(m);if(m.to<0){m.phase='idle';continue}}else if(d<2){m.phase='tug';m.at=T;m.e.classList.add('ripping');cells[m.to].classList.add('tvg-tug');S8.strain()}else{const s=Math.min(d,m.speed*dt);m.x+=dx/d*s;m.y+=dy/d*s}{const g=Tune.grid();m.f=Math.floor((T-g.at0)/(g.beat/2))}}
         else{m.k=(m.k||0)+dt/(Tune.grid().beat*3);const k=Math.min(1,m.k),e2=k*k*(3-2*k);m.x=m.sx+(tx-m.sx)*e2+Math.sin(k*Math.PI)*cs*.6*(m.to%2?1:-1);m.y=m.sy+(ty-m.sy)*e2;m.sc=.55+.45*k;m.f=Math.floor(T*10);if(T-(m.tr||0)>.05&&k<1){m.tr=T;trail(m.x+cs*.47,m.y+cs*.55,m.sc)}if(k>=1){m.phase='rip';m.at=T;S8.hiss();Blow.ask()}}}
       else if(m.phase==='rip'&&m.kind!=='skeleton'){m.f=Math.floor(T*10);m.e.classList.add('ripping');const wait=(m.kind==='skeleton'?3.2:4.6)+(m.late||0);
         if(T-m.at>wait){tearOff(m.to,m.kind);m.phase='gone';m.e.classList.add('die');setTimeout(()=>m.e.remove(),400);minions=minions.filter(x=>x!==m);continue}}
       m.e.style.transform=`translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px)`+(m.sc!=null&&m.sc<1?` scale(${m.sc.toFixed(2)})`:'');m.e.style.width=m.e.style.height=(cs*.95).toFixed(1)+'px';paintMin(m)}}
-  function tearOff(i,kind){if(!on||ending||!G.puz||G.puz[i]||!G.vals[i]||G.done)return;apply([{i,v:0,n:0}],false);S8.tear();popCell(i);
+  function tearOff(i,kind){if(!on||ending||!G.puz||G.puz[i]||!G.vals[i]||G.done||isSealed(i))return;apply([{i,v:0,n:0}],false);S8.tear();popCell(i);
     const c=cells[i];c.classList.remove('tvg-torn','tvg-burnt');void c.offsetWidth;c.classList.add(kind==='skeleton'?'tvg-torn':'tvg-burnt');setTimeout(()=>c.classList.remove('tvg-torn','tvg-burnt'),2600);
     for(const u of UOF[i]){struck.delete(u.t+UNITS.indexOf(u))}dropCharge(BX[i]);   /* finished again, it strikes (or charges) again */
     {const bx=1<<BX[i];G.boxes&=~bx}render();save()}
@@ -11557,10 +11562,10 @@ const TVGame=(()=>{
      down tears the sheet out, creatures and all: it is gone. A thrown grid uses its sheet up. No sheet left is defeat.
      With creatures on the page it will not turn: they hold it ---------- */
   let pages=[];
-  const fresh=()=>({st:'new',struck:new Set(),charged:new Set(),fin:false,grid:false});
+  const fresh=()=>({st:'new',struck:new Set(),charged:new Set(),sealed:new Set(),fin:false,grid:false});
   const left=()=>pages.filter((p,n)=>n&&p.st!=='gone').length;
-  function keepPage(){const p=pages[sheet];if(!p||p.st==='gone')return;p.struck=new Set(struck);p.charged=new Set(charged);p.fin=sheetFin;p.grid=gridCharged;if(p.st==='new')p.st='open'}
-  function load(n,first){keepPage();sheet=n;const p=pages[n];clearMinions();struck.clear();for(const x of p.struck)struck.add(x);charged.clear();for(const x of p.charged)charged.add(x);sheetFin=p.fin;gridCharged=p.grid;if(p.st==='new')p.st='open';const k=sheetKey(n);
+  function keepPage(){const p=pages[sheet];if(!p||p.st==='gone')return;p.struck=new Set(struck);p.charged=new Set(charged);p.sealed=new Set(sealed);p.fin=sheetFin;p.grid=gridCharged;if(p.st==='new')p.st='open'}
+  function load(n,first){keepPage();sheet=n;const p=pages[n];clearMinions();struck.clear();for(const x of p.struck)struck.add(x);charged.clear();for(const x of p.charged)charged.add(x);sealed.clear();for(const x of p.sealed)sealed.add(x);sheetFin=p.fin;gridCharged=p.grid;if(p.st==='new')p.st='open';const k=sheetKey(n);
     if(first){const go=()=>{stash();loadDailyNow(k);setImmersed(true)};placeSpecial(go);if(opened&&dailyKey!==k)go()}   /* a page still turning makes placeSpecial give up: the sheet is put in directly then */else{stash();loadDailyNow(k)}
     paintCharges();if(first)spawnAt=now()+9;hud();setTimeout(()=>nameSheet(false),first?60:0)}
   /* the page that is leaving, as a picture of itself, sent off: 'l' / 'r' turned away, 'down' torn out, 'up' used up */
@@ -11579,7 +11584,7 @@ const TVGame=(()=>{
     const n=neighbour(sheet,dir);if(!n){S8.no();if(!reduced)pageEl.animate([{transform:'none'},{transform:`translateX(${-dir*8}px)`},{transform:'none'}],{duration:220});return false}
     busy=true;sendOff(dir>0?'l':'r');S8.turn();load(n,false);setTimeout(()=>busy=false,320);return true}
   /* a sheet leaves the book for good ('down' torn out, 'up' its grid thrown): the nearest one left takes its place */
-  function drop(how){const p=pages[sheet];p.st='gone';p.struck.clear();p.charged.clear();p.fin=p.grid=false;struck.clear();charged.clear();sheetFin=gridCharged=false;paintCharges();if(S.daily)delete S.daily[sheetKey(sheet)];
+  function drop(how){const p=pages[sheet];p.st='gone';p.struck.clear();p.charged.clear();p.sealed.clear();p.fin=p.grid=false;struck.clear();charged.clear();sealed.clear();sheetFin=gridCharged=false;paintCharges();if(S.daily)delete S.daily[sheetKey(sheet)];
     const n=neighbour(sheet,1)||neighbour(sheet,-1);if(!n){hud();sendOff(how);if(hp>0)setTimeout(()=>{if(on&&!ending)fail()},how==='up'?400:500);return}
     busy=true;sendOff(how);const was=sheet;sheet=0;load(n,false);spawnAt=Math.max(spawnAt,now()+5);setTimeout(()=>S8.sheet(),350);setTimeout(()=>busy=false,700)}
   function next(){if(!on||ending||busy)return;drop('up')}
@@ -11746,7 +11751,7 @@ const TVGame=(()=>{
       x.clearRect(0,0,cw,ch);const lim=d*1.02,fl=Math.floor(performance.now()/90);for(let i=0;i<n;i++)if(th[i]<lim){x.fillStyle=PALS[d>.97?(col[i]<4?col[i]:(i+fl)%7<1?col[i]:1):col[i]];x.fillRect(i%cw,(i/cw)|0,1,1)}
       if(k<1)requestAnimationFrame(step);else cvs.remove()})()}
   function start(card,which){if(on)return;enter(which,card)}
-  function enter(which,card){pages=[null];for(let n=1;n<=SHEETS;n++)pages.push(fresh());wind=null;stagger=0;risers=[];fxs=[];for(const k in SC)delete SC[k];for(const k in SPR)delete SPR[k];foe=which;on=true;hp=HP;shown=HP;sheet=0;ending='';spent=false;seed=(Date.now()%100000)+1+Math.floor(Math.random()*9e4);look=S.tvgLook==='3d'?'3d':'pixel';wasImmersed=immersed;
+  function enter(which,card){sealed.clear();pages=[null];for(let n=1;n<=SHEETS;n++)pages.push(fresh());wind=null;stagger=0;risers=[];fxs=[];for(const k in SC)delete SC[k];for(const k in SPR)delete SPR[k];foe=which;on=true;hp=HP;shown=HP;sheet=0;ending='';spent=false;seed=(Date.now()%100000)+1+Math.floor(Math.random()*9e4);look=S.tvgLook==='3d'?'3d':'pixel';wasImmersed=immersed;
     PageMusic.check();S8.dive();
     const veil=card?.closest('.veil');crt=document.createElement('div');crt.className='tvg-crt';document.body.appendChild(crt);
     const go=()=>{veil?.remove();document.body.classList.remove('tvg-diving');document.body.classList.add('tvgame','tvg-'+foe);build();load(1,true);crt.classList.remove('wash');crt.classList.add('in')};
@@ -11874,7 +11879,7 @@ const TVGame=(()=>{
     if(n==='A'||n==='Start')a._ok();else if(n==='B')a._pick(false);else if(['Left','Right'].includes(n))a._move();return true};
   /* a game left half-way by a reload: its sheets are swept out of the record */
   function sweep(){if(S.daily)for(const k of Object.keys(S.daily))if(key(k))delete S.daily[k];if(playMode==='daily'&&key(dailyKey))leaveDaily(false)}
-  return{pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,get pages(){return pages.slice(1).map(p=>p.st)},get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
+  return{pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:isSealed,get pages(){return pages.slice(1).map(p=>p.st)},get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
     _spawn:()=>spawn(true),_blow:()=>puff(),_hp:v=>{hp=v;shown=v},get windBus(){return windBus},_break:()=>{if(wind)damage(1,false)},SPELLS,get spellName(){return spellName()},_finale:sp=>finale(sp,()=>{}),_wind:()=>{spawnAt=now()+60;startWind(now())},throwBox,throwGrid,get charged(){return[...charged]},get gridCharged(){return !!gridCharged},get wind(){return wind},_shake:()=>shakeOff(),_small:v=>{small=!!v;spawnAt=now()+60},join,invite,get coop(){return coop},get two(){return two()},Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
 /* tvgame.js: end */
 /* Nine Quiet Pages (written and played by Alexander Tea): the music of the book, everywhere but the bookshop, whose own tunes and carols
@@ -12332,7 +12337,7 @@ function undo(){if(G.done||!G.hist.length)return;const r=G.hist.pop();for(let k=
 function redo(){if(G.done||!G.fut.length)return;const r=G.fut.pop();r.forEach(c=>{if(G.hint[c.i])return;G.vals[c.i]=c.v;G.notes[c.i]=c.n;G.hint[c.i]=c.h});
   G.hist.push(r);G.sel=r[0].i;sfx.redo();popCell(r[0].i);render();save()}
 function select(i){if(i===G.sel)return;G.sel=i;G.hl=0;G.arm=0;G.rub=false;G.bulb=false;sfx.tick();render()}
-function editable(i){return i>=0&&!swapping&&!G.puz[i]&&!G.done&&!(G.hint&&G.hint[i]&&G.vals[i]===G.sol[i])}
+function editable(i){return i>=0&&!swapping&&!G.puz[i]&&!G.done&&!(G.hint&&G.hint[i]&&G.vals[i]===G.sol[i])&&!(TVGame.on&&TVGame.sealed(i))}   /* in the television's game a finished box is sealed */
 function press(v){
   if(G.done)return;
   // nothing selected: pick the number up and stamp it on any square you tap
