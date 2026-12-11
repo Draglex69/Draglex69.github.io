@@ -3677,6 +3677,7 @@ html.lite .tvbtn.live .glow{animation:none}
 /* ===== the game in the television (tvgame.js) ===== */
 /* the controller in front of the set, its cord running up to it */
 .tvg-rig{position:relative;z-index:7;display:flex;align-items:flex-end;gap:10px;margin:12px 0 0 5%;width:max-content;animation:cornin .6s cubic-bezier(.2,.9,.3,1.3) .65s both}
+.tvg-av{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:-1}.tvg-av .c{fill:none;stroke:#1e1c24;stroke-width:3.6;stroke-linecap:round}.tvg-av .p{fill:#4a4854}
 .tvg-con{position:relative;width:150px;height:88px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45))}.tvg-con svg{width:100%;height:100%;display:block;overflow:visible}
 .tvg-con button{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.tvg-cart{left:26%;top:0;width:48%;height:42%;z-index:2}.tvg-power{inset:0}
 .tvg-con .hump{fill:#c5c1cc;stroke:#6e6a78;stroke-width:1.2}.tvg-con .body{fill:#d9d6dc;stroke:#6e6a78;stroke-width:1.4}.tvg-con .lip{fill:#b9b5c2}.tvg-con .shine{stroke:#fff;stroke-width:1.2;opacity:.7;stroke-linecap:round;fill:none}
@@ -3717,9 +3718,9 @@ html.lite .tvg-crt.in{animation:none}
 @keyframes tvgoff{0%{background-size:100% 0,100% 0}100%{background-size:100% 50%,100% 50%}}
 @keyframes tvgline{0%,72%{transform:scaleX(1);opacity:0}78%{opacity:1;transform:scaleX(1)}100%{transform:scaleX(.01);opacity:1}}@keyframes tvgoffout{to{opacity:0}}
 /* the layout: the battle above, the zoomed page set at the bottom */
-body.tvgame{--tvb:calc(min(31dvh,280px) + env(safe-area-inset-top,0px));background:#05040a}
+body.tvgame{--tvb:calc(min(27dvh,250px) + env(safe-area-inset-top,0px));background:#05040a}
 body.tvgame.immersed .stage{top:var(--tvb);height:calc(100dvh - var(--tvb))}
-body.tvgame .puzzle.daily-page{padding-top:22px}   /* room above the sheet's heading, under its torn edge */
+body.tvgame.immersed .puzzle{padding:20px 4px 6px}body.tvgame .puzzle .head{padding:0 8px}body.tvgame .daily-motif{display:none}body.tvgame .magnify{width:30px;height:30px;right:6px;bottom:3px}   /* room above the sheet's heading, under its torn edge */
 body.tvgame .mediabar,body.tvgame .appbar,body.tvgame .ratebtn{display:none!important}
 /* the game's picture sits in a frame like a game's text box: a pale line with a dark one inside it, a hair's breadth in from the screen's edges */
 .tvg-band{position:fixed;left:5px;right:5px;top:max(5px,env(safe-area-inset-top,0px));height:calc(var(--tvb) - max(5px,env(safe-area-inset-top,0px)) - 4px);z-index:60;overflow:hidden;background:#05040a;border:3px solid #eef4ff;border-radius:8px;box-shadow:0 0 0 2px #05040a,0 0 0 3px #5a5670,inset 0 0 0 2px #05040a,inset 0 0 0 3px #5a5670;font:700 11px/1 "Courier New",ui-monospace,monospace;letter-spacing:.1em;color:#e8f6ff;text-shadow:1px 1px 0 #000}
@@ -10399,7 +10400,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-11 06:33 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-11 07:03 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -11101,6 +11102,8 @@ const TVGame=(()=>{
     power(){if(S.sound===false||!ac())return;noise({d:.04,g:.08,type:'bandpass',f:1800,q:2,wet:.05});tone({f:90,f2:60,type:'sine',d:.4,g:.06,wet:.2});tone({f:7000,f2:15000,type:'sine',t:.05,d:.5,g:.006,wet:.1})},
     chime(){if(S.sound===false||!ac())return;tone({f:1319,type:'triangle',d:.5,g:.07,wet:.5});tone({f:1976,type:'triangle',t:.09,d:.8,g:.07,wet:.5});tone({f:659,type:'sine',d:.6,g:.04,wet:.4})},
     versus(){if(S.sound===false||!ac())return;noise({d:.25,g:.06,type:'lowpass',f:2400,f2:300,wet:.3});[196,233,294].forEach(f=>tone({f,type:'sawtooth',d:.5,g:.03,wet:.25,lp:1800}))},
+    horde(){if(S.sound===false||!ac())return;foe==='necro'?[0,.12,.24].forEach((t,k)=>tone({f:98*Math.pow(1.19,k),f2:150,type:'sawtooth',t,d:.6,g:.03,wet:.45,lp:1200})):(noise({d:1.1,g:.08,type:'lowpass',f:500,f2:2200,wet:.35}),tone({f:70,f2:40,type:'sawtooth',d:.9,g:.05,wet:.3,lp:600}))},
+    rattle(){if(S.sound===false||!ac())return;for(let k=0;k<12;k++)tone({f:R(700,1800),type:'triangle',t:k*.035,d:.05,g:.03,wet:.15});noise({d:.4,g:.05,type:'bandpass',f:3000,q:.7,wet:.2})},
     warp(){if(S.sound===false||!ac())return;tone({f:1800,f2:300,type:'sine',d:.8,g:.05,wet:.5});[523,784,1047,1568].forEach((f,k)=>tone({f,type:'square',t:.75+k*.06,d:.12,g:.04,wet:.3}))},
     dive(){if(S.sound===false||!ac())return;tone({f:110,f2:1500,type:'sine',d:3.6,g:.04,wet:.45});noise({d:3.6,g:.024,type:'bandpass',f:700,f2:5200,wet:.35});for(let k=0;k<10;k++)tone({f:R(900,2400),type:'square',t:2.2+k*.11,d:.05,g:.012,wet:.3})},
     leave(){if(S.sound===false||!ac())return;tone({f:1300,f2:120,type:'sine',d:1.4,g:.045,wet:.45});noise({d:1.2,g:.025,type:'bandpass',f:4000,f2:700,wet:.35})}};
@@ -11208,7 +11211,7 @@ const TVGame=(()=>{
     /* the bar of health and the sheets */
     {const b=T-bootAt;if(b<BOOT){const q=1-(b-BOOT1)/(BOOT-BOOT1);for(let y=0;y<H;y+=6)P(c,0,y,W,Math.ceil(6*q),'#05040a')}}   /* the blind of lines, opening */
     hud();minionsStep(T,dt);Blow.step(T);
-    if(!ending&&T>spawnAt&&!busy){spawn();spawnAt=T+R(8.5,12.5)-Math.min(3,sheet*.35)}}
+    if(!ending&&T>spawnAt&&!busy){if(!minions.length&&pending<=0)spawn();nextAttack(T)}}
   function hud(){if(!band)return;const b=band.querySelector('.tvg-hp i'),g=band.querySelector('.tvg-hp b');if(b){b.style.width=(100*hp/HP).toFixed(1)+'%';g.style.width=(100*shown/HP).toFixed(1)+'%'}
     band.querySelectorAll('.tvg-sheets i').forEach((e,k)=>{e.classList.toggle('used',k<sheet-1);e.classList.toggle('now',k===sheet-1)})}
   /* ---------- strikes ---------- */
@@ -11222,15 +11225,25 @@ const TVGame=(()=>{
     clearMinions();setTimeout(()=>{if(on&&!ending)next(false)},1500)}
   /* ---------- his side: skeletons and embers on the page ---------- */
   function targets(){const t=[];for(let i=0;i<81;i++)if(!G.puz[i]&&G.vals[i]&&G.vals[i]===G.sol[i]&&!minions.some(m=>m.to===i))t.push(i);return t}
-  function spawn(){if(!G.puz||G.done||spent)return;const n=Math.min(4-minions.length,1+(sheet>3?1:0)+(sheet>6?1:0)+(Math.random()<.25?1:0));if(n<=0)return;cast=.9;S8.spawn();
-    for(let k=0;k<n;k++){const ts=targets();const to=ts.length?ts[ri(0,ts.length-1)]:ri(0,80);setTimeout(()=>{if(on&&!ending){cast=Math.max(cast,.5);minion(to)}},k*450+300)}}
+  /* the foe's attacks come in batches: 5 to 8 at once, now and then (rarely) only 1 or 2; between them a long breath.
+     Each goes for a different square, a number you wrote if there are enough of them */
+  let small=false,pending=0;
+  function spawn(){if(!G.puz||G.done||spent)return 0;const n=Math.min(10-minions.length,small?ri(1,2):ri(5,8));if(n<=0)return 0;cast=1.4;S8.spawn();
+    const mine=targets(),pick=[];while(pick.length<n&&mine.length)pick.push(mine.splice(ri(0,mine.length-1),1)[0]);
+    const rest=[...Array(81).keys()].filter(i=>!pick.includes(i)&&!minions.some(m=>m.to===i));while(pick.length<n&&rest.length)pick.push(rest.splice(ri(0,rest.length-1),1)[0]);
+    /* in time with the music: the crowd sets off on the next bar's first beat, one on every half beat (a small attack, one per beat);
+       embers land three beats after they leave the mouth, skeletons two, so they hit the page on the beat too */
+    const g=Tune.grid(),T=now(),bar=g.beat*4;let t1=g.at0+Math.ceil((T-g.at0+.15)/bar)*bar;if(t1-T>bar*.6)t1=g.at0+Math.ceil((T-g.at0+.15)/g.beat)*g.beat;
+    setTimeout(()=>{if(on&&!ending&&!small)S8.horde()},Math.max(0,(t1-T)*1000-40));
+    pending+=pick.length;pick.forEach((to,k)=>setTimeout(()=>{pending--;if(on&&!ending){cast=Math.max(cast,.5);minion(to)}},Math.max(0,(t1+k*g.beat*(small?1:.5)-T)*1000)));return n}
+  function nextAttack(T){small=Math.random()<.2;spawnAt=T+(small?R(9,13):R(17,24))-Math.min(4,sheet*.4)}
   const MOUTH={x:0,y:0};
   /* a point of the picture on the screen */
   const onScreen=(x,y)=>{const b=cv.getBoundingClientRect();return{x:b.left+x*b.width/W,y:b.top+y*b.height/H}};
   /* the fire's tail: little sparks left behind an ember in flight */
   function trail(x,y,k){const e=document.createElement('i');e.className='tvg-spark';e.style.left=(x+R(-3,3)).toFixed(1)+'px';e.style.top=(y+R(-3,3)).toFixed(1)+'px';e.style.setProperty('--k',k.toFixed(2));layer.appendChild(e);setTimeout(()=>e.remove(),520)}
   function minion(to){const kind=FOES[foe].minion,e=document.createElement('button');e.type='button';e.className='tvg-min tvg-'+kind;e.setAttribute('aria-label',kind==='skeleton'?'A skeleton: tap it twice':'An ember: tap it');
-    const m={e,kind,to,hp:kind==='skeleton'?2:1,born:now(),x:0,y:0,phase:'come',at:0,f:0};
+    const m={e,kind,to,hp:kind==='skeleton'?2:1,born:now(),x:0,y:0,phase:'come',at:0,f:0,late:R(0,1.4)};
     const g=gridEl.getBoundingClientRect(),r=cells[to].getBoundingClientRect();
     const o=onScreen(MOUTH.x,MOUTH.y),cs=g.width/9;m.sx=m.x=o.x-cs*.475;m.sy=m.y=o.y-cs*.5;
     if(kind==='skeleton'){const side=ri(0,2);m.lx=side===0?g.left-cs*.6:side===1?g.right-cs*.4:R(g.left,g.right-cs);m.ly=side===2?g.top-cs*.9:R(g.top,g.top+g.height*.55);m.phase='leap';m.speed=Math.max(26,cs/1.15)}
@@ -11245,10 +11258,10 @@ const TVGame=(()=>{
   function bones(m){for(let k=0;k<6;k++){const b=document.createElement('i');b.className='tvg-bone';b.style.left=m.x+R(4,18)+'px';b.style.top=m.y+R(4,20)+'px';b.style.setProperty('--dx',R(-30,30)+'px');b.style.setProperty('--dy',R(-26,10)+'px');b.style.setProperty('--r',R(-200,200)+'deg');layer.appendChild(b);setTimeout(()=>b.remove(),900)}}
   function minionsStep(T,dt){const cs=gridEl.getBoundingClientRect().width/9;
     for(const m of minions){const r=cells[m.to].getBoundingClientRect(),tx=r.left+r.width/2-cs*.475,ty=r.top+r.height/2-cs*.62;
-      if(m.phase==='leap'){m.k=(m.k||0)+dt/1.05;const k=Math.min(1,m.k);m.x=m.sx+(m.lx-m.sx)*k;m.y=m.sy+(m.ly-m.sy)*k*k-Math.sin(k*Math.PI)*cs*1.2;m.f=Math.floor(T*12);m.sc=.35+.65*k;if(k>=1){m.phase='come';m.sc=1;m.k=0;S8.step()}}
-      else if(m.phase==='come'){if(m.kind==='skeleton'){const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy);if(d<2){m.phase='rip';m.at=T}else{const s=Math.min(d,m.speed*dt);m.x+=dx/d*s;m.y+=dy/d*s}m.f=Math.floor(T*6)}
-        else{m.k=(m.k||0)+dt/1.15;const k=Math.min(1,m.k),e2=k*k*(3-2*k);m.x=m.sx+(tx-m.sx)*e2+Math.sin(k*Math.PI)*cs*.6*(m.to%2?1:-1);m.y=m.sy+(ty-m.sy)*e2;m.sc=.55+.45*k;m.f=Math.floor(T*10);if(T-(m.tr||0)>.05&&k<1){m.tr=T;trail(m.x+cs*.47,m.y+cs*.55,m.sc)}if(k>=1){m.phase='rip';m.at=T;S8.hiss();Blow.ask()}}}
-      else if(m.phase==='rip'){m.f=Math.floor(T*(m.kind==='skeleton'?9:10));m.e.classList.add('ripping');const wait=m.kind==='skeleton'?2.6:4.2;
+      if(m.phase==='leap'){m.k=(m.k||0)+dt/(Tune.grid().beat*2);const k=Math.min(1,m.k);m.x=m.sx+(m.lx-m.sx)*k;m.y=m.sy+(m.ly-m.sy)*k*k-Math.sin(k*Math.PI)*cs*1.2;m.f=Math.floor(T*12);m.sc=.35+.65*k;if(k>=1){m.phase='come';m.sc=1;m.k=0;S8.step()}}
+      else if(m.phase==='come'){if(m.kind==='skeleton'){const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy);if(d<2){m.phase='rip';m.at=T}else{const s=Math.min(d,m.speed*dt);m.x+=dx/d*s;m.y+=dy/d*s}{const g=Tune.grid();m.f=Math.floor((T-g.at0)/(g.beat/2))}}
+        else{m.k=(m.k||0)+dt/(Tune.grid().beat*3);const k=Math.min(1,m.k),e2=k*k*(3-2*k);m.x=m.sx+(tx-m.sx)*e2+Math.sin(k*Math.PI)*cs*.6*(m.to%2?1:-1);m.y=m.sy+(ty-m.sy)*e2;m.sc=.55+.45*k;m.f=Math.floor(T*10);if(T-(m.tr||0)>.05&&k<1){m.tr=T;trail(m.x+cs*.47,m.y+cs*.55,m.sc)}if(k>=1){m.phase='rip';m.at=T;S8.hiss();Blow.ask()}}}
+      else if(m.phase==='rip'){m.f=Math.floor(T*(m.kind==='skeleton'?9:10));m.e.classList.add('ripping');const wait=(m.kind==='skeleton'?3.2:4.6)+(m.late||0);
         if(T-m.at>wait){tearOff(m.to,m.kind);m.phase='gone';m.e.classList.add('die');setTimeout(()=>m.e.remove(),400);minions=minions.filter(x=>x!==m);continue}}
       m.e.style.transform=`translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px)`+(m.sc!=null&&m.sc<1?` scale(${m.sc.toFixed(2)})`:'');m.e.style.width=m.e.style.height=(cs*.95).toFixed(1)+'px';paintMin(m)}}
   function tearOff(i,kind){if(!on||ending||!G.puz||G.puz[i]||!G.vals[i]||G.done)return;apply([{i,v:0,n:0}],false);S8.tear();popCell(i);
@@ -11294,7 +11307,7 @@ const TVGame=(()=>{
            [[0,70,2],[2,74,2],[4,77,4],[8,82,4],[12,81,2],[14,77,2]],[[0,79,4],[4,76,4],[8,72,2],[10,76,2],[12,79,4]],
            [[0,81,2],[2,86,2],[4,81,2],[6,77,2],[8,81,4],[12,79,2],[14,77,2]],[[0,76,2],[2,77,2],[4,74,4],[8,69,4],[12,74,4]],
            [[0,75,4],[4,79,4],[8,82,4],[12,79,4]],[[0,81,3],[3,79,3],[6,76,2],[8,73,4],[12,69,2],[14,73,2]]]}};
-  const Tune=(()=>{let timer=0,next=0,bar=0,T=null;const hz=m=>440*Math.pow(2,(m-69)/12),LV=.5;
+  const Tune=(()=>{let timer=0,next=0,bar=0,T=null,org=0;const hz=m=>440*Math.pow(2,(m-69)/12),LV=.5;
     function lay(){const c=ac();if(!c||!T)return;const st=60/T.bpm/4;
       while(next<c.currentTime+.4){const at=Math.max(0,next-c.currentTime),b=bar%8,root=T.roots[b],third=T.minor[b]?3:4,ch=[0,third,7,12,7,third];
         for(const [s,m,l] of T.mel[b])tone({f:hz(m),type:T.lead,t:at+s*st,a:.008,d:l*st*.92,g:(T.lead==='sawtooth'?.03:.036)*LV,wet:.12,lp:T.lead==='sawtooth'?2600:undefined});
@@ -11305,7 +11318,9 @@ const TVGame=(()=>{
         for(let s=2;s<16;s+=4)noise({t:at+s*st,d:.025,g:.018*LV,type:'highpass',f:7000,wet:0});
         if(b===7)for(let s=12;s<16;s++)noise({t:at+s*st,d:.05,g:.035*LV,type:'highpass',f:1800,wet:.05});                              /* a fill into the turn */
         next+=16*st;bar++}}
-    return{start(which){this.stop();if(S.sound===false)return;const c=ac();if(!c)return;T=TUNES[which];bar=0;next=c.currentTime+.25;lay();timer=setInterval(lay,120)},
+    return{start(which){this.stop();if(S.sound===false)return;const c=ac();if(!c)return;T=TUNES[which];bar=0;next=c.currentTime+.25;org=now()+.25;lay();timer=setInterval(lay,120)},
+      /* where the beats fall, on the page's clock (seconds): a beat's length and the time of a bar's first beat */
+      grid(){const bpm=(T||TUNES[foe]).bpm;return{beat:60/bpm,at0:timer?org:bootAt}},
       stop(){clearInterval(timer);timer=0;T=null},get on(){return !!timer},get bar(){return bar}}})();
   /* ---------- blowing: the dragon's embers can be blown out, by blowing on the microphone. The set asks for it once, when
      the first ember lands; said no to, it is not asked again and the embers are tapped out as before ---------- */
@@ -11320,6 +11335,18 @@ const TVGame=(()=>{
       if(rms>.11&&lo>150&&lo>hi+45)run++;else run=Math.max(0,run-1);if(run>=5&&T>cool){run=0;cool=T+.7;puff()}}
     function stop(){stream?.getTracks().forEach(t=>t.stop());try{src?.disconnect()}catch(e){}stream=an=src=null;asked=false;run=0}
     return{ask,step,stop,get listening(){return !!an}}})();
+  /* ---------- shaking: a shake of the phone throws every skeleton off the page. The motion sensor is used where the
+     browser lets a page have it (some ask once, on the tap that starts the game); elsewhere they are tapped away ---------- */
+  const Shake=(()=>{let hits=[],cool=0,live=false;
+    function seen(e){const a=e.acceleration&&e.acceleration.x!=null?e.acceleration:null,g=e.accelerationIncludingGravity;let m;
+      if(a)m=Math.hypot(a.x||0,a.y||0,a.z||0);else if(g&&g.x!=null)m=Math.abs(Math.hypot(g.x||0,g.y||0,g.z||0)-9.81);else return;
+      const T=now();if(m>14){hits=hits.filter(t=>T-t<.7);hits.push(T)}if(hits.length>=3&&T>cool){hits=[];cool=T+1.1;shakeOff()}}
+    return{ask(){try{const D=window.DeviceMotionEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{})}catch(e){}},
+      on(){if(live)return;live=true;addEventListener('devicemotion',seen)},off(){live=false;hits=[];removeEventListener('devicemotion',seen)}}})();
+  function shakeOff(){if(!on||ending)return 0;const sk=minions.filter(m=>m.kind==='skeleton'&&m.phase!=='gone');if(!sk.length)return 0;S8.rattle();shake=.4;
+    document.getElementById('grid')?.animate([{transform:'none'},{transform:'translateX(-6px) rotate(-1deg)'},{transform:'translateX(6px) rotate(1deg)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:380});
+    for(const m of sk){m.phase='gone';bones(m);const dx=R(-1,1)*innerWidth*.6,dy=R(-.5,.3)*innerHeight;m.e.animate([{transform:m.e.style.transform},{transform:`translate(${(m.x+dx).toFixed(0)}px,${(m.y+dy).toFixed(0)}px) rotate(${R(-540,540).toFixed(0)}deg) scale(.6)`,opacity:0}],{duration:650,easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'});setTimeout(()=>m.e.remove(),660)}
+    minions=minions.filter(m=>!sk.includes(m));return sk.length}
   function puff(){if(!on||ending)return 0;const es=minions.filter(m=>m.kind==='ember');if(!es.length)return 0;S8.blow();
     for(const m of es){m.phase='gone';m.e.classList.add('blown');const s=document.createElement('i');s.className='tvg-smoke';s.style.left=m.x+'px';s.style.top=m.y+'px';layer.appendChild(s);setTimeout(()=>s.remove(),900);setTimeout(()=>m.e.remove(),320)}
     minions=minions.filter(m=>m.kind!=='ember');return es.length}
@@ -11411,10 +11438,10 @@ const TVGame=(()=>{
       <div class="tvg-low"><span class="tvg-sheets">${'<i></i>'.repeat(SHEETS)}</span><button type="button" class="tvg-2p" aria-label="Player 2: invite a friend into this fight"><svg viewBox="0 0 30 18" aria-hidden="true"><path class="a" d="M8 1 4.6 8H2.5v2h1V16h9v-6h1V8h-2.1z"/><path class="b" d="M21.5 1 18.100 8H16v2h1v6h9v-6h1V8h-2.100z"/><path class="p" d="M21.500 5v6M18.500 8h6"/></svg><b>2P</b></button></div>`;
     document.body.appendChild(band);cv=band.querySelector('canvas');cx=cv.getContext('2d');band.querySelector('.tvg-2p').addEventListener('click',e=>{e.stopPropagation();invite()});tags();
     layer=document.createElement('div');layer.className='tvg-layer';document.body.appendChild(layer);
-    size();addEventListener('resize',size);t0=last=now();raf=requestAnimationFrame(frame)}
+    size();addEventListener('resize',size);t0=last=now();raf=requestAnimationFrame(frame);Shake.on()}
   function size(){if(!band)return;const r={width:band.clientWidth,height:band.clientHeight};   /* not its box on screen: the picture is still opening from a line */W=r.width>700?240:160;H=Math.max(50,Math.round(W*r.height/Math.max(1,r.width)));   /* a small picture, big pixels */
     const k=look==='3d'?Math.min(4,Math.ceil(r.width*devicePixelRatio/W)):1;cv.width=W*k;cv.height=H*k;cv.classList.toggle('smooth',look==='3d');cx.imageSmoothingEnabled=look==='3d'}
-  function out(how){if(!on)return;coopOff(true);cancelAnimationFrame(raf);clearMinions();Tune.stop();Blow.stop();removeEventListener('resize',size);
+  function out(how){if(!on)return;Shake.off();coopOff(true);cancelAnimationFrame(raf);clearMinions();Tune.stop();Blow.stop();removeEventListener('resize',size);
     const off=document.createElement('div');off.className='tvg-off'+(how==='lost'?' lost':'');document.body.appendChild(off);if(how!=='lost')S8.leave();
     const fin=()=>{on=false;band?.remove();layer?.remove();const c0=crt;if(c0){if(reduced)c0.remove();else{c0.classList.remove('in');c0.animate([{opacity:1},{opacity:0}],{duration:1600,easing:'ease-in',fill:'forwards'}).onfinish=()=>c0.remove()}}band=layer=crt=null;document.body.classList.remove('tvgame','tvg-necro','tvg-dragon');
       if(playMode==='daily'&&key(dailyKey))leaveDaily(false);if(S.daily)for(const k of Object.keys(S.daily))if(key(k))delete S.daily[k];
@@ -11447,15 +11474,21 @@ const TVGame=(()=>{
     <rect class="slot" x="88" y="37" width="20" height="7" rx="2"/><rect class="rst" x="96" y="38" width="11" height="5" rx="1.500"/><text class="lb" x="98" y="48.500">RESET</text>
     <circle class="led" cx="60" cy="40.500" r="2.200"/><text class="brand" x="60" y="47.500">NINES</text>
     <rect class="front" x="10" y="51" width="100" height="8" rx="2"/><rect class="port" x="20" y="53" width="22" height="4" rx="1"/><rect class="port" x="48" y="53" width="22" height="4" rx="1"/></svg>`;
+  /* the console's cable runs up behind the book into the set: measured where they both are, drawn again when the window changes */
+  function av(card,rig){const draw=()=>{if(!rig.isConnected){removeEventListener('resize',draw);return}const set=card.querySelector('.tv-set'),con=rig.querySelector('.tvg-con');if(!set||!con)return;
+      const R=rig.getBoundingClientRect(),a=con.getBoundingClientRect(),b=set.getBoundingClientRect(),k=a.width/120,x1=a.left-R.left+a.width*.66,y1=a.top-R.top+24*k,x2=b.left-R.left+b.width*.3,y2=b.bottom-R.top-6;
+      let svg=rig.querySelector('.tvg-av');if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','tvg-av');svg.setAttribute('aria-hidden','true');rig.prepend(svg)}
+      const mid=(y1+y2)/2;svg.innerHTML=`<path class="c" d="M${x1.toFixed(1)} ${y1.toFixed(1)}C${(x1+18).toFixed(1)} ${(mid+30).toFixed(1)} ${(x2-24).toFixed(1)} ${(mid-10).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/><rect class="p" x="${(x1-3).toFixed(1)}" y="${(y1-2).toFixed(1)}" width="6" height="7" rx="1.5"/><rect class="p" x="${(x2-3).toFixed(1)}" y="${(y2-6).toFixed(1)}" width="6" height="8" rx="1.5"/>`};
+    requestAnimationFrame(()=>requestAnimationFrame(draw));setTimeout(draw,1400);addEventListener('resize',draw)}
   const myFoe=()=>S.tvgFoe==='dragon'?'dragon':'necro';
   function pad(card){if(card.querySelector('.tvg-rig'))return;const rig=document.createElement('div');rig.className='tvg-rig';
     rig.innerHTML=`<div class="tvg-con">${CONSVG(myFoe())}<button type="button" class="tvg-cart"></button><button type="button" class="tvg-power" aria-label="The console: switch it on and play"></button></div><button type="button" class="tvg-pad" aria-label="The game controller: start the game">${PADSVG}</button>`;
-    card.appendChild(rig);const con=rig.querySelector('.tvg-con'),cart=rig.querySelector('.tvg-cart'),name=()=>cart.setAttribute('aria-label',`The cartridge in the console: ${FOES[myFoe()].name}. Tap to put the other game in`);name();
+    card.appendChild(rig);av(card,rig);const con=rig.querySelector('.tvg-con'),cart=rig.querySelector('.tvg-cart'),name=()=>cart.setAttribute('aria-label',`The cartridge in the console: ${FOES[myFoe()].name}. Tap to put the other game in`);name();
     const blocked=()=>{const veil=card.closest('.veil');return !!(veil?.dataset.dead||veil?.dataset.busy||con.classList.contains('on')||on)};
     cart.addEventListener('click',e=>{e.stopPropagation();if(blocked()||con.classList.contains('swap')){S8.no();return}con.classList.add('swap');S8.cart(0);
       setTimeout(()=>{if(myFoe()==='necro')S.tvgFoe='dragon';else delete S.tvgFoe;save();con.querySelector('.cart').innerHTML=cartSVG(myFoe());name()},reduced?0:230);
       setTimeout(()=>{con.classList.remove('swap');S8.cart(1)},reduced?0:300)});
-    const power=e=>{e.stopPropagation();if(blocked()){S8.no();return}con.classList.add('on');S8.power();setTimeout(()=>start(card,myFoe()),reduced?0:520)};
+    const power=e=>{e.stopPropagation();if(blocked()){S8.no();return}Shake.ask();con.classList.add('on');S8.power();setTimeout(()=>start(card,myFoe()),reduced?0:520)};
     rig.querySelector('.tvg-power').addEventListener('click',power);rig.querySelector('.tvg-pad').addEventListener('click',power)}
   /* a real game controller answers the game's questions (the controller loop asks first) */
   const padMenu=n=>{const a=document.querySelector('.tvg-ask');if(!a)return false;
@@ -11463,7 +11496,7 @@ const TVGame=(()=>{
   /* a game left half-way by a reload: its sheets are swept out of the record */
   function sweep(){if(S.daily)for(const k of Object.keys(S.daily))if(key(k))delete S.daily[k];if(playMode==='daily'&&key(dailyKey))leaveDaily(false)}
   return{pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
-    _spawn:()=>spawn(),_blow:()=>puff(),join,invite,get coop(){return coop},get two(){return two()},Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
+    _spawn:()=>spawn(),_blow:()=>puff(),_shake:()=>shakeOff(),_small:v=>{small=!!v;spawnAt=now()+60},join,invite,get coop(){return coop},get two(){return two()},Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
 /* tvgame.js: end */
 /* Nine Quiet Pages (written and played by Alexander Tea): the music of the book, everywhere but the bookshop, whose own tunes and carols
    stay. His MIDI file, played on the GeneralUser concert grand (music/pages/pages.bank: tools/carolbank/bake.py with PIANO_LEN=8, only
@@ -16765,7 +16798,7 @@ function fit(){if(root.classList.contains('ov-fly'))return;   /* the book is fly
   const phone=st.width<=600,spill=immersed?0:(phone?36:58)-(S.wide||S.flowers?0:4);   /* 4: the upright book's page block and bookmarks sit that much left of the board's middle; with the vase out, its corner keeps the old room */
   // a wide screen with room beside the book lets it reach down into the band the corner buttons use
   {const roomy=document.body.classList.contains('roomy'),Hfull=st.height+(roomy?0:48),bw=.63*(Hfull-16+40);const want=!immersed&&!phone&&(st.width-bw)/2>=100;if(want!==roomy){document.body.classList.toggle('roomy',want);st=stageFit()}}   /* the stage is measured again right away rather than waiting for another pass that may never come */   // the ribbons' reach beyond the book, kept on both sides so the book stays centred
-  const W=st.width-(immersed?14:2*(spill+4)),H=st.height-(immersed?10:16),ex=2*(12+2),PX=immersed?28+6:12+6,PY=immersed?88+6:80+6,TWMIN=270,THMIN=160;
+  const tvg=document.body.classList.contains('tvgame'),W=st.width-(immersed?(tvg?6:14):2*(spill+4)),H=st.height-(immersed?(tvg?4:10):16),ex=2*(12+2),PX=immersed?(tvg?14:28)+6:12+6,PY=immersed?(tvg?74:88)+6:80+6,TWMIN=270,THMIN=tvg?126:160;   /* tvg: the television's game wants the biggest grid it can have */
   // one portrait arrangement on every screen: puzzle above, instrument below.
   // The closed book's outer shape stays between RMIN (tall, phone) and RMAX (squarer, tablet):
   // the instrument grows or shrinks first, and the puzzle gives way only when the screen demands it.
