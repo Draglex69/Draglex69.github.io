@@ -51,6 +51,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
 </head>
 <body>
+<noscript><div style="max-width:640px;margin:40px auto;padding:24px;background:#f6ecd2;color:#2a1a0c;font:18px/1.6 Georgia,serif"><h1>The Book of Nines</h1><p>An interactive Sudoku codex: ninety-nine puzzles bound in an Art Deco book, a tear-off page for every day, and a wireless fax for playing with friends. The book needs JavaScript to open.</p><p>Meanwhile, the <a href="/library/">Library</a> has <a href="/library/how-to-play/">how to play</a>, a <a href="/library/beginners-guide/">beginner's guide</a>, <a href="/library/techniques/">solving techniques</a> and <a href="/library/history/">a short history of Sudoku</a>.</p></div></noscript>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style id="bookFonts">
 @font-face{font-family:'Caveat';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/WnznHAc5bAfYB2QRah7pcpNvOx-pjRV6eIupYSxP.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -1731,6 +1732,8 @@ body .board[data-acc="buckle"]::before{display:none;top:-6px;bottom:-6px;right:c
 .sv-by{margin:0;font:italic 12.5px/1.3 var(--fell);color:#f3e6c8}.sv-by span{opacity:.8}.sv-by b{display:block;margin-top:1px;font:400 17px/1.15 "Limelight",var(--title);color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.45)}
 .sv-reach{display:flex;align-items:center;justify-content:center;gap:12px;margin:7px 0 5px}
 .sv-ask{display:flex;flex-direction:column;align-items:flex-start;text-align:left;max-width:20ch;font:italic 12px/1.3 var(--fell);color:#f3e6c8;opacity:.9}.sv-ask b{margin-top:2px;font:600 11.5px var(--deco);font-style:normal;letter-spacing:.12em;color:var(--gold);white-space:nowrap}
+.sv-lib{margin:2px 0 4px;font:600 9px/1.5 var(--deco);letter-spacing:.12em;text-transform:uppercase}.sv-lib a{color:var(--gold,#e9c46a);text-decoration:none;border-bottom:1px solid rgba(233,196,106,.45)}
+.applixir-box{position:fixed;inset:0;z-index:2147483000;background:#000;display:grid;place-items:center}
 .sv-links{display:flex;gap:10px}.sv-links .cr-link{display:flex;flex-direction:column;align-items:center;gap:2px;color:#f3e6c8;text-decoration:none;font:600 8px var(--deco);letter-spacing:.14em;text-transform:uppercase}
 .sv-links .cr-link svg{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 1.5px var(--gold),0 2px 4px rgba(0,0,0,.45)}
 .sv-small{margin:2px auto 0;max-width:40ch;font:italic 10.5px/1.3 var(--fell);color:#f3e6c8;opacity:.6}
@@ -3891,6 +3894,7 @@ body.tvgame #fPage.tvg-up{color:#d8431a}body.tvgame #fPage.tvg-flare{animation:t
           <p class="sv-mark">COLOPHON</p>
           <p class="sv-by"><span>Written, designed and vibecoded by</span> <b>Alexander Tea</b></p>
           <div class="sv-reach"><span class="sv-ask">Questions, ideas, or wanna be friends?<b>+41 76 558 88 31</b></span><span class="sv-links"></span></div>
+          <p class="sv-lib"><a href="https://bookofnines.com/library/" target="_blank" rel="noopener">The Library · Sudoku guides &amp; history</a></p>
           <p class="sv-small">Type from Google Fonts (SIL Open Font &amp; Apache licences) · the quotes are the words of those named · © 2026 Tea Story</p>
         </div>
         <button type="button" class="sv-owner" id="svOwner" data-cert hidden></button>
@@ -4025,7 +4029,7 @@ body.tvgame #fPage.tvg-up{color:#d8431a}body.tvgame #fPage.tvg-flare{animation:t
 
 <template id="privacyText">
 <h1>Privacy</h1>
-<p class="asof">The Book of Nines · last changed 28 November 2026</p>
+<p class="asof">The Book of Nines · last changed 11 December 2026</p>
 <p class="lead">Your book stays on your device. There is no account, and we run no analytics of our own. Data leaves your device in two cases: when you play with friends (the name you gave your book, its player ID, and your moves in that match), and, in the Google Play app only, for the advertising shown by Google, which asks for your consent first where the law requires it.</p>
 
 <h2>Who is responsible</h2>
@@ -4059,6 +4063,7 @@ body.tvgame #fPage.tvg-up{color:#d8431a}body.tvgame #fPage.tvg-flare{animation:t
 <h2>Advertising</h2>
 <p>The Google Play app shows advertising from Google AdMob (Google Ireland Limited and Google LLC): the commercials on the television, which you choose to watch for coins, and the poster ads in the bookstore. The website (bookofnines.com) shows the same two kinds of advertising from Google AdSense (Google Ireland Limited and Google LLC): commercials on the television, chosen by you for coins, and poster ads in the bookstore, each marked “Advertisement”. The version on claude.ai shows no real advertising; its television and posters are make-believe.</p>
 <p>To choose, show and measure ads and to prevent fraud, Google's advertising software inside the app or on the website collects and sends to Google and its advertising partners: your device's advertising ID (on the website: cookies or similar identifiers in your browser), your IP address (from which a rough location is derived), device and app details (model, system version, language, app version), and which ads were shown, watched or tapped. We do not receive this data ourselves; we see only totals in Google's reports. How Google uses it is described in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and in <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+<p>On the website, when Google has no commercial to offer, the television may instead show a rewarded video from AppLixir (AppLixir Inc., Seattle, USA), under <a href="https://www.applixir.com/privacy-policy/">AppLixir’s privacy policy</a>. It receives the same kinds of data as Google’s advertising service and asks for consent in the same way where the law requires it.</p>
 <p><b>Your choice.</b> In the European Economic Area, the United Kingdom and Switzerland the app and the website ask for your consent before any ad is requested (on the website with Google's consent message): Google's consent form appears once your first page is solved, or when you first open the television or the bookstore. With your consent the ads may be personalised; without it you see ads that are not. You can change your choice at any time in the bookstore under The Patron’s Counter, Ad privacy choices, and you can reset or delete your advertising ID in your phone's settings (Google, Ads). The legal basis is your consent (GDPR Article 6(1)(a)).</p>
 <p><b>No ads.</b> If you buy “No ads, for a lifetime” and leave the ads switched off, the book requests no ads and sends nothing to Google's advertising service.</p>
 <h2>Visitor counts (website)</h2>
@@ -10434,7 +10439,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-11 18:06 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-11 18:43 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -16458,6 +16463,7 @@ function applySaveState(incoming){
 /* the record and its colophon share one page: if they do not fit, the whole page is set smaller (never below 60%) */
 function fitSavePage(){const c=$('#savePage'),w=c&&c.querySelector('.sv-in');if(!w||c.hidden||backCover.hidden)return;w.style.zoom='';
   const cs=getComputedStyle(c),room=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2,need=w.scrollHeight;if(need>room&&room>0)w.style.zoom=Math.max(.6,room/need-.005).toFixed(3)}
+if(window.NinesApp||window.NINES_APP)document.querySelector('#savePage .sv-lib')?.remove();   /* the Library link is for the website (the app opens no web pages) */
 {const links=document.querySelector('#creditsPage .cr-links');if(links)$('#savePage .sv-links').innerHTML=links.innerHTML}   /* the same two links as on the credits page */
 function fitCredits(){fitSavePage();const c=$('#creditsPage'),w=c&&c.querySelector('.cr-in');if(!w||c.hidden||backCover.hidden)return;w.style.zoom='';
   const cs=getComputedStyle(c),room=c.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-4,need=w.scrollHeight;
@@ -20303,17 +20309,43 @@ function webReward(channel,onProgress){return new Promise((ok,no)=>{webAdsLoad()
     adViewed:()=>{onProgress(1);end(ok,{channel})},
     adDismissed:()=>{onProgress(1);end(no,new Error('skipped'))},
     adBreakDone:info=>{if(info&&info.breakStatus&&info.breakStatus!=='viewed'&&!shown)end(no,new Error('none'))}})})}
+/* ---- AppLixir rewarded video, the web edition only: asked when Google has no ad to offer (or Google's web ads are off) ----
+   SWITCHED OFF until the site is registered at AppLixir: put its API key (xxxx-xxxx-xxxx-xxxx, from client.applixir.com) in key.
+   The reward is given only on 'complete', never on 'allAdsCompleted' (that also comes when no ad was shown). */
+const APPLIXIR={key:'',hosts:['bookofnines.com'],sdk:'https://cdn.applixir.com/applixir.app.v6.1.0.js'};
+const applixirOn=()=>{if(window.NinesApp||window.NINES_APP||adsOff())return false;if(window.__applixirTest)return true;return!!(APPLIXIR.key&&APPLIXIR.hosts.includes(location.hostname))};
+let applixirSdk=null;
+const applixirLoad=()=>applixirSdk||(applixirSdk=new Promise((ok,no)=>{if(typeof window.initializeAndOpenPlayer==='function')return ok();
+  const sc=document.createElement('script');sc.async=true;sc.src=APPLIXIR.sdk;sc.onload=()=>typeof window.initializeAndOpenPlayer==='function'?ok():no(new Error('none'));
+  sc.onerror=()=>{applixirSdk=null;nlog('ad','the AppLixir script did not load');no(new Error('none'))};document.head.appendChild(sc)}));
+function applixirReward(channel,onProgress){return applixirLoad().then(()=>new Promise((ok,no)=>{let done=false,started=false;
+  let box=document.getElementById('applixir-ad-container');if(!box){box=document.createElement('div');box.id='applixir-ad-container';document.body.appendChild(box)}
+  box.className='applixir-box';
+  const end=(f,v)=>{if(done)return;done=true;clearTimeout(tm);box.className='';box.replaceChildren();f(v)};
+  const tm=setTimeout(()=>{if(!started)end(no,new Error('none'))},window.__applixirTest?.wait||20000);
+  const P={firstQuartile:.25,midpoint:.5,thirdQuartile:.75};
+  nlog('ad','channel '+channel+': asking AppLixir for a rewarded video');
+  try{window.initializeAndOpenPlayer({apiKey:APPLIXIR.key,injectionElementId:'applixir-ad-container',
+    adStatusCallbackFn:st=>{const t=st&&st.type;if(t==='loaded'||t==='started'){started=true;clearTimeout(tm)}
+      if(P[t])onProgress(P[t]);
+      if(t==='complete'){onProgress(1);end(ok,{channel})}
+      else if(t==='skipped'||t==='manuallyEnded'||t==='consentDeclined')end(no,new Error('skipped'));
+      else if(t==='allAdsCompleted')end(no,new Error(started?'skipped':'none'))},
+    adErrorCallbackFn:()=>end(no,new Error('none'))})}catch(e){end(no,new Error('none'))}}))}
 /* visitor counts for the website (Cloudflare Web Analytics: no cookies, nothing kept on the device): bookofnines.com only, never the app or the Claude edition */
 const CF_BEACON='';   /* the site token from Cloudflare (Web Analytics, bookofnines.com); empty: nothing is counted */
 if(CF_BEACON&&location.hostname==='bookofnines.com'&&!window.NinesApp&&!/[?&]test\b/.test(location.search)){const sc=document.createElement('script');sc.defer=true;sc.src='https://static.cloudflareinsights.com/beacon.min.js';sc.dataset.cfBeacon=JSON.stringify({token:CF_BEACON});document.head.appendChild(sc)}
 const NinesAds={
-  standIn:()=>!adsOff()&&!NA('showRewarded')&&!webAdsOn(),   /* no real commercial to show: the six-second card */
+  standIn:()=>!adsOff()&&!NA('showRewarded')&&!webAdsOn()&&!applixirOn(),   /* no real commercial to show: the six-second card */
   ready:()=>{if(adsOff())return true;if(NA('rewardedReady'))try{return!!window.NinesApp.rewardedReady()}catch(e){return false}return true},
   play(channel,onProgress){
     if(adsOff()){nlog('ad','channel '+channel+': ads off, a short card instead');return runCard(reduced?60:1300,onProgress,{channel,free:1})}   /* no ad: just the channel coming in */
     if(NA('showRewarded'))return new Promise((ok,no)=>{window.ninesRewarded=r=>{window.ninesRewarded=null;nlog('ad',`channel ${channel}: the app says ${r} (page ${document.hidden?'hidden':'visible'})`);onProgress(1);r==='earned'?ok({channel}):no(new Error(r||'skipped'))};
       let shown=false;try{shown=!!window.NinesApp.showRewarded()}catch(e){nlog('ad','showRewarded threw: '+e.message)}nlog('ad',`channel ${channel}: rewarded ad ${shown?'shown':'NOT shown'}`);if(!shown){window.ninesRewarded=null;no(new Error('none'))}});
-    if(webAdsOn())return webReward(channel,onProgress).catch(e=>{if(e.message!=='none')throw e;nlog('ad','channel '+channel+': no web ad on offer, the six-second card');return runCard(6000,onProgress,{channel})});
+    const card=()=>{nlog('ad','channel '+channel+': no web ad on offer, the six-second card');return runCard(6000,onProgress,{channel})};
+    const lix=()=>applixirOn()?applixirReward(channel,onProgress).catch(e=>{if(e.message!=='none')throw e;return card()}):card();   /* AppLixir when Google has nothing */
+    if(webAdsOn())return webReward(channel,onProgress).catch(e=>{if(e.message!=='none')throw e;return lix()});
+    if(applixirOn())return lix();
     nlog('ad','channel '+channel+': no app, the six-second card');
     return runCard(6000,onProgress,{channel})},
 };
