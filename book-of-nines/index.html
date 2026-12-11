@@ -3801,6 +3801,36 @@ body.tvgame #fPage.tvg-up{color:#d8431a}body.tvgame #fPage.tvg-flare{animation:t
 .tvg-ask{position:fixed;inset:0;z-index:2147482990;display:grid;place-items:center;background:rgba(3,3,6,.6)}
 .tvg-q{position:relative;min-width:230px;max-width:84vw;padding:18px 16px 14px;text-align:center;background:#07060d;border:3px solid #e8f6ff;box-shadow:0 0 0 3px #07060d,0 0 24px rgba(120,200,255,.5);color:#e8f6ff;font:700 14px/1.3 "Courier New",ui-monospace,monospace;letter-spacing:.12em;text-shadow:0 0 6px rgba(120,200,255,.8)}
 .tvg-q p{margin:0 0 12px;position:relative;z-index:1}.tvg-q div{display:flex;gap:14px;justify-content:center}
+/* Brave Quest: a number burnt by an ember (tvgame.js, paintBurn). --burn 0..1 how far it is gone: it browns and darkens,
+   then chars with glowing cracks (--crk), then crumbles away (--fade). The damage stays until the right number is written
+   again or the box is finished; a square an ember sits on flickers (.tvg-onfire) */
+#grid .cell.tvg-scorch{background-image:radial-gradient(circle at 50% 55%,rgba(96,40,8,calc(var(--burn,0)*.5)) 0,rgba(70,28,4,calc(var(--burn,0)*.32)) 38%,rgba(60,24,4,calc(var(--burn,0)*.12)) 62%,transparent 74%)}
+#grid .cell.tvg-scorch .gn{color:var(--bc,var(--ink))!important;text-shadow:0 0 calc(var(--crk,0)*3px) rgba(255,110,30,var(--crk,0)),0 0 1px rgba(255,170,60,calc(var(--crk,0)*.8))}
+#grid .cell.tvg-scorch>*{filter:drop-shadow(0 0 calc(var(--crk,0)*1.6px) rgba(255,96,20,calc(var(--crk,0)*.9)));opacity:var(--fade,1)}
+#grid .cell.tvg-scorch:not(.sel)::after{content:"";position:absolute;inset:24%;pointer-events:none;opacity:calc(var(--crk,0)*.85);mix-blend-mode:screen;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 3l2 4-1 3 3 2M14 6l-3 3 1 3M9 14l2 2-1 3' fill='none' stroke='%23ff8a2a' stroke-width='.8' stroke-linejoin='bevel'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#grid .cell.tvg-onfire{box-shadow:inset 0 0 calc(4px + var(--burn,0)*12px) rgba(255,90,20,.55),inset 0 0 2px rgba(255,200,80,.8)}
+#grid .cell.tvg-onfire>*{animation:tvgflick .18s steps(2) infinite}
+@keyframes tvgflick{50%{transform:translateY(-.5px);opacity:calc(var(--fade,1)*.82)}}
+#grid .cell.tvg-healed{animation:tvghealed .9s ease-out}
+@keyframes tvghealed{0%{box-shadow:inset 0 0 0 3px #ffe36a,inset 0 0 16px #fff3b0;background:rgba(255,240,170,.6)}100%{box-shadow:inset 0 0 0 0 transparent}}
+/* Brave Quest: the sheets are a grimoire's leaves, cut straight (no torn top, no perforation) */
+body.tvgame .daily-page,.tvg-snap.daily-page{clip-path:none}
+body.tvgame .daily-page::before,.tvg-snap.daily-page::before{display:none}
+body.tvgame .puzzle.daily-page{box-shadow:inset 0 2px 0 rgba(120,80,30,.28),inset 3px 0 6px -2px rgba(60,36,12,.35)}
+/* a leaf turning: the page's picture on the front, plain paper behind; it turns about its left edge */
+.tvg-leaf{position:fixed;z-index:92;pointer-events:none;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.tvg-leaf>.tvg-snap{position:absolute;margin:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:calc(var(--lift,0)*-14px) 6px calc(8px + var(--lift,0)*18px) rgba(0,0,0,calc(.15 + var(--lift,0)*.3))}
+.tvg-leafback{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 22%),var(--paper,#f3e9d2);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.tvg-under{position:fixed;z-index:91;pointer-events:none}.tvg-under>.tvg-snap{position:absolute;margin:0}
+/* a dead sheet burning away (the mask eats it from the bottom; the glowing edge, char and sparks are drawn over it) */
+.tvg-burnaway{position:fixed;z-index:92;margin:0;pointer-events:none;filter:grayscale(.92) brightness(.94);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.tvg-burnfx{position:fixed;z-index:93;pointer-events:none}
+/* a locked page: a thick red X over the sheet */
+.tvg-x{position:absolute;pointer-events:none;animation:tvgx .7s ease-out forwards}
+.tvg-x::before,.tvg-x::after{content:"";position:absolute;left:50%;top:50%;width:118%;height:clamp(14px,6%,26px);margin:calc(clamp(14px,6%,26px)/-2) 0 0 -59%;background:#d8232e;border-radius:3px;box-shadow:0 0 0 2px rgba(80,0,8,.55),0 3px 8px rgba(0,0,0,.35);transform:rotate(45deg)}
+.tvg-x::after{transform:rotate(-45deg)}
+@keyframes tvgx{0%{opacity:0;transform:scale(1.25)}18%{opacity:.95;transform:scale(1)}70%{opacity:.95}100%{opacity:0}}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -10439,7 +10469,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-11 19:53 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-11 21:21 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -11140,6 +11170,9 @@ const TVGame=(()=>{
     pop(){if(S.sound===false||!ac())return;tone({f:420,f2:900,type:'square',d:.06,g:.04,wet:.05});noise({d:.05,g:.04,f:3000,wet:.05})},
     bones(){if(S.sound===false||!ac())return;for(let k=0;k<4;k++)tone({f:R(900,1500),type:'triangle',t:k*.05,d:.04,g:.035,wet:.1})},
     hiss(){if(S.sound===false||!ac())return;noise({d:.3,g:.05,type:'highpass',f:2500,wet:.1})},
+    crackle(){if(S.sound===false||!ac())return;for(let k=0;k<3;k++)noise({t:k*R(.03,.08),d:.025,g:R(.012,.025),type:'bandpass',f:R(2200,4800),q:2,wet:.05})},
+    scorch(){if(S.sound===false||!ac())return;noise({d:.5,g:.06,type:'lowpass',f:1400,f2:300,wet:.2});tone({f:180,f2:60,type:'sawtooth',d:.35,g:.03,wet:.2,lp:900})},
+    heal(){if(S.sound===false||!ac())return;[784,1175,1568].forEach((f,k)=>tone({f,type:'triangle',t:k*.05,d:.18,g:.04,wet:.35}));noise({d:.2,g:.02,type:'highpass',f:5000,wet:.3})},
     tear(){if(S.sound===false||!ac())return;noise({d:.22,g:.07,type:'bandpass',f:1800,q:.6,wet:.05})},
     spawn(){if(S.sound===false||!ac())return;foe==='necro'?tone({f:110,f2:180,type:'sawtooth',d:.5,g:.035,wet:.4}):noise({d:.4,g:.05,type:'lowpass',f:700,wet:.3})},
     win(){if(S.sound===false||!ac())return;if(Tune.jingle('win'))return;[523,659,784,1047].forEach((f,k)=>tone({f,type:'square',t:k*.13,d:.2,g:.05,wet:.2}))},
@@ -11259,9 +11292,13 @@ const TVGame=(()=>{
     P(c,x+5,y+5,2,1,b);P(c,x+3,y+6,6,1,b);P(c,x+3,y+8,6,1,b);P(c,x+4,y+10,4,1,b);P(c,x+5,y+6,2,5,s);
     P(c,x+1,y+6+(f?1:0),2,4,b);P(c,x+9,y+6+(f?0:1),2,4,b);
     P(c,x+4,y+11,1,3+(f?0:1),b);P(c,x+7,y+11,1,3+(f?1:0),b);P(c,x+3,y+14,2,1,b);P(c,x+7,y+14,2,1,b)};
-  const ember=(c,x,y,f)=>{const o=['#ff5a1a','#ff8a2a','#ffd23a','#fff3b0'];P(c,x+2,y+3,6,5,o[0]);P(c,x+3,y+1+f,4,6,o[1]);P(c,x+4,y+2+f,2,4,o[2]);P(c,x+4,y+4,2,2,o[3]);P(c,x+1+f,y,1,2,o[1]);P(c,x+7-f,y+1,1,2,o[1])};
+  /* an ember: a little flame with a white-hot core and two coal eyes; its tongues lick in two frames */
+  const EMBER=[['......k.....','.....kok....','.k...kok..k.','kok.koyok.ok','kok.koyokkok','koykoyyyokok','.koyyywyyook','.koyywwwyyok','kroyywwwyyok','kroyeywyeyrk','kroyywwwyyrk','krooyyyyyork','.krrooooorrk','..krrrrrrrk.','...kkkkkkk..'],
+               ['...k........','..kok....k..','..kok...kok.','.koyok..kok.','.koyokkkoyk.','kooyyooooyok','.koyyywyyook','.koyywwwyyok','kroyywwwyyok','kroyeywyeyrk','kroyywwwyyrk','krooyyyyyork','.krrooooorrk','..krrrrrrrk.','...kkkkkkk..']];
+  const EMC={k:'#5a0e08',r:'#d0301a',o:'#ff7a1a',y:'#ffd23a',w:'#fff6c8',e:'#3a0a04'};
+  const ember=(c,x,y,f)=>{EMBER[f%2].forEach((row,j)=>{for(let i=0;i<row.length;i++)if(row[i]!=='.')P(c,x+i,y+j,1,1,EMC[row[i]])})};
   /* a small canvas sprite for a minion, its frames drawn once */
-  const sprite=(kind,f,hp)=>{const a=document.createElement('canvas');a.width=14;a.height=18;const x=a.getContext('2d',{willReadFrequently:true});x.translate(1,1);if(kind==='skeleton')skeleton(x,0,0,f,hp);else ember(x,1,4,f);x.setTransform(1,0,0,1,0,0);
+  const sprite=(kind,f,hp)=>{const a=document.createElement('canvas');a.width=14;a.height=18;const x=a.getContext('2d',{willReadFrequently:true});x.translate(1,1);if(kind==='skeleton')skeleton(x,0,0,f,hp);else ember(x,0,2,f);x.setTransform(1,0,0,1,0,0);
     const d=x.getImageData(0,0,14,18).data,on=(u,v)=>u>=0&&v>=0&&u<14&&v<18&&d[(v*14+u)*4+3]>200;x.fillStyle='#181020';for(let v=0;v<18;v++)for(let u=0;u<14;u++)if(!on(u,v)&&(on(u-1,v)||on(u+1,v)||on(u,v-1)||on(u,v+1)))x.fillRect(u,v,1,1);return a};
   const SPR={};const spr=(kind,f,hp=2)=>{const k=kind+f+hp;if(!SPR[k])SPR[k]=sprite(kind,f,hp).toDataURL();return SPR[k]};
   const img3d=k=>FOES_3D&&FOES_3D[k]?FOES_3D[k]:null;
@@ -11309,7 +11346,8 @@ const TVGame=(()=>{
     if(flash>0){c.fillStyle=`rgba(255,250,220,${flash*1.2})`;c.fillRect(-OX,0,FW,H)}
     /* the bar of health and the sheets */
     {const b=T-bootAt;if(b<BOOT){const q=1-(b-BOOT1)/(BOOT-BOOT1);for(let y=0;y<H;y+=6)P(c,-OX,y,FW,Math.ceil(6*q),'#05040a')}}   /* the blind of lines, opening */
-    hud();minionsStep(T,dt);Blow.step(T);Tune.mood({hot:(hp<HP*.5?.75:0)+(minions.length?.4:0),tense:wind?1:0,fast:hp<HP*.25});
+    hud();minionsStep(T,dt);paintBurn();
+    if(G.failed&&!ending&&!busy&&!drag){if(!dying)dying=T;else if(T-dying>3.9){dying=0;burnAway()}}else if(!G.failed)dying=0;Blow.step(T);Tune.mood({hot:(hp<HP*.5?.75:0)+(minions.length?.4:0),tense:wind?1:0,fast:hp<HP*.25});
     stagger=Math.max(0,stagger-dt);
     if(!ending&&!busy&&!wind&&T>spawnAt){if(!minions.length&&pending<=0&&!spent&&booted)startWind(T);else nextAttack(T)}
     if(wind){const q=(T-wind.t0)/wind.dur;cast=Math.max(cast,.15);if(ending){wind=null}else if(q>=1){wind=null;spawn(true);nextAttack(T)}}
@@ -11459,15 +11497,15 @@ const TVGame=(()=>{
     const ln=document.getElementById('lines');if(gridCharged){gridEl.dataset.tvg='blaze';ln&&(ln.dataset.tvg='blaze')}else{delete gridEl.dataset.tvg;ln&&delete ln.dataset.tvg}}   /* the grid's lines are drawn in #lines */
   /* a box once finished is sealed for its sheet: its numbers are right and stay; neither you nor a creature can take one out, also after its charge is thrown */
   const sealed=new Set(),isSealed=i=>i>=0&&sealed.has(BX[i]);
-  function chargeBox(b){sealed.add(b);if(charged.has(b))return;charged.add(b);paintCharges();S8.charge()}
+  function chargeBox(b){sealed.add(b);healBox(b);if(charged.has(b))return;charged.add(b);paintCharges();S8.charge()}
   function dropCharge(b){if(charged.delete(b))paintCharges()}
   function clearCharges(){charged.clear();gridCharged=false;paintCharges();nameSheet(false)}
   /* the energy leaves the page for your wizard, and his staff sends it on */
   function fling(rect,big,then){const o=document.createElement('i');o.className='tvg-orb'+(big?' big':'');layer.appendChild(o);
     const w=onScreen((two()?W/2+(meIdx()===0?-1:1)*Math.round(W*.15):W/2)+6,H*.8),x0=rect.left+rect.width/2,y0=rect.top+rect.height/2;
-    o.animate([{transform:`translate(${x0}px,${y0}px) scale(${big?2.2:1.4})`,opacity:1},{transform:`translate(${(x0+w.x)/2+R(-30,30)}px,${(y0+w.y)/2}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${w.x}px,${w.y}px) scale(.5)`,opacity:.9}],{duration:reduced?1:330,easing:'cubic-bezier(.4,0,.8,.5)',fill:'forwards'}).onfinish=()=>{o.remove();then()}}
+    o.animate([{transform:`translate(${x0}px,${y0}px) scale(${big?2.2:1.4})`,opacity:1},{transform:`translate(${(x0+w.x)/2+R(-30,30)}px,${(y0+w.y)/2}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${w.x}px,${w.y}px) scale(.5)`,opacity:.9}],{duration:reduced?1:210,easing:'cubic-bezier(.4,0,.8,.5)',fill:'forwards'}).onfinish=()=>{o.remove();then()}}
   function throwBox(b){if(!charged.has(b)||!on||ending)return false;const cs=boxCells(b),r=span(cs[0],cs[8]);dropCharge(b);S8.fling(false);if(sheetFin&&!charged.size)setTimeout(revive,reduced?0:1100);
-    fling(r,false,()=>{if(!on||ending)return;pcast=.7;shots.push({k:0,d:.55,big:true,c:'#ffd23a',sp:spellNo(),go:()=>damage(DMG.Box,true)});S8.spell(spellNo(),false)});return true}
+    fling(r,false,()=>{if(!on||ending)return;pcast=.7;shots.push({k:0,d:.33,big:true,c:'#ffd23a',sp:spellNo(),go:()=>damage(DMG.Box,true)});S8.spell(spellNo(),false)});return true}
   function throwGrid(){if(!gridCharged||!on||ending)return false;const r=span(0,80),d=FINISH;clearCharges();S8.fling(true);
     const sp=spellNo();fling(r,true,()=>{if(!on||ending)return;pcast=1.6;finale(sp,()=>{damage(d,true);flash=Math.max(flash,.35)})});
     setTimeout(()=>{if(on&&!ending)next()},2600);return true}
@@ -11483,10 +11521,10 @@ const TVGame=(()=>{
   function startWind(T){windN=small?ri(1,2):ri(5,8);const want=1.1+windN*.36,g=Tune.grid();let t1=g.at0+Math.ceil((T+want-g.at0)/g.beat)*g.beat;wind={t0:T,dur:t1-T};S8.windup(wind.dur);if(foe==='necro')raise(windN,T,wind.dur)}
   function breakWind(){hushWind();for(const r of risers)for(let j=0;j<5;j++)sparks.push({x:r.x+R(-5,5),y:r.y-R(0,8),vx:R(-15,15),vy:R(-20,10),l:.5,c:'#cfc9b6'});risers=[];wind=null;stagger=1.1;cast=0;S8.crack();nextAttack(now());const w=band?.querySelector('.tvg-hp u');if(w){w.classList.remove('broke');void w.offsetWidth;w.classList.add('broke')}}
 
-  function hit(i,done){if(!on||ending||!done.length)return;let lines=0;
+  function hit(i,done){if(on&&!ending&&G.vals[i]===G.sol[i])heal(i);if(!on||ending||!done.length)return;let lines=0;
     for(const u of done){const id=u.t+UNITS.indexOf(u);if(struck.has(id))continue;struck.add(id);
       if(u.t==='Box'){chargeBox(BX[u.c[0]]);continue}
-      const d=DMG[u.t]||1;lines++;pcast=.7;shots.push({k:0,d:.65,big:false,c:u.t==='Row'?'#7ab8ff':'#9aff9a',sp:spellNo(),go:()=>damage(d,false)})}
+      const d=DMG[u.t]||1;lines++;pcast=.7;shots.push({k:0,d:.39,big:false,c:u.t==='Row'?'#7ab8ff':'#9aff9a',sp:spellNo(),go:()=>damage(d,false)})}
     if(lines){S8.line(lines);S8.spell(spellNo(),false)}}
   function damage(d,big){if(ending)return;const crit=!!wind;if(crit){d=Math.min(12,d*2);breakWind()}if(coop){coop.mine+=d;hp=hpOf(coop.room);for(let left=d;left>0;left-=12)Net.event('hit',{d:Math.min(12,left)}).then(r=>r&&coop&&sync(r.room)).catch(()=>{})}   /* the room takes at most 12 a blow: a big throw goes as several */else hp=Math.max(0,hp-d);hurt=crit?.9:.35;shake=crit?.55:big?.3:.12;if(big||crit)flash=crit?.4:.25;S8.hit();
     if(crit)floatText('BREAK!','#ff6a4a',-16);floatText('-'+d,crit?'#ff6a4a':big?'#ffd23a':'#fff');if(hp<=0)win()}
@@ -11560,7 +11598,7 @@ const TVGame=(()=>{
     e.style.transform=`translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px) scale(${m.rush?.5:.3})`
     paintMin(m);e.addEventListener('pointerdown',ev=>grabMin(m,ev));e.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation()});
     layer.appendChild(e);minions.push(m)}
-  function paintMin(m){const big=look==='3d'&&img3d(m.kind+'0'),src=big?img3d(m.kind+(m.f%2)):spr(m.kind,m.f%2,m.hp);
+  function paintMin(m){const big=look==='3d'&&m.kind==='skeleton'&&img3d(m.kind+'0'),src=big?img3d(m.kind+(m.f%2)):spr(m.kind,m.f%2,m.hp);
     if(m.src!==src){m.src=src;m.e.style.backgroundImage=`url(${src})`;m.e.classList.toggle('smooth',!!big)}}
   function tapMin(m){if(m.phase==='gone'||m.phase==='held')return;m.hp--;S8.pop();m.e.classList.remove('hit');void m.e.offsetWidth;m.e.classList.add('hit');if(m.hp>0){paintMin(m);return}
     if(m.num!=null)dropBack(m);if(m.to>=0)cells[m.to]?.classList.remove('tvg-tug');m.phase='gone';m.e.classList.add('die');if(m.kind==='skeleton'){S8.bones();bones(m)}else S8.hiss();setTimeout(()=>m.e.remove(),520);minions=minions.filter(x=>x!==m)}
@@ -11574,28 +11612,60 @@ const TVGame=(()=>{
       else if(m.kind==='skeleton'&&m.phase==='hold'){const q=(T-m.at)/HOLD(m);m.f=0;m.x=m.hx;m.y=m.hy;if(q>.86&&!m.low){m.low=true;m.e.querySelector('.tvg-num')?.classList.add('lower')}if(q>=1){m.low=false;m.phase='break';m.at=T;smash(m)}}
       else if(m.kind==='skeleton'&&m.phase==='break'){m.f=1}
       else if(m.phase==='come'){if(m.kind==='skeleton'){const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy);if(m.to<0||!(G.vals[m.to]>0)||isSealed(m.to)){m.to=skelTarget(m);if(m.to<0){m.phase='idle';continue}}else if(d<2){m.phase='tug';m.at=T;m.e.classList.add('ripping');cells[m.to].classList.add('tvg-tug');S8.strain()}else{const s=Math.min(d,m.speed*dt);m.x+=dx/d*s;m.y+=dy/d*s}{const g=Tune.grid();m.f=Math.floor((T-g.at0)/(g.beat/2))}}
-        else{m.k=(m.k||0)+dt/(Tune.grid().beat*3);const k=Math.min(1,m.k),e2=k*k*(3-2*k);m.x=m.sx+(tx-m.sx)*e2+Math.sin(k*Math.PI)*cs*.6*(m.to%2?1:-1);m.y=m.sy+(ty-m.sy)*e2;m.sc=.55+.45*k;m.f=Math.floor(T*10);if(T-(m.tr||0)>.05&&k<1){m.tr=T;trail(m.x+cs*.47,m.y+cs*.55,m.sc)}if(k>=1){m.phase='rip';m.at=T;S8.hiss();Blow.ask()}}}
-      else if(m.phase==='rip'&&m.kind!=='skeleton'){m.f=Math.floor(T*10);m.e.classList.add('ripping');const wait=(m.kind==='skeleton'?3.2:4.6)+(m.late||0);
-        if(T-m.at>wait){tearOff(m.to,m.kind);m.phase='gone';m.e.classList.add('die');setTimeout(()=>m.e.remove(),400);minions=minions.filter(x=>x!==m);continue}}
+        else{if(m.to<0){m.phase='idle';continue}m.k=(m.k||0)+dt/(Tune.grid().beat*(m.hop?1.5:3));const k=Math.min(1,m.k),e2=k*k*(3-2*k),ty2=ty+cs*.1,tx2=tx;m.x=m.sx+(tx2-m.sx)*e2+Math.sin(k*Math.PI)*cs*(m.hop?.25:.6)*(m.to%2?1:-1);m.y=m.sy+(ty2-m.sy)*e2-(m.hop?Math.sin(k*Math.PI)*cs*.8:0);m.sc=m.hop?emberSc():.5+(emberSc()-.5)*k;m.f=Math.floor(T*10);if(T-(m.tr||0)>.05&&k<1){m.tr=T;trail(m.x+cs*.47,m.y+cs*.55,m.sc)}if(k>=1){m.k=0;m.hop=0;if(m.to<0||!G.vals[m.to]||isSealed(m.to))hopOn(m,T);else{m.phase='burn';m.at=T;S8.hiss();Blow.ask()}}}}
+      else if(m.kind==='ember'&&m.phase==='burn'){m.f=Math.floor(T*10);const i=m.to;
+        if(i<0||!G.vals[i]||isSealed(i)){m.e.classList.remove('ripping');hopOn(m,T)}
+        else{m.e.classList.add('ripping');burn[i]=Math.min(1,burn[i]+dt/BURN);m.x=tx+Math.sin(T*17+i)*.8;m.y=ty+cs*.1-Math.abs(Math.sin(T*11+i))*1.5;m.sc=emberSc();
+          if(T-(m.cr||0)>R(.35,.7)){m.cr=T;S8.crackle()}if(T-(m.tr||0)>.12){m.tr=T;trail(m.x+cs*.47,m.y+cs*.3,.6)}
+          if(burn[i]>=1){scorchOut(i);m.e.classList.remove('ripping');hopOn(m,T)}}}
+      else if(m.kind==='ember'&&m.phase==='idle'){m.f=Math.floor(T*8);if(T-(m.look||0)>.4){m.look=T;hopOn(m,T)}}
       m.e.style.transform=`translate(${m.x.toFixed(1)}px,${m.y.toFixed(1)}px)`+(m.sc!=null&&m.sc<1?` scale(${m.sc.toFixed(2)})`:'');m.e.style.width=m.e.style.height=(cs*.95).toFixed(1)+'px';paintMin(m)}}
   function tearOff(i,kind){if(!on||ending||!G.puz||G.puz[i]||!G.vals[i]||G.done||isSealed(i))return;apply([{i,v:0,n:0}],false);S8.tear();popCell(i);
     const c=cells[i];c.classList.remove('tvg-torn','tvg-burnt');void c.offsetWidth;c.classList.add(kind==='skeleton'?'tvg-torn':'tvg-burnt');setTimeout(()=>c.classList.remove('tvg-torn','tvg-burnt'),2600);
     for(const u of UOF[i]){struck.delete(u.t+UNITS.indexOf(u))}dropCharge(BX[i]);   /* finished again, it strikes (or charges) again */
     {const bx=1<<BX[i];G.boxes&=~bx}render();save()}
-  function clearMinions(){for(const m of minions){m.e.remove();if(m.to>=0)cells[m.to]?.classList.remove('tvg-tug')}minions=[]}
+  function clearMinions(){for(const m of minions){m.e.remove();if(m.to>=0)cells[m.to]?.classList.remove('tvg-tug')}minions=[];unpaintBurn()}
+  /* ---------- an ember at work: it lands on a number (any, printed ones too, never in a sealed box) and slowly burns it:
+     the number darkens, chars, glows with cracks and crumbles, and after BURN seconds it is gone. The damage stays
+     (burn[i], 0..1, kept with the sheet), whatever stops the fire. Writing the right number into the square again heals
+     it, and so does finishing its box: the box lights up and every burnt number in it is whole again. An ember never leaves
+     of its own accord: done with one number, it hops to the nearest one ---------- */
+  const emberSc=()=>.66+.34*Math.max(0,Math.min(1,hp/HP));   /* full size against a fresh dragon, two thirds against a beaten one */
+  let BURN=10;let burn=new Array(81).fill(0);const burnShown=new Array(81).fill(-1),onFire=new Set();
+  function emberTarget(m){const busy=new Set(minions.filter(x=>x!==m&&x.to>=0&&x.kind==='ember').map(x=>x.to)),here=m.to>=0?m.to:40,hr=Math.floor(here/9),hc=here%9;let best=-1,bs=1e9;
+    for(let i=0;i<81;i++){if(!G.vals[i]||isSealed(i)||busy.has(i)||i===m.to)continue;const sc=Math.hypot(Math.floor(i/9)-hr,i%9-hc)-burn[i]*1.5+Math.random()*1.2;if(sc<bs){bs=sc;best=i}}return best}
+  function hopOn(m,T){m.to=emberTarget(m);if(m.to<0){m.phase='idle';return}m.phase='come';m.k=0;m.hop=1;m.sx=m.x;m.sy=m.y}
+  function scorchOut(i){if(!on||ending||!G.puz||!G.vals[i]||G.done||isSealed(i))return;burn[i]=0;if(G.puz[i])G.puz[i]=0;apply([{i,v:0,n:0}],false);S8.scorch();popCell(i);
+    const c=cells[i];c.classList.remove('tvg-torn','tvg-burnt');void c.offsetWidth;c.classList.add('tvg-burnt');setTimeout(()=>c.classList.remove('tvg-burnt'),2600);
+    for(const u of UOF[i])struck.delete(u.t+UNITS.indexOf(u));dropCharge(BX[i]);{const bx=1<<BX[i];G.boxes&=~bx}render();save()}
+  /* healed: the right number written again, or its box finished */
+  function heal(i,quiet){if(!(burn[i]>0))return false;burn[i]=0;const c=cells[i];c.classList.remove('tvg-healed');void c.offsetWidth;c.classList.add('tvg-healed');setTimeout(()=>c.classList.remove('tvg-healed'),900);if(!quiet)S8.heal();return true}
+  function healBox(b){let n=0;for(let i=0;i<81;i++)if(BX[i]===b&&heal(i,true))n++;if(n)S8.heal()}
+  /* the right number tapped again on a burnt square mends it (it would otherwise rub it out) */
+  function mend(i,v){if(!on||ending||!(burn[i]>0)||!G.vals[i]||G.vals[i]!==v||v!==G.sol[i])return false;heal(i);popCell(i);return true}
+  function paintBurn(){onFire.clear();for(const m of minions)if(m.kind==='ember'&&m.phase==='burn'&&m.to>=0)onFire.add(m.to);
+    for(let i=0;i<81;i++){const c=cells[i];if(!c)continue;const b=G.vals[i]?burn[i]:0,lit=onFire.has(i),q=Math.round(b*40)/40+(lit?1:0)*2;
+      if(q===burnShown[i]&&(b>0)===c.classList.contains('tvg-scorch'))continue;burnShown[i]=q;
+      c.classList.toggle('tvg-scorch',b>0);c.classList.toggle('tvg-onfire',lit);
+      if(b>0){c.style.setProperty('--bc',burnCol(b));c.style.setProperty('--burn',b.toFixed(3));c.style.setProperty('--crk',Math.max(0,Math.min(1,(b-.3)*2.2)).toFixed(2));c.style.setProperty('--fade',(1-Math.max(0,b-.55)*1.45).toFixed(2))}
+      else{for(const k of ['--burn','--crk','--fade','--bc'])c.style.removeProperty(k)}}}
+  /* the ink as it burns: brown, then glowing rust, then charcoal and ash */
+  const BURNC=[[0,[42,26,12]],[.3,[112,46,12]],[.55,[150,58,14]],[.75,[52,36,28]],[1,[120,110,100]]];
+  function burnCol(b){let k=0;while(k<BURNC.length-2&&b>BURNC[k+1][0])k++;const [a0,c0]=BURNC[k],[a1,c1]=BURNC[k+1],q=Math.max(0,Math.min(1,(b-a0)/(a1-a0)));return`rgb(${c0.map((v,j)=>Math.round(v+(c1[j]-v)*q)).join(',')})`}
+  function unpaintBurn(){for(let i=0;i<81;i++){const c=cells[i];burnShown[i]=-1;if(!c)continue;c.classList.remove('tvg-scorch','tvg-onfire');for(const k of ['--burn','--crk','--fade','--bc'])c.style.removeProperty(k)}}
   /* ---------- the sheets: nine pages of one book of spells, all there from the start. A swipe to the left or right turns
      to the next or the one before (each keeps what was written on it, its lines struck and its boxes charged); a swipe
      down tears the sheet out, creatures and all: it is gone. A thrown grid uses its sheet up. No sheet left is defeat.
      With creatures on the page it will not turn: they hold it ---------- */
   let pages=[];
-  const fresh=()=>({st:'new',struck:new Set(),charged:new Set(),sealed:new Set(),fin:false,grid:false});
+  const fresh=()=>({st:'new',struck:new Set(),charged:new Set(),sealed:new Set(),fin:false,grid:false,burn:new Array(81).fill(0)});
   const left=()=>pages.filter((p,n)=>n&&p.st!=='gone').length;
-  function keepPage(){const p=pages[sheet];if(!p||p.st==='gone')return;p.struck=new Set(struck);p.charged=new Set(charged);p.sealed=new Set(sealed);p.fin=sheetFin;p.grid=gridCharged;if(p.st==='new')p.st='open'}
-  function load(n,first){keepPage();sheet=n;const p=pages[n];clearMinions();struck.clear();for(const x of p.struck)struck.add(x);charged.clear();for(const x of p.charged)charged.add(x);sealed.clear();for(const x of p.sealed)sealed.add(x);sheetFin=p.fin;gridCharged=p.grid;if(p.st==='new')p.st='open';const k=sheetKey(n);
+  function keepPage(){const p=pages[sheet];if(!p||p.st==='gone')return;p.struck=new Set(struck);p.charged=new Set(charged);p.sealed=new Set(sealed);p.fin=sheetFin;p.grid=gridCharged;p.burn=burn.slice();if(p.st==='new')p.st='open'}
+  function load(n,first){keepPage();sheet=n;const p=pages[n];clearMinions();struck.clear();for(const x of p.struck)struck.add(x);charged.clear();for(const x of p.charged)charged.add(x);sealed.clear();for(const x of p.sealed)sealed.add(x);sheetFin=p.fin;gridCharged=p.grid;burn=(p.burn||new Array(81).fill(0)).slice();if(p.st==='new')p.st='open';const k=sheetKey(n);
     if(first){const go=()=>{stash();loadDailyNow(k);setImmersed(true)};placeSpecial(go);if(opened&&dailyKey!==k)go()}   /* a page still turning makes placeSpecial give up: the sheet is put in directly then */else{stash();loadDailyNow(k)}
     paintCharges();if(first)spawnAt=now()+9;hud();setTimeout(()=>nameSheet(false),first?60:0)}
   /* the page that is leaving, as a picture of itself, sent off: 'l' / 'r' turned away, 'down' torn out, 'up' used up */
-  function sendOff(how){const old=pageEl.cloneNode(true),r=pcell.getBoundingClientRect();old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+  function sendOff(how){if(how==='burn')return;const old=pageEl.cloneNode(true),r=pcell.getBoundingClientRect();old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
     old.classList.add('tear-sheet','tvg-gone');Object.assign(old.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(old);if(reduced){old.remove();return}
     const to={l:'translateX(-115vw) rotate(-9deg)',r:'translateX(115vw) rotate(9deg)',down:'translateY(110vh) rotate(11deg)',up:'translateY(-110vh) rotate(-6deg)'}[how];
     old.animate([{transform:'none',opacity:1},...(how==='down'?[{transform:'translateY(-10px) rotate(-2deg)',opacity:1,offset:.18}]:[]),{transform:to,opacity:how==='up'?0:.9}],{duration:how==='down'?620:how==='up'?900:420,easing:'cubic-bezier(.5,0,.75,.2)'}).onfinish=()=>old.remove();
@@ -11603,17 +11673,65 @@ const TVGame=(()=>{
   const neighbour=(from,dir)=>{for(let n=from+dir;n>=1&&n<=SHEETS;n+=dir)if(pages[n].st!=='gone')return n;return 0};
   /* the page will not turn: it lifts a little and falls back, chains across it, a buzz; the creatures look up */
   function locked(dir){S8.locked();if(!reduced){pageEl.animate([{transform:'none'},{transform:`translateX(${-dir*14}px) rotate(${-dir*1.6}deg)`},{transform:`translateX(${dir*5}px)`},{transform:'none'}],{duration:340,easing:'ease-out'});
-      const ch=document.createElement('i');ch.className='tvg-chains';const g=gridEl.getBoundingClientRect();Object.assign(ch.style,{left:g.left+'px',top:g.top+'px',width:g.width+'px',height:g.height+'px'});layer.appendChild(ch);setTimeout(()=>ch.remove(),700)}
+      const ch=document.createElement('i');ch.className='tvg-x';const g=gridEl.getBoundingClientRect();Object.assign(ch.style,{left:g.left+'px',top:g.top+'px',width:g.width+'px',height:g.height+'px'});layer.appendChild(ch);setTimeout(()=>ch.remove(),700)}
     for(const m of minions){m.e.classList.remove('glare');void m.e.offsetWidth;m.e.classList.add('glare')}}
-  function flip(dir){if(!on||ending||busy||spent||document.querySelector('.tvg-ask'))return false;dir=dir<0?-1:1;
-    if(minions.length||pending>0){locked(dir);return false}
-    const n=neighbour(sheet,dir);if(!n){S8.no();if(!reduced)pageEl.animate([{transform:'none'},{transform:`translateX(${-dir*8}px)`},{transform:'none'}],{duration:220});return false}
-    busy=true;sendOff(dir>0?'l':'r');S8.turn();load(n,false);setTimeout(()=>busy=false,320);return true}
+  /* ---------- the sheets are the leaves of a grimoire: a sideways drag turns the leaf under the finger, from the first
+     pixels on, around the binding on the left. Let go past a third of the way (or with a flick) and it turns over; short of
+     that it falls back. Forward, the current leaf turns over to the left and the next one is under it; back, the leaf
+     before comes over from the left. With creatures on the page it will not turn: a red X and a buzz ---------- */
+  let drag=null;
+  function snap(r){const c=pageEl.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));c.classList.add('tvg-snap');Object.assign(c.style,{left:'0',top:'0',width:r.width+'px',height:r.height+'px'});return c}
+  function leafOf(face,r,dir){const l=document.createElement('div');l.className='tvg-leaf';Object.assign(l.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+    const back=document.createElement('div');back.className='tvg-leafback';l.append(face,back);document.body.appendChild(l);return l}
+  function turnStart(dx){if(drag)return true;if(!on||ending||busy||spent||document.querySelector('.tvg-ask'))return false;const dir=dx<0?1:-1;
+    if(minions.length||pending>0){drag={mode:'locked'};locked(dir);return true}
+    const n=neighbour(sheet,dir);if(!n){drag={mode:'none'};S8.no();if(!reduced)pageEl.animate([{transform:'none'},{transform:`translateX(${-dir*8}px)`},{transform:'none'}],{duration:220});return true}
+    busy=true;const r=pcell.getBoundingClientRect(),old=sheet,a=snap(r);let under=null,face;
+    load(n,false);
+    if(dir>0)face=a;else{face=snap(r);under=document.createElement('div');under.className='tvg-under';Object.assign(under.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});under.appendChild(a);document.body.appendChild(under);pageEl.style.visibility='hidden'}
+    drag={mode:'turn',dir,old,n,leaf:leafOf(face,r,dir),face,under,w:r.width,p:0,hist:[]};turnPaint();S8.turn();return true}
+  function turnPaint(){const d=drag,q=Math.max(0,Math.min(1,d.p)),a=d.dir>0?-180*q:-180*(1-q),lift=Math.sin(Math.abs(a)*Math.PI/180);
+    d.leaf.style.transform=`perspective(${Math.round(d.w*2.6)}px) rotateY(${a.toFixed(2)}deg)`;d.face.style.filter=`brightness(${(1-.28*lift*(Math.abs(a)<90?1:0)).toFixed(3)})`;
+    d.leaf.style.setProperty('--lift',lift.toFixed(3))}
+  function turnMove(dx){const d=drag;if(!d||d.mode!=='turn'||d.auto)return;d.p=Math.max(0,Math.min(1,(d.dir>0?-dx:dx)/(d.w*.85)));d.hist.push([performance.now(),d.p]);if(d.hist.length>6)d.hist.shift();turnPaint()}
+  function turnEnd(cancel){const d=drag;if(!d)return false;if(d.mode!=='turn'){drag=null;return true}if(d.auto)return true;
+    const h=d.hist,v=h.length>1?(h[h.length-1][1]-h[0][1])/Math.max(16,h[h.length-1][0]-h[0][0])*1000:0;settle(!cancel&&(d.p>.33||v>1.1));return true}
+  function settle(go){const d=drag;d.auto=true;const p0=d.p,to=go?1:0,dur=reduced?1:60+Math.abs(to-p0)*360,t0=performance.now();
+    const step=()=>{const k=Math.min(1,(performance.now()-t0)/dur),e=1-Math.pow(1-k,3);d.p=p0+(to-p0)*e;turnPaint();if(k<1){requestAnimationFrame(step);return}
+      d.leaf.remove();d.under?.remove();pageEl.style.visibility='';if(!go){load(d.old,false)}else S8.sel();drag=null;busy=false};requestAnimationFrame(step)}
+  /* a turn without a finger (the controller, the keys): the same leaf, all the way */
+  function flip(dir){dir=dir<0?-1:1;if(!turnStart(-dir))return false;if(!drag||drag.mode!=='turn'){drag=null;return false}settle(true);return true}
   /* a sheet leaves the book for good ('down' torn out, 'up' its grid thrown): the nearest one left takes its place */
-  function drop(how){const p=pages[sheet];p.st='gone';p.struck.clear();p.charged.clear();p.sealed.clear();p.fin=p.grid=false;struck.clear();charged.clear();sealed.clear();sheetFin=gridCharged=false;paintCharges();if(S.daily)delete S.daily[sheetKey(sheet)];
+  function drop(how){const p=pages[sheet];p.st='gone';burn=new Array(81).fill(0);p.burn=burn.slice();p.struck.clear();p.charged.clear();p.sealed.clear();p.fin=p.grid=false;struck.clear();charged.clear();sealed.clear();sheetFin=gridCharged=false;paintCharges();if(S.daily)delete S.daily[sheetKey(sheet)];
     const n=neighbour(sheet,1)||neighbour(sheet,-1);if(!n){hud();sendOff(how);if(hp>0)setTimeout(()=>{if(on&&!ending)fail()},how==='up'?400:500);return}
     busy=true;sendOff(how);const was=sheet;sheet=0;load(n,false);spawnAt=Math.max(spawnAt,now()+5);setTimeout(()=>S8.sheet(),350);setTimeout(()=>busy=false,700)}
   function next(){if(!on||ending||busy)return;drop('up')}
+  /* a sheet that lost all its hearts goes grey; then it burns away from the bottom up and the next sheet is under it */
+  let dying=0;
+  function burnAway(){if(!on||ending||busy)return;const r=pcell.getBoundingClientRect(),a=snap(r);a.classList.add('tvg-burnaway');Object.assign(a.style,{left:r.left+'px',top:r.top+'px'});document.body.appendChild(a);
+    const fx=document.createElement('canvas'),PAD=40;fx.className='tvg-burnfx';const fw=Math.round(r.width/3),fh=Math.round((r.height+PAD)/3);fx.width=fw;fx.height=fh;
+    Object.assign(fx.style,{left:r.left+'px',top:(r.top-PAD)+'px',width:r.width+'px',height:(r.height+PAD)+'px'});document.body.appendChild(fx);
+    const MW=96,MH=132,mk=document.createElement('canvas');mk.width=MW;mk.height=MH;const mg=mk.getContext('2d'),g=fx.getContext('2d');
+    const nz=new Float32Array(MW*MH);{const sd=rng(seed+sheet*77);const c=[];for(let k=0;k<12*16;k++)c.push(sd());for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const gx=x/MW*11,gy=y/MH*15,ix=Math.floor(gx),iy=Math.floor(gy),fx2=gx-ix,fy2=gy-iy,v=(a,b)=>c[Math.min(15,b)*12+Math.min(11,a)];
+      nz[y*MW+x]=(v(ix,iy)*(1-fx2)+v(ix+1,iy)*fx2)*(1-fy2)+(v(ix,iy+1)*(1-fx2)+v(ix+1,iy+1)*fx2)*fy2}}
+    const val=(x,y)=>(1-y)*.8+nz[Math.min(MH-1,Math.floor(y*MH))*MW+Math.min(MW-1,Math.floor(x*MW))]*.22;   /* low at the bottom: it goes first */
+    const parts=[],DUR=reduced?1:2100,t0=performance.now();S8.scorch();let cr=0;
+    drop('burn');
+    const step=()=>{const k=Math.min(1,(performance.now()-t0)/DUR),t=-.06+k*1.14;
+      const id=mg.createImageData(MW,MH);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const v=val((x+.5)/MW,(y+.5)/MH),al=Math.max(0,Math.min(1,(v-t)/.03));id.data[(y*MW+x)*4+3]=al*255}
+      mg.putImageData(id,0,0);const u=`url(${mk.toDataURL()})`;a.style.webkitMaskImage=a.style.maskImage=u;
+      const im=g.createImageData(fw,fh),ph=Math.round(PAD/3);
+      for(let y=ph;y<fh;y++)for(let x=0;x<fw;x++){const v=val(x/fw,(y-ph)/(fh-ph)),d=v-t,o=(y*fw+x)*4;
+        if(d>-.012&&d<.016){const q=1-Math.abs(d-.002)/.014;im.data[o]=255;im.data[o+1]=120+q*110;im.data[o+2]=30+q*60;im.data[o+3]=Math.max(0,q)*255}
+        else if(d>=.016&&d<.07){const q=1-(d-.016)/.054;im.data[o]=40;im.data[o+1]=16;im.data[o+2]=6;im.data[o+3]=q*190}}
+      g.putImageData(im,0,0);
+      if(k<.95)for(let j=0;j<4;j++){const x=Math.random();let y=0;for(let s=0;s<20;s++){y=Math.random();if(Math.abs(val(x,y)-t)<.02)break}parts.push({x:x*fw,y:ph+y*(fh-ph),vx:R(-6,6),vy:R(-30,-12),l:R(.4,.9),ash:Math.random()<.35})}
+      g.globalCompositeOperation='lighter';for(const p of parts){p.l-=1/60;p.x+=p.vx/60;p.y+=p.vy/60;p.vy+=p.ash?-2:4;if(p.l<=0)continue;
+        if(p.ash){g.globalCompositeOperation='source-over';g.fillStyle=`rgba(70,64,58,${Math.min(1,p.l*1.5)})`;g.fillRect(p.x,p.y,1.5,1.5);g.globalCompositeOperation='lighter'}else{g.fillStyle=`rgba(255,${150+Math.random()*90|0},60,${Math.min(1,p.l*1.6)})`;g.fillRect(p.x,p.y,1,1)}}
+      g.globalCompositeOperation='source-over';for(let j=parts.length-1;j>=0;j--)if(parts[j].l<=0)parts.splice(j,1);
+      if(performance.now()-cr>140){cr=performance.now();S8.crackle()}
+      if(k<1)requestAnimationFrame(step);else{a.remove();fx.remove()}};
+    requestAnimationFrame(step)}
   /* a swipe down tears the sheet out (a charged grid is thrown instead of wasted) */
   function rip(){if(!on||ending||busy||spent||document.querySelector('.tvg-ask'))return;if(gridCharged){throwGrid();return}clearMinions();S8.tear();drop('down')}
   /* ---------- the end ---------- */
@@ -11906,8 +12024,8 @@ const TVGame=(()=>{
     if(n==='A'||n==='Start')a._ok();else if(n==='B')a._pick(false);else if(['Left','Right'].includes(n))a._move();return true};
   /* a game left half-way by a reload: its sheets are swept out of the record */
   function sweep(){if(S.daily)for(const k of Object.keys(S.daily))if(key(k))delete S.daily[k];if(playMode==='daily'&&key(dailyKey))leaveDaily(false)}
-  return{pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:isSealed,get hero(){return heroId},set _hero(v){if(HEROES[v])heroId=v},heroes:HERO_IDS,heroAt,get pages(){return pages.slice(1).map(p=>p.st)},get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
-    _spawn:()=>spawn(true),_blow:()=>puff(),_hp:v=>{hp=v;shown=v},get windBus(){return windBus},_break:()=>{if(wind)damage(1,false)},SPELLS,get spellName(){return spellName()},_finale:sp=>finale(sp,()=>{}),_wind:()=>{spawnAt=now()+60;startWind(now())},throwBox,throwGrid,get charged(){return[...charged]},get gridCharged(){return !!gridCharged},get wind(){return wind},_shake:()=>shakeOff(),_small:v=>{small=!!v;spawnAt=now()+60},join,invite,get coop(){return coop},get two(){return two()},Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
+  return{pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:isSealed,get hero(){return heroId},turnStart,turnMove,turnEnd,get turning(){return!!drag},_burnAway:()=>burnAway(),mend,get burn(){return burn},set _hero(v){if(HEROES[v])heroId=v},heroes:HERO_IDS,heroAt,get pages(){return pages.slice(1).map(p=>p.st)},get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
+    _spawn:()=>spawn(true),_burnTime:v=>{BURN=v},_blow:()=>puff(),_hp:v=>{hp=v;shown=v},get windBus(){return windBus},_break:()=>{if(wind)damage(1,false)},SPELLS,get spellName(){return spellName()},_finale:sp=>finale(sp,()=>{}),_wind:()=>{spawnAt=now()+60;startWind(now())},throwBox,throwGrid,get charged(){return[...charged]},get gridCharged(){return !!gridCharged},get wind(){return wind},_shake:()=>shakeOff(),_small:v=>{small=!!v;spawnAt=now()+60},join,invite,get coop(){return coop},get two(){return two()},Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
 /* tvgame.js: end */
 /* Nine Quiet Pages (written and played by Alexander Tea): the music of the book, everywhere but the bookshop, whose own tunes and carols
    stay. His MIDI file, played on the GeneralUser concert grand (music/pages/pages.bank: tools/carolbank/bake.py with PIANO_LEN=8, only
@@ -12368,6 +12486,7 @@ function editable(i){return i>=0&&!swapping&&!G.puz[i]&&!G.done&&!(G.hint&&G.hin
 function press(v){
   if(G.done)return;
   // nothing selected: pick the number up and stamp it on any square you tap
+  if(TVGame.on&&G.sel>=0&&!G.notesMode&&TVGame.mend(G.sel,v)){render();return}   /* Brave Quest: the right number over a burnt one mends it */
   if(G.sel<0||!editable(G.sel)){G.sel=-1;G.rub=false;G.arm=G.arm===v?0:v;G.hl=G.arm;sfx.tick();render();return}
   const i=G.sel;placeAt(i,v);
   // a number written into a selected square lets go of the square, so the next number you tap is picked up
@@ -12649,6 +12768,7 @@ function flipBack(p){
    if(live()&&turnStyle()==='ear'&&!e.target.closest('button,#lives,.sticker')&&unlocked(S.page+1)){const p=turnPt(e),W=pageEl.offsetWidth,H=pageEl.offsetHeight,z=Math.min(W,H)*.24;
      if(p.x>W-z&&p.x<=W+8&&(p.y<z||p.y>H-z))hold=setTimeout(()=>{if(on&&!T&&live()&&unlocked(S.page+1)){T=turnPeek(e0);try{pcell.setPointerCapture(pid)}catch(x){}}},300)}});
  pcell.addEventListener('pointermove',e=>{if(!on||e.pointerId!==pid)return;const dx=e.clientX-sx,dy=e.clientY-sy;vs.push([performance.now(),e.clientX]);if(vs.length>8)vs.shift();
+   if(TVGame.on){if(TVGame.turning||(Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)*1.2&&!e0.target.closest?.('#lives,.sticker'))){if(!TVGame.turning&&!TVGame.turnStart(dx))return;try{pcell.setPointerCapture(pid)}catch(x){}TVGame.turnMove(dx)}return}   /* Brave Quest: the leaf turns under the finger */
    if(!T){if(Math.abs(dx)>8||Math.abs(dy)>8)clearTimeout(hold);
      if(!live()||Math.abs(dx)<14||Math.abs(dx)<Math.abs(dy)*1.3||e0.target.closest?.('#lives,.sticker'))return;
      const fwd=dx<0,target=fwd?(unlocked(S.page+1)?S.page+1:0):(S.page>1?previousUnlocked(S.page):0);if(!target)return;
@@ -12656,13 +12776,13 @@ function flipBack(p){
    else T.moved=true;
    TURN_ENG[T.style].move(T,turnPt(e))});
  const drop=cancel=>{clearTimeout(hold);if(!T)return false;const t=T;T=null;on=false;TURN_ENG[t.style].end(t,cancel?(t.fwd?9:-9):vel());return true};
- pcell.addEventListener('pointerup',e=>{if(drop(false))return;if(!on)return;on=false;const dx=e.clientX-sx,dy=e.clientY-sy,dt=performance.now()-st;
+ pcell.addEventListener('pointerup',e=>{if(TVGame.on&&TVGame.turnEnd(false)){on=false;return}if(drop(false))return;if(!on)return;on=false;const dx=e.clientX-sx,dy=e.clientY-sy,dt=performance.now()-st;
    if(dt>700||document.querySelector('.veil'))return;
    if(playMode==='daily'&&!TVGame.on&&dy<-55&&Math.abs(dy)>Math.abs(dx)*1.15){leaveDaily(true);return}
    if(TVGame.on&&dy>60&&Math.abs(dy)>Math.abs(dx)*1.15){TVGame.rip();return}   /* in the television's game a swipe down tears the sheet out */
    if(Math.abs(dx)<55||Math.abs(dy)>Math.abs(dx)*.6)return;
    pageTurn(dx<0)});
- pcell.addEventListener('pointercancel',()=>{if(!drop(true))on=false});
+ pcell.addEventListener('pointercancel',()=>{if(TVGame.on&&TVGame.turnEnd(true)){on=false;return}if(!drop(true))on=false});
 }
 /* a page turn by swipe or controller: forward to the next page, or back (closing the book from the first page) */
 function pageTurn(fwd){
