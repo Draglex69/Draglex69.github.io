@@ -3667,9 +3667,9 @@ body.immersed .appmini{display:none!important}body.stickering.tray-top .appmini{
 .tv-concert .cc-stage{position:absolute;left:50%;top:50%;width:var(--xs);height:var(--xs);transform:translate(-50%,-50%)}
 .tv-concert svg.cc-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
 .tv-concert::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.42) 100%)}
-.tv-concert .cc-third{position:absolute;z-index:1;left:7%;bottom:7%;display:flex;align-items:center;gap:calc(var(--xs)*.022);padding:calc(var(--xs)*.014) calc(var(--xs)*.03) calc(var(--xs)*.014) calc(var(--xs)*.016);border-radius:99px;background:rgba(8,7,12,.66);box-shadow:inset 0 0 0 1px rgba(233,196,106,.55)}
+.tv-concert .cc-third{position:absolute;z-index:1;left:7%;bottom:7%;max-width:86%;box-sizing:border-box;display:flex;align-items:center;gap:calc(var(--xs)*.022);padding:calc(var(--xs)*.014) calc(var(--xs)*.03) calc(var(--xs)*.014) calc(var(--xs)*.016);border-radius:99px;background:rgba(8,7,12,.66);box-shadow:inset 0 0 0 1px rgba(233,196,106,.55)}
 .tv-concert .cc-third i{font:400 calc(var(--xs)*.05)/1 Limelight,serif;font-style:normal;color:#1a1410;background:linear-gradient(180deg,#fbe3a0,#d9a441);width:calc(var(--xs)*.078);height:calc(var(--xs)*.078);border-radius:50%;display:grid;place-items:center}
-.tv-concert .cc-third b{display:block;font:400 calc(var(--xs)*.044)/1.1 Limelight,serif;letter-spacing:.03em;color:#ffe9a8;white-space:nowrap}
+.tv-concert .cc-third>div{min-width:0}.tv-concert .cc-third i{flex:none}.tv-concert .cc-third b,.tv-concert .cc-third small{overflow:hidden;text-overflow:ellipsis}.tv-concert .cc-third b{display:block;font:400 calc(var(--xs)*.044)/1.1 Limelight,serif;letter-spacing:.03em;color:#ffe9a8;white-space:nowrap}
 .tv-concert .cc-third small{display:block;font:italic calc(var(--xs)*.032)/1.15 var(--fell);color:#efe4cc;opacity:.9;white-space:nowrap}
 .tv-ch[data-ch="5"]{box-shadow:inset 0 0 0 1.5px #e9c46a}
 /* the little set in the corner while the concert is on: a warm glass, a grand and a moon on it */
@@ -10554,7 +10554,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-13 16:55 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-13 18:10 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -11316,10 +11316,11 @@ const TVGame=(()=>{
     icehit(){if(S.sound===false||!ac())return;noise({d:.06,g:.1,type:'highpass',f:3500,wet:.15});tone({f:2100,f2:1500,type:'triangle',d:.09,g:.04,wet:.3})},
     shatter(){if(S.sound===false||!ac())return;noise({d:.3,g:.11,type:'highpass',f:2600,wet:.25});for(let k=0;k<7;k++)tone({f:R(2200,4600),type:'triangle',t:R(0,.22),d:.07,g:.025,wet:.4})},
     thud(){if(S.sound===false||!ac())return;tone({f:95,f2:38,type:'sine',d:.4,g:.16,wet:.2});noise({d:.25,g:.1,type:'lowpass',f:420,wet:.3})},
+    shine(d){if(S.sound===false||!ac())return;[1760,2637,3520].forEach((f,i)=>tone({f,type:'triangle',t:i*.03,d:.5,g:.03-.006*i,wet:.6}));tone({f:220,f2:660,type:'sawtooth',t:.05,a:Math.max(.1,d-.1),d:.05,g:.028,lp:1800,wet:.3});noise({t:.05,a:Math.max(.1,d-.1),d:.05,g:.03,type:'highpass',f:2500,f2:6000,q:.7,wet:.3})},
     kbeat(n){if(S.sound===false||!ac())return;const f=[110,147,196][n]||196;tone({f,f2:f*1.5,type:'sawtooth',d:.22,g:.05+.015*n,wet:.25,lp:1400+n*500});noise({d:.08,g:.05,type:'lowpass',f:500,wet:.1});tone({f:f*4,type:'triangle',t:.02,d:.1,g:.02+.01*n,wet:.3})},
     conjure(d){if(S.sound===false||!ac())return;tone({f:300,f2:900,type:'triangle',d:d*.8,g:.03,wet:.4});noise({d:d*.8,g:.03,type:'bandpass',f:2500,f2:6000,q:1.2,wet:.4});for(let k=0;k<6;k++)tone({f:1600+k*220,type:'sine',t:k*d*.13,d:.08,g:.02,wet:.5})},
     swat(){if(S.sound===false||!ac())return;noise({d:.08,g:.1,type:'highpass',f:1500,wet:.2});tone({f:520,f2:260,type:'square',d:.08,g:.04,wet:.2,lp:2500});tone({f:1900,type:'triangle',t:.02,d:.12,g:.03,wet:.4})},
-    kstep(){if(S.sound===false||!ac())return;tone({f:70,f2:42,type:'sine',d:.22,g:.09,wet:.15});noise({d:.12,g:.06,type:'lowpass',f:900,f2:300,wet:.15})},
+    kstep(){if(S.sound===false||!ac())return;tone({f:58,f2:30,type:'sine',d:.55,g:.16,wet:.25});tone({f:110,f2:50,type:'triangle',d:.18,g:.06,wet:.2});noise({d:.22,g:.1,type:'lowpass',f:700,f2:180,wet:.25});noise({t:.03,d:.3,g:.035,type:'highpass',f:2500,f2:900,wet:.3})},   /* a boom from the ground and the crunch of packed snow */
     lunge(){if(S.sound===false||!ac())return;noise({d:.22,g:.08,type:'bandpass',f:400,f2:2400,q:.7,wet:.2});tone({f:90,f2:160,type:'sawtooth',d:.18,g:.04,wet:.2,lp:900})},
     waah(){if(S.sound===false||!ac())return;tone({f:900,f2:1300,type:'triangle',d:.12,g:.03,wet:.2});tone({f:1300,f2:700,type:'triangle',t:.12,d:.3,g:.03,wet:.25})},
     squish(){if(S.sound===false||!ac())return;noise({d:.16,g:.11,type:'lowpass',f:2200,f2:400,wet:.12});noise({t:.02,d:.1,g:.06,type:'bandpass',f:900,q:1.5,wet:.1});
@@ -11480,7 +11481,7 @@ const TVGame=(()=>{
   /* where the sack is while he slams it, e seconds in: up over his head, down on the floor at his left (our right), up again; three times */
   const sackAt=(e,fx,fy)=>{const ph=(e%.5)/.5,k=e>=1.5?0:ph<.28?(ph/.28)**2:ph<.6?1:1-(ph-.6)/.4;return{x:fx+21*k,y:fy-29+32*k-Math.sin(k*Math.PI)*6,down:k>=1}};
   /* where his punch lands: the lunge picture placed so its fist meets the doll at heroXs[i] diagonally, from above at its side */
-  const lungeAt=i=>{const L=WINTER.kingLunge,hx=heroXs[i]??heroXs[0],hyc=heroY-7;return{x:hx+10-L.fist[0],y:hyc-10-L.fist[1]}};
+  const lungeAt=i=>{const L=WINTER.kingLunge,hx=heroXs[i]??heroXs[0],hyc=heroY-7;return{x:hx+10-(L.rows[0].length-1-L.fist[0]),y:hyc-10-L.fist[1]}};   /* drawn mirrored: the fist that shone on his right of the screen is the one that strikes */
   /* one punch, e seconds in, at the cur'th of its targets: the leap in (.12 s), the blow (it lands at .14), held, the hop back */
   const PUNCH1=.62,BALLR=[0,7,12,17,22];let kSwat=0,kDrop=null,kStun=0;
   /* a snowball, r pixels round: white, shaded blue to the lower right, a shine, frost glinting round it while it grows */
@@ -11489,14 +11490,33 @@ const TVGame=(()=>{
     if(frost)for(let k=0;k<3;k++){const an=t*6+k*2.1,rr=r+3+Math.sin(t*9+k)*2;P(c,Math.round(x+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr),1,1,k%2?'#ffffff':'#bfe6ff')}}
   /* where the throwing hand is in a picture, put at x,y (its feet) and maybe mirrored */
   const handAt=(id,x,y,flip)=>{const W2=WINTER[id],h=W2.hand||[0,0],w=W2.rows[0].length,ht=W2.rows.length;return{x:Math.round(x-w/2)+(flip?w-1-h[0]:h[0]),y:Math.round(y-ht)+h[1]}};
+  function footprints(c,T){   /* his boots press deep prints into the snow; the blizzard fills them in again */
+    prints=prints.filter(p=>T-p.t<14);
+    for(const p of prints){const a=Math.min(1,(14-(T-p.t))/4);c.globalAlpha=a*.9;
+      const x=Math.round(p.x),y=Math.round(p.y),m=p.flip?-1:1,P2=(dx,dy,w,h,col)=>{c.fillStyle=col;c.fillRect(x+(m<0?-dx-w+1:dx),y+dy,w,h)};
+      P2(-5,-5,10,1,'#ffffff');P2(-6,-4,12,1,'#ffffff');P2(-6,4,7,1,'#ffffff');   /* snow pushed up round the rim */
+      P2(-5,-4,10,4,'#8193b2');P2(-6,-3,12,2,'#8193b2');P2(-4,-3,8,3,'#5f6f8e');P2(-3,-2,6,1,'#4e5c78');   /* the sole, deepest at the ball of the foot */
+      P2(-5,1,6,3,'#8193b2');P2(-4,2,4,1,'#5f6f8e')}   /* the heel */
+    c.globalAlpha=1}
+  let kShine=0;
+  function fistShine(c,x,y,k,e,t){   /* a pixel glow swells round his knuckles; a four-point star flashes as it starts and again just before he strikes */
+    const px=(a,b,col)=>{c.fillStyle=col;c.fillRect(Math.round(a),Math.round(b),1,1)};
+    const r=Math.round(3+k*6+(Math.floor(t*16)%2));
+    for(const [rr,al] of [[r+3,.16],[r+1,.3],[Math.max(2,r-2),.5]]){c.fillStyle=`rgba(255,226,120,${al*(.5+k*.5)})`;for(let j=-rr;j<=rr;j++){const w=Math.round(Math.sqrt(rr*rr-j*j));c.fillRect(Math.round(x-w),Math.round(y+j),w*2+1,1)}}
+    c.fillStyle='rgba(255,252,230,.85)';c.fillRect(Math.round(x-1),Math.round(y-1),3,3);
+    const star=(sz,col)=>{for(let i=-sz;i<=sz;i++){px(x+i,y,col);px(x,y+i,col)}for(let i=-Math.floor(sz/3);i<=Math.floor(sz/3);i++){px(x+i,y+i,col);px(x+i,y-i,col)}};
+    const f1=e<.22?1-e/.22:0,f2=k>.78?Math.min(1,(k-.78)/.12):0;   /* the shine at the 4th, and the flash as he lets go */
+    if(f1>0)star(Math.round(5+f1*8),'#fffbe8');if(f2>0)star(Math.round(4+f2*12),f2>.6?'#ffffff':'#ffe9a0');
+    for(let i=0;i<6;i++){const a=i*1.047+t*3,d=(1-((t*1.6+i/6)%1))*(8+k*10);px(x+Math.cos(a)*d,y+Math.sin(a)*d*.8,i%2?'#ffd34a':'#fff6c8')}}   /* sparks drawn in to the fist */
   function king(c,x,y,t){const T=now(),pale=hurt>0&&Math.floor(t*20)%2,blink=!(Math.floor(t*1.1)%6),wk=wind?wind.kind:'',q=wind?Math.min(1,(T-wind.t0)/wind.dur):0,a=kact,e=a?T-a.t0:9;
     let id=['king','kingW1','kingW2'][Math.floor(t*4)%3],dx=0,dy=0;   /* the coat's tails flutter in the blizzard */
-    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD);if(k<.85)id=kWalk.foot?'kingStepR':'kingStepL';dy=-Math.round(Math.sin(k*Math.PI)*4)}   /* a stride: a leg up, he rises, comes down */
+    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD);if(k<.85)id=kWalk.foot?'kingStepR':'kingStepL';dy=-Math.round(Math.sin(k*Math.PI)*7)}   /* a stride: a leg up, he rises, comes down */
     if(kTumble>0){id='kingFlex';dx=Math.round(Math.sin(T*38)*3);dy=Math.round(kTumble*3)}   /* knocked off balance mid-stride: he tumbles back a step */
     if(kPush>0){dx=Math.round(Math.sin(T*50)*2);id='kingFlex'}   /* knocked back */
     if(wk==='punch'){const bt=(T-wind.b0)/wind.beat,n=Math.max(0,Math.min(2,Math.floor(bt))),fresh=bt>=0&&bt<3&&bt-Math.floor(bt)<.18;id=bt<0?'king':['kingB1','kingB2','kingB3'][n];dy=bt<0?0:n+(fresh?1:0);   /* each beat he drops a little lower and settles */   /* 1, 2, 3: he sinks into his knees, the fist further back each beat */
-      if(bt>=0&&n!==kBeat){kBeat=n;S8.kbeat(n)}}
-    else kBeat=-1;
+      if(bt>=0&&n!==kBeat){kBeat=n;S8.kbeat(n)}
+      if(bt>=3){dx=Math.round(Math.sin(T*55)*(bt>=3.3?1:0));if(!kShine){kShine=1;S8.shine(wind.t0+wind.dur-T)}}}   /* the 4th: he holds, trembling, while his fist charges */
+    else{kBeat=-1;kShine=0}
     if(wk==='summon'){const g=Math.min(1,q/.8),fl=!!wind.flip,id2=q<.8?['kingConj1','kingConj2','kingConj3'][Math.min(2,Math.floor(g*3))]:'kingPitchUp',r=3+(BALLR[windN||1]-3)*g;   /* the ball grows on his raised hand; he sinks into his stance; then the leg comes up */
       const sw0=rage===2?'m':rage===1?'A':'h';let s2=wpic(id2,sw0,fl);if(pale)s2=paled(s2);shade(c,x,y+1,26);const yy=y+(q<.8?Math.floor(g*3):0);put(c,s2,x,yy);const hd=handAt(id2,x,yy,fl);snowballAt(c,hd.x,hd.y-r+2,r,t,q<.8);return}
     if(a&&a.kind==='throw'){const fl=a.flip,s2=wpic('kingPitchRel',rage===2?'m':rage===1?'A':'h',fl);shade(c,x,y+1,26);put(c,pale?paled(s2):s2,x,y);return}
@@ -11508,7 +11528,7 @@ const TVGame=(()=>{
     if(a&&a.kind==='punch'){const cur=Math.min(a.tg.length-1,Math.floor(e/PUNCH1)),e1=e-cur*PUNCH1,L=lungeAt(a.tg[cur]),lx=L.x+WINTER.kingLunge.rows[0].length/2,ly=L.y+WINTER.kingLunge.rows.length;
       const home={x,y},hop=(f,k,id2)=>{const s2=wpic(id2,swap);put(c,pale?paled(s2):s2,Math.round(f.x+(lx-f.x)*k),Math.round(f.y+(ly-f.y)*k-Math.sin(k*Math.PI)*8))};
       if(e1<.12){hop(home,e1/.12,'kingB3');return}
-      if(e1<.5){const s2=wpic('kingLunge',swap);shade(c,lx,ly+1,22);c.drawImage(pale?paled(s2):s2,Math.round(L.x),Math.round(L.y)+(e1<.16?-2:0));return}
+      if(e1<.5){const s2=wpic('kingLunge',swap,true);shade(c,lx,ly+1,22);c.drawImage(pale?paled(s2):s2,Math.round(L.x),Math.round(L.y)+(e1<.16?-2:0));return}
       hop(home,1-(e1-.5)/.12,'kingB3');return}
     if(wk==='quake'||a&&a.kind==='quake'){id='kingBare';if(a&&a.kind==='quake'){const ph=e%.5;if(e<1.5&&ph>.14&&ph<.3)dy=2}}
     const mad=a&&a.kind==='rage';
@@ -11516,6 +11536,7 @@ const TVGame=(()=>{
     else if(rage===2){dx+=Math.round(Math.sin(T*55));dy+=Math.floor(t*3.4)%2}                                              /* beside himself: he never stands still again */
     else if(rage===1&&Math.floor(T*1.3)%3===0)dx+=Math.round(Math.sin(T*50)*.8);                                          /* angry: a tremble comes and goes */
     let s=wpic(id,swap);if(pale)s=paled(s);shade(c,x,y+1,26);put(c,s,x+dx,y+dy);
+    if(wk==='punch'&&id==='kingB3'){const s0=wind.b0+3*wind.beat,k=(T-s0)/Math.max(.1,wind.t0+wind.dur-s0);if(k>=0)fistShine(c,x+dx+18,y+dy-27,Math.min(1,k),T-s0,t)}
     if(rage&&!pale){const ex=x+dx,ey=y+dy-46,p=.5+.5*Math.sin(T*(rage>1?17:9));   /* his eyes: a red glow round each; at the last they burn white and leave a streak */
       for(const sx of [-3,3]){disc(c,ex+sx,ey,(rage>1?2:1)+Math.round(p),`rgba(255,40,20,${(rage>1?.2:.15)+.1*p})`);if(rage>1){P(c,ex+sx-(sx<0?4:0),ey,5,1,`rgba(255,90,40,${(.35+.3*p).toFixed(2)})`);P(c,ex+sx,ey,1,1,'#ffffff')}}}
     if(wk==='punch'&&rage===2){const p=.5+.5*Math.sin(T*30);disc(c,x-12,y-24,Math.round(4+q*6+p*2),`rgba(255,60,30,${(.2+.25*q).toFixed(2)})`)}}   /* the last straw: his fist glows as he gathers himself to rush you all */
@@ -11553,7 +11574,7 @@ const TVGame=(()=>{
     if(ko>0)for(let k=0;k<3;k++)P(c,hx+Math.cos(T*9+k*2.09)*6,hy-15+Math.sin(T*9+k*2.09)*2,k?1:2,k?1:2,k%2?'#ffe36a':'#ffffff');
     blizzard(c,now())}
   /* ---------- the scene ---------- */
-  function frame(){if(!on)return;raf=requestAnimationFrame(frame);const T=now(),dt=Math.min(.05,T-last);last=T;const t=T-t0;
+  function frame(){if(!on)return;raf=requestAnimationFrame(frame);const T=now(),dt=Math.min(.05,T-last);last=T;const t=T-t0;if(T>catchAt){catchAt=T+.4;catchUp()}
     cast=Math.max(0,cast-dt);pcast=Math.max(0,pcast-dt);hurt=Math.max(0,hurt-dt);flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt);
     if(shown>hp)shown=Math.max(hp,shown-dt*40);
     const c=cx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);const sc=cv.width/FW;c.setTransform(sc,0,0,sc,(OX+(shake?Math.round(R(-2,2)):0))*sc,0);
@@ -11567,7 +11588,7 @@ const TVGame=(()=>{
       for(const sx of [-1,1]){const g=.5+.5*Math.sin(t*9+sx);disc(c,W/2+sx*w*.245,(H-h)/2+h*.1,Math.round(7+g*2),foe==='necro'?`rgba(125,255,154,${.07+.04*g})`:`rgba(255,160,60,${.09+.05*g})`)}}
     else room(c,t);
     const fx=Math.round(W/2),fy=foe==='king'?Math.round(KY0()+(KY1()-KY0())*kdShown):d3?Math.round(H*.6):Math.round(H*.2)+(foe==='necro'?36:34),wx=Math.round(W/2),wy=d3?Math.round(H*.95):H-Math.round(H*.16)-2+(foe==='king'?7:0);   /* against the Winter King the doll stands further down, nearer you */
-    if(foe==='king'){kingFeet={x:fx,y:fy};elves(c,fx,KY0(),T,t,false)}   /* the elves stand at the gate: whenever he comes forward he is in front of them */
+    if(foe==='king'){kingFeet={x:fx,y:fy};footprints(c,T);elves(c,fx,KY0(),T,t,false)}   /* the elves stand at the gate: whenever he comes forward he is in front of them */
     {const fall=ending==='won'?T-endAt:-1;c.save();
       if(fall>=0){const j=fall<.9?Math.round(Math.sin(fall*70)*2.5*(1-fall/.9)):0;c.translate(fx+j,fy);   /* it reels; then the necromancer sinks into a heap, the dragon tips over and drops */
         if(foe==='necro'){const q=Math.max(0,Math.min(1,(fall-.9)/1.6)),e=q*q*(3-2*q);c.scale(1+.32*e,1-.8*e)}else{const q=Math.max(0,Math.min(1,(fall-.9)/1));c.rotate(q*q*Math.PI/2)}c.translate(-fx,-fy);
@@ -11808,7 +11829,7 @@ const TVGame=(()=>{
   /* the bigger the crowd it calls, the longer it winds up: about 1.5 s for one, 4 s for eight (ending on a beat) */
   function startWind(T,kind){if(foe==='king'){kind=kind||kingPlan();if(!kind){nextAttack(T);return}windN=kind==='summon'?Math.max(1,Math.min(4,5-snowmen().length,small?1:ri(1,4))):0;const want=kind==='summon'?1.2+windN*.6:2.5,g=Tune.grid();let t1=g.at0+Math.ceil((T+want-g.at0)/g.beat)*g.beat;wind={t0:T,dur:t1-T,kind};
       if(kind==='summon'){wind.flip=Math.random()<.5;S8.conjure(wind.dur)}
-      if(kind==='punch'){const tb=g.at0+Math.ceil((T+.05-g.at0)/g.beat)*g.beat,nb=rage===2?5:4;wind={t0:T,b0:tb,beat:g.beat,dur:tb-T+nb*g.beat,kind,nb}}else if(kind!=='summon')S8.windup(wind.dur);
+      if(kind==='punch'){const tb=g.at0+Math.ceil((T+.05-g.at0)/g.beat)*g.beat,nb=rage===2?7:6;wind={t0:T,b0:tb,beat:g.beat*1.5,dur:tb-T+nb*g.beat,kind,nb}}   /* 1, 2, 3 every beat and a half, then a held shine on his fist; the punch still lands on the beat */else if(kind!=='summon')S8.windup(wind.dur);
       if(T>guardAt&&jin.mode==='home'&&Math.random()<.6){jin={mode:'guard',t0:T,dur:wind.dur+1.2};guardAt=T+R(30,45);S8.twirl()}return}   /* Jingle jumps in front of him */
     windN=small?ri(1,2):ri(5,8);const want=1.1+windN*.36,g=Tune.grid();let t1=g.at0+Math.ceil((T+want-g.at0)/g.beat)*g.beat;wind={t0:T,dur:t1-T};S8.windup(wind.dur);if(foe==='necro')raise(windN,T,wind.dur)}
   function breakWind(){if(foe==='king'&&wind&&wind.kind==='summon')ballDrop(windN||1,!!wind.flip);hushWind();for(const r of risers)for(let j=0;j<5;j++)sparks.push({x:r.x+R(-5,5),y:r.y-R(0,8),vx:R(-15,15),vy:R(-20,10),l:.5,c:'#cfc9b6'});risers=[];wind=null;stagger=1.1;cast=0;S8.crack();nextAttack(now());const w=band?.querySelector('.tvg-hp u');if(w){w.classList.remove('broke');void w.offsetWidth;w.classList.add('broke')}}
@@ -11990,7 +12011,7 @@ const TVGame=(()=>{
      candy cane (which knocks her silly for a while); a box's strike goes through. Both laugh at what goes wrong for you,
      and sometimes for no reason. The ice (ice[i]: 2 whole, 1 cracked) and the scrawls (scr[i]: the number) stay with their sheet ---------- */
   /* he walks: kd is how far he has come from the gate towards you (0..1); in punching range at 1. Every blow of yours pushes him back */
-  let lastFlip=false,splatAt=null,kd=0,kdShown=0,kStep=0,kPush=0,kBeat=-1,kingFeet={x:0,y:0},heroXs=[80],heroY=80;const KY0=()=>Math.round(H*.6)+4,KY1=()=>Math.round(H*.77)+4,NSTEP=4,STEPD=.62,STEPP=.5;let kWalk=null,kStepAt=0,kFoot=0,kTumble=0;
+  let lastFlip=false,splatAt=null,kd=0,kdShown=0,kStep=0,kPush=0,kBeat=-1,kingFeet={x:0,y:0},heroXs=[80],heroY=80;const KY0=()=>Math.round(H*.6)+4,KY1=()=>Math.round(H*.77)+4,NSTEP=4,STEPD=1.05,STEPP=.85;let prints=[];let kWalk=null,kStepAt=0,kFoot=0,kTumble=0;
   let kingHurt=false,rage=0,scare=0,scareAt=0,tinDizzy=0,steamAt=0;const GLIDE=.55,ELF_DMG=4;
   let ice=new Array(81).fill(0),scr=new Array(81).fill(0),FREEZE=7,kact=null,ko=0,jin={mode:'home',t0:0},laughJ=0,laughT=0,elf=null,elfAt=0,guardAt=0,gigAt=0,gigNext=0,lastKing='',iceTap=[-1,0];
   const frost=new Array(81).fill(0),iceShown=new Array(81).fill(-1),WRITE=2.4;
@@ -12005,7 +12026,7 @@ const TVGame=(()=>{
       for(let i=0;i<81;i++){if(i===not||taken.has(i)||out.includes(i)||ice[i])continue;const nb=NB4(i).filter(freezable);if(!nb.length)continue;
         const sc=(G.vals[i]?1.2:0)+(pair&&nb.some(j=>near.has(j))?3:0)+Math.random()*2.5;if(sc>bs){bs=sc;best=i}}
       if(best<0)break;out.push(best)}return out}
-  function winterReset(){kSwat=0;kDrop=null;kStun=0;splatAt=null;kd=kdShown=0;kPush=0;kWalk=null;kStepAt=0;kTumble=0;kingHurt=false;rage=0;scare=0;tinDizzy=0;ice.fill(0);scr.fill(0);frost.fill(0);kact=null;ko=0;jin={mode:'home',t0:0};laughJ=laughT=0;elf=null;lastKing='';const T=now();elfAt=T+26;guardAt=T+40;gigNext=T+12}
+  function winterReset(){kSwat=0;kDrop=null;kStun=0;splatAt=null;kd=kdShown=0;kPush=0;kWalk=null;kStepAt=0;kTumble=0;kingHurt=false;rage=0;scare=0;tinDizzy=0;ice.fill(0);scr.fill(0);frost.fill(0);kact=null;ko=0;prints=[];jin={mode:'home',t0:0};laughJ=laughT=0;elf=null;lastKing='';const T=now();elfAt=T+26;guardAt=T+40;gigNext=T+12}
   /* cold breath: little squares of white that drift from the snowman's mouth to the square it blows on */
   function breath(x,y,dx,dy){const e=document.createElement('i');e.className='tvg-breath';e.style.left=(x+R(-3,3)).toFixed(1)+'px';e.style.top=(y+R(-3,3)).toFixed(1)+'px';e.style.setProperty('--dx',(dx+R(-5,5)).toFixed(1)+'px');e.style.setProperty('--dy',(dy+R(-5,5)).toFixed(1)+'px');layer.appendChild(e);setTimeout(()=>e.remove(),560)}
   function snowBits(m){for(let k=0;k<8;k++){const b=document.createElement('i');b.className='tvg-snowbit';b.style.left=m.x+R(6,26)+'px';b.style.top=m.y+R(6,26)+'px';b.style.setProperty('--dx',R(-34,34)+'px');b.style.setProperty('--dy',R(-30,8)+'px');layer.appendChild(b);setTimeout(()=>b.remove(),800)}}
@@ -12112,7 +12133,9 @@ const TVGame=(()=>{
     {const fr=hp/hpMax(),l=fr<=.1?2:fr<=.5?1:0;if(l>rage&&hp>0&&!(kact&&kact.kind==='rage'))rageGo(T,l)}
     scare=Math.max(0,scare-dt);kPush=Math.max(0,kPush-dt);kStep=0;
     kTumble=Math.max(0,kTumble-dt);kSwat=Math.max(0,kSwat-dt);kStun=Math.max(0,kStun-dt);
-    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD),e=k*k*(3-2*k);kd=kWalk.from+(kWalk.to-kWalk.from)*e;if(k>=1){kWalk=null;kStepAt=T+STEPP/(1+rage*.5);S8.kstep();shake=Math.max(shake,.14);for(let j=0;j<8;j++)sparks.push({x:kingFeet.x+R(-20,20),y:kingFeet.y,vx:R(-30,30),vy:R(-25,-5),g:60,l:R(.3,.5),c:j%2?'#ffffff':'#cfe0f4'})}}
+    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD),e=k*k*(3-2*k);kd=kWalk.from+(kWalk.to-kWalk.from)*e;if(k>=1){const fx2=kingFeet.x+(kWalk.foot?-12:8);kWalk=null;kStepAt=T+STEPP/(1+rage*.5);S8.kstep();shake=Math.max(shake,.34);   /* a giant comes down: the picture jumps, snow bursts from under his boot */
+      for(let j=0;j<18;j++)sparks.push({x:fx2+R(-9,9),y:kingFeet.y-R(0,2),vx:R(-55,55),vy:R(-60,-12),g:110,l:R(.35,.7),c:j%3?'#ffffff':'#cfe0f4'});
+      prints.push({x:fx2,y:kingFeet.y,t:T,flip:fx2<kingFeet.x});if(prints.length>16)prints.shift()}}
     else if(kingHurt&&!kact&&!wind&&!kDrop&&!kStun&&kd<.999&&!kTumble&&T>kStepAt){kWalk={t0:T,from:kd,to:Math.min(1,(Math.round(kd*NSTEP)+1)/NSTEP),foot:kFoot=1-kFoot}}   /* he walks up to you, one stride at a time */
     if(kingHurt&&!kWalk&&kd>=.999&&!wind&&!kact&&spawnAt-T>2.5)spawnAt=T+R(.8,2);   /* in front of you he soon strikes */
     kStep=kWalk?1:0;
@@ -12150,6 +12173,14 @@ const TVGame=(()=>{
      (rows and columns that come complete do nothing). Waits until the sheet's puzzle is really on the page */
   function prime(n,k=0){if(!on||ending||sheet!==n)return;if(dailyKey!==sheetKey(n)||!G.puz){if(k<40)setTimeout(()=>prime(n,k+1),80);return}
     for(let b=0;b<9;b++){const cs=boxCells(b);if(sealed.has(b)||!cs.every(j=>G.vals[j]&&G.vals[j]===G.sol[j]))continue;const u=UNITS.find(x=>x.t==='Box'&&x.c.includes(cs[0]));struck.add(u.t+UNITS.indexOf(u));chargeBox(b)}}
+  /* a safety net: a box or line finished some other way than by writing its last number (undo, redo, a number that comes back)
+     still counts: twice a second any finished, right, not yet struck unit is struck as if just written. What was finished when the
+     sheet was put in is left as it was (boxes there start charged already) */
+  let catchAt=0,baseFor=-1,base=new Set(),catchOff=false;
+  function catchUp(){if(catchOff||!on||ending||!G.puz||G.done||!G.sol)return;const key=sheet+':'+G.sol.join('');
+    const fin=UNITS.filter(u=>u.c.every(j=>G.vals[j]&&G.vals[j]===G.sol[j]));
+    if(baseFor!==key){baseFor=key;base=new Set(fin.map(u=>u.t+UNITS.indexOf(u)));return}
+    const miss=fin.filter(u=>{const id=u.t+UNITS.indexOf(u);return!struck.has(id)&&!base.has(id)});if(miss.length)hit(miss[0].c[0],miss)}
   function load(n,first){keepPage();sheet=n;const p=pages[n],isNew=p.st==='new';clearMinions();struck.clear();for(const x of p.struck)struck.add(x);charged.clear();for(const x of p.charged)charged.add(x);sealed.clear();for(const x of p.sealed)sealed.add(x);sheetFin=p.fin;gridCharged=p.grid;burn=(p.burn||new Array(81).fill(0)).slice();ice=(p.ice||new Array(81).fill(0)).slice();scr=(p.scr||new Array(81).fill(0)).slice();frost.fill(0);elfAbort();if(p.st==='new')p.st='open';const k=sheetKey(n);
     if(first){const go=()=>{stash();loadDailyNow(k);setImmersed(true)};placeSpecial(go);if(opened&&dailyKey!==k)go()}   /* a page still turning makes placeSpecial give up: the sheet is put in directly then */else{stash();loadDailyNow(k)}
     paintCharges();if(first)spawnAt=now()+9;hud();setTimeout(()=>nameSheet(false),first?60:0);if(isNew)setTimeout(()=>prime(n),first?120:0)}
@@ -12779,7 +12810,7 @@ const TVGame=(()=>{
   function sweep(){if(S.daily)for(const k of Object.keys(S.daily))if(key(k))delete S.daily[k];if(playMode==='daily'&&key(dailyKey))leaveDaily(false)}
   return{pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:i=>isSealed(i)||i>=0&&foe==='king'&&ice[i]>0,scrawled:i=>on&&foe==='king'&&scr[i]>0&&G.vals[i]===scr[i],scrawlNo,tapIce,get ice(){return ice},get frost(){return frost},get scr(){return scr},get elf(){return elf},get jingle(){return jin.mode},get kact(){return kact},get ko(){return ko},
     _king:k=>{spawnAt=now()+60;startWind(now(),k)},get kd(){return kd},set kd(v){kd=kdShown=v},_kingDo:k=>kingDo(k,now()),_dmg:(d,big)=>damage(d,big),get guard(){return kingHurt&&!wind&&!kact&&!kWalk&&!kTumble&&!kDrop&&!kStun},_elf:()=>{if(!elf)elfGo(now())},_guard:d=>{jin={mode:'guard',t0:now()-1,dur:d||5}},_freeze:v=>{FREEZE=v},_snow:to=>minion(to),get rage(){return rage},get kingHurt(){return kingHurt},get scare(){return scare},_plan:()=>{lastKing='';return kingPlan()},_flick:()=>{const f=elf;if(!f)return false;f.svg?.remove();f.svg=null;f.phase='thrown';f.k=0;f.sx=f.x;f.sy=f.y;return true},_prime:()=>{sealed.clear();charged.clear();struck.clear();prime(sheet)},_quiet:()=>{spawnAt=elfAt=guardAt=gigNext=now()+600},get hero(){return heroId},mendable,turnOver,turnBack,get over(){return!!over},verso,turnStart,turnMove,turnEnd,get turning(){return!!drag},_burnAway:()=>burnAway(),_bloom:()=>bloomAway(),_scatter:()=>scatterAway(),_shot:(sp,big)=>{shots.push({k:0,d:big?.33:.39,big:!!big,c:'#fff',sp,go:()=>{hurt=.35;shake=big?.3:.12;S8.hit()}})},_charge:()=>{sheetFin=true;charged.clear();revive()},mend,get burn(){return burn},set _hero(v){if(HEROES[v])heroId=v},heroes:HERO_IDS,heroAt,get pages(){return pages.slice(1).map(p=>p.st)},get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
-    _spawn:()=>spawn(true),_burnTime:v=>{BURN=v},_blow:()=>puff(),_hp:v=>{hp=v;shown=v},_calm:()=>{rage=0},get windBus(){return windBus},_break:()=>{if(wind)damage(1,false)},SPELLS,get spellName(){return spellName()},_finale:sp=>finale(sp,()=>{}),_wind:()=>{spawnAt=now()+60;startWind(now())},throwBox,throwGrid,get charged(){return[...charged]},get gridCharged(){return !!gridCharged},get wind(){return wind},_shake:()=>shakeOff(),_small:v=>{small=!!v;spawnAt=now()+60},join,invite,get coop(){return coop},get two(){return two()},get players(){return nP()},previewPic,get hpMax(){return hpMax()},heroAt,Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
+    _spawn:()=>spawn(true),_burnTime:v=>{BURN=v},_blow:()=>puff(),_hp:v=>{hp=v;shown=v},_calm:()=>{rage=0},get charged(){return[...charged]},set catchOff(v){catchOff=v;baseFor=-1},get sealedBoxes(){return[...sealed]},get windBus(){return windBus},_break:()=>{if(wind)damage(1,false)},SPELLS,get spellName(){return spellName()},_finale:sp=>finale(sp,()=>{}),_wind:()=>{spawnAt=now()+60;startWind(now())},throwBox,throwGrid,get charged(){return[...charged]},get gridCharged(){return !!gridCharged},get wind(){return wind},_shake:()=>shakeOff(),_small:v=>{small=!!v;spawnAt=now()+60},join,invite,get coop(){return coop},get two(){return two()},get players(){return nP()},previewPic,get hpMax(){return hpMax()},heroAt,Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
 /* tvgame.js: end */
 /* Nine Quiet Pages (written and played by Alexander Tea): the music of the book, everywhere but the bookshop, whose own tunes and carols
    stay. His MIDI file, played on the GeneralUser concert grand (music/pages/pages.bank: tools/carolbank/bake.py with PIANO_LEN=8, only
@@ -21451,8 +21482,9 @@ function openTV(){
      behind the menu it plays on, dimmed. The set remembers whether it was on (S.tvOn): opened switched off, it is dark */
   const scr0=v.querySelector('#tvScreen'),live=document.createElement('div');live.className='tv-live';live.id='tvLive';scr0.insertBefore(live,scr0.querySelector('.tv-grid'));
   const menuFirst=/[?&]test\b/.test(location.search)&&!window.__pagesOn;   /* the tests that know nothing of the concert find the menu, as before, and a set that forgets it was switched off */
-  const watch=on=>{if(on&&menuFirst)return;scr0.classList.toggle('watching',!!on);if(!live.firstChild){const sr=scr0.getBoundingClientRect(),A=innerWidth/innerHeight,a=sr.width/(sr.height||1);
-    live.innerHTML=Concert.html(sr.width*.96,sr.height*.96);if(reduced)Concert.still(live)}};
+  const watch=on=>{if(on&&menuFirst)return;scr0.classList.toggle('watching',!!on);const w=scr0.offsetWidth,h=scr0.offsetHeight;   /* the size of the glass itself, not its size on screen: measured while the set still zooms in, the title came out far too big */
+    if(w>20&&h>20&&(!live.firstChild||Math.abs(w-(live._w||0))>live._w*.08||Math.abs(h-(live._h||0))>live._h*.08)){live._w=w;live._h=h;live.innerHTML=Concert.html(w*.96,h*.96);if(reduced)Concert.still(live)}};
+  const refit=()=>{if(!v.isConnected){removeEventListener('resize',refit);return}if(scr0.classList.contains('watching'))watch(true)};addEventListener('resize',refit);   /* turned or unfolded: the picture is drawn again for the new glass */
   v._watch=watch;live.addEventListener('click',()=>{if(v.dataset.busy||v.dataset.dead)return;sfx.tick();watch(false);if(PAD.active)padFocus(v.querySelector('[data-ch="5"]'),'dialog')});
   if(S.tvOn===false&&!menuFirst){v.dataset.dead='1';v.classList.add('tv-dead')}else{sfx.tvOn();setTimeout(()=>{if(v.isConnected&&!v.dataset.dead)watch(true)},reduced?0:60)}
   if(M.id==='walnut'){const ant=v.querySelector('#tvAnt'),scr=v.querySelector('#tvScreen'),L=v.querySelector('#antL'),R=v.querySelector('#antR');let a={l:-40,r:40},drag=null;const home={l:-40,r:40};
