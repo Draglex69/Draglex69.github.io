@@ -4129,6 +4129,211 @@ body.tvgame #fPage{cursor:default}
 .hc-pop{position:fixed;z-index:470;width:26px;height:26px;pointer-events:none;transform:translate(-50%,-50%)}
 .hc-pop .coin{width:26px;height:26px;box-shadow:inset 0 0 0 2px rgba(120,70,0,.5),0 0 12px rgba(255,230,150,.85)}
 @media (prefers-reduced-motion:reduce){.wallet,.wallet.shut{transition:opacity .2s}}
+/* the cover: no "Tap to open" any more; the clasp opens the book, and glows softly the first time */
+.cover .open-hint{display:none!important}
+.cover .strap{cursor:pointer}
+.cover .strap.glow{animation:claspGlow 1.4s ease-in-out 3}
+@keyframes claspGlow{0%,100%{filter:none;box-shadow:inset 0 0 0 1.5px var(--gild)}50%{filter:brightness(1.35);box-shadow:inset 0 0 0 1.5px var(--gild),0 0 14px 4px rgba(246,214,130,.65)}}
+@media (prefers-reduced-motion:reduce){.cover .strap.glow{animation:none;box-shadow:inset 0 0 0 1.5px var(--gild),0 0 12px 3px rgba(246,214,130,.55)}}
+/* the Toy Machine: its icon a little further in from the bookstore's edge; the Stamp Album a small icon beside the title */
+.shop-gacha{left:24px}@media(max-width:600px){.shop-gacha{left:18px}}
+.toc.gacha-card h2{position:relative;display:flex;align-items:center;justify-content:center;gap:10px}
+.toc.gacha-card h2 .gc-album{position:static;align-self:center;display:inline-flex;padding:4px;border:1px solid #c9a86a;border-radius:50%;background:rgba(30,18,8,.75);width:36px;height:36px;justify-content:center;align-items:center;margin:0;flex:none}
+.toc.gacha-card h2 .gc-album svg{width:22px;height:24px}
+.toc.gacha-card h2 .gc-album:active{transform:scale(.92)}
+/* dolls: the plushie's picture, and over it (masked to its shape) its rarity's finish */
+.doll{position:relative;display:inline-block;width:84px;height:84px}
+.doll img{display:block;width:100%;height:100%;object-fit:contain}
+.doll .dl-fin{position:absolute;inset:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;pointer-events:none}
+.dfin-N .dl-fin{display:none}
+.dfin-R .dl-fin{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 62%) 0 0/250% 100%;mix-blend-mode:screen;animation:dlSheen 3s linear infinite}
+.dfin-SR .dl-fin{background:linear-gradient(120deg,#ff6b6b,#ffd166,#7bd389,#6ec6ff,#b48cff,#ff6b6b) 0 0/300% 100%;mix-blend-mode:overlay;opacity:.85;animation:dlSheen 4s linear infinite}
+.dfin-S .dl-fin{background:linear-gradient(115deg,rgba(232,185,49,.55) 30%,rgba(255,250,210,.95) 48%,rgba(232,185,49,.55) 62%) 0 0/250% 100%;mix-blend-mode:hard-light;animation:dlSheen 3.2s linear infinite}
+.dfin-SS .dl-fin{background:linear-gradient(120deg,#c0182b,#ffcf4a 45%,#c0182b 70%,#ffcf4a) 0 0/250% 100%;mix-blend-mode:overlay;opacity:.95;animation:dlSheen 3.6s linear infinite}
+.dfin-SSS .dl-fin{background:linear-gradient(120deg,#ff6b6b,#ffd166,#7bd389,#6ec6ff,#b48cff,#ff6b6b) 0 0/300% 100%;mix-blend-mode:hard-light;opacity:.9;animation:dlSheen 2.6s linear infinite}
+.doll .dl-sp{position:absolute;inset:-8%;pointer-events:none;background:radial-gradient(circle,#fff 0 1.5px,transparent 2.5px) 10% 20%/30% 30%,radial-gradient(circle,#fff8d0 0 1.2px,transparent 2px) 60% 70%/26% 26%;animation:dlTw 1.6s ease-in-out infinite alternate}
+@keyframes dlSheen{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes dlTw{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.doll .dl-fin,.doll .dl-sp{animation:none}}
+/* a doll won */
+.dl-veil{position:fixed;inset:0;z-index:520;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(8,5,12,0);transition:background .3s;cursor:pointer}
+.dl-veil.on{background:rgba(8,5,12,.78)}
+.dl-stage{position:relative;width:min(70vw,300px);height:min(70vw,300px);display:grid;place-items:center}
+.dl-rays{position:absolute;inset:-20%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,230,150,.22) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:dlSpin 14s linear infinite}
+.dl-rays.rar-SS,.dl-rays.rar-SSS{background:repeating-conic-gradient(from 0deg,rgba(255,120,120,.25) 0 8deg,rgba(255,220,120,.22) 8deg 16deg,transparent 16deg 24deg)}
+@keyframes dlSpin{to{transform:rotate(360deg)}}
+.doll.dl-big{width:100%;height:100%;transform:scale(.2) rotate(-20deg);opacity:0;transition:transform .7s cubic-bezier(.3,1.5,.5,1) .15s,opacity .3s .15s}
+.dl-veil.on .doll.dl-big{transform:none;opacity:1;animation:dlBob 3s ease-in-out .9s infinite}
+@keyframes dlBob{50%{transform:translateY(-8px) rotate(2deg)}}
+.dl-info{text-align:center;color:#f6ead0;font:400 16px/1.4 var(--deco,Georgia,serif);opacity:0;transition:opacity .4s .6s}
+.dl-veil.on .dl-info{opacity:1}
+.dl-info b{display:block;font:400 26px/1.2 var(--deco2,Limelight,serif);letter-spacing:.06em}
+.dl-info b.rar-R{color:#8fb8ff}.dl-info b.rar-SR{color:#c9a2ff}.dl-info b.rar-S{color:#f2c84a}.dl-info b.rar-SS{color:#ff8a8a}.dl-info b.rar-SSS{background:linear-gradient(90deg,#ff6b6b,#ffd166,#7bd389,#6ec6ff,#b48cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dl-info p{margin:4px 0 12px}
+/* the doll shelf */
+.dshelf{max-width:520px}
+.ds-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 14px}
+.ds-cell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;background:rgba(120,80,30,.08);box-shadow:inset 0 0 0 1px rgba(120,80,30,.2)}
+.ds-cell.focus{box-shadow:inset 0 0 0 2px #c9a24a}
+.ds-cell small{font:400 13px/1.2 var(--deco,Georgia,serif);color:#4a3218;text-align:center}
+.ds-cell em{font:700 11px/1.3 var(--deco,Georgia,serif);font-style:normal;text-align:center}
+.ds-cell em span{display:inline-block;padding:0 5px;border-radius:8px;background:#efe1c4;margin:1px}
+.ds-cell em .rar-R{color:#1f4fa8}.ds-cell em .rar-SR{color:#6a2fb0}.ds-cell em .rar-S{color:#9a6a10}.ds-cell em .rar-SS{color:#a8202e}
+.ds-cell.none .ds-gap{width:84px;height:84px;border-radius:50%;background:rgba(120,80,30,.12)}
+.ds-cell.none small{opacity:.55}
+.cm-dl{background:linear-gradient(90deg,#5a1620,#8a2430 45%,#5a1620)}
+.cm-dl i{background:radial-gradient(circle at 50% 45%,#f0cf70 0 2.4px,transparent 2.6px),#2f5a3a}
+.tk3-win{overflow:visible;clip-path:inset(0 -300px -300px -300px)}   /* hidden above the dispenser only: free to lean out to the side */
+/* the bookstore's shelves: a row that is not full sits in the middle, not against the left */
+.shop .shelf,.shop .shelf:not(.mine){display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px}
+.shop .shelf>*{flex:0 0 118px;max-width:118px;min-width:0;box-sizing:border-box}
+@media(max-width:520px){.shop .shelf>*{flex:0 0 calc((100% - 20px)/3);max-width:calc((100% - 20px)/3)}}
+.shop .shelf>p,.shop .shelf>.empty{flex:0 0 100%;max-width:100%}
+/* stronger finishes, so the rarities tell apart even at a glance */
+.dfin-R .dl-fin{background:linear-gradient(115deg,rgba(180,205,255,.45) 30%,rgba(255,255,255,.95) 48%,rgba(180,205,255,.45) 62%) 0 0/250% 100%;mix-blend-mode:hard-light;opacity:.8}
+.dfin-SR .dl-fin{mix-blend-mode:hard-light;opacity:.62}
+/* ===== the doll rarities, a ladder: each keeps what the one before had and adds a layer =====
+   N plain on a wooden stand · R silver glitter, a silver glow, silver stand · SR + a rainbow holo sweep and a rainbow aura, prism stand
+   S gold metal with a shine, gold dust rising, a gold aura, gold stand · SS ruby gold, turning rays, a pulsing red-gold aura, sparkles, ruby stand
+   SSS prismatic crystal, rainbow rays, stars going round, a crown of light, crystal stand */
+.doll{position:relative;display:inline-block;isolation:isolate}
+.doll .dl-body{position:absolute;left:6%;right:6%;top:0;bottom:12%;z-index:2}
+.doll .dl-body img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.doll>img{display:none}
+.doll .dl-fin,.doll .dl-gl{position:absolute;inset:0;-webkit-mask:var(--m) 50% 100%/contain no-repeat;mask:var(--m) 50% 100%/contain no-repeat;pointer-events:none}
+.doll .dl-stand{position:absolute;left:16%;right:16%;bottom:2%;height:13%;border-radius:50%;z-index:1;background:radial-gradient(ellipse at 50% 35%,#b98a55,#7a4f28 60%,#4a2e16);box-shadow:0 3px 0 #3a2410,0 5px 8px rgba(0,0,0,.4)}
+.doll .dl-aura{position:absolute;inset:4% 0 8%;border-radius:50%;z-index:0;filter:blur(10px);opacity:.75}
+.doll .dl-rays{position:absolute;inset:-14%;z-index:0;border-radius:50%;-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);animation:dlSpin 12s linear infinite}
+.doll .dl-dust,.doll .dl-sp{position:absolute;inset:-6% 0 10%;z-index:3;pointer-events:none}
+/* N: nothing but the wooden stand */
+.dfin-N .dl-fin{display:none}
+/* R: silver */
+.dfin-R .dl-stand,.dfin-SR .dl-stand{background:radial-gradient(ellipse at 50% 30%,#ffffff,#c9d2e2 45%,#7d8799);box-shadow:0 3px 0 #59606e,0 5px 8px rgba(0,0,0,.4)}
+.dfin-R .dl-body img{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px rgba(190,215,255,.9))}
+.dfin-R .dl-aura{background:radial-gradient(circle,rgba(210,225,255,.8),transparent 70%)}
+.dfin-R .dl-fin{display:block;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 48%,transparent 60%) 0 0/250% 100%;mix-blend-mode:screen;opacity:.9;animation:dlSheen 3s linear infinite}
+.doll .dl-gl{background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/9px 9px,radial-gradient(circle,#eaf2ff 0 .9px,transparent 1.5px) 4px 5px/13px 11px;mix-blend-mode:screen;animation:dlGlit 1.2s steps(3) infinite}
+@keyframes dlGlit{0%{opacity:.95;background-position:0 0,4px 5px}33%{opacity:.4;background-position:3px 4px,1px 9px}66%{opacity:.85;background-position:6px 2px,7px 2px}100%{opacity:.95;background-position:0 0,4px 5px}}
+/* SR: + rainbow holo */
+.dfin-SR .dl-stand{background:conic-gradient(from 0deg,#ff8a8a,#ffd56a,#8ee08a,#7ccfff,#b8a0ff,#ff8a8a);box-shadow:0 3px 0 #6a5a8a,0 5px 8px rgba(0,0,0,.4),inset 0 2px 3px rgba(255,255,255,.7)}
+.dfin-SR .dl-body img{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px rgba(200,170,255,.95))}
+.dfin-SR .dl-aura{background:conic-gradient(#ff7a7a,#ffd56a,#7be07a,#6ec6ff,#b48cff,#ff7a7a);animation:dlSpin 6s linear infinite;opacity:.6}
+.dfin-SR .dl-fin{display:block;background:linear-gradient(120deg,#ff6b6b,#ffd166,#7bd389,#6ec6ff,#b48cff,#ff6b6b) 0 0/300% 100%;mix-blend-mode:hard-light;opacity:.7;animation:dlSheen 3.4s linear infinite}
+/* S: gold metal */
+.dfin-S .dl-body img,.dfin-SS .dl-body img{filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.15) drop-shadow(0 0 3px #fff3c0) drop-shadow(0 0 10px rgba(255,200,60,.95))}
+.dfin-S .dl-stand,.dfin-SS .dl-stand{background:radial-gradient(ellipse at 50% 30%,#fff6c8,#f0c040 45%,#a87a18);box-shadow:0 3px 0 #7a5410,0 5px 10px rgba(0,0,0,.45),0 0 12px rgba(255,210,80,.6)}
+.dfin-S .dl-aura{background:radial-gradient(circle,rgba(255,215,90,.95),transparent 68%);animation:dlPulse 2.4s ease-in-out infinite}
+.dfin-S .dl-fin,.dfin-SS .dl-fin{display:block;background:linear-gradient(115deg,transparent 32%,rgba(255,255,235,1) 47%,rgba(255,240,180,.4) 52%,transparent 62%) 0 0/250% 100%;mix-blend-mode:screen;animation:dlSheen 2.6s linear infinite}
+.dfin-S .dl-gl,.dfin-SS .dl-gl{background:radial-gradient(circle,#fffbe0 0 1.2px,transparent 1.8px) 0 0/10px 10px,radial-gradient(circle,#ffe58a 0 1px,transparent 1.6px) 5px 4px/14px 12px}
+.doll .dl-dust{background:radial-gradient(circle,#ffe58a 0 1.5px,transparent 2px) 10% 100%/22% 40%,radial-gradient(circle,#fff6c8 0 1.2px,transparent 1.8px) 60% 100%/30% 34%;animation:dlRise 2.2s linear infinite}
+@keyframes dlRise{from{background-position:10% 100%,60% 100%;opacity:1}to{background-position:14% -60%,56% -70%;opacity:.2}}
+@keyframes dlPulse{50%{transform:scale(1.12);opacity:1}}
+/* SS: ruby gold */
+.dfin-SS .dl-body img{filter:sepia(1) saturate(3.4) hue-rotate(-32deg) brightness(1.02) contrast(1.2) drop-shadow(0 0 3px #ffd6c0) drop-shadow(0 0 11px rgba(255,70,60,.95))}
+.dfin-SS .dl-stand{background:radial-gradient(ellipse at 50% 30%,#ffb0b0,#d0182e 45%,#6a0814);box-shadow:0 3px 0 #a87a18,0 0 0 2px #f0c040,0 5px 10px rgba(0,0,0,.45),0 0 14px rgba(255,60,60,.6)}
+.dfin-SS .dl-aura{background:radial-gradient(circle,rgba(255,90,70,.95),rgba(255,200,60,.5) 45%,transparent 70%);animation:dlPulse 1.8s ease-in-out infinite}
+.dfin-SS .dl-rays{background:repeating-conic-gradient(rgba(255,120,90,.55) 0 7deg,rgba(255,215,100,.4) 7deg 14deg,transparent 14deg 22deg)}
+.doll .dl-sp{background:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px) 12% 20%/34% 30%,radial-gradient(circle,#fff6d0 0 1.3px,transparent 2px) 70% 60%/30% 34%;animation:dlTw 1.1s ease-in-out infinite alternate}
+/* SSS: prismatic crystal */
+.dfin-SSS .dl-body img{filter:brightness(1.1) contrast(1.1) drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgba(190,140,255,1));animation:dlHue 4s linear infinite}
+@keyframes dlHue{from{filter:hue-rotate(0deg) brightness(1.1) drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgba(190,140,255,1))}to{filter:hue-rotate(360deg) brightness(1.1) drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgba(190,140,255,1))}}
+.dfin-SSS .dl-fin{display:block;background:linear-gradient(120deg,#ff6b6b,#ffd166,#7bd389,#6ec6ff,#b48cff,#ff6b6b) 0 0/300% 100%;mix-blend-mode:hard-light;opacity:.65;animation:dlSheen 2.2s linear infinite}
+.dfin-SSS .dl-stand{background:conic-gradient(from 30deg,#ffffff,#cfe8ff,#ffd6f6,#fff4c0,#d6ffe8,#ffffff);box-shadow:0 3px 0 #8a7ab0,0 0 0 2px rgba(255,255,255,.8),0 5px 10px rgba(0,0,0,.45),0 0 16px rgba(200,170,255,.9)}
+.dfin-SSS .dl-aura{background:conic-gradient(#ff7a7a,#ffd56a,#7be07a,#6ec6ff,#b48cff,#ff7a7a);animation:dlSpin 3s linear infinite,dlPulse 1.6s ease-in-out infinite;opacity:.85}
+.dfin-SSS .dl-rays{background:repeating-conic-gradient(rgba(255,120,120,.5) 0 6deg,rgba(255,220,110,.45) 6deg 12deg,rgba(120,220,140,.45) 12deg 18deg,rgba(110,190,255,.5) 18deg 24deg,rgba(190,140,255,.5) 24deg 30deg,transparent 30deg 36deg)}
+.dfin-SSS .dl-dust{background:radial-gradient(circle,#ffffff 0 1.5px,transparent 2px) 10% 100%/22% 40%,radial-gradient(circle,#d6b8ff 0 1.3px,transparent 1.9px) 60% 100%/30% 34%}
+.doll .dl-orb{position:absolute;inset:8% 4% 16%;z-index:4;animation:dlSpin 3.6s linear infinite;pointer-events:none}
+.doll .dl-orb b{position:absolute;width:12%;height:12%;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #c9a2ff)}
+.doll .dl-orb b:nth-child(1){left:44%;top:-6%}.doll .dl-orb b:nth-child(2){left:90%;top:62%;background:#fff3a8}.doll .dl-orb b:nth-child(3){left:-4%;top:62%;background:#a8e4ff}
+.doll .dl-crown{position:absolute;left:50%;top:-9%;width:20%;height:14%;transform:translateX(-50%);z-index:4;background:linear-gradient(#fff6c8,#f0c040);clip-path:polygon(0 100%,0 30%,22% 62%,50% 0,78% 62%,100% 30%,100% 100%);filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #ffd76a);animation:dlTw 1.3s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.doll .dl-gl,.doll .dl-dust,.doll .dl-orb,.doll .dl-rays,.doll .dl-aura,.dfin-SSS .dl-body img{animation:none}}
+/* glitter as glints, not dots: each <b> a four-point star that flashes and fades */
+.doll .dl-gl,.dfin-S .dl-gl,.dfin-SS .dl-gl{background:none;animation:none;mix-blend-mode:normal}
+.doll .dl-gl b,.doll .dl-sp b,.doll .dl-dust b{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) scale(0);background:var(--gc,#fff);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 2px var(--gc,#fff));animation:dlGlint var(--t,2s) ease-in-out var(--d,0s) infinite}
+.doll .dl-gl b.big,.doll .dl-sp b.big{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 6px var(--gc,#fff))}
+@keyframes dlGlint{0%,62%,100%{transform:translate(-50%,-50%) scale(0) rotate(0deg);opacity:0}72%{transform:translate(-50%,-50%) scale(1) rotate(20deg);opacity:1}84%{transform:translate(-50%,-50%) scale(.35) rotate(45deg);opacity:.7}}
+.dfin-R .dl-gl,.dfin-SR .dl-gl{--gc:#f4f8ff}
+.dfin-S .dl-gl,.dfin-S .dl-dust{--gc:#fff2a8}
+.dfin-SS .dl-gl,.dfin-SS .dl-dust,.dfin-SS .dl-sp{--gc:#ffd0a0}
+.dfin-SSS .dl-gl b,.dfin-SSS .dl-dust b,.dfin-SSS .dl-sp b{--gc:hsl(var(--h),100%,82%)}
+.doll .dl-sp{background:none;animation:none;inset:-10% -6% 6%}
+.doll .dl-dust{background:none;animation:none}
+.doll .dl-dust b{width:6%;top:auto;bottom:0;animation:dlDrift var(--t,2.4s) linear var(--d,0s) infinite}
+@keyframes dlDrift{0%{transform:translate(-50%,0) scale(.3) rotate(0);opacity:0}20%{opacity:1;transform:translate(-50%,-25%) scale(1) rotate(30deg)}100%{transform:translate(-30%,-900%) scale(.2) rotate(140deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.doll .dl-gl b,.doll .dl-sp b,.doll .dl-dust b{animation:none;transform:translate(-50%,-50%) scale(.6);opacity:.8}}
+.doll .dl-gl b,.doll .dl-sp b{filter:drop-shadow(0 0 1.5px var(--gk,#7aa8ff)) drop-shadow(0 0 4px var(--gk,#7aa8ff))}
+@keyframes dlGlint{0%,48%,100%{transform:translate(-50%,-50%) scale(0) rotate(0deg);opacity:0}64%{transform:translate(-50%,-50%) scale(1) rotate(20deg);opacity:1}80%{transform:translate(-50%,-50%) scale(.45) rotate(45deg);opacity:.8}}
+.dfin-S .dl-gl,.dfin-S .dl-dust{--gk:#e09a10}.dfin-SS .dl-gl,.dfin-SS .dl-sp{--gk:#e0302a}.dfin-SSS .dl-gl,.dfin-SSS .dl-sp{--gk:#a060ff}
+/* ===== the ladder, reordered (Dec 2026): bronze, silver, gold, then colour (S), ruby (SS) and platinum (SSS) ===== */
+.dfin-N .dl-stand{background:radial-gradient(ellipse at 50% 30%,#f0c49a,#b87333 45%,#6e3f17);box-shadow:0 3px 0 #4e2a0e,0 5px 8px rgba(0,0,0,.4)}
+/* SR: gold */
+.dfin-SR .dl-body img{filter:sepia(1) saturate(2.6) hue-rotate(-8deg) brightness(1.08) contrast(1.15) drop-shadow(0 0 3px #fff3c0) drop-shadow(0 0 10px rgba(255,200,60,.95))}
+.dfin-SR .dl-stand{background:radial-gradient(ellipse at 50% 30%,#fff6c8,#f0c040 45%,#a87a18);box-shadow:0 3px 0 #7a5410,0 5px 10px rgba(0,0,0,.45),0 0 12px rgba(255,210,80,.6)}
+.dfin-SR .dl-aura{background:radial-gradient(circle,rgba(255,215,90,.95),transparent 68%);animation:dlPulse 2.4s ease-in-out infinite;opacity:.75}
+.dfin-SR .dl-fin{background:linear-gradient(115deg,transparent 32%,rgba(255,255,235,1) 47%,rgba(255,240,180,.4) 52%,transparent 62%) 0 0/250% 100%;mix-blend-mode:screen;opacity:1;animation:dlSheen 2.6s linear infinite}
+.dfin-SR .dl-gl,.dfin-SR .dl-dust{--gc:#fff2a8;--gk:#e09a10}
+/* S: gold, and colour comes back: the rainbow holo over it, a rainbow aura, the prism stand */
+.dfin-S .dl-body img{filter:sepia(1) saturate(2.2) hue-rotate(-8deg) brightness(1.12) contrast(1.1) drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgba(200,160,255,.95))}
+.dfin-S .dl-fin{background:linear-gradient(120deg,#ff6b6b,#ffd166,#7bd389,#6ec6ff,#b48cff,#ff6b6b) 0 0/300% 100%;mix-blend-mode:hard-light;opacity:.62;animation:dlSheen 3s linear infinite}
+.dfin-S .dl-aura{background:conic-gradient(#ff7a7a,#ffd56a,#7be07a,#6ec6ff,#b48cff,#ff7a7a);animation:dlSpin 5s linear infinite,dlPulse 2.2s ease-in-out infinite;opacity:.72}
+.dfin-S .dl-stand{background:conic-gradient(from 0deg,#ff8a8a,#ffd56a,#8ee08a,#7ccfff,#b8a0ff,#ff8a8a);box-shadow:0 3px 0 #a87a18,0 0 0 2px #f0c040,0 5px 10px rgba(0,0,0,.45),inset 0 2px 3px rgba(255,255,255,.7)}
+.dfin-S .dl-gl b,.dfin-S .dl-dust b{--gc:hsl(var(--h),100%,82%)}.dfin-S .dl-gl,.dfin-S .dl-dust{--gk:#a060ff}
+/* SSS: platinum: cool white chrome, rainbow glints, platinum rays, stars and the crown */
+.dfin-SSS .dl-body img{animation:none;filter:grayscale(1) brightness(1.32) contrast(1.18) drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px rgba(200,225,255,1))}
+.dfin-SSS .dl-fin{background:linear-gradient(115deg,rgba(170,190,215,.5) 0 28%,rgba(255,255,255,1) 44%,rgba(190,210,235,.6) 52%,rgba(255,255,255,.9) 60%,rgba(170,190,215,.5) 72%) 0 0/260% 100%;mix-blend-mode:hard-light;opacity:.75;animation:dlSheen 2.4s linear infinite}
+.dfin-SSS .dl-aura{background:radial-gradient(circle,rgba(255,255,255,.95),rgba(200,220,255,.6) 40%,transparent 70%);animation:dlPulse 1.8s ease-in-out infinite;opacity:.85}
+.dfin-SSS .dl-rays{background:repeating-conic-gradient(rgba(255,255,255,.6) 0 5deg,rgba(200,220,255,.35) 5deg 10deg,transparent 10deg 18deg)}
+.dfin-SSS .dl-stand{background:radial-gradient(ellipse at 50% 30%,#ffffff,#dfe6ef 40%,#9aa6b6 80%);box-shadow:0 3px 0 #6c7584,0 0 0 2px rgba(255,255,255,.9),0 5px 10px rgba(0,0,0,.45),0 0 16px rgba(220,235,255,.95)}
+.dfin-SSS .dl-crown{background:linear-gradient(#ffffff,#c9d4e2);filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #bcd6ff)}
+.dfin-SSS .dl-gl,.dfin-SSS .dl-sp,.dfin-SSS .dl-dust{--gk:#8aa8ff}
+/* ===== SSS, two looks to choose from (S.sssLook): pearl and diamond, or cosmic ===== */
+.doll .dl-fx{position:absolute;inset:0;-webkit-mask:var(--m) 50% 100%/contain no-repeat;mask:var(--m) 50% 100%/contain no-repeat;pointer-events:none}
+/* pearl and diamond: its own colours, brightened; mother-of-pearl drifting over it; crystal facets catching the light */
+.sss-pearl .dl-body img{animation:none;filter:brightness(1.14) saturate(.9) contrast(1.06) drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgba(255,214,236,.95)) drop-shadow(0 0 18px rgba(214,236,255,.7))}
+.sss-pearl .dl-fin{background:linear-gradient(125deg,#ffd6ec,#d6fff0 22%,#d6ecff 42%,#f0dcff 62%,#fff4d6 80%,#ffd6ec) 0 0/320% 320%;mix-blend-mode:soft-light;opacity:1;animation:dlOpal 7s ease-in-out infinite alternate}
+@keyframes dlOpal{from{background-position:0 0}to{background-position:100% 100%}}
+.sss-pearl .dl-fx{background:conic-gradient(from 10deg at 30% 35%,rgba(255,255,255,.0) 0 40deg,rgba(255,255,255,.55) 40deg 52deg,rgba(255,255,255,0) 52deg 140deg,rgba(255,255,255,.4) 140deg 150deg,transparent 150deg),conic-gradient(from 200deg at 70% 60%,transparent 0 60deg,rgba(255,255,255,.5) 60deg 72deg,transparent 72deg);mix-blend-mode:screen;animation:dlFacet 3.2s ease-in-out infinite}
+@keyframes dlFacet{0%,100%{opacity:.25}45%{opacity:.9}}
+.sss-pearl .dl-aura{background:radial-gradient(circle,rgba(255,255,255,.95),rgba(255,220,240,.6) 38%,rgba(210,235,255,.4) 55%,transparent 72%);animation:dlPulse 2s ease-in-out infinite;opacity:.9}
+.sss-pearl .dl-rays{background:repeating-conic-gradient(rgba(255,250,225,.6) 0 5deg,rgba(255,225,240,.3) 5deg 10deg,transparent 10deg 18deg)}
+.sss-pearl .dl-stand{background:conic-gradient(from 20deg,#ffffff,#e8f4ff 15%,#ffffff 30%,#ffeef8 45%,#ffffff 60%,#eafff6 75%,#ffffff 90%);box-shadow:0 3px 0 #b8c4d8,0 0 0 2px rgba(255,255,255,.95),0 5px 10px rgba(0,0,0,.45),0 0 18px rgba(255,240,250,.95)}
+.sss-pearl .dl-crown{background:linear-gradient(#ffffff,#f6e3a8);filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #ffe9b0)}
+.sss-pearl .dl-gl b,.sss-pearl .dl-sp b,.sss-pearl .dl-dust b{--gc:hsl(var(--h),100%,92%)}.sss-pearl .dl-gl,.sss-pearl .dl-sp,.sss-pearl .dl-dust{--gk:#ff9ad0}
+/* cosmic: the doll filled with the night sky, drifting nebula and stars, a white outline */
+.sss-cosmic .dl-body img{animation:none;filter:brightness(1.1) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 12px rgba(150,120,255,.95))}
+.sss-cosmic .dl-fin{background:radial-gradient(circle at 30% 30%,rgba(190,90,255,.9),transparent 45%),radial-gradient(circle at 70% 70%,rgba(60,140,255,.85),transparent 50%),radial-gradient(circle at 60% 25%,rgba(255,110,200,.6),transparent 35%),linear-gradient(#0c0a2a,#1a1050) ;background-size:200% 200%,220% 220%,180% 180%,100% 100%;mix-blend-mode:hard-light;opacity:.92;animation:dlNeb 9s ease-in-out infinite alternate}
+@keyframes dlNeb{from{background-position:0 0,100% 100%,50% 0,0 0}to{background-position:100% 60%,0 30%,0 100%,0 0}}
+.sss-cosmic .dl-fx{background:radial-gradient(circle,#fff 0 .8px,transparent 1.3px) 0 0/17px 19px,radial-gradient(circle,#dfe8ff 0 .6px,transparent 1.1px) 7px 11px/23px 21px;opacity:.9;animation:dlStars 14s linear infinite}
+@keyframes dlStars{to{background-position:-170px 60px,-230px 40px}}
+.sss-cosmic .dl-aura{background:radial-gradient(circle,rgba(150,110,255,.95),rgba(60,120,255,.5) 45%,transparent 70%);animation:dlPulse 2.4s ease-in-out infinite;opacity:.85}
+.sss-cosmic .dl-rays{background:repeating-conic-gradient(rgba(170,140,255,.45) 0 5deg,rgba(90,150,255,.3) 5deg 10deg,transparent 10deg 18deg)}
+.sss-cosmic .dl-stand{background:radial-gradient(circle,#fff 0 .8px,transparent 1.2px) 0 0/9px 6px,radial-gradient(ellipse at 50% 30%,#5a4ab0,#241a60 55%,#0c0828);box-shadow:0 3px 0 #0a0620,0 0 0 2px rgba(200,180,255,.8),0 5px 10px rgba(0,0,0,.45),0 0 16px rgba(150,110,255,.9)}
+.sss-cosmic .dl-crown{background:linear-gradient(#ffffff,#c9b8ff);filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 8px #9a80ff)}
+.sss-cosmic .dl-gl b,.sss-cosmic .dl-sp b,.sss-cosmic .dl-dust b{--gc:#ffffff}.sss-cosmic .dl-gl,.sss-cosmic .dl-sp,.sss-cosmic .dl-dust{--gk:#9a80ff}
+.sss-cosmic .dl-fin{mix-blend-mode:normal;opacity:.8}
+.sss-cosmic .dl-stand{background:radial-gradient(circle at 30% 40%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 62% 55%,#dfe8ff 0 1.2px,transparent 1.8px),radial-gradient(circle at 80% 35%,#fff 0 .8px,transparent 1.4px),radial-gradient(ellipse at 50% 30%,#5a4ab0,#241a60 55%,#0c0828)}
+.sss-cosmic .dl-fx{background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 1.6px),radial-gradient(circle at 70% 20%,#fff 0 .8px,transparent 1.4px),radial-gradient(circle at 45% 60%,#e8e0ff 0 1.1px,transparent 1.7px),radial-gradient(circle at 80% 75%,#fff 0 .9px,transparent 1.5px),radial-gradient(circle at 30% 85%,#dfe8ff 0 1px,transparent 1.6px);background-size:100% 100%;animation:dlFacet 2.6s ease-in-out infinite}
+
+/* ===== the page foil follows the ladder too (Dec 2026): R silver, SR gold, S rainbow, SS ruby, SSS cosmic ===== */
+#page[data-foil=S]{--cos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges' fill='none' stroke-width='2'%3E%3Crect x='9' y='13' width='3' height='3' fill='%23ff5c9a'/%3E%3Crect x='57' y='26' width='9' height='9' stroke='%2341c8ff'/%3E%3Cpath d='M80 69v12M74 75h12' stroke='%23ffd84a'/%3E%3Crect x='29' y='69' width='3' height='3' fill='%239b6bff'/%3E%3Cpath d='M40 6v10M35 11h10' stroke='%234be3a0'/%3E%3Crect x='81' y='9' width='7' height='7' stroke='%23ff5c9a'/%3E%3Crect x='9' y='44' width='8' height='8' stroke='%23ffd84a'/%3E%3Cpath d='M66 51l7 7M73 51l-7 7' stroke='%239b6bff'/%3E%3Crect x='49' y='85' width='3' height='3' fill='%2341c8ff'/%3E%3Crect x='88' y='40' width='2' height='2' fill='%234be3a0'/%3E%3C/svg%3E")}
+#page[data-foil=S] .pfoil b:nth-child(-n+2){filter:hue-rotate(calc(var(--fx)*240deg + var(--fy)*120deg))}
+#page[data-foil=SS]{--cos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges' fill='none' stroke-width='2'%3E%3Crect x='9' y='13' width='3' height='3' fill='%23e0304a'/%3E%3Crect x='57' y='26' width='9' height='9' stroke='%23ffcf4a'/%3E%3Cpath d='M80 69v12M74 75h12' stroke='%23ff8a6a'/%3E%3Crect x='29' y='69' width='3' height='3' fill='%23b8101e'/%3E%3Cpath d='M40 6v10M35 11h10' stroke='%23ffd890'/%3E%3Crect x='81' y='9' width='7' height='7' stroke='%23e0304a'/%3E%3Crect x='9' y='44' width='8' height='8' stroke='%23ff8a6a'/%3E%3Cpath d='M66 51l7 7M73 51l-7 7' stroke='%23b8101e'/%3E%3Crect x='49' y='85' width='3' height='3' fill='%23ffcf4a'/%3E%3Crect x='88' y='40' width='2' height='2' fill='%23ffd890'/%3E%3C/svg%3E")}
+#page[data-foil=SS] .pfoil b:nth-child(-n+2){filter:none}
+#page[data-foil=SSS]{--cos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges' fill='none' stroke-width='2'%3E%3Crect x='9' y='13' width='3' height='3' fill='%23b48cff'/%3E%3Crect x='57' y='26' width='9' height='9' stroke='%236ec6ff'/%3E%3Cpath d='M80 69v12M74 75h12' stroke='%23ffffff'/%3E%3Crect x='29' y='69' width='3' height='3' fill='%237a5cff'/%3E%3Cpath d='M40 6v10M35 11h10' stroke='%23dfe8ff'/%3E%3Crect x='81' y='9' width='7' height='7' stroke='%23b48cff'/%3E%3Crect x='9' y='44' width='8' height='8' stroke='%23ffffff'/%3E%3Cpath d='M66 51l7 7M73 51l-7 7' stroke='%237a5cff'/%3E%3Crect x='49' y='85' width='3' height='3' fill='%236ec6ff'/%3E%3Crect x='88' y='40' width='2' height='2' fill='%23dfe8ff'/%3E%3C/svg%3E")}
+#page[data-foil=SSS] .pfoil b:nth-child(-n+2){filter:none}
+#page[data-foil=SSS] .pfoil{background:radial-gradient(circle at 25% 20%,rgba(150,90,255,.16),transparent 45%),radial-gradient(circle at 80% 75%,rgba(60,130,255,.14),transparent 50%)}
+#page[data-foil=SSS] .pfoil::after{background:conic-gradient(from var(--fa,0deg),#ffffff,#b48cff,#3a2a9a,#6ec6ff,#ffffff,#7a5cff,#ffffff) border-box}
+/* rarity colours everywhere follow the ladder: N bronze, R silver, SR gold, S rainbow, SS ruby, SSS cosmic violet */
+.gc-stage.rar-N{--rc:rgba(200,130,70,.55)}.gc-stage.rar-R{--rc:rgba(200,215,240,.6)}.gc-stage.rar-SR{--rc:rgba(242,193,78,.75)}.gc-stage.rar-S{--rc:rgba(200,150,255,.7)}.gc-stage.rar-SS{--rc:rgba(250,70,90,.72)}.gc-stage.rar-SSS{--rc:rgba(130,100,255,.8)}
+.gc-tier.rar-N{--tc:#b87333}.gc-tier.rar-R{--tc:#9aa8bf}.gc-tier.rar-SR{--tc:#e0a020}.gc-tier.rar-S{--tc:#b06ae0}.gc-tier.rar-SS{--tc:#d8203a}.gc-tier.rar-SSS{--tc:#6a4cff}
+.gc-odds .rar-N{color:#e0a878}.gc-odds .rar-R{color:#dfe6f2}.gc-odds .rar-SR{color:#ffd86a}.gc-odds .rar-S{background:linear-gradient(90deg,#ff8ab8,#ffd86a,#8ee8b0,#8ad4ff,#c8a8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.gc-odds .rar-SS{color:#ff6a7a}.gc-odds .rar-SSS{color:#b8a0ff;font-weight:700}
+.cm-cell.pg .rar-N{background:#b87333}.cm-cell.pg .rar-R{background:#8f9bb0}.cm-cell.pg .rar-SR{background:#d8961a}.cm-cell.pg .rar-S{background:linear-gradient(90deg,#ff6b6b,#ffd36b,#7ee08a,#6bb8ff,#c38bff)}.cm-cell.pg .rar-SS{background:#c8182e}.cm-cell.pg .rar-SSS{background:linear-gradient(135deg,#1a1050,#5a3cc8,#2a5ad8)}
+.dl-info b.rar-N{color:#e0a878}.dl-info b.rar-R{color:#dfe6f2}.dl-info b.rar-SR{color:#f2c84a}.dl-info b.rar-S{background:linear-gradient(90deg,#ff6b6b,#ffd166,#7bd389,#6ec6ff,#b48cff);-webkit-background-clip:text;background-clip:text;color:transparent}.dl-info b.rar-SS{color:#ff6a7a}.dl-info b.rar-SSS{background:linear-gradient(90deg,#ffffff,#b48cff,#6ec6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ds-cell em .rar-N{color:#8a4f1e}.ds-cell em .rar-R{color:#5d6b80}.ds-cell em .rar-SR{color:#9a6a10}.ds-cell em .rar-S{color:#7a3fc0}.ds-cell em .rar-SS{color:#a8102a}.ds-cell em .rar-SSS{color:#3a2a9a}
+/* stamps on the ladder too: Super Rare is gold now (the 3D view's foil), Normal a matte bronze; album labels */
+.f-SR .s3-holo{background:linear-gradient(125deg,#b8801a,#fff0b0,#e2a62a,#ffe58a,#b8801a);background-size:300% 300%;background-position:var(--gx,50%) var(--gy,50%);mix-blend-mode:overlay;opacity:calc(.2 + var(--ga,0)*.6)}
+.f-N .s3-holo{background:linear-gradient(125deg,#8a4f1e,#e0a878,#b87333);background-size:300% 300%;background-position:var(--gx,50%) var(--gy,50%);mix-blend-mode:soft-light;opacity:calc(.05 + var(--ga,0)*.25)}
+.sa-fin .f-N{color:#8a4f1e}.sa-fin .f-R{color:#5d6b80}.sa-fin .f-SR{color:#9a6a10}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -5670,12 +5875,12 @@ const Concert=(()=>{
                           o.snd: {tick, clunk, roll, pop, open(tier)} sounds, each optional */
 const Gacha=(()=>{
 const TIERS=[
- {id:'N',name:'Normal',p:.6999,coins:9,cap:[.56,.79,.95],glow:[.55,.75,1],ink:'#2d6fa8',diff:[1,2]},
- {id:'R',name:'Rare',p:.21,coins:99,cap:[.29,.55,.92],glow:[.45,.65,1],ink:'#1f4fa8',diff:[2,3]},
- {id:'SR',name:'Super Rare',p:.0777,coins:999,cap:[.65,.4,.92],glow:[.78,.55,1],ink:'#6a2fb0',diff:[3,4]},
- {id:'S',name:'S rank',p:.01,prize:true,cap:[.96,.76,.3],glow:[1,.85,.45],ink:'#9a6a10',diff:[4,5]},
+ {id:'N',name:'Normal',p:.6999,coins:9,cap:[.72,.46,.22],glow:[.85,.55,.3],ink:'#7a4a1c',diff:[1,2]},
+ {id:'R',name:'Rare',p:.21,coins:99,cap:[.78,.82,.9],glow:[.8,.86,1],ink:'#4e5a70',diff:[2,3]},
+ {id:'SR',name:'Super Rare',p:.0777,coins:999,cap:[.95,.76,.3],glow:[1,.85,.45],ink:'#9a6a10',diff:[3,4]},
+ {id:'S',name:'S rank',p:.01,prize:true,cap:'rainbow',glow:[.85,.7,1],ink:'#6a2fb0',diff:[4,5]},
  {id:'SS',name:'SS rank',p:.002,prize:true,cap:[.98,.36,.42],glow:[1,.6,.55],ink:'#a8202e',diff:[4,5]},
- {id:'SSS',name:'SSS rank',p:.0003,prize:true,cap:'rainbow',glow:[1,1,1],ink:'#2a1c10',diff:[5,5]}];
+ {id:'SSS',name:'SSS rank',p:.0003,prize:true,cap:[.42,.3,.92],glow:[.6,.5,1],ink:'#2a1c6a',diff:[5,5]}];
 const tier=id=>TIERS.find(t=>t.id===id)||TIERS[0];
 const FOIL={R:1,SR:2,S:3,SS:4,SSS:5};   /* the foil each rarity's card wears */
 /* the wheels: each holds 9,999 cards, so the odds move with every card taken off (WHEELS[n] is the n-th wheel; a later one may differ) */
@@ -5720,14 +5925,21 @@ function card(t,grid,o={}){const W=512,H=680,c=document.createElement('canvas');
   g.fillStyle=GD;g.beginPath();g.moveTo(W/2,H-46);g.lineTo(W/2+10,H-36);g.lineTo(W/2,H-26);g.lineTo(W/2-10,H-36);g.closePath();g.fill();
   finish(g,t,W,H);return c}
 /* the rarity as an effect over the whole card */
-function finish(g,t,W,H){const id=t.id;if(id==='N')return;g.save();
+function finish(g,t,W,H){const id=t.id;g.save();
+  /* the rarity ladder: N bronze, R silver, SR gold, S rainbow over gold, SS ruby, SSS cosmic; glints, never dots */
+  const frame=c=>{g.globalCompositeOperation='source-over';g.globalAlpha=1;g.lineWidth=4;g.strokeStyle=c;g.strokeRect(6,6,W-12,H-12)};
+  const glint=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r*.18,y-r*.18);g.lineTo(x+r,y);g.lineTo(x+r*.18,y+r*.18);g.lineTo(x,y+r);g.lineTo(x-r*.18,y+r*.18);g.lineTo(x-r,y);g.lineTo(x-r*.18,y-r*.18);g.closePath();g.fill()};
+  const glints=(n,cs)=>{g.globalCompositeOperation='screen';for(let k=0;k<n;k++){const x=(k*97+31)%W,y=(k*173+57)%H,r=3+(k*7%5)*1.6;glint(x,y,r,cs[k%cs.length])}};
+  const sheen=(cs,a,mode)=>{g.globalCompositeOperation=mode;const l=g.createLinearGradient(0,0,W,H);cs.forEach((c,i)=>l.addColorStop(i/(cs.length-1),c));g.globalAlpha=a;g.fillStyle=l;g.fillRect(0,0,W,H);g.globalAlpha=1};
+  if(id==='N'){frame('#b87333');g.restore();return}
   if(id==='R'){g.globalCompositeOperation='screen';for(const [o,w,a] of[[.28,70,.55],[.52,26,.4],[.74,46,.35]]){const x=o*(W+H)-H,l=g.createLinearGradient(x,0,x+w*2,w);l.addColorStop(0,'rgba(255,255,255,0)');l.addColorStop(.5,`rgba(235,242,250,${a})`);l.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=l;g.beginPath();g.moveTo(x,0);g.lineTo(x+w*2,0);g.lineTo(x+w*2+H*.8,H);g.lineTo(x+H*.8,H);g.closePath();g.fill()}
-    g.globalCompositeOperation='source-over';g.strokeStyle='rgba(220,228,238,.9)';g.lineWidth=4;g.strokeRect(6,6,W-12,H-12)}
-  else{const rb=id==='SR'||id==='SSS',gold=id==='S',red=id==='SS';g.globalCompositeOperation=rb?'color-dodge':'overlay';
-    const l=g.createLinearGradient(0,0,W,H);const cs=rb?['#ff6aa8','#ffd36a','#7affc0','#6ad0ff','#b88aff','#ff6aa8']:gold?['#fff0b0','#e2a62a','#ffe58a','#b8801a']:red?['#ff8a8a','#c8202a','#ffb0a0','#8a1a1e']:['#fff','#fff'];
-    cs.forEach((c,i)=>l.addColorStop(i/(cs.length-1),c));g.globalAlpha=rb?.32:.45;g.fillStyle=l;g.fillRect(0,0,W,H);
-    g.globalCompositeOperation='screen';g.globalAlpha=1;for(let k=0;k<(id==='SSS'?60:24);k++){const x=(k*97%W),y=(k*173%H),r=1+(k%3);g.fillStyle=`rgba(255,255,255,${.5+(k%2)*.3})`;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
-    g.globalCompositeOperation='source-over';g.lineWidth=4;g.strokeStyle=rb?'rgba(200,170,255,.9)':gold?'#f2c840':'#e84a4a';g.strokeRect(6,6,W-12,H-12)}
+    glints(10,['rgba(240,246,255,.9)']);frame('#cfd8e6')}
+  else if(id==='SR'){sheen(['#fff0b0','#e2a62a','#ffe58a','#b8801a'],.45,'overlay');glints(16,['rgba(255,242,170,.95)','rgba(255,255,230,.9)']);frame('#f2c840')}
+  else if(id==='S'){sheen(['#fff0b0','#e2a62a','#ffe58a'],.3,'overlay');sheen(['#ff6aa8','#ffd36a','#7affc0','#6ad0ff','#b88aff','#ff6aa8'],.3,'color-dodge');glints(20,['#ffd0e8','#fff3b0','#c8ffe8','#c8ecff','#e8d8ff']);frame('#f2c840');g.lineWidth=2;g.strokeStyle='rgba(200,170,255,.9)';g.strokeRect(11,11,W-22,H-22)}
+  else if(id==='SS'){sheen(['#ff8a8a','#c8202a','#ffcf70','#8a1a1e'],.45,'overlay');glints(22,['rgba(255,210,160,.95)','rgba(255,240,200,.9)']);frame('#e84a4a');g.lineWidth=2;g.strokeStyle='#f2c840';g.strokeRect(11,11,W-22,H-22)}
+  else{/* SSS: the night sky */g.globalCompositeOperation='multiply';const n=g.createLinearGradient(0,0,W,H);n.addColorStop(0,'#8a6cff');n.addColorStop(.5,'#5a7cff');n.addColorStop(1,'#a87cff');g.globalAlpha=.42;g.fillStyle=n;g.fillRect(0,0,W,H);g.globalAlpha=1;
+    g.globalCompositeOperation='screen';for(const [x,y,r,c] of [[.25,.2,.35,'rgba(180,110,255,.35)'],[.78,.75,.4,'rgba(80,150,255,.3)'],[.65,.3,.25,'rgba(255,120,210,.22)']]){const rg=g.createRadialGradient(x*W,y*H,0,x*W,y*H,r*W);rg.addColorStop(0,c);rg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,W,H)}
+    glints(30,['#ffffff','#dfe8ff','#e8dcff']);frame('#b48cff');g.lineWidth=2;g.strokeStyle='rgba(255,255,255,.85)';g.strokeRect(11,11,W-22,H-22)}
   g.restore()}
 function star(g,x,y,r){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
 /* the ticket going into the slot, and the sign on the roof */
@@ -5791,13 +6003,16 @@ const DOTS={A:'01110 10001 10001 11111 10001 10001 10001',B:'11110 10001 10001 1
  P:'11110 10001 10001 11110 10000 10000 10000',R:'11110 10001 10001 11110 10100 10010 10001',S:'01111 10000 10000 01110 00001 00001 11110',T:'11111 00100 00100 00100 00100 00100 00100',U:'10001 10001 10001 10001 10001 10001 01110',
  W:'10001 10001 10001 10101 10101 10101 01010',Y:'10001 10001 01010 00100 00100 00100 00100','!':'00100 00100 00100 00100 00100 00000 00100','.':'00000 00000 00000 00000 00000 01100 01100',' ':'00000 00000 00000 00000 00000 00000 00000',
  v:'00100 00100 00100 00100 10101 01110 00100',dn:'01110 01110 01110 11111 11111 01110 00100'};
-function lcdTile(msg,arrow){const W=1024,H=168,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#0a0805';g.fillRect(0,0,W,H);   /* the glass's own shape, so the dots stay square */
+function lcdTile(msg,arrow,fr=-1,FR=16){const W=1024,H=168,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#0a0805';g.fillRect(0,0,W,H);   /* the glass's own shape, so the dots stay square */
   const N=16,cw=W/N,pd=10.4,ox=(cw-5*pd)/2,oy=(H-7*pd)/2;
   const cells=Array(N).fill(' ');const AK=14;   /* the arrow's cell: right above the middle of the ticket eater */
   const txt=(msg||'').slice(0,arrow!=null?13:N),room=arrow!=null?13:N,st=Math.floor((room-txt.length)/2);[...txt].forEach((ch,i)=>cells[st+i]=ch);
   const dot=(x,y,on)=>{g.fillRect(x,y,pd-1.8,pd-1.8)};
-  for(let k=0;k<N;k++){const gl=DOTS[k===AK&&arrow!=null?'dn':cells[k]]||DOTS[' '],rows=gl.split(' '),lit=k===AK&&arrow!=null?(arrow?1:.35):1;
-    for(let r=0;r<7;r++)for(let q=0;q<5;q++){const on=rows[r][q]==='1',x=k*cw+ox+q*pd,y=oy+r*pd;
+  /* animated (fr = frame of FR): the letters rise one after another in a wave, the arrow bobs, and the words blink */
+  const ph=fr<0?0:fr/FR*Math.PI*2,blink=fr<0?1:(arrow==null?(Math.sin(ph*2)>-.2?1:.28):(Math.sin(ph)>-.55?1:.45));
+  for(let k=0;k<N;k++){const isA=k===AK&&arrow!=null,gl=DOTS[isA?'dn':cells[k]]||DOTS[' '],rows=gl.split(' '),lit=isA?(arrow?1:.35):blink,
+      lift=fr<0?0:isA?Math.round(Math.sin(ph*2)*1.6)*pd*.55:(arrow!=null&&cells[k]!==' '?-Math.max(0,Math.sin(ph-(k-st)*.5))*pd*.6:0);
+    for(let r=0;r<7;r++)for(let q=0;q<5;q++){const on=rows[r][q]==='1',x=k*cw+ox+q*pd,y=oy+r*pd+(on?lift:0);
       if(on){g.save();g.globalAlpha=lit;g.shadowColor='rgba(255,140,20,.9)';g.shadowBlur=9;g.fillStyle='#ffa726';dot(x,y);g.restore()}else{g.fillStyle='rgba(255,140,30,.07)';dot(x,y)}}}
   g.fillStyle='rgba(0,0,0,.22)';for(let y=0;y<H;y+=3)g.fillRect(0,y,W,1);   /* fine scan lines */
   const v=g.createRadialGradient(W/2,H/2,H*.4,W/2,H/2,W*.62);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=v;g.fillRect(0,0,W,H);   /* darker glass at the edges */
@@ -5942,12 +6157,12 @@ vec3 foil(vec3 col,vec2 uv){vec2 g=vec2(96.0,128.0),pu=(floor(uv*g)+.5)/g;float 
   float amt=0.0;vec3 sc=vec3(0.0);
   for(int i=0;i<3;i++){float fi=float(i),k=9.0+fi*7.0;vec2 c=floor(pu*k+fi*3.1),l=fract(pu*k+fi*3.1)-.5;float h=hs(c+fi*17.0);if(hs(c+fi*5.3)<.55)continue;
     float r=length(l),on=h<.33?step(r,.14):h<.66?step(abs(r-.24),.05):max(step(abs(l.x),.05)*step(abs(l.y),.26),step(abs(l.y),.05)*step(abs(l.x),.26));
-    float hh=h+TL.x*(.6+.3*fi)+TL.y*.4+fi*.33;vec3 cc=F<3.5?mix(vec3(1.0,.78,.3),vec3(1.0,.96,.72),fract(hh)):hue(fract(hh));
+    float hh=h+TL.x*(.6+.3*fi)+TL.y*.4+fi*.33;vec3 cc=F<3.5?hue(fract(hh)):F<4.5?mix(vec3(.82,.08,.16),vec3(1.0,.8,.36),fract(hh)):mix(vec3(.55,.36,1.0),vec3(.82,.9,1.0),fract(hh));
     if(on>.5){amt=edge?.8:inner>.5?.1:.2;sc=cc;}}
   col=mix(col,sc,amt);
   if(F>4.5){vec2 c=floor(uv*vec2(6.0,8.0));float ph=hs(c),tw=max(0.0,1.0-abs(fract(TM*.35+ph)-.5)*9.0);vec2 l=fract(uv*vec2(6.0,8.0))-.5;
     float sp=max(step(abs(l.x),.02)*step(abs(l.y),.18),step(abs(l.y),.02)*step(abs(l.x),.13))*tw*step(.6,hs(c+3.0));col=mix(col,vec3(1.0),sp*(inner>.5?.45:1.0));
-    if(edge){float s2=fract((pu.x+pu.y)*1.5-TM*.25);col+=hue(fract(pu.x+pu.y+TM*.1))*.25*exp(-pow((s2-.5)*8.0,2.0));}}
+    if(edge){float s2=fract((pu.x+pu.y)*1.5-TM*.25);col=mix(col,mix(vec3(.12,.08,.35),vec3(.35,.2,.7),fract(pu.y*2.0+TM*.05)),.45);col+=vec3(.75,.8,1.0)*.35*exp(-pow((s2-.5)*8.0,2.0));}}   /* the cosmic frame: night blue, a sweep of starlight */
   return col;}
 void main(){vec3 n=vn;float nl=length(n);n=nl>1e-4?n/nl:vec3(0.0,0.0,1.0);if(dot(n,vp)>0.0)n=-n;float dl=dot(n,L);float v=dl>.55?1.06:dl>.18?.93:dl>-.2?.8:.66;
   vec4 tc=texture2D(tx,vu.xy);if(vu.z>1.5&&tc.a<.5)discard;vec3 base=vu.z>1.5?tc.rgb:vc;float sh=vu.z>1.5?mix(1.0,v,.3):v;float r1=1.0-abs(n.z);
@@ -5960,7 +6175,7 @@ const M=(...m)=>m.reduce((a,b)=>mul(a,b));
 const xf=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];   /* a point through a matrix */
 const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3),c01=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k;
 
-function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=document.createElement('canvas');cv.className='gc-3d';cv.setAttribute('role','img');cv.setAttribute('aria-label','The ticket machine: a wheel of Sudoku cards on a red cabinet, with an old screen, a knob, a ticket slot and a dispenser');
+function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=document.createElement('canvas');cv.className='gc-3d';cv.setAttribute('role','img');cv.setAttribute('aria-label','The Toy Machine: a wheel of Sudoku cards on a red cabinet, with an old screen, a knob, a ticket slot and a dispenser');
   const none={ok:false,insert:()=>Promise.resolve(),giveBack:()=>Promise.resolve(),turn:()=>Promise.resolve(),fill(){},reveal:()=>Promise.resolve(null),putAway:()=>Promise.resolve(),reset(){},destroy(){},phase:'idle',tray:0};
   let gl=null;try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,depth:true,preserveDrawingBuffer:true})}catch(e){}
   if(!gl)return none;
@@ -5976,29 +6191,52 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
   const capT0=(g=>({face:buf(g.face),back:buf(g.back),edge:buf(g.edge)}))(capsuleGeo(TIERS[0]));   /* the card's slab, its face and back textured */
   const TX={sign:texOf(signTile()),plate:texOf(plateTile()),ticket:texOf(ticketTile()),free:texOf(freeTile()),cback:texOf(backTile()),ring:texOf(ringTile()),band:texOf(bandTile()),waste:texOf(wasteTile()),disc:texOf(discTile()),
     insert:texOf(screenTile('INSERT\nTICKET',true)),dim:texOf(screenTile('INSERT\nTICKET',false)),turn:texOf(screenTile('TURN THE\nDIAL',true)),luck:texOf(screenTile('GOOD\nLUCK!',true)),thanks:texOf(screenTile('THANK\nYOU!',true)),back:texOf(screenTile('TICKET\nRETURNED',true))};
-  B.ticket=buf(pack([{a:[-.12,-.055,0],b:[.12,-.055,0],c:[.12,.055,0],col:[1,1,1],uv:[[0,0],[1,0],[1,1]]},{a:[-.12,-.055,0],b:[.12,.055,0],c:[-.12,.055,0],col:[1,1,1],uv:[[0,0],[1,1],[0,1]]}]));
+  /* the ticket: stiff card, with a thickness: its face, its back and its edges */
+  /* cut: how much of it (from its inner end) is already inside the eater; only the part still outside is drawn, so it really goes in */
+  const tkGeo=(cut=0)=>{const X=.12,Y=.055,Z=.0045,T=[],x0=-X,u0=0,x1=X-2*X*Math.max(0,Math.min(1,cut)),u1=(x1+X)/(2*X),q=(a,b,c,d,uv,col=[1,1,1])=>{T.push({a,b,c,col,uv:[uv[0],uv[1],uv[2]]},{a,b:c,c:d,col,uv:[uv[0],uv[2],uv[3]]})},E=[[.03,.5],[.03,.5],[.03,.5],[.03,.5]];
+   q([x0,-Y,Z],[x1,-Y,Z],[x1,Y,Z],[x0,Y,Z],[[u0,0],[u1,0],[u1,1],[u0,1]]);q([x1,-Y,-Z],[x0,-Y,-Z],[x0,Y,-Z],[x1,Y,-Z],[[u1,0],[u0,0],[u0,1],[u1,1]],[.85,.85,.85]);
+   q([x0,-Y,-Z],[x1,-Y,-Z],[x1,-Y,Z],[x0,-Y,Z],E,[.8,.8,.8]);q([x0,Y,Z],[x1,Y,Z],[x1,Y,-Z],[x0,Y,-Z],E,[.8,.8,.8]);q([x1,-Y,Z],[x1,-Y,-Z],[x1,Y,-Z],[x1,Y,Z],E,[.75,.75,.75]);q([x0,-Y,-Z],[x0,-Y,Z],[x0,Y,Z],[x0,Y,-Z],E,[.75,.75,.75]);
+   return pack(T)};
+  B.ticket=buf(tkGeo(0));let tkCut=0,tkGone=false;const setCut=c=>{c=Math.max(0,Math.min(1,c));if(Math.abs(c-tkCut)<.004)return;tkCut=c;const g=tkGeo(c);['pos','col','uv','nrm'].forEach((k,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,B.ticket.b[j]);gl.bufferData(gl.ARRAY_BUFFER,g[k],gl.DYNAMIC_DRAW)});B.ticket.n=g.n};
+  /* the poster stuck on the inside of the window's front pane (o.poster, a canvas): what can be won */
+  const pc=typeof o.poster==='function'?o.poster():o.poster;if(pc){TX.poster=texOf(pc);const w=.23,h=w*pc.height/pc.width;B.poster=buf(pack([{a:[-w,-h,0],b:[w,-h,0],c:[w,h,0],col:[1,1,1],uv:[[0,0],[1,0],[1,1]]},{a:[-w,-h,0],b:[w,h,0],c:[-w,h,0],col:[1,1,1],uv:[[0,0],[1,1],[0,1]]}]))}
   const FZ=.42,DX=0,DY=.47,SLOT=[.25,.695,FZ+.03],RET=[.25,.585,FZ],MOUTH=[0,.183,FZ+.05];
-  const LCD={},lcd=(m,ar)=>LCD[m+'|'+ar]||(LCD[m+'|'+ar]=texOf(lcdTile(m,ar)));let wheel=0;const tray=[];let held='paid',cur=null;   /* tray: the cards cut and waiting (face down); cur: the card being shown */
+  const LCD={},lcd=(m,ar,fr=-1)=>LCD[m+'|'+ar+'|'+fr]||(LCD[m+'|'+ar+'|'+fr]=texOf(lcdTile(m,ar,fr)));let wheel=0;const tray=[];let held='paid',cur=null;   /* tray: the cards cut and waiting (face down); cur: the card being shown */
   const TRAY=[0,.09,FZ+.235],cardFor=(t,grid,o2)=>({t,grid,o2,tx:null}),texFor=c=>c.tx||(c.tx={f:texOf(card(c.t,c.grid,c.o2)),b:TX.cback});
   B.blade=buf(pack([{a:[-.115,-.006,0],b:[.115,-.006,0],c:[.115,.006,0],col:[.9,.93,1]},{a:[-.115,-.006,0],b:[.115,.006,0],c:[-.115,.006,0],col:[.9,.93,1]}]));   /* the cutting blade, seen for an instant at the mouth */
   const draw=(part,Mx,o2={})=>{const P=B[part]||part;if(!P)return;P.b.forEach((x,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,x);gl.vertexAttribPointer(at[j],3,gl.FLOAT,false,0,0)});
     if(o2.tx){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,o2.tx)}gl.uniform1f(U.A,o2.a??1);gl.uniform3fv(U.E,o2.e||[0,0,0]);gl.uniform1f(U.F,o2.f||0);gl.uniformMatrix4fv(U.MV,false,Mx);gl.drawArrays(gl.TRIANGLES,0,P.n)};
   el.appendChild(cv);
   /* the view: dragged round; once the card is out, the drag turns the card. A tap on the dial, the slot or the return button presses it */
-  let yaw=-.32,pitch=.14,cy=0,cp=0,drag=null,auto=true,lastV=null,lastP=null;const S={ph:'idle',t0:0,tier:null,res:null,crank:0,ret:0};
+  let yaw=-.32,pitch=.14,cy=0,cp=0,drag=null,auto=true,lastV=null,lastP=null,fun=0,funSpin=0;const S={ph:'idle',t0:0,tier:null,res:null,crank:0,ret:0};
   const now=()=>(performance.now()-T0)/1000;
   const knobAng=e=>{const q=scr([DX,DY,FZ]);return q?Math.atan2(e.clientY-q[1],e.clientX-q[0]):0};
-  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,cy,cp,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(x){}
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,cy,cp,moved:false,f0:fun};try{cv.setPointerCapture(e.pointerId)}catch(x){}
     /* on the knob, with a ticket in: the finger turns it */
-    if(S.ph==='ready'){const q=scr([DX,DY,FZ]),k=Math.max(18,cv.getBoundingClientRect().height*.05)*2.2;if(q&&Math.hypot(q[0]-e.clientX,q[1]-e.clientY)<k){drag.knob=true;drag.a=knobAng(e)}}});
+    {const q=scr([DX,DY,FZ]),k=dialR();if(q&&Math.hypot(q[0]-e.clientX,q[1]-e.clientY)<k&&(S.ph==='ready'||S.ph==='idle')){drag.knob=S.ph==='ready'?true:'fun';drag.a=knobAng(e)}}});
+  /* without a ticket the knob still turns, just for fun: it clicks round, and every sixth of a turn the works inside go clunk */
+  /* how far from the knob's middle a finger still has it: the whole dial with its ring of arrows */
+  const dialR=()=>{const a=scr([DX,DY,FZ]),b=scr([DX+.21,DY,FZ]);return a&&b?Math.max(36,Math.hypot(b[0]-a[0],b[1]-a[1])*1.15):60};
+  /* the poster, as it is on the screen: the box round its four corners */
+  const onPoster=(x,y)=>{if(!B.poster)return false;const w=.23,h=w*560/420,P=[[-w,-h],[w,-h],[w,h],[-w,h]].map(([u,v])=>scr([-.228+u,1.29+v,.388])).filter(Boolean);if(P.length<4)return false;const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);return x>=Math.min(...xs)&&x<=Math.max(...xs)&&y>=Math.min(...ys)&&y<=Math.max(...ys)};
+  const funTurn=d=>{const step=Math.PI/3,b=Math.floor(fun/step);fun+=d;const a=Math.floor(fun/step);if(a!==b){snd.tick?.(((a%6)+6)%6+1);if(a%2===0)snd.clunk?.()}};
   cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)/Math.max(160,cv.clientWidth),dy=(e.clientY-drag.y)/Math.max(160,cv.clientHeight);if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;auto=false}
+    if(drag.knob==='fun'){const a=knobAng(e);let d=a-drag.a;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;drag.a=a;funTurn(d);return}
     if(drag.knob&&S.ph==='ready'){const a=knobAng(e);let d=a-drag.a;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;drag.a=a;   /* screen angles run clockwise */
       if(d>0){const before=Math.floor(S.crank/(Math.PI/3));S.crank=Math.min(Math.PI*2,S.crank+d);if(Math.floor(S.crank/(Math.PI/3))>before)snd.tick?.(Math.floor(S.crank/(Math.PI/3)));
         if(S.crank>=Math.PI*2){drag.knob=false;S.turned=true;o.onTap?.('dial')}}return}
-    if(!drag.moved)return;if(S.ph==='card'){cy=drag.cy+dx*Math.PI*2.2;cp=Math.max(-.9,Math.min(.9,drag.cp+dy*2.4))}else{yaw=drag.yaw+dx*Math.PI*1.6;pitch=Math.max(-.12,Math.min(.55,drag.pitch+dy*1.4))}});
+    if(!drag.moved)return;if(S.ph==='card'||S.ph==='poster'){cy=drag.cy+dx*Math.PI*2.2;cp=Math.max(-.9,Math.min(.9,drag.cp+dy*2.4))}else{yaw=drag.yaw+dx*Math.PI*1.6}   /* round and round, never up and down */});
   const scr=p3=>{if(!lastV||!lastP)return null;const v=xf(lastV,p3),w=lastP[11]*v[2]+lastP[15],x=(lastP[0]*v[0]+lastP[8]*v[2]+lastP[12])/w,y=(lastP[5]*v[1]+lastP[9]*v[2]+lastP[13])/w,r=cv.getBoundingClientRect();return[r.left+(x+1)/2*r.width,r.top+(1-y)/2*r.height]};
-  const up=e=>{const d=drag;drag=null;if(!d||d.moved||d.knob&&S.crank>.15||S.ph==='card')return;const hit=(p3,rad)=>{const q=scr(p3);return q&&Math.hypot(q[0]-e.clientX,q[1]-e.clientY)<rad};
-    const k=Math.max(18,cv.getBoundingClientRect().height*.05);if(hit(TRAY,k*2.4)&&tray.length&&S.ph==='idle')o.onTap?.('tray');else if(hit([DX,DY,FZ],k*2.2))o.onTap?.('dial');else if(hit(RET,k))o.onTap?.('ret');else if(hit(SLOT,k*1.3))o.onTap?.('slot')};
+  const up=e=>{const d=drag;drag=null;if(!d||d.moved||d.knob===true&&S.crank>.15)return;if(d.knob==='fun'&&Math.abs(fun-d.f0)>.15)return;
+    if(S.ph==='card'){o.onTap?.('cardoff');return}
+    const k=Math.max(18,cv.getBoundingClientRect().height*.05),dist=p3=>{const q=scr(p3);return q?Math.hypot(q[0]-e.clientX,q[1]-e.clientY):1e9};
+    /* the parts sit close together: the nearest one within its reach is the one pressed */
+    if(S.ph==='poster'){o.onTap?.('posterback');return}
+    if((S.ph==='idle'||S.ph==='ready')&&onPoster(e.clientX,e.clientY)){posterOut();return}
+    const parts=[['tray',TRAY,k*2.2,tray.length&&S.ph==='idle'],['dial',[DX,DY,FZ],dialR(),true],['ret',RET,k*1.2,true],['slot',SLOT,k*1.6,true]].filter(x=>x[3]).map(x=>[x[0],dist(x[1])/x[2]]).filter(x=>x[1]<1).sort((a,b)=>a[1]-b[1]);
+    if(parts.length){const w=parts[0][0];if(w==='poster'){posterOut();return}if(w==='dial'&&S.ph==='idle'){snd.clunk?.();funSpin=1}o.onTap?.(w);return}
+    /* nothing of the machine under the finger: a tap outside it */
+    try{const r=cv.getBoundingClientRect(),px=new Uint8Array(4);gl.readPixels(Math.round((e.clientX-r.left)/r.width*W),Math.round((1-(e.clientY-r.top)/r.height)*H),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(px[3]<8)o.onTap?.('outside')}catch(x){}};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=null});cv.style.touchAction='none';
   let W=0,H=0;const fit=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(w!==W||h!==H){W=cv.width=w;H=cv.height=h}};
   let alive=true,raf=0;const T0=performance.now();
@@ -6013,17 +6251,33 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     draw('body',V);draw('case',V);draw('plate',V,{tx:TX.plate});draw('ring',V,{tx:TX.ring});
     /* the wheel turns with the knob, a little more than once a turn, and only then */
     const wa=wheel+(S.ph==='crank'||S.ph==='ready'?S.crank*.9:0),Ms=M(V,TR(0,1.42,0),RY(Math.PI/4)),Mw=M(Ms,RY(Math.PI/2),RZ(wa),SC(.75));   /* turned 45 degrees in its case; on its axle the cards roll forward */draw('drum',Mw,{tx:TX.band});draw('roll',Mw);draw('disc',Mw,{tx:TX.disc});draw('axle',Mw);draw('stand',Ms);draw('strip',M(Ms,TR(0,jig,0)),{tx:TX.band});
+    if(B.poster&&typeof o.poster==='function'&&(t>1.5&&!S.pst1||t>4&&!S.pst2)){if(t>4)S.pst2=1;S.pst1=1;try{const c2=o.poster();gl.bindTexture(gl.TEXTURE_2D,TX.poster);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c2)}catch(x){}}   /* drawn again once the plushies' models have come */
+    if(B.poster&&S.ph!=='poster'&&S.ph!=='posterIn')draw('poster',M(V,TR(-.228,1.29,.388),RZ(.03)),{tx:TX.poster});   /* taped inside the front pane, bottom left, a little askew */
     /* the LCD says what to do, and then what came out */
-    const msg=S.ph==='idle'&&o.soldOut?.()?'SOLD OUT':S.ph==='idle'?'INSERT TICKET':S.ph==='ticket'||ready?'TURN THE KNOB':S.ph==='back'?'TICKET BACK':S.ph==='crank'?'GOOD LUCK':S.ph==='cut'?'CUTTING...':(S.ph==='reveal'||S.ph==='card')&&cur?cur.t.name.toUpperCase()+'!':tray.length?'COLLECT CARDS':'';draw('lcd',V,{tx:msg==='INSERT TICKET'?lcd(msg,true):lcd(msg)});   /* waiting for a ticket: the arrow points down at the ticket eater, always lit */
-    draw('crank',M(V,TR(DX,DY,FZ+.004),RZ(.62-S.crank),SC(.9)),{e:[glowD,glowD*.7,glowD*.1]});   /* turned clockwise, as the arrows say */
+    const sinceCut=now()-(S.cutAt||-99),msg=S.ph==='idle'&&tray.length&&sinceCut<1.6?'DONE!':S.ph==='idle'&&tray.length?'READY TO PICK UP':S.ph==='idle'&&o.soldOut?.()?'SOLD OUT':S.ph==='idle'?'INSERT TICKET':S.ph==='ticket'?'READING...':ready?'TURN THE KNOB!':S.ph==='back'?'TICKET BACK':S.ph==='crank'?'GOOD LUCK':S.ph==='cut'?'CUTTING...':(S.ph==='reveal'||S.ph==='card')&&cur?cur.t.name.toUpperCase()+'!':tray.length?'COLLECT CARDS':'';const lfr=reduced?-1:Math.floor(t*10)%16;draw('lcd',V,{tx:msg==='INSERT TICKET'?lcd(msg,true,lfr):msg==='TURN THE KNOB!'||msg==='DONE!'||msg==='READY TO PICK UP'?lcd(msg,undefined,lfr):lcd(msg)});   /* waiting for a ticket: the arrow points down at the ticket eater, always lit */
+    if(funSpin){const st=Math.PI/3,tg=Math.ceil((fun+.001)/st)*st;fun=Math.min(tg,fun+.12);if(fun>=tg-1e-3)funSpin=0}
+    draw('crank',M(V,TR(DX,DY,FZ+.004),RZ(.62-S.crank-fun),SC(.9)),{e:[glowD,glowD*.7,glowD*.1]});   /* turned clockwise, as the arrows say */
     const press=S.ph==='back'?Math.max(0,1-Math.abs(e-.15)/.15):0;draw('retbtn',M(V,TR(RET[0],RET[1],RET[2]+.012-press*.018)));
     /* the ticket: in from in front of you to the slot; or, given back, out of the slot again */
     /* the ticket: it comes to the ticket eater facing you, turns to lie flat with its short end to the slot, and slides in (or, given back, out the same way) */
-    const tkAt=(u)=>{const A=c01(u/.7),a=ease(A),B=ease(c01((u-.7)/.6)),fz=FZ+.034,tilt=-Math.PI/2+.55,dz=Math.cos(.55)*.13,dy=Math.sin(.55)*.13,
-        x=lerp(.95,SLOT[0],a),y=A<1?lerp(1.0,SLOT[1]+dy,a):lerp(SLOT[1]+dy,SLOT[1]-dy,B),z=A<1?lerp(1.4,fz+dz,a):lerp(fz+dz,fz-dz,B);
-      return M(V,TR(x,y,z),RY(lerp(-.5,Math.PI/2,a)),RX(lerp(-.15,tilt,a)),SC(lerp(2.1,.92,a)))};   /* tipped a little towards you, so its face shows as it goes in */
-    if(S.ph==='ticket'){if(e>.7&&!S.fed){S.fed=1;snd.feed?.()}if(e<1.32)draw('ticket',tkAt(e),{tx:held==='free'?TX.free:TX.ticket})}
-    if(S.ph==='back'){if(e>.25)draw('ticket',tkAt(1.3-(e-.25)),{tx:held==='free'?TX.free:TX.ticket,a:1-c01((e-1.15)/.15)})}
+    /* tkAt(u,f): u runs the approach (0..1: from in front of you to the mouth of the eater, turning to lie with its short end to it);
+       f how far the rollers have it in (0 at the mouth, 1.3 all the way inside, hidden behind the cabinet's face) */
+    /* the ticket held as a hand holds it: its long side pointing into the eater, the near end a little lower so its face shows. f is how far
+       in it is along that one line: below 0 still in front of the eater, 0 docked at the mouth, 1 all in (hidden behind the cabinet's face) */
+    const TA=.3,TL=.11,tkAt=(u,f=0)=>{setCut(f+.09);tkGone=f>=.9;const D=(2*f-1)*TL,x=SLOT[0],y=SLOT[1]+Math.sin(TA)*D,z=FZ+.034-Math.cos(TA)*D;
+      return M(V,TR(x,y,z),RX(TA),RY(Math.PI/2),RX(-Math.PI/2),SC(.92))};
+    /* held straight out in front of the eater, edge first, it is pushed straight in along the slot's own line (never from the side), docks,
+       and the rollers take it slowly */
+    const tkIn=e2=>{if(e2<.9){const k=1-ease(c01(e2/.9));return tkAt(1,-3.2*k)}const q=e2-.9;if(!S.spit)return tkAt(1,Math.min(1.3,c01(q/2.6)**1.3*1.3));   /* slowly, steadily: the rollers have it */
+      if(q<1)return tkAt(1,ease(c01(q))*.75);if(q<1.5)return tkAt(1,.75-ease(c01((q-1)/.5))*.6);if(q<1.9)return tkAt(1,.15);return tkAt(1,Math.min(1.3,.15+ease(c01((q-1.9)/1.6))*1.15))};
+    const tkEnd=()=>S.spit?.9+3.5:.9+2.6;
+    if(S.ph==='ticket'){const q=e-.9;
+      if(q>0&&!S.fed){S.fed=1;snd.feed?.();snd.motor?.(S.spit?1:2.6)}
+      if(S.spit&&q>1&&S.fed===1){S.fed=2;snd.motor?.(.5);snd.clunk?.()}   /* the rollers run backwards: out it comes */
+      if(S.spit&&q>1.9&&S.fed===2){S.fed=3;snd.feed?.();snd.motor?.(1.6)}
+      if(e<tkEnd()){const Mt=tkIn(e);if(!tkGone)draw('ticket',Mt,{tx:held==='free'?TX.free:TX.ticket})}}
+    if(S.ph==='back'){if(e>.25){const q=e-.25;const Mb=q<1?tkAt(1,1.3*(1-ease(c01(q)))):tkAt(1,-3.2*ease(c01((q-1)/.9)));if(!tkGone)draw('ticket',Mb,{tx:held==='free'?TX.free:TX.ticket,a:1-c01((q-1.7)/.2)})}}
+    if(false){if(e>.25){const q=e-.25;draw('ticket',q<1?tkAt(1,1.3*(1-ease(c01(q)))):tkAt(1,-3.2*ease(c01((q-1)/.9))),{tx:held==='free'?TX.free:TX.ticket,a:1-c01((q-1.7)/.2)})}}
     /* behind: the chute, the bin, and the cut film: one strip hanging from the chute into the bin and lying there in folds, higher the more cards
        have been drawn (o.scraps()); past 200 it spills over onto the floor. While a card is cut the strip moves down one frame */
     draw('chute',V);draw('bin',V);{const n=Math.max(0,o.scraps?.()|0),SV=(x,y,z)=>new Float32Array([x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1]),hs=k=>{const x=Math.sin(k*12.9898)*43758.5453;return x-Math.floor(x)},T={tx:TX.waste},fr=1/6;
@@ -6050,24 +6304,28 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
       else{const sw=!drag&&!reduced?Math.sin(t*.9)*.12:0;Mk=M(TR(...HOLD),RY(cy+sw),RX(cp),SC(fitK))}
       const tl=S.ph==='card'?[Math.sin(cy+(drag||reduced?0:Math.sin(t*.9)*.12)),cp]:[0,0];gl.uniform2fv(U.TL,tl);gl.uniform1f(U.TM,t);
       draw(capT0.face,Mk,{tx:tx.f,e:E,f:FOIL[cur.t.id]||0});draw(capT0.back,Mk,{tx:tx.b,e:E});draw(capT0.edge,Mk,{e:E})}
+    if(S.ph==='poster'||S.ph==='posterIn'){const q=S.ph==='poster'?ease(c01(e/.55)):1-ease(c01(e/.45)),a2=xf(V,[-.228,1.29,.388]),HOLD=[0,.02,-2.3],fitK=Math.min(1.05,asp*1.45),sw=S.ph==='poster'&&!drag&&!reduced?Math.sin(t*.9)*.1:0;
+      const Mp=M(TR(lerp(a2[0],HOLD[0],q),lerp(a2[1],HOLD[1],q)+Math.sin(q*Math.PI)*.15,lerp(a2[2],HOLD[2],q)),RY(lerp(0,cy+sw,q)),RX(lerp(0,cp,q)),RZ(lerp(.03,0,q)),SC(lerp(.4,fitK,q)));
+      gl.uniform2fv(U.TL,[0,0]);draw(capT0.face,Mp,{tx:TX.poster});draw(capT0.back,Mp,{tx:TX.cback});draw(capT0.edge,Mp)}   /* the poster held up in front, a stiff card: drag to turn it */
     /* the globe last, seen through */
     /* the glass case last: the panes faint, the streaks of shine brighter, sliding a little as the machine is turned */
-    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw('glass',V,{a:.13});draw('gloss',M(V,TR(-yaw*.12,0,0)),{a:.22});gl.depthMask(true);gl.disable(gl.BLEND);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw('glass',V,{a:.13});draw('gloss',M(V,TR(-Math.sin(yaw)*.05,0,0)),{a:.22});gl.depthMask(true);gl.disable(gl.BLEND);
     step(e)}
   const go=ph=>{S.ph=ph;S.t0=now()};
   function step(e){
-    if(S.ph==='ticket'&&e>1.4){S.fed=0;go('ready');snd.clunk?.();const r=S.res;S.res=null;r&&r()}
-    else if(S.ph==='back'&&e>1.45){go('idle');const r=S.res;S.res=null;r&&r()}
+    if(S.ph==='ticket'&&e>(S.spit?.9+3.6:.9+2.7)){S.fed=0;S.spit=0;go('ready');snd.clunk?.();const r=S.res;S.res=null;r&&r()}
+    else if(S.ph==='back'&&e>2.2){go('idle');const r=S.res;S.res=null;r&&r()}
     else if(S.ph==='crank'&&e>1.6){wheel+=Math.PI*2*.9;S.crank=0;go('cut');S.fed=0;S.snap=0}
     else if(S.ph==='cut'&&e<.5&&Math.floor(e*16)>(S.fed|0)){S.fed=Math.floor(e*16);snd.tick?.(S.fed)}   /* the film fed in, frame by frame */
     else if(S.ph==='cut'&&e>.5&&!S.snap){S.snap=1;snd.cut?.()}   /* the blade */
-    else if(S.ph==='cut'&&e>1.2){go('idle');snd.cup?.();const r=S.res;S.res=null;r&&r()}   /* into the tray */
+    else if(S.ph==='cut'&&e>1.2){go('idle');S.cutAt=now();snd.cup?.();const r=S.res;S.res=null;r&&r()}   /* into the tray */
     else if(S.ph==='reveal'&&e>.7&&!S.told){S.told=1;snd.open?.(cur.t)}
     else if(S.ph==='reveal'&&e>1.15){go('card');cy=0;cp=0;const r=S.res;S.res=null;r&&r()}
+    else if(S.ph==='posterIn'&&e>.45){S.ph=pBack;S.t0=now()-9;o.onPoster?.(false)}
     else if(S.ph==='away'&&e>.5){cur=null;go(tray.length?'idle':'idle');const r=S.res;S.res=null;r&&r()}}
   /* a ticket in (the dial is then ready), a ticket given back, a turn of the dial */
-  function insert(kind='paid'){return new Promise(res=>{if(S.ph!=='idle'){res();return}held=kind;S.res=res;auto=true;yaw=-.22;S.fed=0;go('ticket')})}   /* never skipped, even with reduced motion: the ticket is seen going in */
-  function giveBack(){return new Promise(res=>{if(S.ph!=='ready'){res();return}S.res=res;S.crank=0;snd.click?.();if(reduced){go('idle');res();S.res=null;return}go('back')})}
+  function insert(kind='paid'){return new Promise(res=>{if(S.ph!=='idle'){res();return}held=kind;S.res=res;auto=true;yaw=-.22;S.fed=0;S.spit=Math.random()<(o.spitChance??.12)?1:0;go('ticket')})}   /* never skipped, even with reduced motion: the ticket is seen going in */
+  function giveBack(){return new Promise(res=>{if(S.ph!=='ready'){res();return}S.res=res;S.crank=0;snd.click?.();snd.motor?.(1);if(reduced){go('idle');res();S.res=null;return}go('back')})}
   /* a turn: the knob goes round, the film is fed in and cut, the card lands in the tray (face down) */
   function turn(t,grid,o2={}){return new Promise(res=>{tray.push(cardFor(t,grid,o2));S.res=res;auto=true;
     if(reduced){S.crank=0;go('idle');res();S.res=null;return}
@@ -6079,9 +6337,12 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
   function reveal(){return new Promise(res=>{if(!tray.length||S.ph!=='idle'){res(null);return}cur=tray[tray.length-1];S.told=0;S.res=()=>res(cur);if(reduced){tray.pop();go('card');snd.open?.(cur.t);res(cur);S.res=null;return}go('reveal')}).then(c=>{if(c&&tray[tray.length-1]===c)tray.pop();return c})}
   function putAway(){return new Promise(res=>{if(S.ph!=='card'){res();return}S.res=res;if(reduced){cur=null;go('idle');res();S.res=null;return}go('away')})}
   function reset(){S.ph='idle';cur=null;S.crank=0;auto=true}
+  /* the poster: out of the window to the front, big; and back again */
+  let pBack='idle';function posterOut(){if(!B.poster)return;pBack=S.ph;snd.pop?.();cy=0;cp=0;go('poster');o.onPoster?.(true)}
+  function posterIn(){if(S.ph!=='poster')return;snd.click?.();go('posterIn')}
   function destroy(){alive=false;cancelAnimationFrame(raf);try{gl.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}}
   raf=requestAnimationFrame(frame);
-  return{ok:true,insert,giveBack,turn,fill,reveal,putAway,reset,destroy,get phase(){return S.ph},get tray(){return tray.length},get knob(){return scr([DX,DY,FZ])},get trayAt(){return scr(TRAY)}}}
+  return{ok:true,insert,giveBack,turn,fill,reveal,putAway,reset,destroy,posterOut,posterIn,get phase(){return S.ph},get tray(){return tray.length},get knob(){return scr([DX,DY,FZ])},get trayAt(){return scr(TRAY)}}}
 return{TIERS,WHEELS,FOIL,PAY:.09,total,odds,tier,roll,card,mount}})();
 </script>
 <script>
@@ -11215,7 +11476,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-14 16:08 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-14 22:10 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -11362,8 +11623,8 @@ const PID_RE=/^PL-[A-Z0-9]{4}-[A-Z0-9]{4}$/;const PAGE_CAP=300,MAX_CLUES=64,PAGE
 function ensurePid(){if(!S.owner)return null;if(!PID_RE.test(S.pid||''))S.pid=mintPid();return S.pid}   // a player has an ID once their book has a name
 /* a page someone made: a block of one sheet, built from the record in S.pages */
 function getBlock(id){if(BLOCKS[id])return BLOCKS[id];const pg=S.pages?.[id];if(!pg)return null;
-  return{id,title:pg.title,sub:pg.src==='gacha'?`Ticket machine · ${Gacha.tier(pg.rar).name}`:pg.src==='mine'?'Your own page':pg.src==='match'?`From a match · ${pg.who||'wireless'}`:`From ${pg.by||'a player'}`,pages:1,custom:true,names:[pg.title],diffs:[Math.max(0,Math.min(5,5-Math.floor((pg.grid.replace(/\./g,'').length-20)/5)))],grids:[pg.grid],
-    credit:(pg.src==='gacha'?`Out of the ticket machine · ${Gacha.tier(pg.rar).name}`:pg.src==='mine'?'Made in your own hand':pg.src==='match'?'Played over the wireless':`Printed from ${pg.by||'a player'}’s code`)+(pg.made?' · '+new Date(pg.made).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'')}}
+  return{id,title:pg.title,sub:pg.src==='gacha'?`Toy Machine · ${Gacha.tier(pg.rar).name}`:pg.src==='mine'?'Your own page':pg.src==='match'?`From a match · ${pg.who||'wireless'}`:`From ${pg.by||'a player'}`,pages:1,custom:true,names:[pg.title],diffs:[Math.max(0,Math.min(5,5-Math.floor((pg.grid.replace(/\./g,'').length-20)/5)))],grids:[pg.grid],
+    credit:(pg.src==='gacha'?`Out of the Toy Machine · ${Gacha.tier(pg.rar).name}`:pg.src==='mine'?'Made in your own hand':pg.src==='match'?'Played over the wireless':`Printed from ${pg.by||'a player'}’s code`)+(pg.made?' · '+new Date(pg.made).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'')}}
 const libraryHas=id=>!!getBlock(id)&&(!BLOCKS[id]?.shop||!!(S.lib&&S.lib[id]));
 const isArchived=id=>!!(S.archived&&S.archived[id]);
 /* page codes: NP-PAGE.<base64url json> and a QR of the same */
@@ -11376,11 +11637,11 @@ function readPageCode(code){const t=String(code||'').replace(/\s/g,'');if(!t.sta
 function addPage(rec,src){S.pages=S.pages||{};
   // the same grid printed again is the same page, with its progress and its one first-solve reward
   const same=Object.values(S.pages).find(p=>p.grid===rec.grid);if(same){if(S.archived)delete S.archived[same.id];save();return same.id}
-  const id=pageId();S.pages[id]={id,src,title:plain(rec.title,40)||'A page',by:plain(rec.by,24),byId:rec.byId||'',grid:rec.grid,made:rec.made||Date.now(),who:rec.who||'',...(rec.rar?{rar:rec.rar}:{}),...(rec.w!=null?{w:rec.w?1:0}:{})};
+  const id=pageId();S.pages[id]={id,src,title:plain(rec.title,40)||'A page',by:plain(rec.by,24),byId:rec.byId||'',grid:rec.grid,made:rec.made||Date.now(),who:rec.who||'',...(rec.rar?{rar:rec.rar}:{}),...(rec.w!=null?{w:rec.w?1:0}:{}),...(rec.d?{d:1}:{})};
   // a full shelf lets the oldest loose page go (never the one in the book)
   const all=Object.values(S.pages).sort((a,b)=>a.made-b.made);for(const p of all){if(Object.keys(S.pages).length<=PAGE_CAP)break;if(p.id===S.block||p.id===id||p.src==='gacha')continue;delete S.pages[p.id];if(S.shelf)delete S.shelf[p.id];if(S.archived)delete S.archived[p.id]}
   save();return id}
-function pageGroups(blocks){const gs=new Map();for(const b of blocks){const pg=S.pages[b.id];const key=pg.src==='gacha'?'gacha':pg.src==='mine'?'mine':pg.src==='match'?'match':'from:'+(pg.byId||pg.by||'?');if(!gs.has(key))gs.set(key,{key,cap:pg.src==='gacha'?'From the ticket machine':pg.src==='mine'?'Your own pages':pg.src==='match'?'From wireless matches':`From ${escH(pg.by||'a player')}`,items:[]});gs.get(key).items.push(b)}
+function pageGroups(blocks){const gs=new Map();for(const b of blocks){const pg=S.pages[b.id];const key=pg.src==='gacha'?'gacha':pg.src==='mine'?'mine':pg.src==='match'?'match':'from:'+(pg.byId||pg.by||'?');if(!gs.has(key))gs.set(key,{key,cap:pg.src==='gacha'?'From the Toy Machine':pg.src==='mine'?'Your own pages':pg.src==='match'?'From wireless matches':`From ${escH(pg.by||'a player')}`,items:[]});gs.get(key).items.push(b)}
   const o=k=>k==='gacha'?0:k==='mine'?1:k==='match'?3:2;return[...gs.values()].sort((a,b)=>o(a.key)-o(b.key))}
 function recordHistory(entry){S.history=S.history||[];S.history.unshift({id:pageId(),when:Date.now(),...entry});S.history=S.history.slice(0,60);save()}
 const block=()=>getBlock(S.block)||BLOCKS.nines;
@@ -12031,6 +12292,7 @@ const TVGame=(()=>{
     rows.forEach((r,y)=>{const line=mirror?r+[...r].reverse().join(''):r;for(let x=0;x<line.length;x++)if(line[x]!=='.'){c.fillStyle=PAL[line[x]];c.fillRect(x,y+pad,1,1)}});
     more&&more(c);if(pale){c.globalCompositeOperation='source-atop';c.fillStyle='rgba(255,240,235,.66)';c.fillRect(0,0,a.width,a.height)}return SC[key]=a}
   const put=(c,s,x,y)=>c.drawImage(s,Math.round(x-s.width/2),Math.round(y-s.height));
+  const bigSack=(c,x,y)=>{const s=wpic('sack'),w=s.width*2,h=s.height*2,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(s,Math.round(x-w/2),Math.round(y-h+4),w,h);c.imageSmoothingEnabled=sm};   /* his sack, twice the size it was: a great lump of a thing */
   const shade=(c,x,y,r)=>{c.fillStyle='rgba(8,5,14,.45)';for(let j=-2;j<=2;j++){const w=Math.round(r*Math.sqrt(1-j*j/6.5));c.fillRect(Math.round(x-w),Math.round(y+j),w*2,1)}};
   const staff=(c,x,y,h,orb,lit)=>{P(c,x-1,y+3,3,h-3,'#181020');P(c,x,y+3,1,h-4,'#8a5a30');P(c,x-2,y-1,5,5,'#181020');P(c,x-1,y,3,3,orb);P(c,x-1,y,1,1,lit)};
   /* the Winter King's hall: the same room in the colours of ice. Snow lies on the floor and falls through the air, presents
@@ -12140,11 +12402,11 @@ const TVGame=(()=>{
   const wurl=(id,flip)=>{const k=id+(flip?'<':'');return WU[k]||(WU[k]=wpic(id,'',flip).toDataURL())};
   const paled=s=>{let a=PALE.get(s);if(!a){a=document.createElement('canvas');a.width=s.width;a.height=s.height;const c=a.getContext('2d');c.drawImage(s,0,0);c.globalCompositeOperation='source-atop';c.fillStyle='rgba(255,240,235,.66)';c.fillRect(0,0,a.width,a.height);PALE.set(s,a)}return a};
   /* where the sack is while he slams it, e seconds in: up over his head, down on the floor at his left (our right), up again; three times */
-  const sackAt=(e,fx,fy)=>{const ph=(e%.5)/.5,k=e>=1.5?0:ph<.28?(ph/.28)**2:ph<.6?1:1-(ph-.6)/.4;return{x:fx+21*k,y:fy-29+32*k-Math.sin(k*Math.PI)*6,down:k>=1}};
+  const SKP=.95,SKH=.45,sackAt=(e,fx,fy)=>{const ph=e%SKP,k=e>=3*SKP?0:ph<SKH?0:ph<SKH+.14?((ph-SKH)/.14)**2:ph<SKH+.31?1:1-(ph-SKH-.31)/(SKP-SKH-.31);return{x:fx+21*k,y:fy-29+32*k-Math.sin(k*Math.PI)*6,down:k>=1,top:k===0}};   /* held up high a moment, then down */
   /* where his punch lands: the lunge picture placed so its fist meets the doll at heroXs[i] diagonally, from above at its side */
   const lungeAt=i=>{const L=WINTER.kingLunge,hx=heroXs[i]??heroXs[0],hyc=heroY-7;return{x:hx+10-(L.rows[0].length-1-L.fist[0]),y:hyc-10-L.fist[1]}};   /* drawn mirrored: the fist that shone on his right of the screen is the one that strikes */
   /* one punch, e seconds in, at the cur'th of its targets: the leap in (.12 s), the blow (it lands at .14), held, the hop back */
-  const PUNCH1=.62,BALLR=[0,7,12,17,22];let kSwat=0,kDrop=null,kStun=0;
+  const PUNCH1=.62,BALLR=[0,7,12,17,22];let kSwat=0,kDrop=null,kStun=0,kSlide=null,kRun=0;
   /* a snowball, r pixels round: white, shaded blue to the lower right, a shine, frost glinting round it while it grows */
   function snowballAt(c,x,y,r,t,frost){x=Math.round(x);y=Math.round(y);r=Math.max(1,Math.round(r));disc(c,x,y,r+1,'#1c2438');disc(c,x,y,r,'#cfe0f2');disc(c,x-Math.round(r*.18),y-Math.round(r*.18),Math.max(1,Math.round(r*.8)),'#ffffff');P(c,x-Math.round(r*.45),y-Math.round(r*.5),Math.max(1,Math.round(r*.22)),Math.max(1,Math.round(r*.22)),'#ffffff');
     for(let k=0;k<Math.round(r*.6);k++){const an=k*2.4+r,rr=r*.55+((k*7)%5)*r*.08;P(c,Math.round(x+Math.cos(an)*rr*.9),Math.round(y+Math.sin(an)*rr*.9),1,1,'#a9c4e4')}
@@ -12154,6 +12416,7 @@ const TVGame=(()=>{
   function footprints(c,T){   /* his boots press deep prints into the snow; the blizzard fills them in again */
     prints=prints.filter(p=>T-p.t<14);
     for(const p of prints){const a=Math.min(1,(14-(T-p.t))/4);c.globalAlpha=a*.9;
+      if(p.drag){const y0=Math.round(Math.min(p.y0,p.y1)),h=Math.max(1,Math.round(Math.abs(p.y1-p.y0)));for(const ox of [-9,6]){c.fillStyle='#8193b2';c.fillRect(Math.round(p.x+ox),y0,4,h);c.fillStyle='#5f6f8e';c.fillRect(Math.round(p.x+ox+1),y0,2,h);c.fillStyle='#ffffff';c.fillRect(Math.round(p.x+ox-1),y0,1,h);c.fillRect(Math.round(p.x+ox+4),y0,1,h)}continue}   /* the furrows his boots plough as he is pushed back */
       const x=Math.round(p.x),y=Math.round(p.y),m=p.flip?-1:1,P2=(dx,dy,w,h,col)=>{c.fillStyle=col;c.fillRect(x+(m<0?-dx-w+1:dx),y+dy,w,h)};
       P2(-5,-5,10,1,'#ffffff');P2(-6,-4,12,1,'#ffffff');P2(-6,4,7,1,'#ffffff');   /* snow pushed up round the rim */
       P2(-5,-4,10,4,'#8193b2');P2(-6,-3,12,2,'#8193b2');P2(-4,-3,8,3,'#5f6f8e');P2(-3,-2,6,1,'#4e5c78');   /* the sole, deepest at the ball of the foot */
@@ -12171,7 +12434,7 @@ const TVGame=(()=>{
     for(let i=0;i<6;i++){const a=i*1.047+t*3,d=(1-((t*1.6+i/6)%1))*(8+k*10);px(x+Math.cos(a)*d,y+Math.sin(a)*d*.8,i%2?'#ffd34a':'#fff6c8')}}   /* sparks drawn in to the fist */
   function king(c,x,y,t){const T=now(),pale=hurt>0&&Math.floor(t*20)%2,blink=!(Math.floor(t*1.1)%6),wk=wind?wind.kind:'',q=wind?Math.min(1,(T-wind.t0)/wind.dur):0,a=kact,e=a?T-a.t0:9;
     let id=['king','kingW1','kingW2'][Math.floor(t*4)%3],dx=0,dy=0;   /* the coat's tails flutter in the blizzard */
-    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD);if(k<.85)id=kWalk.foot?'kingStepR':'kingStepL';dy=-Math.round(Math.sin(k*Math.PI)*7)}   /* a stride: a leg up, he rises, comes down */
+    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD);if(k<.9)id=kWalk.foot?'kingStepR':'kingStepL';dy=-Math.round(Math.sin(k*Math.PI)*1.6);dx=Math.round((kWalk.foot?1:-1)*Math.sin(k*Math.PI)*2)}   /* a stride: one leg out in front, his weight shifts over it, the foot comes down; no hop */
     if(kTumble>0){id='kingFlex';dx=Math.round(Math.sin(T*38)*3);dy=Math.round(kTumble*3)}   /* knocked off balance mid-stride: he tumbles back a step */
     if(kPush>0){dx=Math.round(Math.sin(T*50)*2);id='kingFlex'}   /* knocked back */
     if(wk==='punch'){const bt=(T-wind.b0)/wind.beat,n=Math.max(0,Math.min(2,Math.floor(bt))),fresh=bt>=0&&bt<3&&bt-Math.floor(bt)<.18;id=bt<0?'king':['kingB1','kingB2','kingB3'][n];dy=bt<0?0:n+(fresh?1:0);   /* each beat he drops a little lower and settles */   /* 1, 2, 3: he sinks into his knees, the fist further back each beat */
@@ -12183,6 +12446,7 @@ const TVGame=(()=>{
     if(a&&a.kind==='throw'){const fl=a.flip,s2=wpic('kingPitchRel',rage===2?'m':rage===1?'A':'h',fl);shade(c,x,y+1,26);put(c,pale?paled(s2):s2,x,y);return}
     if(kDrop){const e2=T-kDrop.t0;let s2=wpic(e2<.35?'kingConj3':'kingFlex',rage===2?'m':rage===1?'A':'h',kDrop.flip);if(pale)s2=paled(s2);shade(c,x,y+1,26);put(c,s2,x+(e2>.35?Math.round(Math.sin(T*40)*2):0),y);
       if(e2<.35){const k=e2/.35,hx=kDrop.x+(x-kDrop.x)*k,hy=kDrop.y+(y-50-kDrop.y)*k*k;snowballAt(c,hx,hy,kDrop.r,t,false)}return}   /* broken off: the ball comes down on his own head */
+    if(kSlide){id='kingBare';dy=0;dx=Math.round(Math.sin(T*50)*1)}   /* pushed: he slides back on his heels */
     if(kSwat>0){id='kingB1';dx=Math.round(Math.sin(T*60)*1)}   /* on guard: he swats your strike aside with his fist */
     if(kStun>0){dy+=1}
     const swap=rage===2?'m':rage===1?(wind||a||cast>0?'A':'a'):wind||a||cast>0?'h':blink?'b':'';
@@ -12191,7 +12455,7 @@ const TVGame=(()=>{
       if(e1<.12){hop(home,e1/.12,'kingB3');return}
       if(e1<.5){const s2=wpic('kingLunge',swap,true);shade(c,lx,ly+1,22);c.drawImage(pale?paled(s2):s2,Math.round(L.x),Math.round(L.y)+(e1<.16?-2:0));return}
       hop(home,1-(e1-.5)/.12,'kingB3');return}
-    if(wk==='quake'||a&&a.kind==='quake'){id='kingBare';if(a&&a.kind==='quake'){const ph=e%.5;if(e<1.5&&ph>.14&&ph<.3)dy=2}}
+    if(wk==='quake'||a&&a.kind==='quake'){id='kingBare';if(a&&a.kind==='quake'){const ph=e%SKP;if(e<3*SKP&&ph>SKH+.14&&ph<SKH+.3)dy=2}}
     const mad=a&&a.kind==='rage';
     if(mad){id='kingB3';dy=-Math.round(Math.abs(Math.sin(e*Math.PI/.4))*3);dx=Math.round(Math.sin(T*70)*(a.lvl>1?2:1))}   /* he stamps and shakes his fist */
     else if(rage===2){dx+=Math.round(Math.sin(T*55));dy+=Math.floor(t*3.4)%2}                                              /* beside himself: he never stands still again */
@@ -12228,8 +12492,8 @@ const TVGame=(()=>{
     if(kStun>0)for(let k=0;k<4;k++){const an=T*6+k*1.57;P(c,Math.round(fx+Math.cos(an)*10),Math.round(fy-54+Math.sin(an)*3),1,1,k%2?'#ffe36a':'#ffffff')}
     if(a&&a.kind==='punch'){const cur=Math.min(a.tg.length-1,Math.floor(e/PUNCH1)),e1=e-cur*PUNCH1,px=(heroXs[a.tg[cur]]??hx)+4,py=heroY-9;
       if(e1>=.12&&e1<.32){const w=Math.round((e1-.12)*55);for(let k=0;k<8;k++){const an=k*.785+.39;for(let r=Math.max(1,w-4);r<w;r++){const x=Math.round(px+Math.cos(an)*r),y=Math.round(py+Math.sin(an)*r*.8);P(c,x,y,1,1,'#ffffff');P(c,x+1,y,1,1,'#96bee8')}}}}
-    if(wk==='quake'){const y=fy-50-Math.round(q*3),x=fx+Math.round(Math.sin(T*30)*q);put(c,wpic('sack'),x,y);if(Math.random()<.5)sparks.push({x:x+R(-7,7),y:y-R(0,8),vx:R(-8,8),vy:R(-14,-4),l:.4,c:'#d2b070'})}
-    else if(a&&a.kind==='quake'){const p=sackAt(e,fx,fy);put(c,wpic('sack'),p.x+10,p.y-22+(p.down?23:0))}
+    if(wk==='quake'){const y=fy-50-Math.round(q*3),x=fx+Math.round(Math.sin(T*30)*q);bigSack(c,x,y);if(Math.random()<.5)sparks.push({x:x+R(-7,7),y:y-R(0,8),vx:R(-8,8),vy:R(-14,-4),l:.4,c:'#d2b070'})}
+    else if(a&&a.kind==='quake'){const p=sackAt(e,fx,fy);bigSack(c,p.x+10,p.y-22+(p.down?23:0)+(p.top?Math.round(Math.sin(T*20)):0))}
     if(a&&a.kind==='rage'){const n=a.lvl>1?10:6,r0=20+(e*40%6),cy=fy-44;c.strokeStyle=a.lvl>1?'rgba(255,90,60,.8)':'rgba(255,255,255,.7)';c.lineWidth=1;c.beginPath();for(let k=0;k<n;k++){const an=-Math.PI*(k+.5)/n*1.15+.25;c.moveTo(fx+Math.cos(an)*r0,cy+Math.sin(an)*r0);c.lineTo(fx+Math.cos(an)*(r0+6),cy+Math.sin(an)*(r0+6))}c.stroke();
       c.fillStyle=`rgba(255,30,10,${((a.lvl>1?.16:.09)*(.5+.5*Math.sin(e*18))).toFixed(3)})`;c.fillRect(-OX,0,FW,H)}
     if(ko>0)for(let k=0;k<3;k++)P(c,hx+Math.cos(T*9+k*2.09)*6,hy-15+Math.sin(T*9+k*2.09)*2,k?1:2,k?1:2,k%2?'#ffe36a':'#ffffff');
@@ -12528,7 +12792,7 @@ const TVGame=(()=>{
     const g=Tune.grid(),T=now(),bar=g.beat*4;let t1=g.at0+Math.ceil((T-g.at0+.15)/bar)*bar;if(t1-T>bar*.6)t1=g.at0+Math.ceil((T-g.at0+.15)/g.beat)*g.beat;if(go)t1=T+.03;   /* after its wind-up the attack is already on the beat */
     setTimeout(()=>{if(on&&!ending&&!small)S8.horde()},Math.max(0,(t1-T)*1000-40));
     const dig=foe==='necro'&&pick.length>=3?ri(0,pick.length-1):-1;pending+=pick.length;const sp=splatAt;pick.forEach((to,k)=>setTimeout(()=>{pending--;if(on&&!ending){cast=Math.max(cast,.5);const keep=splatAt;splatAt=sp;minion(to,k===dig);splatAt=keep}},sp?k*90:Math.max(0,(t1+k*g.beat*(small?1:.5)-T)*1000)));return n}
-  function nextAttack(T){small=Math.random()<.2;spawnAt=T+(foe==='king'?R(11,16)*[1,.7,.45][rage]:small?R(14,19):R(26,34))-Math.min(4,(SHEETS-left())*.5)}   /* sooner, the fewer sheets are left */
+  function nextAttack(T){small=Math.random()<.2;spawnAt=T+(foe==='king'?R(16,24)*[1,.75,.5][rage]:small?R(14,19):R(26,34))-Math.min(4,(SHEETS-left())*.5)}   /* sooner, the fewer sheets are left */
   const MOUTH={x:0,y:0};
   /* a point of the picture on the screen */
   const onScreen=(x,y)=>{const b=cv.getBoundingClientRect();return{x:b.left+(x+OX)*b.width/FW,y:b.top+y*b.height/H}};
@@ -12581,7 +12845,14 @@ const TVGame=(()=>{
     setTimeout(()=>{kDrop=null},800)}
   function throwBall(m){m.phase='thrown';minions=minions.filter(x=>x!==m);S8.fling(false);const o=onScreen(kingFeet.x,kingFeet.y-30),cs=gridEl.getBoundingClientRect().width/9,x1=o.x-cs*.475,y1=o.y-cs*.5;
     m.e.style.pointerEvents='none';m.e.animate([{transform:m.e.style.transform},{transform:`translate(${((m.x+x1)/2).toFixed(0)}px,${(Math.min(m.y,y1)-60).toFixed(0)}px) rotate(360deg) scale(.8)`},{transform:`translate(${x1.toFixed(0)}px,${y1.toFixed(0)}px) rotate(720deg) scale(.55)`}],{duration:420,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
-    setTimeout(()=>{m.e.remove();if(!on||ending)return;S8.splat();for(let k=0;k<14;k++)sparks.push({x:kingFeet.x+R(-6,6),y:kingFeet.y-30,vx:R(-60,60),vy:R(-60,10),g:120,l:R(.3,.6),c:k%2?'#ffffff':'#bcd9f4'});floatText('SPLAT!','#e8f6ff',-30);damage(3,true,true)},420)}
+    setTimeout(()=>{if(!on||ending){m.e.remove();return}const open=!!wind||!!kWalk||!!(kact&&kact.kind!=='rage');
+      if(!open){kSwat=.45;S8.swat();floatText('SWAT','#ffe36a',-30);const sx=Math.random()<.5?-1:1;   /* idle, he just bats it away with his hand */
+        m.e.animate([{transform:m.e.style.transform||`translate(${x1}px,${y1}px)`},{transform:`translate(${(x1+sx*160).toFixed(0)}px,${(y1-120).toFixed(0)}px) rotate(${sx*900}deg) scale(.4)`,opacity:.2}],{duration:600,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'}).onfinish=()=>m.e.remove();return}
+      m.e.remove();S8.splat();ballSplash(onScreen(kingFeet.x,kingFeet.y-30),cs);for(let k=0;k<14;k++)sparks.push({x:kingFeet.x+R(-6,6),y:kingFeet.y-30,vx:R(-60,60),vy:R(-60,10),g:120,l:R(.3,.6),c:k%2?'#ffffff':'#bcd9f4'});
+      floatText('PUSH!','#9fe8ff',-30);kWalk=null;kRun=0;kStepAt=Math.max(kStepAt,now()+2.5);kSlide={t0:now(),from:kd,to:Math.max(0,kd-1/NSTEP),y0:kingFeet.y};kPush=.6;shake=Math.max(shake,.15)},420)}   /* open (winding up, or on the move): it bursts on him and he slides back a stride. No harm to him */
+  /* a snowball bursting: a white splat and chunks flying off */
+  function ballSplash(o,cs){if(reduced)return;const sz=cs*1.1,s2=document.createElement('i');s2.className='tvg-splat';s2.style.left=(o.x-sz*.8)+'px';s2.style.top=(o.y-sz*.8)+'px';s2.style.width=s2.style.height=(sz*1.6)+'px';document.body.appendChild(s2);setTimeout(()=>s2.remove(),700);
+    for(let k=0;k<12;k++){const c2=document.createElement('i');c2.className='tvg-chunk';c2.style.left=o.x+'px';c2.style.top=o.y+'px';document.body.appendChild(c2);const an=Math.random()*6.28,d=cs*(.5+Math.random()*1.3);c2.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(an)*d}px,${Math.sin(an)*d+20}px) scale(.4)`,opacity:0}],{duration:480+Math.random()*250,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'}).onfinish=()=>c2.remove()}}
   function flingMin(m,vx,vy){m.phase='gone';minions=minions.filter(x=>x!==m);S8.bones();bones(m);const k=.45;
     m.e.animate([{transform:m.e.style.transform,opacity:1},{transform:`translate(${(m.x+vx*k).toFixed(0)}px,${(m.y+vy*k+120).toFixed(0)}px) rotate(${(vx>0?1:-1)*R(360,720)}deg) scale(.7)`,opacity:0}],{duration:650,easing:'cubic-bezier(.2,.6,.4,1)',fill:'forwards'});setTimeout(()=>m.e.remove(),660)}
   function minion(to,shovel){if(foe==='king'){if(to==null||ice[to]||minions.some(x=>x.to===to)||!NB4(to).some(freezable)){const p2=stands(1);if(!p2.length)return;to=p2[0]}}
@@ -12599,7 +12870,7 @@ const TVGame=(()=>{
     const big=look==='3d'&&m.kind==='skeleton'&&img3d(m.kind+'0'),src=big?img3d(m.kind+(m.f%2)):spr(m.kind,m.f%2,m.hp);
     if(m.src!==src){m.src=src;m.e.style.backgroundImage=`url(${src})`;m.e.classList.toggle('smooth',!!big)}}
   function tapMin(m){if(m.phase==='gone'||m.phase==='held')return;m.hp--;S8.pop();m.e.classList.remove('hit');void m.e.offsetWidth;m.e.classList.add('hit');
-    if(m.hp>0&&m.kind==='snowman'){m.aim=-1;if(m.hp===2){m.phase='bat';S8.squish();snowBits(m)}else{m.phase='ball';m.melt=now()+8;S8.pat();setTimeout(()=>{if(m.phase==='ball'||m.phase==='held')S8.waah()},380)}m.e.setAttribute('aria-label',m.hp===1?'A snowball: tap it to break it, or pick it up and throw it at the king':'A battered snowman: tap it again');paintMin(m);return}   /* tap one knocks it about; tap two rolls it into a frightened snowball you can throw */
+    if(m.hp>0&&m.kind==='snowman'){m.aim=-1;if(m.hp===2){m.phase='bat';S8.squish();snowBits(m)}else{m.phase='ball';m.melt=Infinity;S8.pat();setTimeout(()=>{if(m.phase==='ball'||m.phase==='held')S8.waah()},380)}m.e.setAttribute('aria-label',m.hp===1?'A snowball: tap it to break it, or pick it up and throw it at the king':'A battered snowman: tap it again');paintMin(m);return}   /* tap one knocks it about; tap two rolls it into a frightened snowball you can throw */
     if(m.hp>0){paintMin(m);return}
     if(m.num!=null)dropBack(m);if(m.to>=0)cells[m.to]?.classList.remove('tvg-tug');m.phase='gone';m.e.classList.add('die');if(m.kind==='skeleton'){S8.bones();bones(m)}else if(m.kind==='snowman'){S8.poof();snowBits(m)}else S8.hiss();setTimeout(()=>m.e.remove(),520);minions=minions.filter(x=>x!==m)}
   function bones(m){for(let k=0;k<6;k++){const b=document.createElement('i');b.className='tvg-bone';b.style.left=m.x+R(4,18)+'px';b.style.top=m.y+R(4,20)+'px';b.style.setProperty('--dx',R(-30,30)+'px');b.style.setProperty('--dy',R(-26,10)+'px');b.style.setProperty('--r',R(-200,200)+'deg');layer.appendChild(b);setTimeout(()=>b.remove(),900)}}
@@ -12672,7 +12943,7 @@ const TVGame=(()=>{
      candy cane (which knocks her silly for a while); a box's strike goes through. Both laugh at what goes wrong for you,
      and sometimes for no reason. The ice (ice[i]: 2 whole, 1 cracked) and the scrawls (scr[i]: the number) stay with their sheet ---------- */
   /* he walks: kd is how far he has come from the gate towards you (0..1); in punching range at 1. Every blow of yours pushes him back */
-  let lastFlip=false,splatAt=null,kd=0,kdShown=0,kStep=0,kPush=0,kBeat=-1,kingFeet={x:0,y:0},heroXs=[80],heroY=80;const KY0=()=>Math.round(H*.6)+4,KY1=()=>Math.round(H*.77)+4,NSTEP=4,STEPD=1.05,STEPP=.85;let prints=[];let kWalk=null,kStepAt=0,kFoot=0,kTumble=0;
+  let lastFlip=false,splatAt=null,kd=0,kdShown=0,kStep=0,kPush=0,kBeat=-1,kingFeet={x:0,y:0},heroXs=[80],heroY=80;const KY0=()=>Math.round(H*.6)+4,KY1=()=>Math.round(H*.77)+4,NSTEP=4,STEPD=1.3,STEPP=.9;let prints=[];let kWalk=null,kStepAt=0,kFoot=0,kTumble=0;
   let kingHurt=false,rage=0,scare=0,scareAt=0,tinDizzy=0,steamAt=0;const GLIDE=.55,ELF_DMG=4;
   let ice=new Array(81).fill(0),scr=new Array(81).fill(0),FREEZE=7,kact=null,ko=0,jin={mode:'home',t0:0},laughJ=0,laughT=0,elf=null,elfAt=0,guardAt=0,gigAt=0,gigNext=0,lastKing='',iceTap=[-1,0];
   const frost=new Array(81).fill(0),iceShown=new Array(81).fill(-1),WRITE=2.4;
@@ -12687,7 +12958,7 @@ const TVGame=(()=>{
       for(let i=0;i<81;i++){if(i===not||taken.has(i)||out.includes(i)||ice[i])continue;const nb=NB4(i).filter(freezable);if(!nb.length)continue;
         const sc=(G.vals[i]?1.2:0)+(pair&&nb.some(j=>near.has(j))?3:0)+Math.random()*2.5;if(sc>bs){bs=sc;best=i}}
       if(best<0)break;out.push(best)}return out}
-  function winterReset(){kSwat=0;kDrop=null;kStun=0;splatAt=null;kd=kdShown=0;kPush=0;kWalk=null;kStepAt=0;kTumble=0;kingHurt=false;rage=0;scare=0;tinDizzy=0;ice.fill(0);scr.fill(0);frost.fill(0);kact=null;ko=0;prints=[];jin={mode:'home',t0:0};laughJ=laughT=0;elf=null;lastKing='';const T=now();elfAt=T+26;guardAt=T+40;gigNext=T+12}
+  function winterReset(){kSlide=null;kRun=0;kSwat=0;kDrop=null;kStun=0;splatAt=null;kd=kdShown=0;kPush=0;kWalk=null;kStepAt=0;kTumble=0;kingHurt=false;rage=0;scare=0;tinDizzy=0;ice.fill(0);scr.fill(0);frost.fill(0);kact=null;ko=0;prints=[];jin={mode:'home',t0:0};laughJ=laughT=0;elf=null;lastKing='';const T=now();elfAt=T+26;guardAt=T+40;gigNext=T+12}
   /* cold breath: little squares of white that drift from the snowman's mouth to the square it blows on */
   function breath(x,y,dx,dy){const e=document.createElement('i');e.className='tvg-breath';e.style.left=(x+R(-3,3)).toFixed(1)+'px';e.style.top=(y+R(-3,3)).toFixed(1)+'px';e.style.setProperty('--dx',(dx+R(-5,5)).toFixed(1)+'px');e.style.setProperty('--dy',(dy+R(-5,5)).toFixed(1)+'px');layer.appendChild(e);setTimeout(()=>e.remove(),560)}
   function snowBits(m){for(let k=0;k<8;k++){const b=document.createElement('i');b.className='tvg-snowbit';b.style.left=m.x+R(6,26)+'px';b.style.top=m.y+R(6,26)+'px';b.style.setProperty('--dx',R(-34,34)+'px');b.style.setProperty('--dy',R(-30,8)+'px');layer.appendChild(b);setTimeout(()=>b.remove(),800)}}
@@ -12794,9 +13065,10 @@ const TVGame=(()=>{
     {const fr=hp/hpMax(),l=fr<=.1?2:fr<=.5?1:0;if(l>rage&&hp>0&&!(kact&&kact.kind==='rage'))rageGo(T,l)}
     scare=Math.max(0,scare-dt);kPush=Math.max(0,kPush-dt);kStep=0;
     kTumble=Math.max(0,kTumble-dt);kSwat=Math.max(0,kSwat-dt);kStun=Math.max(0,kStun-dt);
-    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD),e=k*k*(3-2*k);kd=kWalk.from+(kWalk.to-kWalk.from)*e;if(k>=1){const fx2=kingFeet.x+(kWalk.foot?-12:8);kWalk=null;kStepAt=T+STEPP/(1+rage*.5);S8.kstep();shake=Math.max(shake,.34);   /* a giant comes down: the picture jumps, snow bursts from under his boot */
+    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD),e=k*k*(3-2*k);kd=kWalk.from+(kWalk.to-kWalk.from)*e;if(k>=1){const fx2=kingFeet.x+(kWalk.foot?-12:8);kWalk=null;kRun++;kStepAt=T+(kRun>=3?R(4.5,7)/(1+rage*.3):STEPP/(1+rage*.5));if(kRun>=3)kRun=0;   /* three strides at most, then he stands a while */S8.kstep();shake=Math.max(shake,.34);   /* a giant comes down: the picture jumps, snow bursts from under his boot */
       for(let j=0;j<18;j++)sparks.push({x:fx2+R(-9,9),y:kingFeet.y-R(0,2),vx:R(-55,55),vy:R(-60,-12),g:110,l:R(.35,.7),c:j%3?'#ffffff':'#cfe0f4'});
       prints.push({x:fx2,y:kingFeet.y,t:T,flip:fx2<kingFeet.x});if(prints.length>16)prints.shift()}}
+    if(kSlide){const k=Math.min(1,(T-kSlide.t0)/.55),e=1-(1-k)*(1-k);kd=kSlide.from+(kSlide.to-kSlide.from)*e;if(Math.random()<.5)sparks.push({x:kingFeet.x+R(-10,10),y:kingFeet.y,vx:R(-30,30),vy:R(-25,-5),g:90,l:R(.25,.45),c:'#ffffff'});if(k>=1){prints.push({x:kingFeet.x,y0:kSlide.y0,y1:kingFeet.y,t:T,drag:1});kSlide=null}}
     else if(kingHurt&&!kact&&!wind&&!kDrop&&!kStun&&kd<.999&&!kTumble&&T>kStepAt){kWalk={t0:T,from:kd,to:Math.min(1,(Math.round(kd*NSTEP)+1)/NSTEP),foot:kFoot=1-kFoot}}   /* he walks up to you, one stride at a time */
     if(kingHurt&&!kWalk&&kd>=.999&&!wind&&!kact&&spawnAt-T>2.5)spawnAt=T+R(.8,2);   /* in front of you he soon strikes */
     kStep=kWalk?1:0;
@@ -12820,7 +13092,7 @@ const TVGame=(()=>{
       else if(a.kind==='rage'){while(a.n<Math.floor(e/.4)+1&&a.n<Math.floor(a.dur/.4)){a.n++;shake=Math.max(shake,a.lvl>1?.5:.35);S8.thud();const TW=Math.round(H*.2);
           for(let k=0;k<(a.lvl>1?5:3);k++)sparks.push({x:R(-OX+10,W+OX-10),y:TW,vx:R(-4,4),vy:R(10,30),g:160,l:R(.5,.9),c:k%2?'#cfe6fa':'#eaf5ff'})}   /* icicles come down */
         if(e>a.dur)kact=null}
-      else{while(a.n<3&&e>=.14+a.n*.5){a.n++;slam(a.n)}if(e>1.75)kact=null}}
+      else{while(a.n<3&&e>=SKH+.14+a.n*SKP){a.n++;slam(a.n)}if(e>3*SKP+.25)kact=null}}
     if(elf)elfStep(T,dt);else if(T>elfAt&&!busy&&!drag&&!over&&!spent&&!sheetFin&&!gridCharged)elfGo(T)}
   /* ---------- the sheets: nine pages of one book of spells, all there from the start. A swipe to the left or right turns
      to the next or the one before (each keeps what was written on it, its lines struck and its boxes charged); a swipe
@@ -13403,9 +13675,15 @@ const TVGame=(()=>{
     <rect class="front" x="10" y="51" width="100" height="8" rx="2"/><rect class="port" x="20" y="53" width="22" height="4" rx="1"/><rect class="port" x="48" y="53" width="22" height="4" rx="1"/></svg>`;
   /* the console's cable runs up behind the book into the set: measured where they both are, drawn again when the window changes */
   function av(card,rig){const draw=()=>{if(!rig.isConnected){removeEventListener('resize',draw);return}const set=card.querySelector('.tv-set'),con=rig.querySelector('.tvg-con');if(!set||!con)return;
-      const R=rig.getBoundingClientRect(),a=con.getBoundingClientRect(),b=set.getBoundingClientRect(),k=a.width/120,x1=a.left-R.left+a.width*.66,y1=a.top-R.top+24*k,pt=card.querySelector('.tv-ports')?.getBoundingClientRect(),x2=pt?pt.left-R.left+pt.width*.156:b.left-R.left+b.width*.24,y2=pt?pt.top-R.top+pt.height*.62:b.bottom-R.top-30;   /* into the HDMI socket on the frame under the screen */
+      const R=rig.getBoundingClientRect(),a=con.getBoundingClientRect(),b=set.getBoundingClientRect(),k=a.width/120,x1=a.left-R.left+a.width*.66,y1=a.top-R.top+24*k,pt=card.querySelector('.tv-ports')?.getBoundingClientRect();
+      /* a retro console: three AV cables, yellow (picture), white and red (sound), bundled out of the console, parting to the three jacks */
+      const jy=pt?pt.top-R.top+pt.height*.5:b.bottom-R.top-30,jx=[.594,.734,.875].map(f=>pt?pt.left-R.left+pt.width*f:b.left-R.left+b.width*(.2+f*.1)),cols=['#f2d020','#f4f4f0','#d8302a'],pw=pt?pt.width*.1:6;
       let svg=rig.querySelector('.tvg-av');if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','tvg-av');svg.setAttribute('aria-hidden','true');rig.prepend(svg)}
-      const mid=(y1+y2)/2,pw=pt?pt.width*.19:10;svg.innerHTML=`<path class="c" d="M${x1.toFixed(1)} ${y1.toFixed(1)}C${(x1-4).toFixed(1)} ${(y1-30).toFixed(1)} ${x2.toFixed(1)} ${(y2+50).toFixed(1)} ${x2.toFixed(1)} ${(y2+pw*.9).toFixed(1)}"/><rect class="hp" x="${(x2-pw*.42).toFixed(1)}" y="${(y2-1).toFixed(1)}" width="${(pw*.84).toFixed(1)}" height="${(pw*.95).toFixed(1)}" rx="1.4"/><rect class="hm" x="${(x2-pw*.34).toFixed(1)}" y="${(y2-2.2).toFixed(1)}" width="${(pw*.68).toFixed(1)}" height="2.4" rx=".4"/><rect class="p" x="${(x1-3).toFixed(1)}" y="${(y1-2).toFixed(1)}" width="6" height="7" rx="1.5"/>`};   /* up into the set from behind: hidden by it */
+      /* the three run together, side by side and tied, from the console up to just under the jacks; there they part, each to its own */
+      const sx=jx[1],sy=jy+pw*1.6+14,C=(o)=>`M${(x1+o).toFixed(1)} ${y1.toFixed(1)}C${(x1-4+o).toFixed(1)} ${(y1-30).toFixed(1)} ${(sx+o).toFixed(1)} ${(sy+40).toFixed(1)} ${(sx+o).toFixed(1)} ${sy.toFixed(1)}`;
+      let ties='';for(const f of [.25,.5,.75]){const u=1-f,px=u*u*u*x1+3*u*u*f*(x1-4)+3*u*f*f*sx+f*f*f*sx,py=u*u*u*y1+3*u*u*f*(y1-30)+3*u*f*f*(sy+40)+f*f*f*sy;ties+=`<rect x="${(px-4.2).toFixed(1)}" y="${(py-1.2).toFixed(1)}" width="8.4" height="2.4" rx="1" fill="#1e1c24"/>`}
+      svg.innerHTML=jx.map((x2,i)=>{const o=(i-1)*2;return`<path class="c" style="stroke:${cols[i]};stroke-width:2" d="${C(o)}"/><path class="c" style="stroke:${cols[i]};stroke-width:2" d="M${(sx+o).toFixed(1)} ${sy.toFixed(1)}C${(sx+o).toFixed(1)} ${(sy-6).toFixed(1)} ${x2.toFixed(1)} ${(jy+pw*1.6+6).toFixed(1)} ${x2.toFixed(1)} ${(jy+pw*1.6).toFixed(1)}"/>`+
+        `<rect class="rca" x="${(x2-pw*.55).toFixed(1)}" y="${(jy+pw*.25).toFixed(1)}" width="${(pw*1.1).toFixed(1)}" height="${(pw*1.5).toFixed(1)}" rx="1" fill="${cols[i]}" stroke="rgba(0,0,0,.45)" stroke-width=".6"/><rect class="rcb" x="${(x2-pw*.38).toFixed(1)}" y="${(jy-pw*.15).toFixed(1)}" width="${(pw*.76).toFixed(1)}" height="${(pw*.5).toFixed(1)}" fill="#c9c9cf"/>`}).join('')+ties+`<rect class="p" x="${(x1-5).toFixed(1)}" y="${(y1-2).toFixed(1)}" width="10" height="7" rx="1.5"/>`};   /* up into the set from behind: hidden by it */
     requestAnimationFrame(()=>requestAnimationFrame(draw));setTimeout(draw,1400);addEventListener('resize',draw)}
   const myFoe=()=>S.tvgFoe==='dragon'||S.tvgFoe==='king'?S.tvgFoe:'necro';
   function pad(card){if(card.querySelector('.tvg-rig'))return;const rig=document.createElement('div');rig.className='tvg-rig';
@@ -13890,7 +14168,7 @@ const HC_CLICK=[
   ['#dateBtn',()=>HC_DATES.includes(hcToday())?'date:'+hcToday():null],   /* the desk calendar, on certain days of the year */
   ['.cm-dr[data-drawer="stickers"]:not(.open)','cm:stickers'],['.cm-dr[data-drawer="styles"]:not(.open)','cm:styles'],['.cm-dr[data-drawer="matches"]:not(.open)','cm:matches'],   /* the commode's drawer handles */
   ['#vaseBtn','room:vase'],['#radioBtn','room:radio'],['#plushBtn','room:plush'],['#giftBtn','room:gift'],['#faxBtn','room:fax'],
-  ['.cm-sa','cm:album'],['.tv-disp','tv:dispenser'],['.tv-ports','tv:sockets']];
+  ['.cm-sa','cm:album'],['.cover .namestk','cover:name'],['.tv-disp','tv:dispenser'],['.tv-ports','tv:sockets']];
 document.addEventListener('click',e=>{
   for(const[sel,id]of HC_CLICK){const el=e.target.closest?.(sel);if(!el)continue;const k=typeof id==='function'?id(e,el):id;if(k&&hcSpot(k,el)){e.stopImmediatePropagation();e.preventDefault()}return}
   const t=e.target;if((t===document.body||t===document.documentElement||t.id==='stage'||t.classList?.contains('room'))&&!document.querySelector('.veil')){const k='bg:'+(S.scene||'cloth');if(hcRoll(k)<.5)hcSpot(k,e)}},true);   /* about half the backgrounds hide one, tapped on the bare background */
@@ -14595,7 +14873,13 @@ function openBook(){nlog('book','opened');setTimeout(mediaPlace,1900);
 /* the cover cannot be opened while the intro is still on screen, nor for a moment after: a tap meant to hurry the intro
    must never open the book as well (the reader should always see the cover first) */
 const introOn=()=>{const l=document.getElementById('quietLoader');return!!document.getElementById('publisherIntro')||(!!l&&!l.hidden)||performance.now()<(window.coverHoldUntil||0)};
-coverEl.addEventListener('click',e=>{if(introOn()){e.preventDefault();return}openBook()});
+coverEl.addEventListener('click',e=>{if(introOn()){e.preventDefault();return}
+  if(!e.target.closest('.strap')&&!(/[?&]test\b/.test(location.search)&&!window.__coverStrict))return;   /* only the clasp opens it by a tap (or a swipe, anywhere); the rest of the cover is left for other things */
+  openBook()});
+/* a new book: the clasp glows softly for a few seconds, to say where it opens */
+function claspHint(){let seen=0;try{seen=+localStorage.getItem('bookOfNines.clasp')||0}catch(e){}if(seen||opened)return;const st=coverEl.querySelector('.strap');if(!st)return;
+  try{localStorage.setItem('bookOfNines.clasp','1')}catch(e){}st.classList.add('glow');setTimeout(()=>st.classList.remove('glow'),4200)}
+{const t0=performance.now(),iv=setInterval(()=>{if(opened||performance.now()-t0>40000){clearInterval(iv);return}if(!introOn()&&!coverEl.hidden&&!document.querySelector('.veil')){clearInterval(iv);setTimeout(claspHint,500)}},300)}
 function closeBook(){setTimeout(mediaPlace,1900);
   if(!opened||flipping)return;dropFront();if(immersed)setImmersed(false);if(playMode==='daily'){stash();loadPage((S.page??1),true)}else if(playMode==='multi'){leaveMatch();loadPage((S.page??1),true)}opened=false;closePops();const gen=++bookGen;if(stickering)renderStickers();
   if(S.sound){ac();sfx.creak()}
@@ -15650,7 +15934,8 @@ function cmItems(){const out=[],ps=plushState(),fs=floraState();ps.away=ps.away|
   if(S.gzOwn)out.push({key:'g',def:'shelf',w:24,g:1});   /* the shop catalogue, standing among the books */
   if(S.tutOwn)out.push({key:'t',def:'shelf',w:24,tu:1});   /* First Steps in Sudoku */
   if(Object.keys(discState().f).length)out.push({key:'d',def:'shelf',w:24,dc:1});   /* the Book of Discoveries, there from the first find */
-  if(Object.keys(S.stamps||{}).length)out.push({key:'sa',def:'shelf',w:26,sa:1});   /* the Stamp Album, there from the first stamp */
+  if(Object.keys(S.stamps||{}).length)out.push({key:'sa',def:'shelf',w:26,sa:1});
+  if((S.dolls||[]).length)out.push({key:'dl',def:'shelf',w:26,dl:1});   /* the doll shelf's book, there from the first doll */   /* the Stamp Album, there from the first stamp */
   {const hm=penHomes();ornOnTop().filter(o=>!hm[o]).forEach(o=>out.push({key:'o:'+o,def:'top',w:Commode.ORN[o].w+4,o}))}
   return out}
 function cmZones(){const L=cmLay(),P=cmPos(),all=cmItems(),by=Object.fromEntries(all.map(x=>[x.key,x])),Z={top:[],shelf:[]},seen=new Set();
@@ -15738,7 +16023,7 @@ function openCommode(back){
     const dy=Math.round((stage.clientHeight-(Commode.H+tall)*s)*.12+tall*s/2);cm.style.setProperty('--dy',dy+'px');room.style.setProperty('--fy',Math.round(stage.offsetTop+(stage.clientHeight-Commode.H*s)/2+dy+386*s)+'px');if(!sub.hidden)lay()};
   /* the top and the shelf: each thing where the player set it down */
   let pos={};
-  const itemHTML=x=>x.sa?`<button type="button" class="cm-sa" data-sa-read aria-label="The Stamp Album: open it"><i></i><span>Stamps</span></button>`:x.dc?`<button type="button" class="cm-dc" data-dc-read aria-label="The Book of Discoveries: read it"><i></i><span>Discoveries</span></button>`:x.tu?`<button type="button" class="cm-tut" data-tut-read aria-label="First Steps in Sudoku: read it"><span>First Steps</span></button>`:x.g?`<button type="button" class="cm-gz" data-gz-read aria-label="The Bookstore Catalogue: read it"><i class="a"></i><span>Catalogue</span></button>`:x.b?cmSpine(x.b,cur):x.p?`<button type="button" class="cm-pl" data-pl="${x.p}" aria-label="${PlushCast.get(x.p).name}: hold it"><img class="plush-art" data-plush="${x.p}" src="${plushArt(x.p)}" alt="" draggable="false"></button>`:
+  const itemHTML=x=>x.dl?`<button type="button" class="cm-sa cm-dl" data-dl-read aria-label="Your dolls: look at them"><i></i><span>Dolls</span></button>`:x.sa?`<button type="button" class="cm-sa" data-sa-read aria-label="The Stamp Album: open it"><i></i><span>Stamps</span></button>`:x.dc?`<button type="button" class="cm-dc" data-dc-read aria-label="The Book of Discoveries: read it"><i></i><span>Discoveries</span></button>`:x.tu?`<button type="button" class="cm-tut" data-tut-read aria-label="First Steps in Sudoku: read it"><span>First Steps</span></button>`:x.g?`<button type="button" class="cm-gz" data-gz-read aria-label="The Bookstore Catalogue: read it"><i class="a"></i><span>Catalogue</span></button>`:x.b?cmSpine(x.b,cur):x.p?`<button type="button" class="cm-pl" data-pl="${x.p}" aria-label="${PlushCast.get(x.p).name}: hold it"><img class="plush-art" data-plush="${x.p}" src="${plushArt(x.p)}" alt="" draggable="false"></button>`:
     x.o?`<button type="button" class="cm-orn o-${x.o}" data-orn="${x.o}" aria-label="${Commode.ORN[x.o].name}" style="width:${Commode.ORN[x.o].w}px${Commode.ORN[x.o].tall?`;height:${Commode.ORN[x.o].tall}px`:''}">${Commode.ornSvg(x.o)}</button>`:
     `<button type="button" class="cm-orn cm-vase" data-vase-top aria-label="${Flora.getV(floraState().cur).name}: arrange the flowers"><canvas width="132" height="140"></canvas></button>`;
   let byKey={};
@@ -15894,7 +16179,8 @@ function openCommode(back){
     if(t.closest('[data-gz-read]')){sfx.tick();leave(true);gzOpen();return}
     if(t.closest('[data-tut-read]')){sfx.tick();leave(true);gzOpen('tut');return}
     if(t.closest('[data-dc-read]')){sfx.tick();leave(true);gzOpen('disc');return}
-    if(t.closest('[data-sa-read]')){sfx.tick();leave(true);openStampAlbum();return}   /* the Stamp Album, from its shelf */
+    if(t.closest('[data-sa-read]')){sfx.tick();leave(true);openStampAlbum();return}
+    if(t.closest('[data-dl-read]')){sfx.tick();leave(true);openDollShelf();return}   /* the Stamp Album, from its shelf */
     if(t.closest('[data-back]')&&detail){goBack();return}
     const pgb=t.closest('[data-pg]');if(pgb){pg+=+pgb.dataset.pg;sfx.tick();lay();return}
     const dr=t.closest('.cm-dr');if(dr){if(dr.classList.contains('open'))shut();else openDrawer(dr);return}
@@ -16097,7 +16383,7 @@ function shopCat(){const L=[],k=stk(),ps=plushState(),fs=floraState(),btn=(a,t,d
     give:()=>{S.curFrost=1;S.cursor='frost';applyCursor()},use:()=>btn('data-use-cur="frost"',curNow()==='frost'?'In use':'Use it')})}
   Object.values(BLOCKS).filter(b=>b.shop).forEach(b=>L.push({key:'bk:'+b.id,tab:'books',hid:(b.id==='nines2'&&!vol1Done()||b.id==='nines3'&&!vol2Done())&&!S.lib?.[b.id],name:b.title,price:b.price,blurb:`${b.sub} · ${b.pages} pages`,own:!!S.lib?.[b.id],legacy:`data-buy-block="${b.id}"`,book:b.title,k3:'book',cover:b.cover,
     art:`<div class="art"><div class="style-swatch" style="${b.cover}"></div></div>`,give:()=>{S.lib=S.lib||{};S.lib[b.id]=1},use:()=>btn('','On the shelf',1)}));
-  return relApply(L)}
+  return relApply(L).map(it=>/^stk:a-/.test(it.key)?{...it,hid:true,nodeal:1}:it)}   /* the Zodiac stickers are off the shelves (Dec 2026); ones already bought stay yours */
 
 /* ================= the shop's calendar: what comes in when =================
    Nothing arrives all at once. A new book opens with a small first stock. After that the shop has a weekly rhythm,
@@ -17244,6 +17530,7 @@ const priceOf=(it,D=shopDeals())=>{const d=D[it.key];return d?Math.max(1,Math.ro
 const basket=()=>S.basket||(S.basket=[]);
 const canHave=it=>!!it&&!it.hid&&(it.many||!it.own);
 /* paying: the coins go, each thing is given, and the house catches up (the plushie sits down, the book is restyled, the vase appears) */
+const bskCap=it=>!it?0:it.max!=null?Math.max(0,it.max|0):99;   /* how many of a thing the basket may hold: what is left of it (the day's tickets), else 99 */
 function shopGive(lines){const D=shopDeals(),L=lines.map(([key,n])=>{const it=shopItem(key);return[it,it&&it.max!=null?Math.min(n,it.max):n]}).filter(([it,n])=>canHave(it)&&n>0);   /* a thing with a day's limit: no more than is left */const total=L.reduce((a,[it,n])=>a+priceOf(it,D)*n,0);
   if(!L.length||S.coins<total)return null;S.coins-=total;let plush=null,vase=0;const books=[];
   for(const [it,n] of L){for(let i=0;i<n;i++)it.give();if(it.plush)plush=it.plush;if(it.vase)vase=1;if(it.book)books.push(it.book)}
@@ -17259,7 +17546,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
   if(!door)storeDoor();closePops();if(stickering)endEdit();   /* the sticker box floats above everything: it is put away rather than left lying over the shop's tabs */
   const tabs=()=>SHOP_TABS.filter(t=>!t[3]||S.flowers);
   shopCat();const news=releaseOn?(S.relNews||[]).map(shopItem).filter(it=>it&&!it.hid):[];
-  if(news.length){S.relNews=[];save();setTimeout(()=>toast('New in the shop: '+news.map(it=>it.name).join(', ')+'.',4200),door?1500:700)}
+  if(news.length){S.relNews=[];save()}   /* no 'New in the shop' notice any more (Dec 2026): the new things just stand on the shelf */
   let cur=tabs().some(t=>t[0]===tab)?tab:news.length?'new':'offer',view='shelf';
   const v=document.createElement('div');v.className='veil shop-veil';{const rm=v.remove.bind(v);v.remove=()=>{if(!v.isConnected||v.classList.contains('shop-leave'))return;ShopTunes.stop(.9);storeDoor();posterAds.close();shopRepaint=null;
     /* the shop window slides back out to the right; it stops being a .veil at once, so nothing waits on it */
@@ -17392,13 +17679,13 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
         nxt=nx?`<p class="offer-note rel-next">${nx.days!=null?`Next arrival ${nx.days===0?'any moment now':nx.days===1?'tomorrow morning':nx.days<7?`on ${new Date((relToday()+nx.days)*864e5).toLocaleDateString('en-GB',{weekday:'long',timeZone:'UTC'})} morning`:`in ${nx.days} days`}${(d=>d?`, with ${d[3]}`:'')(nx.days>0&&relShopSlots(relToday()+nx.days)>relShopSlots(relToday()+nx.days-1)?relDrop(relToday()+nx.days):null)}.`:''}${nx.wait?` ${escH(nx.wait.name)} comes in once ${nx.wait.pages} more page${nx.wait.pages===1?' is':'s are'} solved.`:''}</p>`:'';
       return nxt+(fresh.length?tabs().filter(([id])=>id!=='offer'&&id!=='new').map(([id,label])=>{const list=fresh.filter(it=>it.tab===id);return list.length?secTo(label,'','',shelf(list,D),id):''}).join(''):'<p class="empty">Nothing new on the shelves just now.</p>')}
     if(cur==='stickers'){const k=stk(),owned=Object.entries(k.owned).filter(([,n])=>n>0),S0=by('stickers');
-      return sec('Stickers','for the cover and the pages',shelf(S0.filter(it=>it.sub==='stickers'),D))+sec('Stars &amp; signs','the twelve animals',shelf(S0.filter(it=>it.sub==='signs'),D))+sec('Washi tape','',shelf(S0.filter(it=>it.sub==='tape'),D))+
+      return sec('Stickers','for the cover and the pages',shelf(S0.filter(it=>it.sub==='stickers'),D))+sec('Washi tape','',shelf(S0.filter(it=>it.sub==='tape'),D))+
         sec('Your drawer','tap one to stick it on','<div class="shelf mine">'+(owned.length?owned.map(([id,n])=>{const st=STK.find(x=>x.id===id);return`<button class="item own" data-place="${id}"><div class="art">${stickSVG(st)}</div><span class="nm2">× ${n}</span></button>`}).join(''):'<p class="empty">Nothing yet. Pick something from the shelves above.</p>')+'</div>')+
         (k.placed.length+Object.values(k.pages).reduce((a,l)=>a+l.length,0)?'<button class="px close arrange" data-arrange="1">Move or peel off</button>':'')}
     if(cur==='patron')return patronView();
     if(cur==='styles')return [['cover','Covers'],['ink','Ink'],['acc','Accessories'],['inst','The instrument'],['cursor','Cursors']].filter(([c])=>c==='inst'||c==='cursor'?by('styles').some(it=>it.sub===c):c!=='acc'||STYLES.some(st=>st.cat==='acc')).map(([c,cap])=>sec(cap,c==='acc'?'shown on the shut book':c==='ink'?'Walnut comes with the book':c==='inst'?'for the coins':c==='cursor'?'for the mouse':'',shelf(by('styles').filter(it=>it.sub===c),D))).join('');
     return shelf(by(cur),D)};
-  const basketView=()=>{const D=shopDeals(),L=basket().map(l=>[shopItem(l.k),l.n,l.k]).filter(([it])=>canHave(it)),total=L.reduce((a,[it,n])=>a+priceOf(it,D)*n,0),short=Math.max(0,total-S.coins);
+  const basketView=()=>{S.basket=basket().map(l=>{const it=shopItem(l.k);return it?{...l,n:Math.min(l.n,bskCap(it))}:l}).filter(l=>l.n>0);const D=shopDeals(),L=basket().map(l=>[shopItem(l.k),l.n,l.k]).filter(([it])=>canHave(it)),total=L.reduce((a,[it,n])=>a+priceOf(it,D)*n,0),short=Math.max(0,total-S.coins);
     if(!L.length)return`<h3>Your basket<b></b></h3><p class="empty">The basket is empty. Tap anything on the shelves to put it in; hold it to read about it.</p><button class="px close keep" data-keep>Keep shopping</button>`;
     return`<h3>Your basket<b></b><em>${L.reduce((a,[,n])=>a+n,0)} things</em></h3><div class="bsk-list">`+L.map(([it,n,key])=>`<div class="bline">${it.art}<span class="nm">${it.name}${D[key]?` <i class="badge sale in">−${Math.round(D[key].off*100)}%</i>`:''}</span>
         ${it.many?`<span class="qty"><button data-dec="${key}" aria-label="One fewer">−</button><b>${n}</b><button data-inc="${key}" aria-label="One more">+</button></span>`:'<span class="qty"></span>'}
@@ -17415,14 +17702,14 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
   /* paid: the receipt prints over the shop, and only then does the shop go on (or close, for a plushie on its way to the television) */
   const printed=(r,then)=>{closeDesc();setTimeout(()=>{if(v.isConnected)printReceipt(shopEl,r.rc,then);else then()},reduced?0:260)};
   const hop=()=>{const b=v.querySelector('.bsk-btn');b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop')};
-  const addToBasket=it=>{const l=basket().find(x=>x.k===it.key);if(l){if(it.many)l.n=Math.min(99,l.n+1)}else basket().push({k:it.key,n:1});save();sfx.tick();paint(true);hop()};
+  const addToBasket=it=>{const cap=bskCap(it),l=basket().find(x=>x.k===it.key);if(cap<1||(l&&it.many&&l.n>=cap)){toast(cap<1?'None left today.':`Only ${cap} left today, and ${cap===1?'it is':'they are'} in your basket.`);sfx.bad?.();return}if(l){if(it.many)l.n=Math.min(cap,l.n+1)}else basket().push({k:it.key,n:1});save();sfx.tick();paint(true);hop()};
   /* the card it came from gives a little bounce, and a basket mark stays on it */
   const plop=el=>{const c=body.querySelector(`.item[data-key="${CSS.escape(el.dataset.key)}"]`);if(!c||reduced)return;c.animate([{transform:'scale(.93)'},{transform:'scale(1.04)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.3,1.5,.5,1)'})};
   const done=r=>{if(!r)return;if(r.plush){v.remove();const C=PlushCast.get(r.plush);setTimeout(()=>toast(`${C.name} is sitting on the television.`),reduced?0:650);return true}
     if(r.books.length)toast(`${r.books.join(' and ')} ${r.books.length>1?'are':'is'} now on the Commode Shelf.`);else if(r.count>1)toast(`Paid ${r.total} coins for ${r.count} things.`);return false};
   paint();shopRepaint=()=>{if(v.isConnected)paint(true)};posterAds.open(v,body);
   v.addEventListener('click',e=>{const t=e.target;if(performance.now()-(v._swiped||0)<400&&t.closest('.shop-body'))return;   /* the end of a swipe is not a tap on whatever it ended over */
-    if(t.closest('[data-gacha]')){sfx.tick();openGacha(true);return}   /* the machine comes up over the bookstore, which darkens behind it */
+    if(t.closest('[data-gacha]')){const gb=t.closest('[data-gacha]');sfx.tick();if(!reduced)gb.animate([{transform:'none'},{transform:'translateY(-7px) scale(1.18,1.12)',offset:.35},{transform:'translateY(1px) scale(.96,1.03)',offset:.7},{transform:'none'}],{duration:320,easing:'ease-out'});setTimeout(()=>openGacha(true),reduced?0:220);return}   /* it hops up when tapped, then the machine comes up over the bookstore */   /* the machine comes up over the bookstore, which darkens behind it */
     if(t.closest('[data-buy-noads]')){sfx.tick();try{window.NinesApp.buyNoAds()}catch(x){toast('Google Play is not reachable right now.',3000)}return}
     const bi=t.closest('[data-buy-item]');if(bi){sfx.tick();try{window.NinesApp.buyItem(bi.dataset.buyItem)}catch(x){toast('Google Play is not reachable right now.',3000)}return}
     if(t.closest('[data-add-stickers]')){sfx.tick();try{window.NinesApp.addStickers()}catch(x){toast('WhatsApp is not reachable right now.',3000)}return}
@@ -17437,7 +17724,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     if(t.closest('[data-basket]')){view=view==='basket'?'shelf':'basket';sfx.tick();paint();return}
     if(t.closest('[data-keep]')){view='shelf';paint();return}
     const inc=t.closest('[data-inc]'),dec=t.closest('[data-dec]'),rm=t.closest('[data-rm]');
-    if(inc||dec||rm){const key=(inc||dec||rm).dataset[inc?'inc':dec?'dec':'rm'],b=basket(),l=b.find(x=>x.k===key);if(l){if(inc)l.n=Math.min(99,l.n+1);else if(dec)l.n--;if(rm||l.n<1)b.splice(b.indexOf(l),1)}save();sfx.tick();paint(true);return}
+    if(inc||dec||rm){const key=(inc||dec||rm).dataset[inc?'inc':dec?'dec':'rm'],b=basket(),l=b.find(x=>x.k===key);if(l){if(inc){const cap=bskCap(shopItem(key));if(l.n>=cap)toast(`Only ${cap} left today.`);l.n=Math.min(cap,l.n+1)}else if(dec)l.n--;if(rm||l.n<1)b.splice(b.indexOf(l),1)}save();sfx.tick();paint(true);return}
     if(t.closest('[data-pay]')&&!t.closest('[data-pay]').disabled){const lines=basket().map(l=>[l.k,l.n]),r=shopGive(lines);if(!r)return;S.basket=[];save();paint(true);printed(r,()=>{if(!done(r)){view='shelf';paint()}});return}
     const us=t.closest('[data-use-scene]');if(us){setScene(us.dataset.useScene);render();sfx.toggle();save();paint(true);return}
     const ui=t.closest('[data-use-ink]');if(ui){setPal(+ui.dataset.useInk);applyDark();render();sfx.toggle();save();paint(true);return}
@@ -18039,7 +18326,7 @@ function normaliseSave(d){
   n.glyph=GLY.some(x=>x.id===d.glyph)?d.glyph:'num';n.scene=SCN.some(x=>x.id===d.scene)||(typeof SceneDrafts==='object'&&SceneDrafts.byId[d.scene])?d.scene:'cloth';n.scale=SCALES.some(x=>x.id===d.scale)?d.scale:'whole';n.mag=d.mag==='model'?'model':'flat';
   n.dark=d.dark===true;n.lth=['smooth','grain','croc','linen'].includes(d.lth)?d.lth:(d.leather?'grain':'smooth');n.ppr=['vellum','laid','parchment','fibre'].includes(d.ppr)?d.ppr:'vellum';n.lostStamp=d.lostStamp===true;n.moon=d.moon!==false;n.shape=['phone','tablet'].includes(d.shape)?d.shape:'auto';n.bo3hud=d.bo3hud==='sword'?'sword':'bomb';
   n.sound=d.sound!==false;n.coins=Number.isFinite(+d.coins)?Math.max(0,Math.floor(+d.coins)):5;n.hc=Number.isFinite(+d.hc)?Math.max(0,Math.min(999,Math.floor(+d.hc))):9;n.hcN=Number.isFinite(+d.hcN)?Math.max(0,Math.floor(+d.hcN)):0;n.hcF={};for(const k of Object.keys(d.hcF&&typeof d.hcF==='object'?d.hcF:{}))if(/^[\w:.-]{1,48}$/.test(k))n.hcF[k]=1;   /* hint coins: everyone starts with 9; the spots already found */
-  n.pages={};for(const[id,pg]of Object.entries(obj(d.pages)).sort((a,b)=>(a[0]===d.block?-1:b[0]===d.block?1:(+b[1]?.made||0)-(+a[1]?.made||0))).slice(0,PAGE_CAP))if(pg&&/^pg[A-Z0-9]{8}$/.test(id)&&typeof pg.grid==='string'&&/^[1-9.]{81}$/.test(pg.grid))n.pages[id]={id,src:['mine','received','match','gacha'].includes(pg.src)?pg.src:'received',title:plain(pg.title,40)||'A page',by:plain(pg.by,24),byId:PID_RE.test(pg.byId||'')?pg.byId:'',grid:pg.grid,made:+pg.made||0,who:plain(pg.who,24),...(pg.src==='gacha'?{rar:Gacha.TIERS.some(t=>t.id===pg.rar)?pg.rar:'N',...(pg.paid?{paid:1}:{}),...(pg.w!=null?{w:pg.w?1:0}:{})}:{})};
+  n.pages={};for(const[id,pg]of Object.entries(obj(d.pages)).sort((a,b)=>(a[0]===d.block?-1:b[0]===d.block?1:(+b[1]?.made||0)-(+a[1]?.made||0))).slice(0,PAGE_CAP))if(pg&&/^pg[A-Z0-9]{8}$/.test(id)&&typeof pg.grid==='string'&&/^[1-9.]{81}$/.test(pg.grid))n.pages[id]={id,src:['mine','received','match','gacha'].includes(pg.src)?pg.src:'received',title:plain(pg.title,40)||'A page',by:plain(pg.by,24),byId:PID_RE.test(pg.byId||'')?pg.byId:'',grid:pg.grid,made:+pg.made||0,who:plain(pg.who,24),...(pg.src==='gacha'?{rar:Gacha.TIERS.some(t=>t.id===pg.rar)?pg.rar:'N',...(pg.paid?{paid:1}:{}),...(pg.w!=null?{w:pg.w?1:0}:{}),...(pg.d?{d:1}:{})}:{})};
   n.archived={};for(const id of Object.keys(obj(d.archived)))if(BLOCKS[id]||n.pages[id])n.archived[id]=1;
   n.history=[];for(const h of arr(d.history).slice(0,60))if(h&&typeof h.grid==='string'&&/^[1-9.]{81}$/.test(h.grid))n.history.push({id:/^pg[A-Z0-9]{8}$/.test(h.id)?h.id:pageId(),when:+h.when||0,mode:String(h.mode||'duel').slice(0,8),who:plain(h.who,40),whoId:String(h.whoId||'').slice(0,60),code:String(h.code||'').slice(0,8),grid:h.grid,done:!!h.done,sheet:+h.sheet||1,archived:!!h.archived});
   /* the books bought for the library. For a few hours on 6 Nov 2026 the library icon's choice was saved under the same name and wrote over them;
@@ -18119,7 +18406,8 @@ function normaliseSave(d){
     for(const [k,w] of Object.entries(obj(g.wait)).slice(0,100))if(bid.test(k)&&w&&typeof w.code==='string'&&w.code.length<16000&&/^NG[23]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(w.code))n.gift.wait[k]={code:w.code};
     for(const [k,c] of Object.entries(obj(g.spare)).slice(0,400))if(/^[opc]:[A-Za-z0-9_-]{1,30}$/.test(k)&&(c|0)>0)n.gift.spare[k]=Math.min(999,c|0);
     for(const r of (Array.isArray(g.got)?g.got:[]).slice(0,200))if(r&&bid.test(r.id||'')&&+r.at>0&&Array.isArray(r.items))n.gift.got.push({id:r.id,from:String(r.from||'').replace(/[|<>"&]/g,'').slice(0,18)||'A friend',at:+r.at,opened:+r.opened||0,items:r.items.slice(0,80).filter(i=>Array.isArray(i)&&/^[sfopc]$/.test(i[0])&&/^[A-Za-z0-9_-]{1,30}$/.test(i[1]||'')).map(i=>[i[0],i[1],Math.max(1,Math.min(99,i[2]|0))]),msg:String(r.msg||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,'').slice(0,600),w:Number.isInteger(r.w)?r.w:-1,...(gPgClean(r.pg)?{pg:gPgClean(r.pg)}:{})})}
-  {const w=obj(d.gwheel);if(Number.isInteger(w.no)&&w.no>=0&&Gacha.WHEELS[w.no]){const L={};for(const t of Gacha.TIERS)L[t.id]=Math.max(0,Math.min(Gacha.WHEELS[w.no][t.id]|0,Number.isInteger(w.left?.[t.id])?w.left[t.id]:Gacha.WHEELS[w.no][t.id]|0));n.gwheel={no:w.no,left:L}}}   /* the wheel and the cards left on it */
+  {const w=obj(d.gwheel);if(Number.isInteger(w.no)&&w.no>=0&&Gacha.WHEELS[w.no]){const L={};for(const t of Gacha.TIERS)L[t.id]=Math.max(0,Math.min(Gacha.WHEELS[w.no][t.id]|0,Number.isInteger(w.left?.[t.id])?w.left[t.id]:Gacha.WHEELS[w.no][t.id]|0));n.gwheel={no:w.no,left:L};if(w.dolls&&typeof w.dolls==='object'){n.gwheel.dolls={};for(const k of ['N','R','SR'])n.gwheel.dolls[k]=Math.max(0,Math.min(L[k]|0,Number.isInteger(w.dolls[k])?w.dolls[k]:0))}}}   /* the wheel, the cards left on it, and the dolls among them */
+  n.dolls=(Array.isArray(d.dolls)?d.dolls:[]).filter(x=>x&&typeof x.p==='string'&&/^[a-z]{2,20}$/.test(x.p)&&['N','R','SR','S','SS','SSS'].includes(x.r)).slice(0,5000).map(x=>({p:x.p,r:x.r,at:+x.at||0}));   /* the dolls won */
   if(Number.isInteger(d.freeDay))n.freeDay=d.freeDay;n.gtray=arr(d.gtray).filter(x=>typeof x==='string'&&x.length<16).slice(0,9);   /* the free ticket's day; the cards waiting in the tray */
   n.tickets=Number.isInteger(d.tickets)&&d.tickets>0?Math.min(9999,d.tickets):0;if(Number.isInteger(d.tkDay))n.tkDay=d.tkDay;if(Number.isInteger(d.tkN)&&d.tkN>=0)n.tkN=Math.min(TK_DAY,d.tkN);n.gachaNo=Number.isInteger(d.gachaNo)&&d.gachaNo>0?d.gachaNo:0;   /* tickets, the day's ticket bought, the machine's capsule numbers */
   n.gachaPrizes=arr(d.gachaPrizes).filter(x=>x&&Gacha.TIERS.some(t=>t.id===x.tier&&(t.prize||t.id==='SR'))).slice(0,500).map(x=>({tier:x.tier,page:String(x.page||'').slice(0,12),at:+x.at||0}));   /* one-of-a-kind prizes won, waiting to be made */
@@ -22261,7 +22549,7 @@ function openTV(){
   const extra={teletext:'<div class="tv-ttx" id="tvTtx" hidden></div>',arcade:'<div class="tv-hs" id="tvHs" hidden></div>',dream:'<div class="tv-sky" aria-hidden="true"><i class="cl a"></i><i class="cl b"></i><i class="cl c"></i><i class="mn"></i></div>'}[M.id]||'';
   const v=mpDialog(`<h2>Television</h2><div class="tv-set">${M.id==='walnut'||M.id==='trinitron'?`<svg class="tv-ant" id="tvAnt" viewBox="0 0 120 40" aria-label="Antenna: drag to adjust the picture" role="img"><path id="antL" d="M60 38 20 4"/><path id="antR" d="M60 38l40-34"/><circle cx="20" cy="4" r="3.5"/><circle cx="100" cy="4" r="3.5"/><circle cx="60" cy="38" r="4"/></svg>`:''}<div class="tv-body"><div class="tv-screen" id="tvScreen" aria-live="polite"><div class="tv-static" id="tvStatic"></div>${extra}<div class="tv-grid" role="group" aria-label="Channels">${CHANNELS.map((c,i)=>`<button type="button" class="tv-ch ${i+1===ch?'on':''}" data-ch="${i+1}" style="--c1:${c.c}" aria-label="Channel ${i+1}: ${c.n}" title="${c.n}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.i}</svg><span>${i+1} · ${c.s}</span></button>`).join('')}</div><div class="tv-show" id="tvShow" hidden></div><div class="tv-slot" id="tvSlot"></div></div><div class="tv-side">${side}</div></div><div class="tv-legs" aria-hidden="true"><i></i><i></i></div><div class="popcorn" aria-hidden="true"><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><span class="box"></span></div>${plushState().cur?`<div class="tv-pet" role="button" aria-label="${PlushCast.get(plushState().cur).name}, watching with you" title="${PlushCast.get(plushState().cur).name}"><canvas width="160" height="160"></canvas></div>`:''}</div><p class="mp-status mp-error" id="tvMsg" aria-live="polite"></p><p class="mp-status tv-left" id="tvLeft">${tvLeftText()}</p>`,'tv-card tvm-'+M.id+(plushState().cur?' with-pet':''));
   v.querySelector('.tv-body')?.insertAdjacentHTML('beforeend','<i class="tv-disp" aria-hidden="true"></i>');   /* the ticket dispenser, front right under the screen */
-  v.querySelector('.tv-body')?.insertAdjacentHTML('beforeend','<svg class="tv-ports" viewBox="0 0 64 12" aria-hidden="true"><rect x=".5" y=".5" width="63" height="11" rx="2.4" fill="#1a120c" stroke="#8a6a3a" stroke-width=".8"/><path class="hdmi" d="M4 3.4h12v3.4l-1.6 1.8H5.6L4 6.8z" fill="#050403" stroke="#b8b8c0" stroke-width=".7"/><rect x="20" y="3.6" width="9" height="4.8" rx=".5" fill="#050403" stroke="#b8b8c0" stroke-width=".7"/><rect x="21.4" y="4.6" width="6.2" height="1.6" fill="#3a5ad8"/>'+[['#f2d020',38],['#f4f4f0',47],['#d8302a',56]].map(([c,x])=>`<circle cx="${x}" cy="6" r="3" fill="${c}" stroke="#b8b8c0" stroke-width=".5"/><circle cx="${x}" cy="6" r="1.1" fill="#050403"/>`).join('')+'</svg>');   /* the sockets: HDMI, USB, and the three AV jacks; the console is plugged into the HDMI */
+  v.querySelector('.tv-body')?.insertAdjacentHTML('beforeend','<svg class="tv-ports" viewBox="0 0 64 12" aria-hidden="true"><rect x=".5" y=".5" width="63" height="11" rx="2.4" fill="#1a120c" stroke="#8a6a3a" stroke-width=".8"/><path class="hdmi" d="M4 3.4h12v3.4l-1.6 1.8H5.6L4 6.8z" fill="#050403" stroke="#b8b8c0" stroke-width=".7"/><rect x="20" y="3.6" width="9" height="4.8" rx=".5" fill="#050403" stroke="#b8b8c0" stroke-width=".7"/><rect x="21.4" y="4.6" width="6.2" height="1.6" fill="#3a5ad8"/>'+[['#f2d020',38],['#f4f4f0',47],['#d8302a',56]].map(([c,x])=>`<circle cx="${x}" cy="6" r="3" fill="${c}" stroke="#b8b8c0" stroke-width=".5"/><circle cx="${x}" cy="6" r="1.1" fill="#050403"/>`).join('')+'</svg>');   /* the sockets: HDMI, USB, and the three AV jacks; the retro console is plugged into the AV jacks */
   tvPet(v);TVGame.pad(v.querySelector('.tv-card'));   /* the wired controller in front of the set */
   v.classList.add('tv-on');
   /* the concert: on the glass whenever the set is on (the menu of channels comes with a tap on the glass, and goes again with tile 5);
@@ -22454,17 +22742,17 @@ function tvTicket(tv,ch){nlog('tv',`a ticket for channel ${ch} (now ${S.tickets|
   let disp=set.querySelector('.tv-disp');if(!disp){set.insertAdjacentHTML('beforeend','<i class="tv-disp" aria-hidden="true"></i>');disp=set.querySelector('.tv-disp')}
   const d=disp.getBoundingClientRect(),Wp=Math.round(Math.max(36,d.width-8)),Hp=Math.round(Wp*120/56),id='tv'+Date.now().toString(36);
   const slot=document.createElement('div');slot.className='tk3-slot';slot.style.cssText=`left:${Math.round(d.left+d.width/2-Wp/2-14)}px;top:${Math.round(d.bottom-3)}px;width:${Wp+28}px`;
-  slot.innerHTML=`<div class="tk3-win" style="height:${Hp+30}px"><div class="tk3" role="button" tabindex="0" aria-label="A ticket for watching ${escH(CHANNELS[ch-1].n)}. Tap to take it." style="width:${Wp}px;height:${Hp}px">${[3,2,1].map(k=>`<i class="tk3-e" style="transform:translateZ(${-k*.7}px)"></i>`).join('')}<i class="tk3-b" style="transform:translateZ(-2.8px) rotateY(180deg)"></i><div class="tk3-f"><div class="tk3-r" style="width:${Hp}px;height:${Wp}px;left:${(Wp-Hp)/2}px;top:${(Hp-Wp)/2}px">${ticketSVG(id,(S.tickets|0)*37+1009)}</div><i class="tk3-gl"></i></div></div></div><span class="tk-cap">A ticket · tap to take it</span>`;
+  slot.innerHTML=`<div class="tk3-win" style="height:${Hp+30}px"><div class="tk3" role="button" tabindex="0" aria-label="A ticket for watching ${escH(CHANNELS[ch-1].n)}. Tap to take it." style="width:${Wp}px;height:${Hp}px">${[6,5,4,3,2,1].map(k=>`<i class="tk3-e" style="transform:translateZ(${-k*.75}px)"></i>`).join('')}<i class="tk3-b" style="transform:translateZ(-5px) rotateY(180deg)"></i><div class="tk3-f"><div class="tk3-r" style="width:${Hp}px;height:${Wp}px;left:${(Wp-Hp)/2}px;top:${(Hp-Wp)/2}px">${ticketSVG(id,(S.tickets|0)*37+1009)}</div><i class="tk3-gl"></i></div></div></div><span class="tk-cap">A ticket · tap to take it</span>`;
   document.body.appendChild(slot);const tk=slot.querySelector('.tk3');
   if(S.sound&&ac()){for(let i=0;i<12;i++)noise({t:.12+i*.1,d:.05,g:.05,type:'bandpass',f:1300+(i%3)*300,q:1.4,wet:.05});tone({f:110,t:.1,d:1.25,g:.018,type:'sawtooth',lp:600,wet:.05});tone({f:880,t:1.45,d:.25,g:.03,type:'triangle',wet:.3})}   /* the feed whirrs, then a little bell */
-  const t0=performance.now(),out=Hp*.86;let raf=0,taken=false,y=-Hp,rx=0,ry=0,rz=0;
+  const t0=performance.now(),out=Hp*.72,TILT=-62;   /* it comes straight out of the slot towards you, along one line, stiff as card */let raf=0,taken=false,y=-Hp,rx=0,ry=0,rz=0;
   const step=now=>{const t=(now-t0)/1000,f=Math.max(0,Math.min(1,(t-.12)/1.3));y=-Hp+out*(reduced?f:Math.floor(f*12)/12);
-    const tip=-34*Math.min(1,(y+Hp)/(Hp*.5));tk.style.visibility=y+Hp>.5?'visible':'hidden';   /* nothing shows in the slot until the ticket is fed; it tips forward as it comes out */
-    if(t<1.45){rz=reduced?0:Math.sin(t*40)*.6;rx=tip;ry=0}else if(!reduced){const u=t-1.45;rx=-34+Math.sin(u*1.3)*6;ry=Math.sin(u*.85+.6)*16;rz=Math.sin(u*1.1)*2.2}else rx=-34;   /* it comes out tipped towards you, not hanging straight down */
-    tk.style.transform=`translateY(${y.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;tk.style.setProperty('--gl',(50+ry*2.6).toFixed(1)+'%');if(!taken)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
+    const grow=Math.min(1,(y+Hp)/(Hp*.5)),tip=-20*grow;tk.style.visibility=y+Hp>.5?'visible':'hidden';   /* nothing shows in the slot until the ticket is fed; it tips forward as it comes out */
+    rx=TILT;ry=0;rz=0;if(t>=1.45&&!reduced){const u=t-1.45;rx=TILT+Math.sin(u*1.3)*1.2;ry=Math.sin(u*.85+.6)*2}   /* stiff: once out it barely moves */
+    tk.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(${y.toFixed(1)}px)`;tk.style.setProperty('--gl',(50+ry*2.6).toFixed(1)+'%');if(!taken)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
   const take=async e=>{if(taken)return;taken=true;cancelAnimationFrame(raf);e?.stopPropagation?.();if(S.sound)ac();
     if(S.sound&&ac()){noise({d:.12,g:.09,type:'highpass',f:3000,f2:1400,wet:.1});noise({t:.25,d:.35,g:.04,type:'bandpass',f:900,f2:2600,q:.8,wet:.2})}   /* pulled free, then the swish into the book */
-    await tk.animate([{transform:tk.style.transform},{transform:`translateY(${(y+18).toFixed(1)}px) rotateX(-12deg)`}],{duration:160,easing:'ease-out',fill:'forwards'}).finished.catch(()=>{});
+    await tk.animate([{transform:tk.style.transform},{transform:`rotateX(${TILT}deg) translateY(${(y+16).toFixed(1)}px)`}],{duration:160,easing:'ease-out',fill:'forwards'}).finished.catch(()=>{});
     slot.classList.add('torn');const a=tk.getBoundingClientRect();
     const fly=document.createElement('div');fly.className='tk-fly';fly.innerHTML=slot.querySelector('.tk3-r').innerHTML;fly.style.cssText=`left:${a.left+a.width/2-Hp/2}px;top:${a.top+a.height/2-Wp/2}px;width:${Hp}px;height:${Wp}px;transform:rotate(90deg)`;document.body.appendChild(fly);tk.style.visibility='hidden';
     const g=($('#gridwrap')||document.body).getBoundingClientRect(),tx=g.left+g.width/2,ty=g.top+8,dx=tx-a.left-a.width/2,dy=ty-a.top-a.height/2;
@@ -22477,7 +22765,7 @@ function tvTicket(tv,ch){nlog('tv',`a ticket for channel ${ch} (now ${S.tickets|
 const GACHA_ICON='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 64"><path d="M3 60h31l3-2H6z" fill="#c8b07a"/><rect x="3" y="59" width="31" height="3" fill="#f2e0a8"/><path d="M30 33l5-3v27l-5 3z" fill="#9a1c18"/><rect x="4" y="33" width="26" height="27" fill="#d8302a"/><rect x="7" y="36" width="20" height="4" rx=".6" fill="#2a1a12"/><path d="M9 38h11" stroke="#f2b830" stroke-width="1.2"/><circle cx="16" cy="50" r="6.4" fill="#1e3a8a"/><circle cx="16" cy="50" r="4.4" fill="#dce8f4"/><path d="M13 53l6-6" stroke="#fff" stroke-width="1.2"/><circle cx="25" cy="47.6" r="1.6" fill="#f4f4f0"/>
 <path d="M4 8h26v25H4z" fill="#cfe4f0" fill-opacity=".38"/><path d="M30 8l5-3v25l-5 3z" fill="#b8d0e0" fill-opacity=".45"/><circle cx="17" cy="20" r="8.4" fill="#d8302a"/><circle cx="17" cy="20" r="6" fill="#a8201e"/>${[0,1,2].map(i=>`<circle cx="${17+Math.cos(i*2.094-1.57)*3.4}" cy="${20+Math.sin(i*2.094-1.57)*3.4}" r="1.8" fill="#4a2a1a"/>`).join('')}<circle cx="17" cy="20" r="1.4" fill="#f2c040"/><path d="M24 14h4v13h-4z" fill="#f4f0e4"/><path d="M24 17.5h4M24 21h4M24 24.5h4" stroke="#a89880" stroke-width=".5"/>
 <path d="M4 8v25M30 8v25" stroke="#e8b830" stroke-width="1.8"/><path d="M2 5h29l5-3H8z" fill="#f2c840"/><rect x="2" y="5" width="29" height="3.4" fill="#d8a020"/><path d="M31 5l5-3v3.4l-5 3z" fill="#b88a18"/><rect x="2" y="33" width="29" height="2" fill="#e8b830"/><path d="M8 9l3 23M12 9l2 23" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></svg>`);
-function gachaBtn(){const n=S.tickets|0;return`<button type="button" class="shop-gacha" data-gacha aria-label="The ticket machine${n?`: ${n} ticket${n>1?'s':''}`:''}" title="The ticket machine">
+function gachaBtn(){const n=S.tickets|0;return`<button type="button" class="shop-gacha" data-gacha aria-label="The Toy Machine${n?`: ${n} ticket${n>1?'s':''}`:''}" title="The Toy Machine">
   <img src="${GACHA_ICON}" alt="" draggable="false">${n?`<b class="sg-n">${n>99?'99+':n}</b>`:''}</button>`}
 /* ---- the ticket machine: a ticket in, the handle turned, a capsule out with a page in it (gacha.js draws it) ----
    Normal, Rare and Super Rare pages pay 9, 99 and 999 coins when solved, but only the lucky 9% (settled when drawn, shown when solved);
@@ -22507,9 +22795,10 @@ function stampGive(fin,r=Math.random()){const fresh=STAMP_IDS.filter(id=>!stampN
   S.stamps=S.stamps||{};const o=S.stamps[id]=S.stamps[id]||{};o[fin]=(o[fin]|0)+1;S.stampNew=[id,...(S.stampNew||[]).filter(x=>x!==id)].slice(0,24);save();nlog('stamps',`a ${fin} ${id} (now ${stampN(id)})`);return id}
 /* rarities left off the odds line (they stay in the machine at their own odds, nothing is re-weighted): S, SS and SSS until their special
    items exist (14 Dec 2026). Each shows once one has been drawn. To show them again, take them out of this list (SSS stays hidden on purpose). */
-const GACHA_HIDE=['S','SS','SSS'];
+const GACHA_HIDE=['SSS'];   /* S and SS are back on the odds line with the dolls (Dec 2026); SSS stays a secret */
 function gachaPay(pg,base=0){const t=Gacha.tier(pg.rar),old=pg.w==null;pg.paid=1;nlog('gacha',`paid for a ${t.id} page${t.coins&&!old?(pg.w?' (a lucky one)':' (a stamp)'):''}`);
   if(old&&t.id==='N')return 99;if(old&&t.id==='R')return 999;   /* drawn before the 9% rule: it pays what its card promised */
+  if(pg.d){const p=dollGive(t.id);if(p){setTimeout(()=>dollReveal(t,p),2400);return 0}}   /* a doll: one of the lucky 9% of the coin cards, or any S, SS or SSS card */
   if(t.coins&&!old){if(pg.w){setTimeout(()=>gachaReveal(t,true),2400);return t.coins}
     const id=stampGive(t.id);if(!id)return base;setTimeout(()=>gachaReveal(t,false,id),2400);return 0}   /* the rest give a stamp (with every stamp 9 times over, the page's own coins) */
   S.gachaPrizes=[...(S.gachaPrizes||[]),{tier:t.id,page:pg.id,at:Date.now()}];save();
@@ -22524,7 +22813,7 @@ function gachaReveal(t,won,id){document.querySelector('.g-scratch')?.remove();if
   stampsReady().then(St=>{const s=St.get(id);if(!s||gone)return;d.querySelector('.gs-stamp').innerHTML=St.svg(s,{finish:t.id});
     d.querySelector('.gs-sn').textContent=`${s.name} · ${n>1?`you have ${n} of it now`:'new in your album'}`;setTimeout(go,350);setTimeout(end,9000)})
    .catch(()=>{if(gone)return;d.querySelector('.gs-stamp').innerHTML='<small>A stamp for your album. It shows once you are online.</small>';setTimeout(go,350);setTimeout(end,6500)})}
-const gachaReward=(t,pg)=>{const old=pg&&pg.w==null;if(old&&t.id==='N')return'Solve it for 99 coins';if(old&&t.id==='R')return'Solve it for 999 coins';
+const gachaReward=(t,pg)=>{if(pg?.d!=null||!pg)return t.coins?'Solve it: a stamp, or one of the dolls':`Solve it for an ${t.id} doll`;const old=pg&&pg.w==null;if(old&&t.id==='N')return'Solve it for 99 coins';if(old&&t.id==='R')return'Solve it for 999 coins';
   return t.coins&&!(old&&t.id==='SR')?`Solve it: ${t.coins} coins (${Math.round(Gacha.PAY*100)}%) or a stamp`:'Solve it for a one-of-a-kind prize'};
 /* a stamp on its own, as a thing: the game darkens and the stamp floats in the middle, with its back, its thickness and a shadow.
    Dragged it tilts and turns (the light on it follows: a matte Normal, Rare's silver sheen, Super Rare's rainbow foil); let go it swings back.
@@ -22540,7 +22829,7 @@ function stamp3d(id,o={}){document.querySelector('.s3-veil')?.remove();const v=d
       <div class="s3-face s3-back">${back}</div><div class="s3-face s3-front">${St.svg(s,{finish:fin==='N'?'':fin})}<i class="s3-glare"></i>${fin!=='N'?'<i class="s3-holo"></i>':''}</div></div>`;
     v.querySelector('.s3-info').innerHTML=`<p class="s3-name">${escH(s.name)}</p><p class="s3-sub">${o.won?(n>1?`You have ${n} of it now`:'New in your album'):['N','R','SR'].filter(f=>own[f]).map(f=>`${STAMP_FIN[f]} ×${own[f]}`).join(' · ')}</p>${o.won?'<button type="button" class="px s3-album">Stamp Album</button>':''}<p class="s3-hint">Drag it to turn it · tap outside to close</p>`;
     const card=st.querySelector('.s3-card'),sh=st.querySelector('.s3-shadow');let rx=0,ry=o.won&&!reduced?180:0,tx=0,ty=0,hold=null,t0=performance.now(),last=performance.now();
-    if(o.won){setTimeout(()=>{if(!gone){ty=0;try{sfx.tick()}catch(e){}setTimeout(()=>{try{fin==='N'?sfx.tick():sfx.solve()}catch(e){}},450)}},650);ty=180}
+    if(o.won){setTimeout(()=>{if(!gone){ty=0;try{sfx.tick()}catch(e){}setTimeout(()=>{try{GachaFX.stamp(fin)}catch(e){}},300)}},650);ty=180}
     const draw=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!hold){const k=1-Math.pow(.004,dt);rx+=(tx-rx)*k;ry+=(ty-ry)*k}
       const fl=reduced||hold?0:Math.sin((now-t0)/1400)*4,fx=reduced||hold?0:Math.cos((now-t0)/1900)*3;
       card.style.transform=`rotateX(${(rx+fl).toFixed(2)}deg) rotateY(${(ry+fx).toFixed(2)}deg)`;
@@ -22576,23 +22865,135 @@ function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;c
     zoom.addEventListener('click',e=>{if(e.target.closest('.sa-back')||e.target===zoom){sfx.tick();zoom.hidden=true;zoom.innerHTML=''}});
     drawTabs();drawPage()})
    .catch(()=>{if(v.isConnected)page.innerHTML='<p class="sa-wait">The stamps could not be fetched. They come once you are online again.</p>'})}
+/* ================= dolls from the Toy Machine =================
+   Each wheel of 9,999 cards holds 1,012 dolls: 9% of the Normal, Rare and Super Rare cards (630, 189 and 70, counted down on the wheel
+   like the cards, so the odds move as it empties) and every S, SS and SSS card. A doll is one of the nine plushies, in its rarity's
+   finish; one can have several of the same. S.dolls = [{p, r, at}]. A plushie not yet adopted comes home with its first doll. */
+const DOLL_POOL={N:630,R:189,SR:70},DOLL_FIN={N:'Normal',R:'Rare',SR:'Super Rare',S:'S rank',SS:'SS rank',SSS:'SSS rank'};
+const DOLL_CAST=()=>['pookie','grump','cloud','pengu','awa','barnaby','flocke','krakatuk','meltalot'].filter(id=>PlushCast.get(id));   /* the nine plushies */
+function dollGive(fin){const ids=DOLL_CAST();if(!ids.length)return null;const p=ids[Math.floor(Math.random()*ids.length)];
+  S.dolls=[...(S.dolls||[]),{p,r:fin,at:Date.now()}];const ps=plushState();
+  if(ps.own[p]==null){const C=PlushCast.get(p);ps.own[p]=C.startBond;ps.life=ps.life||{};ps.life[p]=C.startLife||0;if(!ps.lifeAt)ps.lifeAt=Date.now();if((!ps.cur||!plushShown(ps.cur))&&!ps.tvEmpty)ps.cur=p;try{renderPlushIcon(true)}catch(e){}}
+  save();nlog('gacha',`a ${fin} doll: ${p}`);return p}
+const dollsOf=p=>(S.dolls||[]).filter(d=>d.p===p);
+const DOLL_ORDER=['N','R','SR','S','SS','SSS'],dollBest=p=>dollsOf(p).map(d=>d.r).sort((a,b)=>DOLL_ORDER.indexOf(b)-DOLL_ORDER.indexOf(a))[0]||'N';
+/* a doll's picture with its finish: the plushie's own picture, and over it (masked to its shape) the rarity's shine */
+function dollHTML(p,fin,cls=''){const src=plushArt(p),R=DOLL_ORDER.indexOf(fin);   /* each rarity keeps the one before and adds a layer (see the .dfin-* styles) */
+  /* glitter: little four-point glints at random spots, each flashing on its own timing; now and then a big one */
+  const gl=(n,big)=>Array.from({length:n},()=>{const b=Math.random()<big,sz=b?R2(13,18):R2(6,10);return`<b style="left:${R2(8,88).toFixed(1)}%;top:${R2(6,86).toFixed(1)}%;width:${sz.toFixed(1)}%;--d:${R2(0,3).toFixed(2)}s;--t:${R2(1.3,2.6).toFixed(2)}s;--h:${Math.floor(R2(0,360))}deg"${b?' class="big"':''}></b>`}).join(''),R2=(x,y)=>x+Math.random()*(y-x);
+  return`<span class="doll dfin-${fin}${fin==='SSS'?' sss-'+(S.sssLook||'cosmic'):''} ${cls}" style="--m:url('${src}')">${R>=4?'<i class="dl-rays"></i>':''}${R>=1?'<i class="dl-aura"></i>':''}<i class="dl-stand"></i><span class="dl-body"><img src="${src}" alt="" draggable="false"><i class="dl-fin"></i>${R>=5?'<i class="dl-fx"></i>':''}${R>=1?`<i class="dl-gl">${gl(14+R*3,.15)}</i>`:''}</span>${R>=2?`<i class="dl-dust">${Array.from({length:6},()=>`<b style="left:${R2(15,85).toFixed(1)}%;--d:${R2(0,2.4).toFixed(2)}s;--t:${R2(1.8,2.8).toFixed(2)}s;--h:${Math.floor(R2(0,360))}deg"></b>`).join('')}</i>`:''}${R>=4?`<i class="dl-sp">${gl(6,.5)}</i>`:''}${R>=5?'<i class="dl-orb"><b></b><b></b><b></b></i><i class="dl-crown"></i>':''}</span>`}
+/* the doll won: the room darkens, the doll comes up out of a capsule, turning, in its finish */
+function dollReveal(t,p){document.querySelector('.dl-veil')?.remove();const C=PlushCast.get(p),n=dollsOf(p).length,v=document.createElement('div');v.className='dl-veil';v.setAttribute('role','dialog');v.setAttribute('aria-label','A doll');
+  v.innerHTML=`<div class="dl-stage"><div class="dl-rays rar-${t.id}"></div>${dollHTML(p,t.id,'dl-big')}</div><div class="dl-info"><b class="rar-${t.id}">${DOLL_FIN[t.id]} doll</b><p>${escH(C.name)}${n>1?` · you have ${n} of ${escH(C.name)} now`:' · new on your doll shelf'}</p><button type="button" class="px dl-shelf">Your dolls</button></div>`;
+  document.body.appendChild(v);requestAnimationFrame(()=>v.classList.add('on'));try{GachaFX.doll(t.id);GachaFX.bed(true)}catch(e){}
+  const end=()=>{GachaFX.bed(false);v.classList.remove('on');setTimeout(()=>v.remove(),300)};
+  v.addEventListener('click',e=>{if(e.target.closest('.dl-shelf')){end();openDollShelf(p);return}sfx.tick();end()})}
+/* the doll shelf: the nine plushies, each with the dolls of it one has, by rarity */
+function openDollShelf(focus){document.querySelector('.dshelf-veil')?.remove();const v=document.createElement('div');v.className='veil dshelf-veil';
+  const ids=DOLL_CAST(),tot=(S.dolls||[]).length;
+  v.innerHTML=`<div class="toc paper dshelf" role="dialog" aria-label="Your dolls"><h2>Your Dolls</h2><p class="sa-count">${tot} doll${tot===1?'':'s'} from the Toy Machine</p><div class="ds-grid">${ids.map(p=>{const L=dollsOf(p),C=PlushCast.get(p);
+    if(!L.length)return`<div class="ds-cell none"><span class="ds-gap"></span><small>${escH(C.name)}</small></div>`;
+    const by=DOLL_ORDER.filter(r=>r!=='SSS'||L.some(d=>d.r==='SSS')).map(r=>[r,L.filter(d=>d.r===r).length]).filter(x=>x[1]);
+    return`<div class="ds-cell${p===focus?' focus':''}">${dollHTML(p,dollBest(p))}<small>${escH(C.name)}</small><em>${by.map(([r,k])=>`<span class="rar-${r}">${r}${k>1?' ×'+k:''}</span>`).join(' ')}</em></div>`}).join('')}</div><button type="button" class="px sa-close">Close</button></div>`;
+  document.body.appendChild(v);v.addEventListener('click',e=>{if(e.target===v||e.target.closest('.sa-close')){sfx.tick();v.remove()}})}
+/* the poster stuck inside the Toy Machine's window: Flocke big in SS, Awa in S, Captain Krakatuk in Super Rare and Sir Meltalot small
+   in Rare at the side, all in Santa hats, under "WIN A DOLL!" */
+function toyPoster(){const W=420,H=560,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#fbefd2');bg.addColorStop(1,'#f1d9a6');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  /* texture: a sunburst behind the star doll, a fine diagonal weave, snowflakes and little stars, and a paper grain */
+  {const cx=W/2,cy=H*.44;g.save();for(let i=0;i<24;i++){g.fillStyle=i%2?'rgba(233,196,106,.20)':'rgba(255,255,255,.18)';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,W,i/24*Math.PI*2,(i+1)/24*Math.PI*2);g.closePath();g.fill()}g.restore()}
+  g.save();g.strokeStyle='rgba(160,110,40,.07)';g.lineWidth=1;for(let x=-H;x<W;x+=9){g.beginPath();g.moveTo(x,0);g.lineTo(x+H,H);g.stroke()}g.restore();
+  {let r=7;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};g.save();for(let i=0;i<26;i++){const x=rnd()*W,y=100+rnd()*(H-150),sz=4+rnd()*6;g.strokeStyle=i%3?'rgba(120,160,200,.35)':'rgba(200,150,60,.35)';g.lineWidth=1.4;for(let k=0;k<3;k++){const a=k*Math.PI/3;g.beginPath();g.moveTo(x-Math.cos(a)*sz,y-Math.sin(a)*sz);g.lineTo(x+Math.cos(a)*sz,y+Math.sin(a)*sz);g.stroke()}}
+   for(let i=0;i<1400;i++){g.fillStyle=`rgba(90,60,20,${(rnd()*.06).toFixed(3)})`;g.fillRect(rnd()*W,rnd()*H,1,1)}g.restore()}
+  g.fillStyle='#2f5a3a';g.fillRect(0,H-50,W,50);g.fillStyle='#c9a24a';g.fillRect(0,H-50,W,3);   /* a green band along the foot, for the words */
+  g.fillStyle='#c2352c';g.fillRect(0,0,W,92);for(let x=0;x<W;x+=28){g.fillStyle=x/28%2?'#c2352c':'#f6ead0';g.beginPath();g.arc(x+14,92,14,0,Math.PI);g.fill()}
+  g.fillStyle='#fff3d6';g.textAlign='center';g.font='bold 50px Georgia,serif';g.fillText('WIN A DOLL!',W/2,62);
+  g.strokeStyle='#c9a24a';g.lineWidth=6;g.strokeRect(5,5,W-10,H-10);
+  const was=PlushCast.hatWorn;PlushCast.hatWorn=()=>true;
+  const put=(id,fin,x,y,s,rot=0)=>{const t=document.createElement('canvas');t.width=t.height=Math.round(s);try{PlushCast.render3D(t,id,{yaw:.35,pitch:.08})}catch(e){try{PlushCast.draw2D(t.getContext('2d'),id,{},t.width,t.height)}catch(x){return}}
+    const tg=t.getContext('2d');tg.globalCompositeOperation='source-atop';
+    if(fin==='R'){const k=tg.createLinearGradient(0,0,s,s);k.addColorStop(.3,'rgba(255,255,255,0)');k.addColorStop(.5,'rgba(255,255,255,.55)');k.addColorStop(.7,'rgba(255,255,255,0)');tg.fillStyle=k;tg.fillRect(0,0,s,s)}
+    else if(fin==='SR'){const k=tg.createLinearGradient(0,0,s,s);['#ff6b6b','#ffd166','#7bd389','#6ec6ff','#b48cff'].forEach((col,i)=>k.addColorStop(i/4,col));tg.globalAlpha=.32;tg.fillStyle=k;tg.fillRect(0,0,s,s)}
+    else if(fin==='S'){tg.globalAlpha=.45;tg.fillStyle='#e8b931';tg.fillRect(0,0,s,s);tg.globalAlpha=.5;const k=tg.createLinearGradient(0,0,s,s);k.addColorStop(.35,'rgba(255,250,210,0)');k.addColorStop(.5,'rgba(255,250,210,.9)');k.addColorStop(.65,'rgba(255,250,210,0)');tg.fillStyle=k;tg.fillRect(0,0,s,s)}
+    else if(fin==='SS'){const k=tg.createLinearGradient(0,s,s,0);k.addColorStop(0,'#c0182b');k.addColorStop(.5,'#ffcf4a');k.addColorStop(1,'#c0182b');tg.globalAlpha=.42;tg.fillStyle=k;tg.fillRect(0,0,s,s)}
+    g.save();g.translate(x,y);g.rotate(rot);g.shadowColor='rgba(80,40,0,.35)';g.shadowBlur=10;g.shadowOffsetY=4;g.drawImage(t,-s/2,-s/2);g.restore();
+    if(fin==='SS'){g.save();g.fillStyle='#fff8d0';for(let i=0;i<9;i++){const a=i/9*Math.PI*2,r=s*.5;star4(g,x+Math.cos(a)*r,y+Math.sin(a)*r*.9,5+i%3*2)}g.restore()}
+    const tag=fin,col={SS:'#c0182b',S:'#b8862a',SR:'#6a2fb0',R:'#1f4fa8',N:'#5a5a5a'}[fin],tw=tag.length*16+22;
+    g.fillStyle=col;g.beginPath();g.roundRect(x+s*.18,y+s*.3,tw,28,14);g.fill();g.fillStyle='#fff';g.font='bold 18px Georgia,serif';g.textAlign='center';g.fillText(tag,x+s*.18+tw/2,y+s*.3+20)};
+  const star4=(g,x,y,r)=>{g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r*.3,y-r*.3);g.lineTo(x+r,y);g.lineTo(x+r*.3,y+r*.3);g.lineTo(x,y+r);g.lineTo(x-r*.3,y+r*.3);g.lineTo(x-r,y);g.lineTo(x-r*.3,y-r*.3);g.fill()};
+  put('awa','S',W*.18,H*.6,150,-.06);put('krakatuk','SR',W*.83,H*.6,150,.06);put('pengu','N',W*.15,H*.84,92,-.05);put('meltalot','R',W*.86,H*.84,88,.06);put('flocke','SS',W*.5,H*.5,330,0);   /* Flocke huge in the middle, Awa and the Captain at his sides, a Normal and a Rare doll below */
+  PlushCast.hatWorn=was;
+  g.fillStyle='#fff3d6';g.font='bold 26px Georgia,serif';g.textAlign='center';g.fillText('Solve it and win a toy!',W/2,H-16);return c}
 /* the player's wheel: S.gwheel = {no, left:{N,R,SR,S,SS,SSS}}. Each card drawn comes off it; once it is empty the machine is sold out,
    unless the next wheel (Gacha.WHEELS[no+1]) is ready, which then goes on */
 function gachaWheel(){let w=S.gwheel;if(!w||!w.left){w=S.gwheel={no:0,left:{...Gacha.WHEELS[0]}}}
-  if(!Gacha.total(w.left)&&Gacha.WHEELS[w.no+1]){w.no++;w.left={...Gacha.WHEELS[w.no]};nlog('gacha',`wheel ${w.no+1} goes on`)}return w}
+  if(!w.dolls){const f=k=>Math.round(DOLL_POOL[k]*(w.left[k]|0)/(Gacha.WHEELS[w.no]?.[k]||1));w.dolls={N:f('N'),R:f('R'),SR:f('SR')}}   /* a wheel begun before the dolls: its share of them, for the cards left */
+  if(!Gacha.total(w.left)&&Gacha.WHEELS[w.no+1]){w.no++;w.left={...Gacha.WHEELS[w.no]};w.dolls={...DOLL_POOL};nlog('gacha',`wheel ${w.no+1} goes on`)}return w}
 const gachaSoldOut=()=>!Gacha.total(gachaWheel().left);
-function gachaDraw(){const w=gachaWheel(),t=Gacha.roll(Math.random(),w.left);w.left[t.id]=Math.max(0,(w.left[t.id]|0)-1);const R=mulberry((Date.now()^(Math.random()*1e9))|0),d=t.diff[0]+Math.floor(R()*(t.diff[1]-t.diff[0]+1)),{puz}=generatedPuzzle((Date.now()+Math.random()*1e6)|0,d);
+function gachaDraw(){const w=gachaWheel(),t=Gacha.roll(Math.random(),w.left),nL=w.left[t.id]|0,dl=t.coins?Math.random()*Math.max(1,nL)<(w.dolls[t.id]|0):true;w.left[t.id]=Math.max(0,nL-1);if(t.coins&&dl)w.dolls[t.id]=Math.max(0,(w.dolls[t.id]|0)-1);   /* a doll or not: drawn from what is left on this wheel */const R=mulberry((Date.now()^(Math.random()*1e9))|0),d=t.diff[0]+Math.floor(R()*(t.diff[1]-t.diff[0]+1)),{puz}=generatedPuzzle((Date.now()+Math.random()*1e6)|0,d);
   S.gachaNo=(S.gachaNo|0)+1;const title=`Card No ${String(S.gachaNo).padStart(4,'0')}`,grid=puz.map(x=>x||'.').join('');
-  const id=addPage({title,by:'The ticket machine',grid,rar:t.id,...(t.coins?{w:Math.random()<Gacha.PAY?1:0}:{})},'gacha');return{t,grid,title,id}}   /* whether a coin card pays is settled here, and shown only once it is solved */
+  const id=addPage({title,by:'The Toy Machine',grid,rar:t.id,w:0,d:dl?1:0},'gacha');return{t,grid,title,id}}   /* whether a coin card pays is settled here, and shown only once it is solved */
+/* ================= the Toy Machine's music: premium gacha fanfares, all made here (no sound files) =================
+   GachaFX.reveal(r): a card turned over, grander with every rarity (N a soft chime … SSS a long riser, an impact, a choir and bells)
+   GachaFX.stamp(r): a stamp won: the thud of the stamp and a bright little jingle, richer for Rare and Super Rare
+   GachaFX.doll(r): a doll won: a festive fanfare with sleigh bells; from a Normal or Rare card it is a surprise, so first a "wait…?"
+   GachaFX.bed(on): a soft pad and twinkles under a reveal while it is on the screen */
+const GachaFX=(()=>{const ok=()=>S.sound&&ac(),hz=n=>440*2**((n-69)/12);
+  const bell=(n,t,g=.05,d=1.4)=>{tone({f:hz(n),t,d,g,type:'sine',wet:.55});tone({f:hz(n)*2.76,t,d:d*.5,g:g*.35,type:'sine',wet:.6});tone({f:hz(n)*5.4,t,d:d*.25,g:g*.15,type:'sine',wet:.7})};
+  const pluck=(n,t,g=.05,d=.6)=>{tone({f:hz(n),t,d,g,type:'triangle',wet:.35});tone({f:hz(n+12),t,d:d*.6,g:g*.4,type:'sine',wet:.45})};
+  const pad=(ns,t,d=2.4,g=.022,a=.35)=>ns.forEach((n,i)=>{for(const det of [-9,0,8])tone({f:hz(n),t:t+i*.01,a,d,g,type:'sawtooth',lp:1400,det,wet:.7})});
+  const choir=(ns,t,d=2.6,g=.03)=>ns.forEach(n=>{for(const det of [-14,-5,6,13])tone({f:hz(n),t,a:.45,d,g:g*.6,type:'triangle',det,wet:.8});tone({f:hz(n)*2,t,a:.5,d:d*.8,g:g*.25,type:'sine',wet:.85})});
+  const brass=(ns,t,d=.9,g=.03)=>ns.forEach(n=>{tone({f:hz(n),t,a:.04,d,g,type:'sawtooth',lp:2200,wet:.4});tone({f:hz(n),t,a:.04,d,g:g*.6,type:'square',lp:1600,det:6,wet:.4})});
+  const sparkle=(t,n=14,dur=1.2,lo=84,hi=108)=>{for(let i=0;i<n;i++){const k=i/n;tone({f:hz(lo+Math.random()*(hi-lo)),t:t+k*dur+Math.random()*.05,d:.35,g:.018+.012*Math.random(),type:'sine',wet:.75})}};
+  const shimmer=(t,d=1.2,g=.05)=>noise({t,d,g,type:'highpass',f:6000,f2:9000,wet:.6});
+  const riser=(t,d=1.2,g=.06)=>{noise({t,d,g,type:'bandpass',f:400,f2:5000,q:1.2,wet:.4});tone({f:110,f2:880,t,a:d*.9,d:.15,g:g*.5,type:'sawtooth',lp:2500,wet:.4})};
+  const boom=(t,g=.22)=>{tone({f:70,f2:32,t,d:.9,g,type:'sine',wet:.3});noise({t,d:.5,g:g*.45,type:'lowpass',f:900,wet:.3});noise({t,d:1.2,g:g*.25,type:'highpass',f:5000,wet:.55})};
+  const casc=(ns,t,step=.07,g=.045)=>ns.forEach((n,i)=>bell(n,t+i*step,g,1.2));
+  const beat=(t,g=.16)=>{tone({f:62,f2:44,t,d:.12,g,wet:.1});tone({f:56,f2:40,t:t+.16,d:.14,g:g*.8,wet:.1})};
+  const reveal=r=>{if(!ok())return;
+    if(r==='N'){pluck(84,0,.05);pluck(88,.08,.045);shimmer(.05,.5,.02);return}
+    if(r==='R'){[72,76,79,84].forEach((n,i)=>pluck(n,i*.07,.045));bell(91,.3,.05,1.6);sparkle(.3,8,.7,88,103);shimmer(.25,.8,.03);return}
+    if(r==='SR'){tone({f:hz(55),f2:hz(79),t:0,a:.45,d:.1,g:.03,type:'triangle',wet:.4});shimmer(0,.5,.03);
+      [74,78,81,86].forEach((n,i)=>bell(n,.45+i*.06,.05,1.6));pad([62,66,69,74],.45,2,.02);sparkle(.5,14,1.2);return}
+    if(r==='S'){riser(0,1,.05);const T=1.0;boom(T,.14);pad([63,67,70,74,77],T,2.8,.022);casc([75,79,82,87,91,94,99],T+.05,.065,.045);sparkle(T+.3,22,1.6,86,110);shimmer(T,1.6,.05);return}
+    if(r==='SS'){for(let i=0;i<14;i++)noise({t:i*.08,d:.06,g:.03+i*.004,type:'bandpass',f:180,q:1,wet:.15});riser(0,1.15,.06);const T=1.2;boom(T,.2);
+      brass([58,62,65,70],T,1.0,.03);brass([60,64,67,72],T+.55,1.4,.03);choir([70,74,77],T+.1,2.8,.03);casc([82,86,89,94,98,101,106],T+.15,.06,.045);sparkle(T+.4,26,1.8,84,112);shimmer(T,2,.06);return}
+    /* SSS: a heartbeat under a long rise, a hush, then everything */
+    riser(0,1.8,.07);beat(.1);beat(.75,.18);beat(1.3,.2);const T=1.95;boom(T,.26);
+    choir([61,65,68,73],T,3.6,.04);pad([49,61,68],T,3.8,.03,.6);brass([73,77,80,85],T+.05,1.3,.028);
+    casc([85,89,92,97,101,104,109],T+.1,.055,.05);casc([109,104,101,97,92,89,85],T+.6,.055,.04);sparkle(T+.2,40,2.6,84,115);shimmer(T,2.6,.07);
+    tone({f:hz(37),t:T,a:.6,d:3.2,g:.05,type:'sine',wet:.5})};   /* and a deep cosmic hum under it */
+  const stamp=r=>{if(!ok())return;noise({d:.07,g:.14,type:'lowpass',f:700,wet:.1});tone({f:120,f2:70,d:.12,g:.1,wet:.1});   /* the stamp comes down */
+    const base=r==='SR'?[79,83,86,91]:r==='R'?[76,79,84]:[72,76,79];base.forEach((n,i)=>pluck(n,.14+i*.075,.045));
+    if(r!=='N'){bell(base[base.length-1]+12,.14+base.length*.075,.04,1.3);sparkle(.35,r==='SR'?14:8,.8)}if(r==='SR'){pad([67,71,74],.35,1.6,.016);shimmer(.3,1,.04)}};
+  const sleigh=(t,d=1.6,g=.05)=>{for(let i=0;i<Math.round(d/.11);i++)noise({t:t+i*.11+(i%2)*.03,d:.07,g:g*(i%2?.7:1),type:'bandpass',f:7500,q:3,wet:.35})};
+  const doll=r=>{if(!ok())return;const surprise=r==='N'||r==='R';let T=0;
+    if(surprise){pluck(79,0,.04,.3);pluck(84,.22,.04,.4);tone({f:hz(84),f2:hz(91),t:.5,a:.4,d:.1,g:.03,type:'triangle',wet:.4});riser(.4,.6,.04);T=1.1}   /* "…wait? a doll?!" */
+    boom(T,.16);sleigh(T,2.2,.05);
+    brass([67,71,74],T,.25,.032);brass([67,71,74],T+.28,.18,.03);brass([72,76,79],T+.5,1.1,.034);   /* ta-ta-taaa */
+    casc([84,88,91,96,100,103],T+.5,.07,.045);sparkle(T+.6,24,1.6);pad([60,64,67,72],T+.5,2.6,.022);
+    if(['S','SS','SSS'].includes(r)){choir([72,76,79],T+.55,3,.03);brass([74,77,81],T+1.4,1.2,.028);casc([103,100,96,91,88,84],T+1.5,.06,.04)}
+    if(r==='SSS')tone({f:hz(36),t:T,a:.5,d:3.4,g:.05,wet:.5})};
+  let bedT=0,bedOn=false;const bed=on=>{clearInterval(bedT);bedOn=!!on&&ok();if(!bedOn)return;const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]];let k=0;
+    const step=()=>{if(!bedOn||!S.sound){clearInterval(bedT);return}const c=chords[k++%4];c.forEach(n=>tone({f:hz(n),a:.6,d:2.6,g:.008,type:'triangle',wet:.85}));for(let i=0;i<3;i++)tone({f:hz(c[i%4]+24+(i?12:0)),t:.3+i*.6+Math.random()*.2,d:.6,g:.012,type:'sine',wet:.8})};step();bedT=setInterval(step,2400)};
+  return{reveal,stamp,doll,bed}})();
+/* for the tools: a sound drawn into a silent recording instead of the speakers (returns the samples) */
+async function fxRender(fn,sec=5){const was={AC,master,verb,nbuf,snd:S.sound};const O=new OfflineAudioContext(2,Math.round(44100*sec),44100);
+  AC=O;master=O.createGain();master.gain.value=.75;const comp=O.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;master.connect(comp);comp.connect(O.destination);
+  verb=O.createConvolver();const len=O.sampleRate*2.4,ib=O.createBuffer(2,len,O.sampleRate);for(let ch=0;ch<2;ch++){const d=ib.getChannelData(ch);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3.2)}verb.buffer=ib;const vg=O.createGain();vg.gain.value=.3;verb.connect(vg);vg.connect(comp);
+  nbuf=O.createBuffer(1,O.sampleRate,O.sampleRate);const nd=nbuf.getChannelData(0);for(let k=0;k<nd.length;k++)nd[k]=Math.random()*2-1;
+  S.sound=true;const realAc=window.__acHold;try{fn()}finally{AC=was.AC;master=was.master;verb=was.verb;nbuf=was.nbuf;S.sound=was.snd}
+  const b=await O.startRendering();return[Array.from(b.getChannelData(0)),Array.from(b.getChannelData(1))]}
 function gachaSounds(){return{
   clunk:()=>{if(!S.sound||!ac())return;noise({d:.08,g:.12,type:'lowpass',f:700,wet:.1});tone({f:180,f2:90,d:.14,g:.08,type:'triangle',wet:.1})},
   tick:i=>{if(!S.sound||!ac())return;noise({d:.03,g:.09,type:'bandpass',f:2600+i*90,q:3,wet:.08});tone({f:1300,d:.04,g:.025,type:'square',lp:3000,wet:.1})},
   roll:()=>{if(!S.sound||!ac())return;for(let i=0;i<7;i++)noise({t:i*.08,d:.05,g:.05-i*.005,type:'bandpass',f:900-i*40,q:2,wet:.1});tone({f:520,t:.62,d:.12,g:.05,type:'triangle',wet:.2})},
   cup:()=>{if(!S.sound||!ac())return;tone({f:420,f2:300,d:.12,g:.06,type:'triangle',wet:.15});tone({f:380,t:.12,d:.08,g:.03,type:'triangle',wet:.15})},   /* the capsule lands in the pink cup */
   feed:()=>{if(!S.sound||!ac())return;noise({d:.24,g:.09,type:'bandpass',f:1800,f2:900,q:1.6,wet:.06});noise({t:.22,d:.03,g:.08,type:'bandpass',f:2600,q:4,wet:.05})},   /* the ticket sliding into the eater: a paper shhk, then a little click */
+  motor:(d=1)=>{if(!S.sound||!ac())return;tone({f:118,f2:132,d,g:.035,type:'sawtooth',lp:600,wet:.08});noise({d,g:.035,type:'bandpass',f:420,q:2,wet:.06})},   /* the rollers inside pulling the ticket in (or pushing it out) */
   click:()=>{if(!S.sound||!ac())return;noise({d:.03,g:.1,type:'bandpass',f:2200,q:3,wet:.05});noise({t:.25,d:.3,g:.05,type:'bandpass',f:1400,f2:2400,q:1.5,wet:.1})},   /* the return button, and the ticket sliding back out */
   pop:()=>{if(!S.sound||!ac())return;tone({f:300,f2:900,d:.12,g:.07,type:'sine',wet:.2});noise({d:.06,g:.06,type:'highpass',f:3000,wet:.1})},
-  open:t=>{if(!S.sound||!ac())return;const k=Gacha.TIERS.indexOf(t),notes=[[523.25,659.25,783.99],[587.33,739.99,880],[659.25,830.61,987.77,1318.5],[783.99,987.77,1174.7,1568],[880,1108.7,1318.5,1760],[1046.5,1318.5,1568,2093]][k]||[523.25];
+  open:t=>{GachaFX.reveal(t.id);return;if(!S.sound||!ac())return;const k=Gacha.TIERS.indexOf(t),notes=[[523.25,659.25,783.99],[587.33,739.99,880],[659.25,830.61,987.77,1318.5],[783.99,987.77,1174.7,1568],[880,1108.7,1318.5,1760],[1046.5,1318.5,1568,2093]][k]||[523.25];
     notes.forEach((f,i)=>tone({f,t:i*.09,d:.8+k*.15,g:.05,type:'triangle',wet:.5}));if(k>=2)for(let i=0;i<8;i++)tone({f:2000+Math.random()*2400,t:.3+i*.07,d:.15,g:.02,type:'sine',wet:.6})}}}
 /* the foil of a ticket-machine card, laid over its page while it is played: Rare a silver stripe, Super Rare a gold one, S gold cosmos,
    SS rainbow cosmos, SSS rainbow cosmos with sparkles and a shimmering frame. It follows the finger round the page */
@@ -22602,22 +23003,24 @@ function pageFoil(fo){let f=pageEl.querySelector(':scope>.pfoil');if(!fo){delete
     pageEl.addEventListener('pointerdown',mv,{passive:true});pageEl.addEventListener('pointermove',mv,{passive:true})}}
 function openGacha(fromShop){closePops();
   const n=()=>S.tickets|0,freeHere=()=>S.freeDay!==day5(),tk=`<span class="gc-tk">${ticketSVG('gc')}</span>`;
-  const html=(`<h2>Ticket Machine</h2><div class="gc-stage"><div class="gc-rays" aria-hidden="true"></div><div class="gc-m"></div><div class="gc-tier" aria-live="polite"></div></div>
+  const html=(`<h2>Toy Machine<button type="button" class="gc-album" aria-label="The Stamp Album" title="The Stamp Album">${stampAlbumIcon()}</button></h2><div class="gc-stage"><div class="gc-rays" aria-hidden="true"></div><div class="gc-m"></div><div class="gc-tier" aria-live="polite"></div></div>
     <div class="gc-bar"><div class="gc-tks"><span class="gc-next"></span><button type="button" class="gc-free" aria-label="Put today's free ticket into the machine"><span class="gc-tk">${freeTicketSVG()}</span></button><button type="button" class="gc-n" aria-label="Put a ticket into the machine">${tk}<b>× ${n()}</b></button></div><span class="gc-hint" aria-live="polite"></span></div>
     <div class="gc-bar gc-show" hidden><button type="button" class="px gc-play">Play this one</button><button type="button" class="px gc-nextc">Next card</button></div>
-    <p class="gc-odds"></p><button type="button" class="gc-album" aria-label="The Stamp Album">${stampAlbumIcon()}<span>Stamp Album</span></button>
+    <p class="gc-odds"></p>
 `);
-  let v;if(fromShop&&document.querySelector('.shop-veil')){v=document.createElement('div');v.className='veil gacha-veil';v.innerHTML=`<div class="toc gacha-card" role="dialog" aria-label="Ticket Machine">${html}</div>`;document.body.appendChild(v);
-    v.addEventListener('click',e=>{if(e.target===v){sfx.tick();close()}})}   /* a tap anywhere round the machine goes back to the bookstore (cards not yet shown stay in the tray) */
+  let v;if(fromShop&&document.querySelector('.shop-veil')){v=document.createElement('div');v.className='veil gacha-veil';v.innerHTML=`<div class="toc gacha-card" role="dialog" aria-label="Toy Machine">${html}</div>`;document.body.appendChild(v);
+    v.addEventListener('click',e=>{if(e.target===v){if(posterUp){v._m?.posterIn();return}if(showing){cardOff();return}sfx.tick();close()}})}   /* a tap anywhere round the machine goes back to the bookstore (cards not yet shown stay in the tray); with the poster or a card held up, it first puts that away */
   else v=mpDialog(html,'gacha-card gacha-alone');
-  if(!v.classList.contains('gacha-veil'))v.addEventListener('click',e=>{if(e.target===v){e.stopImmediatePropagation();close()}},true);   /* outside the bookstore too, it leaves the same way */
+  if(!v.classList.contains('gacha-veil'))v.addEventListener('click',e=>{if(e.target===v){e.stopImmediatePropagation();if(posterUp){m.posterIn();return}if(showing){cardOff();return}close()}},true);   /* outside the bookstore too, it leaves the same way */
   const odds=()=>{const o=Gacha.odds(gachaWheel().left);v.querySelector('.gc-odds').innerHTML=gachaSoldOut()?'Sold out: the next wheel is on its way.':Gacha.TIERS.filter(t=>!GACHA_HIDE.includes(t.id)||Object.values(S.pages||{}).some(g=>g&&g.src==='gacha'&&g.rar===t.id)).map(t=>`<span class="rar-${t.id}">${t.prize&&t.id!=='SR'?t.id:t.name} ${t.id==='N'&&Gacha.total(gachaWheel().left)===9999?'69.99':(o[t.id]*100).toFixed(2)}%</span>`).join(' · ')};   /* the odds as they stand on this wheel, not re-weighted. The rarities in GACHA_HIDE are left off until one has been drawn: the shown odds then fall short of 100% */
   /* the tray: the pages cut and not yet collected (S.gtray, kept between visits) */
   const trayCards=()=>(S.gtray||[]).map(id=>S.pages?.[id]).filter(Boolean).map(pg=>({id:pg.id,t:Gacha.tier(pg.rar),grid:pg.grid,o2:{title:pg.title,reward:gachaReward(Gacha.tier(pg.rar),pg)}}));
-  const m=Gacha.mount(v.querySelector('.gc-m'),{reduced,scraps:()=>S.gachaNo|0,soldOut:gachaSoldOut,snd:gachaSounds(),onTap:w=>{if(showing)return;if(w==='slot'&&!held&&!busy)put(freeHere()?'free':'paid');else if(w==='dial'&&held&&!busy)turn();else if(w==='ret'&&held&&!busy)back();else if(w==='tray'&&!held&&!busy)collect()}}),
+  const m=Gacha.mount(v.querySelector('.gc-m'),{reduced,poster:()=>{try{return toyPoster()}catch(e){return null}},spitChance:window.__gachaSpit??(/[?&]test\b/.test(location.search)?0:.12),scraps:()=>S.gachaNo|0,soldOut:gachaSoldOut,snd:gachaSounds(),onPoster:up=>{posterUp=up},onTap:w=>{if(w==='posterback'){m.posterIn();return}if(w==='cardoff'){cardOff();return}if(w==='outside'){if(!busy&&!showing){sfx.tick();close()}return}if(showing)return;if(w==='slot'&&!held&&!busy)put(freeHere()?'free':'paid');else if(w==='dial'&&held&&!busy)turn();else if(w==='ret'&&held&&!busy)back();else if(w==='tray'&&!held&&!busy)collect()}}),
     stage=v.querySelector('.gc-stage'),tierEl=v.querySelector('.gc-tier'),tkBtn=v.querySelector('.gc-n'),freeBtn=v.querySelector('.gc-free'),nextEl=v.querySelector('.gc-next'),hint=v.querySelector('.gc-hint'),show=v.querySelector('.gc-show');
   m.fill(trayCards());
-  let busy=false,held=null,showing=false;   /* held: 'paid' or 'free', a ticket in the slot and the knob ready; showing: cards being collected */
+  let busy=false,held=null,showing=false,posterUp=false;
+  /* a tap off the card being shown puts it away (the rest stay in the tray); only the next tap off the machine leaves */
+  const cardOff=async()=>{if(!showing||busy)return;busy=true;sfx.tick();tierEl.className='gc-tier';stage.className='gc-stage';await m.putAway();endShow()};   /* held: 'paid' or 'free', a ticket in the slot and the knob ready; showing: cards being collected */
   const count=()=>{odds();v.querySelector('.gc-n b').textContent='× '+n();const fr=freeHere();freeBtn.hidden=!fr&&held!=='free';freeBtn.classList.toggle('in',held==='free');
     nextEl.textContent=fr||held==='free'?'':'Next free ticket tomorrow, 5:00';tkBtn.classList.toggle('empty',n()<1);tkBtn.classList.toggle('in',held==='paid');
     const tn=(S.gtray||[]).length;hint.textContent=held?'Turn the knob, or press the little button for your ticket back':tn?`Tap the tray to collect your card${tn>1?'s':''} (${tn})`:n()||fr?'':'No tickets yet'};count();
@@ -22628,7 +23031,7 @@ function openGacha(fromShop){closePops();
     v.animate([{backgroundColor:'rgba(8,5,12,0)'},{backgroundColor:'rgba(8,5,12,.72)'}],{duration:450,fill:'backwards'});rest.forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350,delay:620+i*70,fill:'backwards'}));
     setTimeout(()=>{if(v.isConnected&&S.sound&&ac()){tone({f:90,f2:45,d:.35,g:.12,type:'sine',wet:.2});noise({d:.15,g:.08,type:'lowpass',f:500,wet:.15})}},560)};   /* a thud as it lands */
   let leaving=false;
-  function close(){if(leaving)return;leaving=true;const under=v.classList.contains('gacha-veil'),end=()=>{if(held)giveHeldBack();m.destroy();v.remove();if(!under)MP.overlay=null;try{shopRepaint&&shopRepaint()}catch(e){}};   /* back to the bookstore, still open underneath */
+  function close(){if(leaving)return;leaving=true;const under=v.classList.contains('gacha-veil'),end=()=>{GachaFX.bed(false);if(held)giveHeldBack();m.destroy();v.remove();if(!under)MP.overlay=null;try{shopRepaint&&shopRepaint()}catch(e){}};   /* back to the bookstore, still open underneath */
     if(reduced){end();return}
     rest.forEach(el=>el.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}));
     mEl.animate([{transform:'none'},{transform:'translateY(4%) scaleY(.94)',offset:.22,easing:'cubic-bezier(.3,0,.6,1)'},{transform:'translateY(-115vh) rotate(5deg)'}],{duration:620,easing:'cubic-bezier(.5,0,.8,.5)',fill:'forwards'});
@@ -22652,8 +23055,8 @@ function openGacha(fromShop){closePops();
     S.gtray=(S.gtray||[]).filter(id=>id!==shown.id);save();
     stage.className='gc-stage lit rar-'+shown.t.id;tierEl.className='gc-tier on rar-'+shown.t.id;tierEl.innerHTML=`<b>${shown.t.id}</b><span>${shown.t.name}</span>`;
     const left=(S.gtray||[]).length;v.querySelector('.gc-nextc').textContent=left?`Next card (${left} more)`:'Done';busy=false};
-  const endShow=()=>{if(!m.ok)v.querySelector('.gc-m').replaceChildren();showing=false;shown=null;tierEl.className='gc-tier';tierEl.innerHTML='';stage.className='gc-stage';show.hidden=true;v.querySelector('.gc-bar').hidden=false;busy=false;count()};
-  const collect=async()=>{if(busy||showing||!(S.gtray||[]).length)return;showing=true;busy=true;v.querySelector('.gc-bar').hidden=true;show.hidden=false;sfx.tick();await showNext()};
+  const endShow=()=>{GachaFX.bed(false);if(!m.ok)v.querySelector('.gc-m').replaceChildren();showing=false;shown=null;tierEl.className='gc-tier';tierEl.innerHTML='';stage.className='gc-stage';show.hidden=true;v.querySelector('.gc-bar').hidden=false;busy=false;count()};
+  const collect=async()=>{if(busy||showing||!(S.gtray||[]).length)return;showing=true;busy=true;GachaFX.bed(true);v.querySelector('.gc-bar').hidden=true;show.hidden=false;sfx.tick();await showNext()};
   v.querySelector('.gc-album').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openStampAlbum()});
   v.querySelector('.gc-nextc').addEventListener('click',async e=>{e.stopPropagation();if(busy)return;busy=true;sfx.tick();tierEl.className='gc-tier';stage.className='gc-stage';await m.putAway();
     if((S.gtray||[]).length)await showNext();else endShow()});
@@ -22726,7 +23129,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 /* ================= boot ================= */
 function start(data){
   window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},UNITS,getBlock,pageGroups,addPage,gachaPay,gachaDraw,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
