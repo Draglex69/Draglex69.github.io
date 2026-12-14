@@ -4077,6 +4077,58 @@ body.tvgame #fPage{cursor:default}
 .s3-album{background:#2f5a3a;color:#f3e6c8;border-color:#1c3a24}
 .s3-hint{margin:10px 0 0;font:12px var(--deco,Georgia,serif);opacity:.5}
 @media (prefers-reduced-motion:reduce){.s3-stage{animation:none}}
+/* the bookstore's machine, smaller */
+.shop-gacha{width:28px;height:46px;margin-top:-2px}@media(max-width:600px){.shop-gacha{width:24px;height:40px}}
+.shop-gacha .sg-n{right:-14px;top:-4px}
+/* the Stamp Album on the commode: a green spine with a red stamp */
+.cm-sa{position:relative;display:block;margin-left:1px;width:24px;height:70px;padding:0;border:0;cursor:pointer;border-radius:2px 2px 1px 1px;background:linear-gradient(90deg,#1c3a24,#2f5a3a 45%,#1e3e28);box-shadow:inset 0 3px 0 -1px #c9a24a,inset 0 -3px 0 -1px #c9a24a,1px 0 2px rgba(0,0,0,.35)}
+.cm-sa i{position:absolute;left:50%;top:7px;width:12px;height:14px;margin-left:-6px;background:radial-gradient(circle at 50% 45%,#f0cf70 0 2.4px,transparent 2.6px),#c2352c;box-shadow:0 0 0 1.5px #f3ead6,0 0 0 2.2px #c9a24a}
+.cm-sa span{position:absolute;left:0;right:0;top:25px;bottom:7px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font:700 8.4px/24px var(--title);letter-spacing:.04em;color:#e9c46a;white-space:nowrap}
+@media (hover:hover){.cm-sa:hover{transform:translateY(-3px)}}
+/* the television's ticket dispenser and the ticket it gives: a 3D little card, upright, hanging and swaying */
+.tv-body{position:relative}
+.tv-disp{position:absolute;left:calc((100% - 58px) * .84);bottom:-18.5px;width:clamp(44px,17%,64px);height:9px;transform:translateX(-50%);border-radius:2px 2px 5px 5px;background:linear-gradient(#e8c66a,#a8802a);box-shadow:0 2px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.5);z-index:2;pointer-events:none}
+.tv-disp::after{content:'';position:absolute;left:5px;right:5px;top:3px;height:3px;border-radius:2px;background:#140c06;box-shadow:inset 0 1px 2px #000}
+.tk3-slot{position:fixed;z-index:41;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.tk3-win{width:100%;overflow:hidden;perspective:500px;display:flex;justify-content:center}
+.tk3{position:relative;transform-style:preserve-3d;transform-origin:50% 0;pointer-events:auto;cursor:pointer;will-change:transform}
+.tk3>*{position:absolute;inset:0;border-radius:4px}
+.tk3-e{background:#8a1f18}
+.tk3-b{background:repeating-linear-gradient(135deg,#b02a22 0 4px,#c2352c 4px 8px);backface-visibility:hidden}
+.tk3-f{backface-visibility:hidden;overflow:hidden;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+.tk3-r{position:absolute;transform:rotate(90deg)}.tk3-r svg{display:block;width:100%;height:100%}
+.tk3-gl{position:absolute;inset:0;background:linear-gradient(100deg,transparent calc(var(--gl,50%) - 18%),rgba(255,255,255,.35) var(--gl,50%),transparent calc(var(--gl,50%) + 18%));mix-blend-mode:screen;pointer-events:none}
+.tk3-slot .tk-cap{margin-top:2px;white-space:nowrap}
+.tk3-slot.torn .tk-cap{opacity:0;animation:none;transition:opacity .2s}.tk3-slot.out{opacity:0;transition:opacity .3s}
+.tv-thanks{display:block;font-size:1.6em!important;line-height:1.25!important;margin-top:0!important}
+.tv-card .tv-set{z-index:2}
+/* the sockets on the television's frame, left under the screen; the console's HDMI plug in the first */
+.tv-ports{position:absolute;left:0;bottom:-19px;width:clamp(56px,20%,80px);height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.12))}
+.tvg-av .hp{fill:#1e1c24;stroke:#3a3842;stroke-width:.8}.tvg-av .hm{fill:#b8b8c0}
+.tv-thanks .tv-gold{color:#f2c84a;text-shadow:0 0 6px rgba(242,200,74,.55)}
+/* the wallet: a little leather wallet that slides out of the bookstore when coins come in, its window showing the money */
+.wallet{position:fixed;z-index:460;left:0;top:0;pointer-events:none;opacity:0;transform-origin:var(--ox,80%) var(--oy,120%);transform:translate(calc(var(--ox,80px) - 50%),calc(var(--oy,60px) - 50%)) scale(.15);transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .25s}
+.wallet.open{opacity:1;transform:none}
+.wallet.shut{transition:transform .38s cubic-bezier(.55,0,.8,.4),opacity .3s .1s}
+.wl-body{position:relative;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 22px;border-radius:8px 14px 14px 8px;background:linear-gradient(170deg,#8a5432 0%,#6a3c20 45%,#4e2a14 100%);box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,220,170,.35),inset 0 -2px 0 rgba(0,0,0,.35)}
+.wl-stitch{position:absolute;inset:4px 5px;border:1.5px dashed rgba(240,200,140,.55);border-radius:5px 11px 11px 5px;pointer-events:none}
+.wl-clasp{position:absolute;left:-5px;top:50%;width:14px;height:20px;transform:translateY(-50%);border-radius:4px 7px 7px 4px;background:linear-gradient(180deg,#fbe7a6,#e9c46a 50%,#a8802a);box-shadow:0 1px 2px rgba(0,0,0,.5),inset 0 0 0 1px rgba(90,60,10,.45)}
+.wl-win{position:relative;display:flex;align-items:center;gap:7px;padding:4px 10px;border-radius:5px;background:#17110b;box-shadow:inset 0 2px 4px #000,0 0 0 1.5px #c9a14a}
+.wl-win .coin{width:17px;height:17px}
+.wl-n{min-width:3.4ch;text-align:right;font:700 19px/1 var(--pix);color:#f2c84a;text-shadow:0 0 6px rgba(242,200,74,.45);font-variant-numeric:tabular-nums}
+.wallet.gain .wl-win{animation:wlgain .3s ease-out}@keyframes wlgain{40%{transform:scale(1.1);box-shadow:inset 0 2px 4px #000,0 0 0 1.5px #f6dc8a,0 0 14px rgba(246,220,138,.7)}}
+.wl-fly{position:fixed;z-index:461;width:16px;height:16px;pointer-events:none}
+/* the tally of a solved page, over the hearts: the coins, then each heart doubles them */
+.pay-tally{position:fixed;z-index:455;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(23,17,11,.88);box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 0 1.5px #c9a14a;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
+.pay-tally .coin{width:18px;height:18px}
+.pay-tally b{display:inline-block;font:700 21px/1 var(--pix);color:#f2c84a;text-shadow:0 0 6px rgba(242,200,74,.5)}
+.pay-tally em{font:700 15px/1 var(--pix);font-style:normal;color:#ff8a8a}.pay-tally em:empty{display:none}
+.heart-ring{position:fixed;z-index:454;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid #ff7a7a;pointer-events:none;animation:hring .65s ease-out forwards}
+@keyframes hring{from{transform:scale(.6);opacity:.9}to{transform:scale(3.2);opacity:0}}
+/* a hint coin found: it jumps up from the spot, spins, and drops into the book's counter */
+.hc-pop{position:fixed;z-index:470;width:26px;height:26px;pointer-events:none;transform:translate(-50%,-50%)}
+.hc-pop .coin{width:26px;height:26px;box-shadow:inset 0 0 0 2px rgba(120,70,0,.5),0 0 12px rgba(255,230,150,.85)}
+@media (prefers-reduced-motion:reduce){.wallet,.wallet.shut{transition:opacity .2s}}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -4104,8 +4156,8 @@ body.tvgame #fPage{cursor:default}
           <button class="px tool" id="redoBtn" aria-label="Redo" title="Redo"><span data-ico="redo"></span></button>
           <button class="px tool" id="notesBtn" aria-pressed="false" aria-label="Pencil notes" title="Pencil notes"><span data-ico="pencil"></span></button>
           <button class="px tool" id="eraseBtn" aria-label="Erase" title="Erase"><span data-ico="eraser"></span></button>
-          <div class="lcd" id="purse" title="Your coins. A hint costs 1 coin on a fresh page and doubles with each one."><span class="combo" id="combo" title="Box reward multiplier" aria-label="Combo ×1" hidden>×1</span><span class="lcd-lbl"><i class="coin"></i></span><span class="lcd-digits" id="coins"></span></div>
-          <button class="px tool hintb" id="hintBtn" aria-label="Hint, costs 1 coin" title="Hint · 1 coin"><span data-ico="bulb"></span><span class="hint-tag"><i class="coin"></i><b>1</b></span></button>
+          <div class="lcd" id="purse" title="Your hint coins. A hint costs 1 on a fresh page and doubles with each one. More are hidden round the room."><span class="combo" id="combo" title="Box reward multiplier" aria-label="Combo ×1" hidden>×1</span><span class="lcd-lbl"><i class="coin"></i></span><span class="lcd-digits" id="coins"></span></div>
+          <button class="px tool hintb" id="hintBtn" aria-label="Hint, costs 1 hint coin" title="Hint · 1 hint coin"><span data-ico="bulb"></span><span class="hint-tag"><i class="coin"></i><b>1</b></span></button>
         </div>
         <div class="hand" id="hand"></div>
       </div>
@@ -4265,7 +4317,7 @@ body.tvgame #fPage{cursor:default}
      <label class="tog"><input type="checkbox" id="optSndBtn"><span class="sl"></span>Sound button</label>
      <div class="tog mbset"><span>Music controls panel</span><input type="range" id="optMbAlpha" min="0" max="100" step="5" aria-label="How solid the panel behind the music controls is"><b id="mbAlphaVal"></b></div>
      <div class="tog vinpos"><span>Pictures on solved pages</span><span class="mag-choice" id="pxStyleChoice"><button type="button" data-pxs="plain">Pixels</button><button type="button" data-pxs="chalk">Chalk</button><button type="button" data-pxs="pastel">Pastel</button></span></div>
-     <div class="tog vinpos" id="giltRow" hidden><span>Coin counter on the instrument</span><span class="mag-choice" id="giltChoice"><button type="button" data-gilt="0">Three drums</button><button type="button" data-gilt="1">Gilt, four drums</button></span></div>
+     <div class="tog vinpos" id="giltRow" hidden><span>Hint coin counter on the instrument</span><span class="mag-choice" id="giltChoice"><button type="button" data-gilt="0">Plain</button><button type="button" data-gilt="1">Gilt</button></span></div>
      <div class="tog vinpos"><span>Lettering pressed into the cover (Back)</span><span class="mag-choice" id="imprintChoice"><button type="button" data-imprint="gold">Gilt</button><button type="button" data-imprint="blind">Blind</button></span></div>
      <div class="tog vinpos"><span>Koi pond messages (as the fish come to trust you)</span><span class="mag-choice" id="koiMsgChoice"><button type="button" data-koimsg="0">Off</button><button type="button" data-koimsg="1">On</button></span></div>
      <div class="tog vinpos"><span>Shop items move (settle, stir, rumble)</span><span class="mag-choice" id="shopMoveChoice"><button type="button" data-shopmove="0">Off</button><button type="button" data-shopmove="1">On</button></span></div>
@@ -5640,29 +5692,43 @@ const css=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`;
 
 /* ---------- the card: the page that comes out of the capsule ---------- */
 function card(t,grid,o={}){const W=512,H=680,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
-  const frame=()=>{if(t.cap==='rainbow'){const l=g.createLinearGradient(0,0,W,H);for(let i=0;i<=6;i++)l.addColorStop(i/6,css(hsl(i/6,.85,.6)));return l}
-    if(t.id==='S'){const l=g.createLinearGradient(0,0,W,H);l.addColorStop(0,'#fff0b0');l.addColorStop(.45,'#e2a62a');l.addColorStop(.55,'#ffe58a');l.addColorStop(1,'#b8801a');return l}
-    return css(capCol(t))};
-  g.fillStyle=frame();g.fillRect(0,0,W,H);
-  g.fillStyle=o.back?'#2a1c10':'#fbf4e4';g.beginPath();g.roundRect(18,18,W-36,H-36,14);g.fill();
-  if(o.back){/* the back: the rarity's letters over a pattern of little capsules */
-    g.save();g.beginPath();g.roundRect(18,18,W-36,H-36,14);g.clip();
-    for(let y=0;y<9;y++)for(let x=0;x<7;x++){const cx=40+x*72+(y%2)*36,cy=46+y*72,cc=capCol(t,x+y);g.fillStyle=css(cc);g.globalAlpha=.22;g.beginPath();g.arc(cx,cy,20,Math.PI,0);g.fill();g.fillStyle='#fbf4e4';g.beginPath();g.arc(cx,cy,20,0,Math.PI);g.fill()}
-    g.restore();g.globalAlpha=1;g.fillStyle=frame();g.font='700 150px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t.id,W/2,H/2-20);
-    g.fillStyle='#f3e2bd';g.font='italic 30px Georgia,serif';g.fillText('The Book of Nines',W/2,H/2+90);return c}
-  /* the face: the rarity at the top, the page's numbers, and where it came from */
-  g.fillStyle=frame();g.fillRect(18,18,W-36,96);
-  g.fillStyle=t.id==='S'||t.cap==='rainbow'?'#2a1c10':'#fff';g.textAlign='left';g.textBaseline='middle';g.font='700 54px Georgia,serif';g.fillText(t.id,40,68);
-  g.textAlign='right';g.font='italic 30px Georgia,serif';g.fillText(t.name,W-40,68);
-  const N=9,gx=56,gy=146,cs=(W-112)/N;g.fillStyle='#fffdf6';g.fillRect(gx,gy,cs*N,cs*N);
-  g.fillStyle='#2a1c10';g.textAlign='center';g.font=`${Math.round(cs*.62)}px Georgia,serif`;
+  /* every card alike: a walnut-ink ground with a gold Art Deco border, fans in the corners and a cream linen panel; the rarity is a quiet line
+     at the top, and shows in the effect laid over the card: none for Normal, a silver sheen for Rare, a rainbow foil for Super Rare, gold and more above */
+  const GD='#c9a24a',GL='#e9c46a';
+  g.fillStyle='#231812';g.fillRect(0,0,W,H);
+  g.save();g.globalAlpha=.07;g.strokeStyle='#e9c46a';g.lineWidth=1;for(let k=-H;k<W;k+=14){g.beginPath();g.moveTo(k,0);g.lineTo(k+H,H);g.stroke()}g.restore();
+  g.strokeStyle=GD;g.lineWidth=3;g.strokeRect(10,10,W-20,H-20);g.lineWidth=1;g.strokeRect(18,18,W-36,H-36);
+  const fan=(x,y,sx,sy)=>{g.save();g.translate(x,y);g.scale(sx,sy);g.strokeStyle=GD;g.lineWidth=1.6;for(const r of[22,34,46]){g.beginPath();g.arc(0,0,r,0,Math.PI/2);g.stroke()}
+    for(let k=0;k<=6;k++){const a=k/6*Math.PI/2;g.beginPath();g.moveTo(Math.cos(a)*10,Math.sin(a)*10);g.lineTo(Math.cos(a)*46,Math.sin(a)*46);g.stroke()}g.fillStyle=GL;g.beginPath();g.arc(0,0,7,0,Math.PI*2);g.fill();g.restore()};
+  fan(18,18,1,1);fan(W-18,18,-1,1);fan(18,H-18,1,-1);fan(W-18,H-18,-1,-1);
+  if(o.back){g.save();g.translate(W/2,H/2);g.strokeStyle=GD;g.lineWidth=1.4;for(let k=0;k<36;k++){const a=k/36*Math.PI*2;g.beginPath();g.moveTo(Math.cos(a)*40,Math.sin(a)*40);g.lineTo(Math.cos(a)*(k%2?150:190),Math.sin(a)*(k%2?150:190));g.stroke()}
+    g.fillStyle=GL;g.beginPath();g.arc(0,0,34,0,Math.PI*2);g.fill();g.fillStyle='#231812';g.font='700 40px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('9',0,2);g.restore();
+    g.fillStyle=GL;g.font='italic 26px Georgia,serif';g.textAlign='center';g.fillText('The Book of Nines',W/2,H-70);finish(g,t,W,H);return c}
+  /* the quiet rarity line at the top */
+  g.fillStyle=GL;g.globalAlpha=.85;g.textAlign='center';g.textBaseline='middle';g.font='600 20px Georgia,serif';g.fillText(`${t.id}  ·  ${t.name.toUpperCase()}`.split('').join(String.fromCharCode(8202)),W/2,50);g.globalAlpha=1;
+  g.strokeStyle=GD;g.lineWidth=1;for(const sx of[-1,1]){g.beginPath();g.moveTo(W/2+sx*96,50);g.lineTo(W/2+sx*150,50);g.stroke();g.beginPath();g.moveTo(W/2+sx*156,46);g.lineTo(W/2+sx*160,50);g.lineTo(W/2+sx*156,54);g.lineTo(W/2+sx*152,50);g.closePath();g.fillStyle=GD;g.fill()}
+  /* the cream panel, linen-fine */
+  g.fillStyle='#f6eedb';g.beginPath();g.roundRect(36,76,W-72,H-136,6);g.fill();g.save();g.beginPath();g.roundRect(36,76,W-72,H-136,6);g.clip();g.globalAlpha=.06;g.strokeStyle='#5a3a1c';g.lineWidth=.8;
+  for(let y=78;y<H-60;y+=3){g.beginPath();g.moveTo(36,y);g.lineTo(W-36,y);g.stroke()}for(let x=38;x<W-36;x+=4){g.beginPath();g.moveTo(x,76);g.lineTo(x,H-60);g.stroke()}g.restore();
+  g.strokeStyle=GD;g.lineWidth=1.4;g.beginPath();g.roundRect(44,84,W-88,H-152,4);g.stroke();
+  const N=9,gx=66,gy=110,cs=(W-132)/N;g.fillStyle='#fffdf6';g.fillRect(gx,gy,cs*N,cs*N);
+  g.fillStyle='#2a1c10';g.textAlign='center';g.textBaseline='middle';g.font=`${Math.round(cs*.62)}px Georgia,serif`;
   for(let i=0;i<81;i++){const ch=grid?grid[i]:'.';if(ch&&ch!=='.'&&ch!=='0')g.fillText(ch,gx+(i%9+.5)*cs,gy+((i/9|0)+.55)*cs)}
   g.strokeStyle='#2a1c10';for(let i=0;i<=9;i++){g.lineWidth=i%3?1:3;g.beginPath();g.moveTo(gx+i*cs,gy);g.lineTo(gx+i*cs,gy+N*cs);g.stroke();g.beginPath();g.moveTo(gx,gy+i*cs);g.lineTo(gx+N*cs,gy+i*cs);g.stroke()}
-  g.fillStyle='#5a3a1c';g.font='italic 26px Georgia,serif';g.fillText(o.title||'A page from the ticket machine',W/2,gy+N*cs+46);
-  g.font='22px Georgia,serif';g.fillStyle=t.ink;g.fillText(o.reward||'',W/2,gy+N*cs+84);
-  /* stars for the rarity, down the frame */
-  const n=TIERS.indexOf(t)+1;g.fillStyle=t.id==='S'||t.cap==='rainbow'?'#2a1c10':'#fff';for(let i=0;i<n;i++){const x=W/2+(i-(n-1)/2)*30,y=H-6-6;star(g,x,y-4,9)}
-  return c}
+  g.fillStyle='#5a3a1c';g.font='italic 28px Georgia,serif';g.fillText(o.title||'A page from the ticket machine',W/2,gy+N*cs+50);
+  /* a small diamond under the panel */
+  g.fillStyle=GD;g.beginPath();g.moveTo(W/2,H-46);g.lineTo(W/2+10,H-36);g.lineTo(W/2,H-26);g.lineTo(W/2-10,H-36);g.closePath();g.fill();
+  finish(g,t,W,H);return c}
+/* the rarity as an effect over the whole card */
+function finish(g,t,W,H){const id=t.id;if(id==='N')return;g.save();
+  if(id==='R'){g.globalCompositeOperation='screen';for(const [o,w,a] of[[.28,70,.55],[.52,26,.4],[.74,46,.35]]){const x=o*(W+H)-H,l=g.createLinearGradient(x,0,x+w*2,w);l.addColorStop(0,'rgba(255,255,255,0)');l.addColorStop(.5,`rgba(235,242,250,${a})`);l.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=l;g.beginPath();g.moveTo(x,0);g.lineTo(x+w*2,0);g.lineTo(x+w*2+H*.8,H);g.lineTo(x+H*.8,H);g.closePath();g.fill()}
+    g.globalCompositeOperation='source-over';g.strokeStyle='rgba(220,228,238,.9)';g.lineWidth=4;g.strokeRect(6,6,W-12,H-12)}
+  else{const rb=id==='SR'||id==='SSS',gold=id==='S',red=id==='SS';g.globalCompositeOperation=rb?'color-dodge':'overlay';
+    const l=g.createLinearGradient(0,0,W,H);const cs=rb?['#ff6aa8','#ffd36a','#7affc0','#6ad0ff','#b88aff','#ff6aa8']:gold?['#fff0b0','#e2a62a','#ffe58a','#b8801a']:red?['#ff8a8a','#c8202a','#ffb0a0','#8a1a1e']:['#fff','#fff'];
+    cs.forEach((c,i)=>l.addColorStop(i/(cs.length-1),c));g.globalAlpha=rb?.32:.45;g.fillStyle=l;g.fillRect(0,0,W,H);
+    g.globalCompositeOperation='screen';g.globalAlpha=1;for(let k=0;k<(id==='SSS'?60:24);k++){const x=(k*97%W),y=(k*173%H),r=1+(k%3);g.fillStyle=`rgba(255,255,255,${.5+(k%2)*.3})`;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+    g.globalCompositeOperation='source-over';g.lineWidth=4;g.strokeStyle=rb?'rgba(200,170,255,.9)':gold?'#f2c840':'#e84a4a';g.strokeRect(6,6,W-12,H-12)}
+  g.restore()}
 function star(g,x,y,r){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
 /* the ticket going into the slot, and the sign on the roof */
 function ticketTile(){const c=document.createElement('canvas');c.width=256;c.height=120;const g=c.getContext('2d');g.fillStyle='#c2352c';g.beginPath();g.roundRect(4,4,248,112,6);g.fill();
@@ -5698,6 +5764,10 @@ function ringTile(){const c=document.createElement('canvas');c.width=c.height=51
     g.beginPath();g.moveTo(hx+tx*30,hy+ty*30);g.lineTo(hx+nx*26-tx*4,hy+ny*26-ty*4);g.lineTo(hx-nx*26-tx*4,hy-ny*26-ty*4);g.closePath();g.fill()}
   return c}
 /* the wheel's band: a strip of film, dark with sprocket holes at both edges, each frame a little Sudoku card */
+/* the film once its cards are cut out: dark, sprocket holes along both edges, an empty square where each card was (6 frames to the length) */
+function wasteTile(){const c=document.createElement('canvas');c.width=1024;c.height=170;const g=c.getContext('2d');g.fillStyle='#4a3e34';g.fillRect(0,0,1024,170);
+  for(let f=0;f<6;f++){const x=f*170.7+85;g.clearRect(x-56,29,112,112);g.strokeStyle='#efe4c8';g.lineWidth=6;g.strokeRect(x-59,26,118,118);g.strokeStyle='#5a4a3a';g.lineWidth=1;g.strokeRect(x-62,23,124,124)}
+  for(let k=0;k<24;k++){const x=k*42.7+10;g.clearRect(x,5,16,11);g.clearRect(x,154,16,11)}g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,0,1024,4);g.fillRect(0,166,1024,4);return c}
 function bandTile(){const c=document.createElement('canvas');c.width=1024;c.height=128;const g=c.getContext('2d');g.fillStyle='#2a2320';g.fillRect(0,0,1024,128);
   for(let f=0;f<8;f++){g.save();g.translate(f*128+64,64);g.rotate(-Math.PI/2);   /* each card stands upright as the drum rolls toward you */
     /* only the card's back shows: an empty grid, faint, as a pattern, with a big question mark over it (no numbers, no hint of its rarity) */
@@ -5816,6 +5886,17 @@ function geo(){const parts={};let T=[];const tri=(a,b,c,col,uv)=>T.push({a,b,c,c
   {const zw=.1,r=.3,ph=.42,P0=[-r*Math.cos(ph),r*Math.sin(ph)],T=[-Math.sin(ph),-Math.cos(ph)],P2=[-.39,0],P1=[P0[0]+T[0]*.07,P0[1]+T[1]*.07],n=8;   /* (y, z): it leaves the roll at its front, bottom, along its turn, and bends down into the mouth */
    const B=u=>[(1-u)*(1-u)*P0[0]+2*u*(1-u)*P1[0]+u*u*P2[0],(1-u)*(1-u)*P0[1]+2*u*(1-u)*P1[1]+u*u*P2[1]];
    for(let i=0;i<n;i++){const a=B(i/n),b=B((i+1)/n),u0=.5-i/n*.25,u1=.5-(i+1)/n*.25;quad([-zw,a[0],a[1]],[zw,a[0],a[1]],[zw,b[0],b[1]],[-zw,b[0],b[1]],[1,1,1],[[u0,0],[u0,1],[u1,1],[u1,0]])}}done('strip');
+  /* behind the machine: the chute the film comes out of once its cards are cut away, standing over a wire waste bin against the cabinet's back,
+     and one length of that film (wseg: unit long, .16 wide, flat in x and z, both faces), laid in the bin in folds and hanging from the chute */
+  /* the slot on the back, like the television's ticket dispenser but bigger: a brass plate with a dark slit in its face, in the middle */
+  box(-.15,.53,-.47,.15,.6,-.42,{c:GOLD,s:mixK(GOLD,.12),t:mixK(GOLD,.05),u:mixK(GOLD,.2)});box(-.1,.558,-.4715,.1,.567,-.468,{c:DARK});done('chute');   /* the slit is in its back face: the film comes out sideways */
+  {const cx=0,cz=-.7,r=.21,r1=.24,h=.46,n=18,W2=[.42,.44,.48],W3=[.3,.32,.36];
+   for(let k=0;k<n;k++){const a=k/n*Math.PI*2,b=(k+.3)/n*Math.PI*2,P=(an,y,rr)=>[cx+Math.cos(an)*rr,y,cz+Math.sin(an)*rr];quad(P(a,0,r),P(b,0,r),P(b,h,r1),P(a,h,r1),W2);quad(P(b,0,r),P(a,0,r),P(a,h,r1),P(b,h,r1),W3)}
+   for(const [y,rr] of[[.01,r],[.16,r+(r1-r)*.35],[.31,r+(r1-r)*.67],[h,r1]])for(let k=0;k<n*2;k++){const a=k/(n*2)*Math.PI*2,b=(k+1)/(n*2)*Math.PI*2,P=(an,yy,q)=>[cx+Math.cos(an)*q,yy,cz+Math.sin(an)*q];quad(P(a,y,rr),P(b,y,rr),P(b,y+.018,rr),P(a,y+.018,rr),W2);quad(P(b,y,rr),P(a,y,rr),P(a,y+.018,rr),P(b,y+.018,rr),W3)}
+   for(let k=0;k<n;k++){const a=k/n*Math.PI*2,b=(k+1)/n*Math.PI*2;tri([cx,.005,cz],[cx+Math.cos(b)*r,.005,cz+Math.sin(b)*r],[cx+Math.cos(a)*r,.005,cz+Math.sin(a)*r],W3)}}done('bin');
+  {const w=.08,C=[1,1,1];quad([0,0,-w],[1,0,-w],[1,0,w],[0,0,w],C,[[0,0],[1,0],[1,1],[0,1]]);quad([1,0,-w],[0,0,-w],[0,0,w],[1,0,w],C,[[1,0],[0,0],[0,1],[1,1]])}done('wseg');
+  {const w=.08,C=[1,1,1],N=26,turns=1.35,R0=.06,R1=.045,P=k=>{const a=k/N*turns*Math.PI*2,r=R0+(R1-R0)*k/N;return[Math.cos(a)*r,Math.sin(a)*r,a]};let L=0;
+   for(let k=0;k<N;k++){const A=P(k),B=P(k+1),d=Math.hypot(B[0]-A[0],B[1]-A[1]),u0=L,u1=L+d;L=u1;quad([A[0],A[1],-w],[B[0],B[1],-w],[B[0],B[1],w],[A[0],A[1],w],C,[[u0,0],[u1,0],[u1,1],[u0,1]]);quad([B[0],B[1],-w],[A[0],A[1],-w],[A[0],A[1],w],[B[0],B[1],w],C,[[u1,0],[u0,0],[u0,1],[u1,1]])}}done('wcurl');   /* a curl of the film, about 1 1/3 turns */
   return parts}
 function capsuleGeo(t){const parts={};let T=[];const tri=(a,b,c,col,uv)=>T.push({a,b,c,col,uv});
   {const w=.24,h=.112;tri([-w,-h,.004],[w,-h,.004],[w,h,.004],[1,1,1],[[0,0],[1,0],[1,1]]);tri([-w,-h,.004],[w,h,.004],[-w,h,.004],[1,1,1],[[0,0],[1,1],[0,1]]);tri([w,-h,-.004],[-w,-h,-.004],[-w,h,-.004],[1,1,1],[[0,0],[1,0],[1,1]]);tri([w,-h,-.004],[-w,h,-.004],[w,h,-.004],[1,1,1],[[0,0],[1,1],[0,1]]);parts.prize=pack(T);T=[]}
@@ -5893,7 +5974,7 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t};
   const G=geo(),B={};for(const k in G)B[k]=buf(G[k]);
   const capT0=(g=>({face:buf(g.face),back:buf(g.back),edge:buf(g.edge)}))(capsuleGeo(TIERS[0]));   /* the card's slab, its face and back textured */
-  const TX={sign:texOf(signTile()),plate:texOf(plateTile()),ticket:texOf(ticketTile()),free:texOf(freeTile()),cback:texOf(backTile()),ring:texOf(ringTile()),band:texOf(bandTile()),disc:texOf(discTile()),
+  const TX={sign:texOf(signTile()),plate:texOf(plateTile()),ticket:texOf(ticketTile()),free:texOf(freeTile()),cback:texOf(backTile()),ring:texOf(ringTile()),band:texOf(bandTile()),waste:texOf(wasteTile()),disc:texOf(discTile()),
     insert:texOf(screenTile('INSERT\nTICKET',true)),dim:texOf(screenTile('INSERT\nTICKET',false)),turn:texOf(screenTile('TURN THE\nDIAL',true)),luck:texOf(screenTile('GOOD\nLUCK!',true)),thanks:texOf(screenTile('THANK\nYOU!',true)),back:texOf(screenTile('TICKET\nRETURNED',true))};
   B.ticket=buf(pack([{a:[-.12,-.055,0],b:[.12,-.055,0],c:[.12,.055,0],col:[1,1,1],uv:[[0,0],[1,0],[1,1]]},{a:[-.12,-.055,0],b:[.12,.055,0],c:[-.12,.055,0],col:[1,1,1],uv:[[0,0],[1,1],[0,1]]}]));
   const FZ=.42,DX=0,DY=.47,SLOT=[.25,.695,FZ+.03],RET=[.25,.585,FZ],MOUTH=[0,.183,FZ+.05];
@@ -5925,20 +6006,34 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
     const asp=W/H,Pm=persp(asp<.8?.78:.62,asp,.1,30);gl.uniformMatrix4fv(U.P,false,Pm);lastP=Pm;
     if(auto&&(S.ph==='idle'||S.ph==='ready')&&!reduced)yaw=-.32+Math.sin(t*.35)*.2;
-    const e=t-S.t0,dist=asp<.8?4.05:3.6,V=M(TR(0,-.02,-dist),RX(pitch),RY(yaw),TR(0,-1.06,0));lastV=V;
+    const e=t-S.t0,dist=asp<.8?4.05:4.35,V=M(TR(0,-.02,-dist),RX(pitch),RY(yaw),TR(0,-1.06,0));lastV=V;
     let jig=0;if(S.ph==='crank'){S.crank=S.c0+(Math.PI*2-S.c0)*ease(e/1.5);jig=Math.sin(e*40)*.006*(1-c01(e/1.5))}
     /* ready: the dial glows and pulses, asking to be turned */
     const ready=S.ph==='ready',glowD=ready?(.5+.5*Math.sin(t*6))*.11:0;
     draw('body',V);draw('case',V);draw('plate',V,{tx:TX.plate});draw('ring',V,{tx:TX.ring});
-    /* the wheel turns with the knob, a little more than once a turn; at rest it creeps round */
-    const wa=wheel+(S.ph==='crank'||S.ph==='ready'?S.crank*.9:0)+(reduced?0:t*.05),Ms=M(V,TR(0,1.42,0),RY(Math.PI/4)),Mw=M(Ms,RY(Math.PI/2),RZ(wa),SC(.75));   /* turned 45 degrees in its case; on its axle the cards roll forward */draw('drum',Mw,{tx:TX.band});draw('roll',Mw);draw('disc',Mw,{tx:TX.disc});draw('axle',Mw);draw('stand',Ms);draw('strip',M(Ms,TR(0,jig,0)),{tx:TX.band});
+    /* the wheel turns with the knob, a little more than once a turn, and only then */
+    const wa=wheel+(S.ph==='crank'||S.ph==='ready'?S.crank*.9:0),Ms=M(V,TR(0,1.42,0),RY(Math.PI/4)),Mw=M(Ms,RY(Math.PI/2),RZ(wa),SC(.75));   /* turned 45 degrees in its case; on its axle the cards roll forward */draw('drum',Mw,{tx:TX.band});draw('roll',Mw);draw('disc',Mw,{tx:TX.disc});draw('axle',Mw);draw('stand',Ms);draw('strip',M(Ms,TR(0,jig,0)),{tx:TX.band});
     /* the LCD says what to do, and then what came out */
     const msg=S.ph==='idle'&&o.soldOut?.()?'SOLD OUT':S.ph==='idle'?'INSERT TICKET':S.ph==='ticket'||ready?'TURN THE KNOB':S.ph==='back'?'TICKET BACK':S.ph==='crank'?'GOOD LUCK':S.ph==='cut'?'CUTTING...':(S.ph==='reveal'||S.ph==='card')&&cur?cur.t.name.toUpperCase()+'!':tray.length?'COLLECT CARDS':'';draw('lcd',V,{tx:msg==='INSERT TICKET'?lcd(msg,true):lcd(msg)});   /* waiting for a ticket: the arrow points down at the ticket eater, always lit */
     draw('crank',M(V,TR(DX,DY,FZ+.004),RZ(.62-S.crank),SC(.9)),{e:[glowD,glowD*.7,glowD*.1]});   /* turned clockwise, as the arrows say */
     const press=S.ph==='back'?Math.max(0,1-Math.abs(e-.15)/.15):0;draw('retbtn',M(V,TR(RET[0],RET[1],RET[2]+.012-press*.018)));
     /* the ticket: in from in front of you to the slot; or, given back, out of the slot again */
-    if(S.ph==='ticket'){const k=ease(e/.9),x=lerp(.05,SLOT[0],k),y=lerp(1.05,SLOT[1],k),z=lerp(1.3,SLOT[2]+.02,k),sc=lerp(1.3,.62,c01((e-.55)/.35));if(e<.95)draw('ticket',M(V,TR(x,y,z),RX(lerp(-.4,0,k)),SC(sc)),{tx:held==='free'?TX.free:TX.ticket})}
-    if(S.ph==='back'){const k=ease(c01((e-.25)/.8)),x=lerp(SLOT[0],.05,k),y=lerp(SLOT[1],1.0,k),z=lerp(SLOT[2]+.02,1.4,k);if(e>.25)draw('ticket',M(V,TR(x,y,z),RX(lerp(0,-.4,k)),SC(lerp(.62,1.3,k))),{tx:held==='free'?TX.free:TX.ticket,a:1-c01((e-.9)/.25)})}
+    /* the ticket: it comes to the ticket eater facing you, turns to lie flat with its short end to the slot, and slides in (or, given back, out the same way) */
+    const tkAt=(u)=>{const A=c01(u/.7),a=ease(A),B=ease(c01((u-.7)/.6)),fz=FZ+.034,tilt=-Math.PI/2+.55,dz=Math.cos(.55)*.13,dy=Math.sin(.55)*.13,
+        x=lerp(.95,SLOT[0],a),y=A<1?lerp(1.0,SLOT[1]+dy,a):lerp(SLOT[1]+dy,SLOT[1]-dy,B),z=A<1?lerp(1.4,fz+dz,a):lerp(fz+dz,fz-dz,B);
+      return M(V,TR(x,y,z),RY(lerp(-.5,Math.PI/2,a)),RX(lerp(-.15,tilt,a)),SC(lerp(2.1,.92,a)))};   /* tipped a little towards you, so its face shows as it goes in */
+    if(S.ph==='ticket'){if(e>.7&&!S.fed){S.fed=1;snd.feed?.()}if(e<1.32)draw('ticket',tkAt(e),{tx:held==='free'?TX.free:TX.ticket})}
+    if(S.ph==='back'){if(e>.25)draw('ticket',tkAt(1.3-(e-.25)),{tx:held==='free'?TX.free:TX.ticket,a:1-c01((e-1.15)/.15)})}
+    /* behind: the chute, the bin, and the cut film: one strip hanging from the chute into the bin and lying there in folds, higher the more cards
+       have been drawn (o.scraps()); past 200 it spills over onto the floor. While a card is cut the strip moves down one frame */
+    draw('chute',V);draw('bin',V);{const n=Math.max(0,o.scraps?.()|0),SV=(x,y,z)=>new Float32Array([x,0,0,0,0,y,0,0,0,0,z,0,0,0,0,1]),hs=k=>{const x=Math.sin(k*12.9898)*43758.5453;return x-Math.floor(x)},T={tx:TX.waste},fr=1/6;
+      if(n>0){const curls=Math.max(1,Math.round(Math.min(1,n/100)*26)),fill=Math.min(1,n/100)*.4;
+        for(let k=0;k<curls;k++){const f=curls>1?k/(curls-1):0,a=hs(k)*Math.PI*2,rr=hs(k+.5)*.11;draw('wcurl',M(V,TR(Math.cos(a)*rr,.06+f*fill,-.7+Math.sin(a)*rr),RY(hs(k+.2)*6.3),RX((hs(k+.7)-.5)*1.2),RZ(hs(k+.9)*6.3)),T)}   /* curls tumbled into the bin, higher as it fills */
+        if(n>200)for(let k=0;k<Math.min(10,Math.floor((n-200)/10)+1);k++){const a=hs(k+40)*6.3;draw('wcurl',M(V,TR(Math.cos(a)*.3,.058,-.7+Math.sin(a)*.28),RY(a),RZ(hs(k+41)*6.3)),T)}   /* and over the rim onto the floor */
+        /* out of the slit straight back, then it droops over in a bend and falls into the curls */
+        const shift=S.ph==='cut'&&e>.55&&e<1.15?ease(c01((e-.55)/.6))*fr*.5:0,y0=.5625,z0=-.47,run=.04+shift*.3,R=.13,yEnd=.1+fill,pts=[[z0+.02,y0],[z0-run,y0]];
+        for(let k=1;k<=8;k++){const th=k/8*Math.PI/2;pts.push([z0-run-R*Math.sin(th),y0-R*(1-Math.cos(th))])}pts.push([z0-run-R,Math.min(y0-R-.01,yEnd)]);
+        for(let k=0;k<pts.length-1;k++){const [za,ya]=pts[k],[zb,yb]=pts[k+1],len=Math.hypot(zb-za,yb-ya);if(len<1e-4)continue;const al=-Math.atan2(ya-yb,za-zb);draw('wseg',M(V,TR(0,ya,za),RX(al),RY(Math.PI/2),SV(len+.002,1,1)),T)}}}
     /* the cards in the tray, face down, a little askew, one on another */
     const TS=.36,flat=(i)=>M(V,TR(TRAY[0]+Math.sin(i*2.3)*.005,TRAY[1]+.006+i*.006,TRAY[2]+Math.cos(i*1.7)*.005),RY(Math.sin(i*1.3)*.025),RX(Math.PI/2),SC(TS));   /* small enough to lie inside the rims, one on another */
     const inTray=tray.length-(S.ph==='cut'&&e<1.15?1:0)-(S.ph==='reveal'?1:0);
@@ -5961,8 +6056,8 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     step(e)}
   const go=ph=>{S.ph=ph;S.t0=now()};
   function step(e){
-    if(S.ph==='ticket'&&e>1){go('ready');snd.clunk?.();const r=S.res;S.res=null;r&&r()}
-    else if(S.ph==='back'&&e>1.2){go('idle');const r=S.res;S.res=null;r&&r()}
+    if(S.ph==='ticket'&&e>1.4){S.fed=0;go('ready');snd.clunk?.();const r=S.res;S.res=null;r&&r()}
+    else if(S.ph==='back'&&e>1.45){go('idle');const r=S.res;S.res=null;r&&r()}
     else if(S.ph==='crank'&&e>1.6){wheel+=Math.PI*2*.9;S.crank=0;go('cut');S.fed=0;S.snap=0}
     else if(S.ph==='cut'&&e<.5&&Math.floor(e*16)>(S.fed|0)){S.fed=Math.floor(e*16);snd.tick?.(S.fed)}   /* the film fed in, frame by frame */
     else if(S.ph==='cut'&&e>.5&&!S.snap){S.snap=1;snd.cut?.()}   /* the blade */
@@ -5971,7 +6066,7 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     else if(S.ph==='reveal'&&e>1.15){go('card');cy=0;cp=0;const r=S.res;S.res=null;r&&r()}
     else if(S.ph==='away'&&e>.5){cur=null;go(tray.length?'idle':'idle');const r=S.res;S.res=null;r&&r()}}
   /* a ticket in (the dial is then ready), a ticket given back, a turn of the dial */
-  function insert(kind='paid'){return new Promise(res=>{if(S.ph!=='idle'){res();return}held=kind;S.res=res;auto=true;yaw=-.22;if(reduced){go('ready');res();S.res=null;return}go('ticket')})}
+  function insert(kind='paid'){return new Promise(res=>{if(S.ph!=='idle'){res();return}held=kind;S.res=res;auto=true;yaw=-.22;S.fed=0;go('ticket')})}   /* never skipped, even with reduced motion: the ticket is seen going in */
   function giveBack(){return new Promise(res=>{if(S.ph!=='ready'){res();return}S.res=res;S.crank=0;snd.click?.();if(reduced){go('idle');res();S.res=null;return}go('back')})}
   /* a turn: the knob goes round, the film is fed in and cut, the card lands in the tray (face down) */
   function turn(t,grid,o2={}){return new Promise(res=>{tray.push(cardFor(t,grid,o2));S.res=res;auto=true;
@@ -11120,7 +11215,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-14 12:25 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-14 16:08 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -11372,7 +11467,7 @@ function prefetchNext(){const bk=block(),n=S.page+1;if(playMode!=='book'||bk.gri
 
 /* ================= state ================= */
 const KEY='bookOfNines.v1',MAX_LIVES=3;
-const DEFAULTS={stkBox:'bottom',pal:2,ui:'press',press:'oak',glyph:'num',scene:'cloth',sound:true,loading:false,leather:false,coins:5,maxPage:1,solved:{},prog:{},daily:{},page:1};
+const DEFAULTS={stkBox:'bottom',pal:2,ui:'press',press:'oak',glyph:'num',scene:'cloth',sound:true,loading:false,leather:false,coins:5,hc:9,maxPage:1,solved:{},prog:{},daily:{},page:1};
 let S={...DEFAULTS};
 let G={puz:null,sol:null,vals:[],notes:[],hint:[],clean:true,hist:[],fut:[],sel:-1,hl:0,notesMode:false,done:false,failed:false,lives:MAX_LIVES,boxes:0,combo:0};
 let playMode='book',dailyKey=null,currentTheme=null,immersed=false;
@@ -13308,9 +13403,9 @@ const TVGame=(()=>{
     <rect class="front" x="10" y="51" width="100" height="8" rx="2"/><rect class="port" x="20" y="53" width="22" height="4" rx="1"/><rect class="port" x="48" y="53" width="22" height="4" rx="1"/></svg>`;
   /* the console's cable runs up behind the book into the set: measured where they both are, drawn again when the window changes */
   function av(card,rig){const draw=()=>{if(!rig.isConnected){removeEventListener('resize',draw);return}const set=card.querySelector('.tv-set'),con=rig.querySelector('.tvg-con');if(!set||!con)return;
-      const R=rig.getBoundingClientRect(),a=con.getBoundingClientRect(),b=set.getBoundingClientRect(),k=a.width/120,x1=a.left-R.left+a.width*.66,y1=a.top-R.top+24*k,x2=b.left-R.left+b.width*.3,y2=b.bottom-R.top-6;
+      const R=rig.getBoundingClientRect(),a=con.getBoundingClientRect(),b=set.getBoundingClientRect(),k=a.width/120,x1=a.left-R.left+a.width*.66,y1=a.top-R.top+24*k,pt=card.querySelector('.tv-ports')?.getBoundingClientRect(),x2=pt?pt.left-R.left+pt.width*.156:b.left-R.left+b.width*.24,y2=pt?pt.top-R.top+pt.height*.62:b.bottom-R.top-30;   /* into the HDMI socket on the frame under the screen */
       let svg=rig.querySelector('.tvg-av');if(!svg){svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','tvg-av');svg.setAttribute('aria-hidden','true');rig.prepend(svg)}
-      const mid=(y1+y2)/2;svg.innerHTML=`<path class="c" d="M${x1.toFixed(1)} ${y1.toFixed(1)}C${(x1+18).toFixed(1)} ${(mid+30).toFixed(1)} ${(x2-24).toFixed(1)} ${(mid-10).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}"/><rect class="p" x="${(x1-3).toFixed(1)}" y="${(y1-2).toFixed(1)}" width="6" height="7" rx="1.5"/><rect class="p" x="${(x2-3).toFixed(1)}" y="${(y2-6).toFixed(1)}" width="6" height="8" rx="1.5"/>`};
+      const mid=(y1+y2)/2,pw=pt?pt.width*.19:10;svg.innerHTML=`<path class="c" d="M${x1.toFixed(1)} ${y1.toFixed(1)}C${(x1-4).toFixed(1)} ${(y1-30).toFixed(1)} ${x2.toFixed(1)} ${(y2+50).toFixed(1)} ${x2.toFixed(1)} ${(y2+pw*.9).toFixed(1)}"/><rect class="hp" x="${(x2-pw*.42).toFixed(1)}" y="${(y2-1).toFixed(1)}" width="${(pw*.84).toFixed(1)}" height="${(pw*.95).toFixed(1)}" rx="1.4"/><rect class="hm" x="${(x2-pw*.34).toFixed(1)}" y="${(y2-2.2).toFixed(1)}" width="${(pw*.68).toFixed(1)}" height="2.4" rx=".4"/><rect class="p" x="${(x1-3).toFixed(1)}" y="${(y1-2).toFixed(1)}" width="6" height="7" rx="1.5"/>`};   /* up into the set from behind: hidden by it */
     requestAnimationFrame(()=>requestAnimationFrame(draw));setTimeout(draw,1400);addEventListener('resize',draw)}
   const myFoe=()=>S.tvgFoe==='dragon'||S.tvgFoe==='king'?S.tvgFoe:'necro';
   function pad(card){if(card.querySelector('.tvg-rig'))return;const rig=document.createElement('div');rig.className='tvg-rig';
@@ -13717,15 +13812,92 @@ function drawLines(p){
   }
   $('#lines').innerHTML=h;
 }
-/* coins on a three-drum mechanical counter; the Gilt counter from the shop turns the whole panel into gilt and black lacquer, with four drums */
+/* the counter drums; the Gilt counter from the shop turns the whole panel into gilt and black lacquer */
 const giltOn=()=>!!S.odo4&&S.odo4On!==0;
 const odoHTML=(gilt,digits)=>`<span class="odo${gilt?' gilt':''}">`+[...digits].map(d=>`<span class="drum"><span class="strip" style="--d:${d}">`+[0,1,2,3,4,5,6,7,8,9].map(d=>`<span>${d}</span>`).join('')+'</span></span>').join('')+'</span>';
-function setCoins(n){
-  const box=$('#coins'),g=giltOn(),N=g?4:3,o=box.querySelector('.odo');
-  if(!o||o.classList.contains('gilt')!==g){box.innerHTML=odoHTML(g,'0'.repeat(N));box.closest('.lcd')?.classList.toggle('gilt4',g)}
-  const t=String(Math.max(0,Math.min(g?9999:999,n))).padStart(N,'0');
-  if(n>=9999&&!S.itself&&!S.itselfSaid){S.itselfSaid=1;if(n>(S.coinPeak|0))S.coinPeak=n;S.relSeen=S.relSeen||{};S.relSeen['bk:itself']=adDay();S.relNews=[...(S.relNews||[]),'bk:itself'];save();setTimeout(()=>toast('9,999 coins! The Book Itself has come into the shop.',4600),1500)}
-  if(n>=999&&!S.odo4&&!S.giltSaid){S.giltSaid=1;if(n>(S.coinPeak|0))S.coinPeak=n;S.relSeen=S.relSeen||{};S.relSeen['in:gilt4']=adDay();S.relNews=[...(S.relNews||[]),'in:gilt4'];save();setTimeout(()=>toast('999 coins! A Gilt counter has come into the shop.',4200),900)}   /* the first time the counter runs full */box.querySelectorAll('.strip').forEach((st,k)=>st.style.setProperty('--d',t[k]));box.setAttribute('aria-label',n+' coins')}
+/* hint coins on a three-drum mechanical counter in the book; the Gilt counter from the shop is only a style: gilt and black lacquer */
+function setHint(n){
+  const box=$('#coins'),g=giltOn(),o=box.querySelector('.odo');
+  if(!o||o.classList.contains('gilt')!==g||o.querySelectorAll('.drum').length!==3){box.innerHTML=odoHTML(g,'000');box.closest('.lcd')?.classList.toggle('gilt4',g)}
+  const t=String(Math.max(0,Math.min(999,n|0))).padStart(3,'0');box.querySelectorAll('.strip').forEach((st,k)=>st.style.setProperty('--d',t[k]));box.setAttribute('aria-label',(n|0)+' hint coin'+((n|0)===1?'':'s'))}
+/* the money is in the wallet, which slides out of the bookstore when coins come in (and is shown in the shop) */
+function setCoins(n){Wallet.set(n);document.querySelectorAll('.shop .purse b').forEach(b=>b.textContent=n);
+  if(n>=9999&&!S.itself&&!S.itselfSaid){S.itselfSaid=1;if(n>(S.coinPeak|0))S.coinPeak=n;S.relSeen=S.relSeen||{};S.relSeen['bk:itself']=adDay();S.relNews=[...(S.relNews||[]),'bk:itself'];save();setTimeout(()=>toast('9,999 coins! The Book Itself has come into the shop.',4600),1500)}}
+const Wallet=(()=>{let el=null,hideT=0,shownN=0;
+  const mk=()=>{if(el&&el.isConnected)return el;el=document.createElement('div');el.className='wallet';el.id='wallet';el.setAttribute('role','status');el.setAttribute('aria-label','Your wallet');
+    el.innerHTML='<span class="wl-body"><span class="wl-stitch"></span><span class="wl-clasp"></span><span class="wl-win"><i class="coin"></i><b class="wl-n">0</b></span></span>';document.body.appendChild(el);return el};
+  const place=()=>{const w=mk(),s=$('#shopBtn'),r=s&&s.offsetParent!==null?s.getBoundingClientRect():null,ww=w.offsetWidth||150,wh=w.offsetHeight||56;
+    let x,y;if(r&&r.width){x=Math.max(8,Math.min(innerWidth-ww-8,r.left+r.width/2-ww/2));y=r.top-wh-10;if(y<8)y=Math.min(innerHeight-wh-8,r.bottom+10)}else{x=innerWidth-ww-14;y=innerHeight-wh-90}
+    w.style.left=x+'px';w.style.top=y+'px';if(r&&r.width){w.style.setProperty('--ox',(r.left+r.width/2-x)+'px');w.style.setProperty('--oy',(r.top+r.height/2-y)+'px')}};
+  return{set(n){shownN=n|0;if(el)el.querySelector('.wl-n').textContent=shownN.toLocaleString('en-US')},
+    show(n=S.coins){mk();clearTimeout(hideT);this.set(n);place();el.classList.remove('shut');void el.offsetWidth;el.classList.add('open');return el},
+    hide(ms=1500){clearTimeout(hideT);hideT=setTimeout(()=>{if(el){el.classList.remove('open');el.classList.add('shut')}},ms)},
+    bump(){if(!el)return;el.classList.remove('gain');void el.offsetWidth;el.classList.add('gain')},
+    target(){const w=this.show(shownN);const b=w.querySelector('.wl-win').getBoundingClientRect();return{x:b.left+b.width*.25,y:b.top+b.height/2}},
+    get el(){return el}}})();
+/* coins fly from a point into the wallet, which slides out of the bookstore first; the count goes up as each one lands */
+function coinsToWallet(from,start,amount,o={}){return new Promise(res=>{
+  Wallet.show(start);const n=Math.max(1,Math.min(amount,o.max||18));
+  if(reduced||!amount){setCoins(start+amount);Wallet.bump();Wallet.hide(1300);res();return}
+  setTimeout(()=>{const to=Wallet.target();let got=0;
+    for(let k=0;k<n;k++){const c=document.createElement('i');c.className='coin flying-coin wl-fly';const sx=from.x+(Math.random()-.5)*28,sy=from.y+(Math.random()-.5)*16;c.style.left=sx+'px';c.style.top=sy+'px';document.body.appendChild(c);
+      const dx=to.x-sx,dy=to.y-sy;c.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:`translate(calc(-50% + ${dx*.3}px),calc(-50% + ${dy*.2-70}px)) scale(1.15) rotate(200deg)`,opacity:1,offset:.35},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.5) rotate(560deg)`,opacity:.9}],
+        {duration:760,delay:k*Math.max(45,260-k*12),easing:'cubic-bezier(.35,.1,.3,1)',fill:'both'}).onfinish=()=>{c.remove();got++;setCoins(start+Math.round(amount*got/n));Wallet.bump();coinClink(got%9,.8);
+          if(got===n){if(S.sound&&ac())setTimeout(()=>PAY_SOUNDS?.register?.play?.(),100);Wallet.hide(o.hold||1500);res()}}}},reduced?0:380)})}
+/* the hearts multiply the page's coins: one heart x1, two x2, three x4 (no hearts on the page: x4) */
+const PAGE_BASE=[9,18,27,45,63,90,117,153,198,252,333],DAILY_BASE=45;
+const heartMult=()=>(playMode==='book'&&block().noLives)||G.blind?4:2**Math.max(0,Math.min(MAX_LIVES,G.lives|0)-1);
+function heartbeat(t=0){if(!S.sound||!ac())return;tone({f:64,f2:46,t,g:.34,d:.13,wet:.1});tone({f:58,f2:40,t:t+.17,g:.26,d:.16,wet:.1})}
+/* the tally: the page's coins appear over the hearts, each heart left beats once (ba-bum) and doubles them, then they fly to the wallet */
+function payPage(base,start,o={}){return new Promise(async res=>{
+  if(!base){res();return}const wasImm=immersed;if(immersed)setImmersed(false);
+  const flown=o.x4,hearts=[...document.querySelectorAll('#lives i')].filter(h=>!h.classList.contains('lost')),H=flown?0:hearts.length||1;
+  await new Promise(r=>setTimeout(r,wasImm?650:60));
+  const anc=($('#lives')?.getBoundingClientRect().width?$('#lives'):$('#gridwrap')).getBoundingClientRect();
+  const tl=document.createElement('div');tl.className='pay-tally';tl.innerHTML=`<i class="coin"></i><b>${base}</b><em></em>`;tl.style.left=(anc.left+anc.width/2)+'px';tl.style.top=Math.max(40,anc.top-26)+'px';document.body.appendChild(tl);
+  const num=tl.querySelector('b'),tag=tl.querySelector('em');let v=base;
+  if(!reduced)tl.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:'translate(-50%,-50%) scale(1.2)',opacity:1,offset:.6},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:420,easing:'ease-out',fill:'both'});
+  sfx.coin();const step=reduced?60:620;await new Promise(r=>setTimeout(r,step));
+  const pulse=el=>{if(!reduced&&el)el.animate([{transform:'scale(1)'},{transform:'scale(1.55)',offset:.18},{transform:'scale(1.05)',offset:.38},{transform:'scale(1.4)',offset:.55},{transform:'scale(1)'}],{duration:520,easing:'ease-out'})};
+  const bumpNum=()=>{num.textContent=v;if(!reduced)num.animate([{transform:'scale(1)'},{transform:'scale(1.45)',color:'#fff3c8',offset:.3},{transform:'scale(1)'}],{duration:420})};
+  if(flown){v=base*4;tag.textContent='×4';heartbeat();tl.classList.add('x');bumpNum();await new Promise(r=>setTimeout(r,step))}
+  else for(let i=0;i<H;i++){const h=hearts[i];pulse(h);heartbeat();if(i>0){v*=2;tag.textContent='×'+(2**i);bumpNum()}
+    {const hr=h?.getBoundingClientRect();if(hr&&hr.width&&!reduced){const p=document.createElement('i');p.className='heart-ring';p.style.left=(hr.left+hr.width/2)+'px';p.style.top=(hr.top+hr.height/2)+'px';document.body.appendChild(p);setTimeout(()=>p.remove(),700)}}
+    await new Promise(r=>setTimeout(r,step))}
+  const tr=tl.getBoundingClientRect();
+  if(!reduced)tl.animate([{opacity:1},{opacity:0,transform:'translate(-50%,-80%) scale(.8)'}],{duration:500,delay:300,fill:'forwards'});setTimeout(()=>tl.remove(),900);
+  await coinsToWallet({x:tr.left+tr.width/2,y:tr.top+tr.height/2},start,v);res()})}
+/* hint coins hidden round the room: each spot gives one, once, the first time it is tapped (instead of what it would do) */
+function hcFound(id){return!!S.hcF?.[id]}
+function hcSpot(id,at,o={}){if(!id||hcFound(id)||(/[?&]test\b/.test(location.search)&&!window.__hcOn)||(o.chance!=null&&!(hcRoll(id)<o.chance)))return false;
+  S.hcF=S.hcF||{};S.hcF[id]=1;S.hc=Math.min(999,(S.hc|0)+1);S.hcN=(S.hcN|0)+1;save();nlog('hint',`hint coin found: ${id} (now ${S.hc})`);
+  let x=innerWidth/2,y=innerHeight/2;{const r=at?.getBoundingClientRect?.();if(r&&r.width){x=r.left+r.width/2;y=r.top+r.height/2}else if(at&&at.clientX!=null){x=at.clientX;y=at.clientY}}
+  if(o.dx)x+=o.dx;if(o.dy)y+=o.dy;
+  const c=document.createElement('i');c.className='hc-pop';c.innerHTML='<i class="coin"></i>';c.style.left=x+'px';c.style.top=y+'px';document.body.appendChild(c);
+  if(S.sound&&ac()){coinClink(4,1);tone({f:1318.5,t:.08,g:.05,d:.5,wet:.4});tone({f:1975.5,t:.16,g:.04,d:.6,wet:.45})}
+  const pu=$('#purse'),pr=pu?.getBoundingClientRect(),seen=pr&&pr.width&&pr.bottom>0&&pr.top<innerHeight&&getComputedStyle(pu).visibility!=='hidden'&&!document.querySelector('.veil');
+  const land=()=>{c.remove();setHint(S.hc);if(pu){pu.classList.remove('gain');void pu.offsetWidth;pu.classList.add('gain')}};
+  if(reduced){land()}else{const up=c.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:'translate(-50%,-180%) scale(1.25) rotateY(360deg)',opacity:1,offset:.45},{transform:'translate(-50%,-150%) scale(1) rotateY(720deg)',opacity:1}],{duration:850,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+    up.onfinish=()=>{if(seen){const cr=c.getBoundingClientRect(),dx=pr.left+pr.width*.3-(cr.left+cr.width/2),dy=pr.top+pr.height/2-(cr.top+cr.height/2);c.animate([{transform:'translate(-50%,-150%) scale(1)'},{transform:`translate(calc(-50% + ${dx}px),calc(-150% + ${dy}px)) scale(.45)`,opacity:.9}],{duration:650,easing:'cubic-bezier(.5,0,.4,1)',fill:'forwards'}).onfinish=land}
+      else c.animate([{opacity:1},{opacity:0,transform:'translate(-50%,-260%) scale(.8)'}],{duration:600,delay:500,fill:'forwards'}).onfinish=land}}
+  setTimeout(()=>toast(`A hint coin! It is in your book. (${S.hcN|0} found)`,3200),reduced?0:500);return true}
+function hcRoll(id){let h=2166136261;for(const ch of id)h=Math.imul(h^ch.charCodeAt(0),16777619);return((h>>>0)%10000)/10000}
+/* where the hint coins are hidden. Each gives one coin, the first time, in place of what the tap would do; posters and the room's
+   backgrounds only sometimes have one (decided by the day and the poster, or by the background, so it is the same every time) */
+const HC_DATES=['01-01','02-14','02-29','03-14','04-01','05-09','06-21','09-09','10-31','11-12','12-24','12-31'];
+const hcToday=()=>{const d=new Date();return String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const HC_CLICK=[
+  ['#dateBtn',()=>HC_DATES.includes(hcToday())?'date:'+hcToday():null],   /* the desk calendar, on certain days of the year */
+  ['.cm-dr[data-drawer="stickers"]:not(.open)','cm:stickers'],['.cm-dr[data-drawer="styles"]:not(.open)','cm:styles'],['.cm-dr[data-drawer="matches"]:not(.open)','cm:matches'],   /* the commode's drawer handles */
+  ['#vaseBtn','room:vase'],['#radioBtn','room:radio'],['#plushBtn','room:plush'],['#giftBtn','room:gift'],['#faxBtn','room:fax'],
+  ['.cm-sa','cm:album'],['.tv-disp','tv:dispenser'],['.tv-ports','tv:sockets']];
+document.addEventListener('click',e=>{
+  for(const[sel,id]of HC_CLICK){const el=e.target.closest?.(sel);if(!el)continue;const k=typeof id==='function'?id(e,el):id;if(k&&hcSpot(k,el)){e.stopImmediatePropagation();e.preventDefault()}return}
+  const t=e.target;if((t===document.body||t===document.documentElement||t.id==='stage'||t.classList?.contains('room'))&&!document.querySelector('.veil')){const k='bg:'+(S.scene||'cloth');if(hcRoll(k)<.5)hcSpot(k,e)}},true);   /* about half the backgrounds hide one, tapped on the bare background */
+document.addEventListener('pointerdown',e=>{
+  const ant=e.target.closest?.('#tvAnt');if(ant){const r=ant.getBoundingClientRect();if((e.clientX-r.left)/r.width<.5&&hcSpot('tv:antenna-left',e,{dy:-10})){e.stopImmediatePropagation();e.preventDefault()}return}   /* the television's left antenna */
+  const pc=e.target.closest?.('.popcorn');if(pc&&!e.target.closest('.fly')){if(hcSpot('tv:popcorn',pc,{dy:-30})){e.stopImmediatePropagation();e.preventDefault()}return}
+  if(typeof atBack!=='undefined'&&atBack&&S.toy){const tb=$('#toybox');if(tb&&!tb.hidden){const r=tb.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&hcSpot('back:'+S.toy,e)){e.stopImmediatePropagation();e.preventDefault()}}}},true);   /* the perch (or the star) behind the instrument */
 function steam(n=10){if(reduced)return;if(NINES_LITE)n=Math.ceil(n/2);const b=board.getBoundingClientRect(),st=$('#stage').getBoundingClientRect();
   for(let k=0;k<n;k++){const e=document.createElement('i');e.className='steam';const x=b.left-st.left+b.width*(.15+Math.random()*.7),y=b.top-st.top+4;
     e.style.left=x+'px';e.style.top=y+'px';const sz=5+Math.random()*7;e.style.width=e.style.height=sz+'px';$('#stage').appendChild(e);
@@ -13765,9 +13937,9 @@ function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset
   $('#undoBtn').disabled=!G.hist.length||G.done;$('#redoBtn').disabled=!G.fut.length||G.done;
   $('#eraseBtn').disabled=G.done;$('#eraseBtn').setAttribute('aria-pressed',!!G.rub);$('#hintBtn').disabled=G.done;{const hc=hintCost(),hb=$('#hintBtn'),t=hb.querySelector('.hint-tag b');if(t&&t.textContent!==String(hc)){t.textContent=hc>=10000?Math.round(hc/1000)+'k':hc;hb.querySelector('.hint-tag').classList.toggle('dear',hc>S.coins);hb.setAttribute('aria-label',`Hint, costs ${hc} coin${hc>1?'s':''}`);hb.title=`Hint · ${hc} coin${hc>1?'s':''}`}else if(t)hb.querySelector('.hint-tag').classList.toggle('dear',hc>S.coins)}$('#hintBtn').classList.toggle('armed',!!G.bulb);gridEl.classList.toggle('hinting',!!G.bulb);
   const lives=$('#lives');lives.hidden=playMode==='book'&&!!block().noLives;lives.classList.toggle('flown',!!G.blind);if(!HEARTS_UP)lives.innerHTML=G.blind?'':Array.from({length:MAX_LIVES},(_,i)=>`<i class="${i<G.lives?'':'lost'}">♥</i>`).join('');lives.setAttribute('aria-label',G.blind?'A quiet page: the hearts have flown':`${G.lives} ${G.lives===1?'life':'lives'} left`);
-  const mult=Math.max(1,G.combo),combo=$('#combo');{const off=!(G.combo>=1);if(combo.hidden!==off){combo.hidden=off;if(!off&&!reduced)combo.animate([{transform:'scale(.2) rotate(-20deg)',opacity:0},{transform:'scale(1.25) rotate(6deg)',opacity:1,offset:.6},{transform:'rotate(3deg)'}],{duration:380,easing:'ease-out'})}}   /* the combo shows from the first right number and goes at the first mistake */
+  const mult=Math.max(1,G.combo),combo=$('#combo');{const off=true;if(combo.hidden!==off){combo.hidden=off;if(!off&&!reduced)combo.animate([{transform:'scale(.2) rotate(-20deg)',opacity:0},{transform:'scale(1.25) rotate(6deg)',opacity:1,offset:.6},{transform:'rotate(3deg)'}],{duration:380,easing:'ease-out'})}}   /* the combo shows from the first right number and goes at the first mistake */
   combo.textContent=`×${mult}`;combo.setAttribute('aria-label',`Combo ×${mult}`);combo.classList.toggle('hot',mult>1);
-  setCoins(S.coins);
+  setHint(S.hc);
   document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===S.pal));
   document.querySelectorAll('#glyphs .gl').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===S.glyph));
   document.querySelectorAll('#draftRows .draft').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===S.scene));document.querySelectorAll('#scenes .gl').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.s===S.scene);b.classList.toggle('locked',!sceneOwned(b.dataset.s))});
@@ -13898,7 +14070,7 @@ function afterPlace(i,v,hinted){
   hinted?sfx.coin():sfx.place(v);
   const box=UNITS.find(u=>u.t==='Box'&&u.c.includes(i)),bit=1<<BX[i],mult=Math.max(1,G.combo),multi=playMode==='multi';
   let reward=0,attack=false;
-  if(box.c.every(j=>G.vals[j]===G.sol[j])&&!(G.boxes&bit)){G.boxes|=bit;if(multi){attack=MP.room?.mode==='duel';if(attack)mpEvent('box',{box:BX[i]})}else if(!G.failed&&!TVGame.on){reward=mult;S.coins+=reward}}   /* in the television's game a box pays in blows, not coins */
+  if(box.c.every(j=>G.vals[j]===G.sol[j])&&!(G.boxes&bit)){G.boxes|=bit;if(multi){attack=MP.room?.mode==='duel';if(attack)mpEvent('box',{box:BX[i]})}}   /* in the television's game a box pays in blows, not coins */
   const done=UOF[i].filter(u=>u.c.every(j=>G.vals[j]===G.sol[j]));
   if(TVGame.on)TVGame.hit(i,done);
   if(done.length&&!isSolved()){
@@ -13921,7 +14093,7 @@ function lightBulb(){const b=$('#hintBtn');b.classList.remove('lit');void b.offs
 const hintCost=()=>2**Math.min(30,G.hu|0);
 function hint(){
   if(G.done)return;const hc=hintCost();
-  if(S.coins<hc){toast(S.coins?`This hint costs ${hc} coin${hc>1?'s':''}. You have ${S.coins}. Finish a page to earn more.`:`This hint costs ${hc} coin${hc>1?'s':''}. You are broke. Finish a page to earn more.`);const p=$('#purse');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');sfx.bad();return}
+  if((S.hc|0)<hc){toast(S.hc?`This hint costs ${hc} hint coin${hc>1?'s':''}. You have ${S.hc}. More are hidden round the room.`:`This hint costs ${hc} hint coin${hc>1?'s':''}. You have none. They are hidden round the room: tap about.`);const p=$('#purse');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake');sfx.bad();return}
   let i=G.sel;
   if(!editable(i)||G.hint[i]){                                   // nothing useful selected: the bulb waits for a tap on a square
     G.sel=-1;G.rub=false;G.arm=0;G.hl=0;G.bulb=!G.bulb;sfx.tick();render();return}
@@ -13930,8 +14102,8 @@ function hint(){
 }
 function hintAt(i){
   if(!editable(i)||G.hint[i]||G.puz[i])return;G.bulb=false;
-  const hc=hintCost();if(S.coins<hc){toast(S.coins?`This hint costs ${hc} coin${hc>1?'s':''}. You have ${S.coins}.`:`This hint costs ${hc} coin${hc>1?'s':''}. You are broke.`);render();return}
-  S.coins-=hc;G.hu=(G.hu|0)+1;G.clean=false;G.sel=-1;lightBulb();
+  const hc=hintCost();if((S.hc|0)<hc){toast(S.hc?`This hint costs ${hc} hint coin${hc>1?'s':''}. You have ${S.hc}.`:`This hint costs ${hc} hint coin${hc>1?'s':''}. You have none.`);render();return}
+  S.hc=(S.hc|0)-hc;G.hu=(G.hu|0)+1;G.clean=false;G.sel=-1;lightBulb();
   const v=G.sol[i],ch=[{i,v,n:0,h:1}];
   PEERS[i].forEach(j=>{if(!G.vals[j]&&G.notes[j]&(1<<v))ch.push({i:j,v:0,n:G.notes[j]&~(1<<v)})});
   apply(ch,false);afterPlace(i,v,true);
@@ -13994,7 +14166,7 @@ function solved(){PerfWatch.watch(2500);const lastCell=cells[G.sel]?.getBounding
   if(playMode==='multi'){solveMulti();return}
   G.done=true;G.sel=-1;
   const first=!S.solved[S.page],{c}=chapterOf(S.page);
-  let reward=G.failed?0:G.blind?(first?quietPay(2+c):1):(first?(2+c)+(G.clean?2:0):1);
+  const hm=heartMult(),base=G.failed?0:first?PAGE_BASE[c]:1;let reward=base*hm;   /* the chapter's coins (once; a page solved again pays 1), times the hearts left */
   {const gp=S.pages?.[S.block];if(gp?.src==='gacha')reward=G.failed||gp.paid?0:gachaPay(gp,reward)}   /* a page from the ticket machine pays by its rarity, once: if it is one of the lucky ones, else the page's own coins */
   const firstSolve=!solvedAny();const zeroWas=zeroOpen();S.solved[S.page]=1;if(firstSolve)setTimeout(()=>{adsBegin();mediaAskSoon()},5200);   /* the first page done: now the book may ask */if((S.block||'nines')==='nines'&&!S.v2told&&vol1Done()){S.v2told=1;setTimeout(()=>toast('Volume I is complete. 99 Sheets + 1 Vol. 2 has arrived at the bookstore.'),4200)}   /* the second volume goes on sale */
   if(S.block==='nines2'&&!S.v3told&&vol2Done()){S.v3told=1;setTimeout(()=>toast('Volume II is complete. 99 Sheets + 1 Vol. 3 has arrived at the bookstore.'),4200)}   /* and the third */
@@ -14012,8 +14184,8 @@ function solved(){PerfWatch.watch(2500);const lastCell=cells[G.sel]?.getBounding
   else wave();
   if(!S.owner&&!S.askedName)setTimeout(()=>{if(!S.owner&&!document.querySelector('.veil,.gift3d,.cut')&&!atBack)askName()},3200+cutMs);   // asked again after a later page if a window was open
   rateSoon();
-  const start=S.coins;S.coins+=reward;save();
-  const steps=Math.min(reward,36),coinStep=Math.max(35,130*4/Math.max(4,steps));for(let j=1;j<=steps;j++){const k=Math.round(reward*j/steps);setTimeout(()=>{setCoins(start+k);const p=$('#purse');p.classList.remove('gain');void p.offsetWidth;p.classList.add('gain');sfx.coin()},1250+cutMs+j*coinStep)}
+  const start=S.coins;S.coins+=reward;save();setCoins(start);
+  if(reward){const lucky=reward!==base*hm;setTimeout(()=>{if(lucky)coinsToWallet({x:innerWidth/2,y:innerHeight/2},start,reward);else payPage(base,start,{x4:hm===4&&((playMode==='book'&&block().noLives)||G.blind)})},1250+cutMs)}
 }
 /* the picture behind the numbers: the Book of Nines has one for each page; other books and the almanac show a flower */
 function artFor(){if(playMode==='book'&&isVol(S.block||'nines'))return PixArt.getV(volNo(),S.page??1);const F=PixArt.FLOWERS,key=playMode==='daily'?'d'+dailyKey:(S.block||'')+'/'+S.page;let h=7;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;return PixArt.get(F[h%F.length])}
@@ -14075,14 +14247,14 @@ function showSolved(anim,reward){nlog('page',`solved: ${S.block||'nines'} page $
   if(playMode==='daily'){
     pageEl.querySelectorAll('.stamp,.turn').forEach(n=>n.remove());
     if(lost){const st=document.createElement('div');st.className='stamp lost-stamp'+(anim?' land':'');st.innerHTML='<b>Lost</b><small>solved without reward</small>';$('#gridwrap').appendChild(st)}
-    else if(!G.failed&&!giftKey(dailyKey))showArt(anim,anim&&reward?`+${reward} coins${G.blind?' · quiet page':G.clean?' · clean page':''}`:'');
+    else if(!G.failed&&!giftKey(dailyKey))showArt(anim,anim&&reward?`+${reward} coins${G.blind?' · quiet page':heartMult()>1?' · hearts ×'+heartMult():''}`:'');
     if(giftKey(dailyKey)){const id=dailyKey.slice(5),open=!!gs().opened[id],g=document.createElement('button');g.className='turn gift-untie';g.textContent=open?'Unwrapped':'Untie the ribbon';g.disabled=open;g.setAttribute('aria-label',open?'This gift is unwrapped':'Untie the ribbon of the gift');g.addEventListener('click',e=>{e.stopPropagation();giftFromPage()});pageEl.appendChild(g);return}
     const b=document.createElement('button');b.className='turn';b.textContent='Back to calendar';b.setAttribute('aria-label','Back to the daily calendar');b.addEventListener('click',e=>{e.stopPropagation();openCalendar()});pageEl.appendChild(b);return;
   }
   if(G.failed)$('#gridwrap').querySelectorAll('.lost-stamp').forEach(n=>n.remove());
   /* no stamp any more: a living page shows its picture; a dead one stays bare (a heart sticker brings it back) */
   if(lost){const st=document.createElement('div');st.className='stamp lost-stamp'+(anim?' land':'');st.innerHTML=`<b>Lost</b><small>page ${S.page} · solved without reward</small>`;$('#gridwrap').appendChild(st)}
-  else if(!G.failed)showArt(anim,anim&&reward?`+${reward} coins${G.blind?' · quiet page':G.clean?' · clean page':''}`:'');
+  else if(!G.failed)showArt(anim,anim&&reward?`+${reward} coins${G.blind?' · quiet page':heartMult()>1?' · hearts ×'+heartMult():''}`:'');
   else if(anim){const cap=document.createElement('div');cap.className='px-cap dead';cap.innerHTML='<b>A dead page</b><i>no picture, no reward. A heart sticker brings it back to life.</i>';$('#gridwrap').appendChild(cap);setTimeout(()=>{cap.classList.add('out');setTimeout(()=>cap.remove(),700)},6000)}
   const b=document.createElement('button');b.className='px turn';
   b.innerHTML='<svg class="tico pgf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2h12.25l3.3 3.3V20a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M17.45 2c-.5 2.1.6 3.3 3.3 3.3"/><path d="M6.2 6.2h11.6v11.6H6.2z"/><path stroke-width="1" d="M10.07 6.2v11.6M13.93 6.2v11.6M6.2 10.07h11.6M6.2 13.93h11.6"/></svg><svg class="tico rgt arr" viewBox="0 0 20 14" aria-hidden="true"><path d="M2 7h15M12 2l5 5-5 5"/></svg>';b.setAttribute('aria-label','Turn to page '+(S.page+1));b.className='turn ico';
@@ -14431,7 +14603,7 @@ function closeBook(){setTimeout(mediaPlace,1900);
   coverEl.getAnimations().forEach(a=>a.cancel());coverEl.hidden=false;
   board.classList.add('opening');board.classList.add('shut');
   coverEl.animate([{transform:'rotateY(-180deg)',opacity:isRow()?1:0},{transform:'rotateY(-110deg)',opacity:1,offset:.45},{transform:'rotateY(0deg)',opacity:1}],{duration:dur,easing:'cubic-bezier(.55,.05,.3,1)',fill:'forwards'});
-  setCoins(S.coins);
+  setHint(S.hc);
   setTimeout(()=>{if(gen!==bookGen)return;board.classList.remove('opening');$('#openHint').hidden=false;fitOwner();if(S.sound)tone({f:72,f2:44,g:.32,d:.26,wet:.25});if(!OVERLAY)setTimeout(()=>bookSnap(),350)},dur);
 }
 $('#closeBtn').addEventListener('click',e=>{e.stopPropagation();closeBook()});
@@ -15478,6 +15650,7 @@ function cmItems(){const out=[],ps=plushState(),fs=floraState();ps.away=ps.away|
   if(S.gzOwn)out.push({key:'g',def:'shelf',w:24,g:1});   /* the shop catalogue, standing among the books */
   if(S.tutOwn)out.push({key:'t',def:'shelf',w:24,tu:1});   /* First Steps in Sudoku */
   if(Object.keys(discState().f).length)out.push({key:'d',def:'shelf',w:24,dc:1});   /* the Book of Discoveries, there from the first find */
+  if(Object.keys(S.stamps||{}).length)out.push({key:'sa',def:'shelf',w:26,sa:1});   /* the Stamp Album, there from the first stamp */
   {const hm=penHomes();ornOnTop().filter(o=>!hm[o]).forEach(o=>out.push({key:'o:'+o,def:'top',w:Commode.ORN[o].w+4,o}))}
   return out}
 function cmZones(){const L=cmLay(),P=cmPos(),all=cmItems(),by=Object.fromEntries(all.map(x=>[x.key,x])),Z={top:[],shelf:[]},seen=new Set();
@@ -15517,7 +15690,7 @@ function cmTrace(src,w,h,ox,oy,dw,dh){const k=2,c=document.createElement('canvas
   for(let bnd=0;bnd<Math.ceil(h/2);bnd++){let l=1e9,r=-1;for(let y=c.height-1-bnd*4;y>c.height-1-(bnd+1)*4&&y>=0;y--)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>60){if(x<l)l=x;if(x>r)r=x}rows.push(r<0?null:[l/k,(r+1)/k])}
   return rows}
 const cmBox=(w,h)=>Array.from({length:Math.ceil(h/2)},()=>[0,w]);
-function cmShape(x){if(x.g)return cmBox(24,74);if(x.tu)return cmBox(24,78);if(x.dc)return cmBox(24,82);if(x.b){const bw=cmBookW(x.b);return Array.from({length:Math.ceil(cmBookH(x.b)/2)},()=>[1,1+bw])}
+function cmShape(x){if(x.sa)return cmBox(26,70);if(x.g)return cmBox(24,74);if(x.tu)return cmBox(24,78);if(x.dc)return cmBox(24,82);if(x.b){const bw=cmBookW(x.b);return Array.from({length:Math.ceil(cmBookH(x.b)/2)},()=>[1,1+bw])}
   if(!x.p&&!x.o)return CM_SHAPE.get('v')||cmBox(64,66);   /* the vase: traced each time it is drawn */
   const key=x.p?'p:'+plushArt(x.p):'o:'+x.o;if(CM_SHAPE.get(key))return CM_SHAPE.get(key);
   if(!CM_SHAPE.has(key)){CM_SHAPE.set(key,null);const im=new Image();
@@ -15565,7 +15738,7 @@ function openCommode(back){
     const dy=Math.round((stage.clientHeight-(Commode.H+tall)*s)*.12+tall*s/2);cm.style.setProperty('--dy',dy+'px');room.style.setProperty('--fy',Math.round(stage.offsetTop+(stage.clientHeight-Commode.H*s)/2+dy+386*s)+'px');if(!sub.hidden)lay()};
   /* the top and the shelf: each thing where the player set it down */
   let pos={};
-  const itemHTML=x=>x.dc?`<button type="button" class="cm-dc" data-dc-read aria-label="The Book of Discoveries: read it"><i></i><span>Discoveries</span></button>`:x.tu?`<button type="button" class="cm-tut" data-tut-read aria-label="First Steps in Sudoku: read it"><span>First Steps</span></button>`:x.g?`<button type="button" class="cm-gz" data-gz-read aria-label="The Bookstore Catalogue: read it"><i class="a"></i><span>Catalogue</span></button>`:x.b?cmSpine(x.b,cur):x.p?`<button type="button" class="cm-pl" data-pl="${x.p}" aria-label="${PlushCast.get(x.p).name}: hold it"><img class="plush-art" data-plush="${x.p}" src="${plushArt(x.p)}" alt="" draggable="false"></button>`:
+  const itemHTML=x=>x.sa?`<button type="button" class="cm-sa" data-sa-read aria-label="The Stamp Album: open it"><i></i><span>Stamps</span></button>`:x.dc?`<button type="button" class="cm-dc" data-dc-read aria-label="The Book of Discoveries: read it"><i></i><span>Discoveries</span></button>`:x.tu?`<button type="button" class="cm-tut" data-tut-read aria-label="First Steps in Sudoku: read it"><span>First Steps</span></button>`:x.g?`<button type="button" class="cm-gz" data-gz-read aria-label="The Bookstore Catalogue: read it"><i class="a"></i><span>Catalogue</span></button>`:x.b?cmSpine(x.b,cur):x.p?`<button type="button" class="cm-pl" data-pl="${x.p}" aria-label="${PlushCast.get(x.p).name}: hold it"><img class="plush-art" data-plush="${x.p}" src="${plushArt(x.p)}" alt="" draggable="false"></button>`:
     x.o?`<button type="button" class="cm-orn o-${x.o}" data-orn="${x.o}" aria-label="${Commode.ORN[x.o].name}" style="width:${Commode.ORN[x.o].w}px${Commode.ORN[x.o].tall?`;height:${Commode.ORN[x.o].tall}px`:''}">${Commode.ornSvg(x.o)}</button>`:
     `<button type="button" class="cm-orn cm-vase" data-vase-top aria-label="${Flora.getV(floraState().cur).name}: arrange the flowers"><canvas width="132" height="140"></canvas></button>`;
   let byKey={};
@@ -15721,6 +15894,7 @@ function openCommode(back){
     if(t.closest('[data-gz-read]')){sfx.tick();leave(true);gzOpen();return}
     if(t.closest('[data-tut-read]')){sfx.tick();leave(true);gzOpen('tut');return}
     if(t.closest('[data-dc-read]')){sfx.tick();leave(true);gzOpen('disc');return}
+    if(t.closest('[data-sa-read]')){sfx.tick();leave(true);openStampAlbum();return}   /* the Stamp Album, from its shelf */
     if(t.closest('[data-back]')&&detail){goBack();return}
     const pgb=t.closest('[data-pg]');if(pgb){pg+=+pgb.dataset.pg;sfx.tick();lay();return}
     const dr=t.closest('.cm-dr');if(dr){if(dr.classList.contains('open'))shut();else openDrawer(dr);return}
@@ -15912,9 +16086,9 @@ function shopCat(){const L=[],k=stk(),ps=plushState(),fs=floraState(),btn=(a,t,d
   L.push({key:'bk:catalogue',tab:'books',name:'The Bookstore Catalogue',price:50,blurb:'A magazine of everything that comes into the shop, in which order and when. It stands on the commode, to leaf through.',
     own:!!S.gzOwn,hid:!S.gzShop&&!S.gzOwn,nodeal:1,legacy:'data-buy-gz="1"',art:`<div class="art gz-mini-art"><span class="gz-mini"><i></i><b>Bookstore</b><em>The Catalogue</em></span></div>`,
     give:()=>{S.gzOwn=1},use:()=>btn('data-gz-read="1"','Read it')});
-  L.push({key:'in:gilt4',tab:'styles',sub:'inst',name:'Gilt counter',price:999,blurb:'A fourth drum for the coin counter on the instrument, in gilt and black lacquer: it counts to 9,999. On the shelf from the day you first hold 999 coins.',
-    own:!!S.odo4,hid:!S.odo4&&(S.coinPeak|0)<999,nodeal:1,legacy:'data-buy-gilt="1"',art:`<div class="art gilt-art"><span class="gilt-panel"><span class="lcd-lbl"><i class="coin"></i></span>${odoHTML(true,'1000')}</span></div>`,
-    give:()=>{S.odo4=1;delete S.odo4On;setCoins(S.coins);applyMediaPanel()},use:()=>btn('data-use-gilt="1"',giltOn()?'In use':'Use it')});
+  L.push({key:'in:gilt4',tab:'styles',sub:'inst',name:'Gilt counter',price:99,blurb:'The hint coin counter on the instrument in gilt and black lacquer.',
+    own:!!S.odo4,nodeal:1,legacy:'data-buy-gilt="1"',art:`<div class="art gilt-art"><span class="gilt-panel"><span class="lcd-lbl"><i class="coin"></i></span>${odoHTML(true,'009')}</span></div>`,
+    give:()=>{S.odo4=1;delete S.odo4On;setHint(S.hc);applyMediaPanel()},use:()=>btn('data-use-gilt="1"',giltOn()?'In use':'Use it')});
   /* the Christmas cursors (website, on a computer with a mouse): on the Christmas shelf like the Christmas scenes; whoever bought them
      keeps them, and chooses them in Settings under Cursor */
   {const own=!!S.curFrost,mouse=typeof matchMedia==='function'&&matchMedia('(hover:hover) and (pointer:fine)').matches,inApp=!!(window.NinesApp||window.NINES_APP);
@@ -17091,7 +17265,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     /* the shop window slides back out to the right; it stops being a .veil at once, so nothing waits on it */
     if(reduced){rm();return}v.classList.remove('veil');v.classList.add('shop-leave');setTimeout(rm,300)}}
   if(shopTuneNow()!=='off'){const t=shopTuneNow();ShopTunes.play(t,{delay:door?1.1:.9,fade:1.6,shop:true,...shopTuneOpts(t)})}   /* the music comes up once the bell has rung */
-  v.innerHTML=`<div class="toc shop${shopXmasOn()?' xmas':''}" role="dialog" aria-label="Bookstore"><div class="awning" aria-hidden="true"></div>${shopXmasOn()?shopXmas():''}${gachaBtn()}<button type="button" class="shop-album" data-salbum aria-label="The Stamp Album" title="The Stamp Album">${stampAlbumIcon()}</button><h2>Bookstore</h2><p class="slogan">More than just Books!</p>
+  v.innerHTML=`<div class="toc shop${shopXmasOn()?' xmas':''}" role="dialog" aria-label="Bookstore"><div class="awning" aria-hidden="true"></div>${shopXmasOn()?shopXmas():''}${gachaBtn()}<h2>Bookstore</h2><p class="slogan">More than just Books!</p>
     <div class="shop-tabs" data-tabstrip><b class="padhint" data-tabstep="-1" aria-hidden="true"></b><div class="tabs-row" role="tablist"></div><b class="padhint" data-tabstep="1" aria-hidden="true"></b></div>
     <div class="shop-body"></div>
     <div class="shop-foot"><button class="px close" aria-label="Back to the book">${spr('undo')}<span>Back</span></button>
@@ -17178,7 +17352,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
       c.animate([{transform:sh.style.transform||'none',opacity:1},{transform:`translate(${fx*.5}px,${fy*.25-30}px) rotate(${rot*.5}deg)`,opacity:1,offset:.35},{transform:`translate(${fx}px,${fy}px) rotate(${rot}deg)`,opacity:0}],{duration:900+R()*250,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'}).finished.then(()=>c.remove(),()=>c.remove())});
     for(let i=0;i<(reduced?0:real?4:9);i++){const b=document.createElement('i');b.className='rip-bit';const w=6+R()*10;Object.assign(b.style,{left:r.left+r.width*(.2+R()*.6)+'px',top:r.top+r.height*(.3+R()*.4)+'px',width:w+'px',height:w*(.6+R()*.6)+'px',background:R()<.5?a.bg:'#fffdf7'});document.body.appendChild(b);
       b.animate([{transform:'none',opacity:1},{transform:`translate(${(R()-.5)*160+dx*.6}px,${120+R()*200}px) rotate(${(R()-.5)*720}deg)`,opacity:0}],{duration:700+R()*500,easing:'cubic-bezier(.2,.6,.5,1)',fill:'forwards'}).finished.then(()=>b.remove(),()=>b.remove())}
-    if(hadAd)posterAds.rip(el,dx,dy);sh.remove();el.classList.remove('peeling');el.style.zIndex='';el.classList.add('ripped');el.removeAttribute('role');el.setAttribute('aria-label','A torn-down poster, and a painting on the wall behind it');el.insertAdjacentHTML('beforeend',ripLeft);el.classList.add('just');setTimeout(()=>el.classList.remove('just'),2200);
+    if(hadAd)posterAds.rip(el,dx,dy);setTimeout(()=>hcSpot('poster:'+adDay()+':'+el.dataset.slot,el,{chance:1/7}),380);   /* sometimes a hint coin was behind it */sh.remove();el.classList.remove('peeling');el.style.zIndex='';el.classList.add('ripped');el.removeAttribute('role');el.setAttribute('aria-label','A torn-down poster, and a painting on the wall behind it');el.insertAdjacentHTML('beforeend',ripLeft);el.classList.add('just');setTimeout(()=>el.classList.remove('just'),2200);
     const slot=el.dataset.slot,done=rippedToday();done[slot]=wallSlot(slot);delete WALL_MEM.m[slot];save();   /* torn down for the rest of the day, this place only */
     if(S.sound){ac();ripSound()}try{navigator.vibrate?.([8,25,16])}catch(e){}
     if(window.__dropTest||Math.random()<DROP_P)stickDrop(el,typeof window.__dropTest==='string'?window.__dropTest:'')};
@@ -17248,8 +17422,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     if(r.books.length)toast(`${r.books.join(' and ')} ${r.books.length>1?'are':'is'} now on the Commode Shelf.`);else if(r.count>1)toast(`Paid ${r.total} coins for ${r.count} things.`);return false};
   paint();shopRepaint=()=>{if(v.isConnected)paint(true)};posterAds.open(v,body);
   v.addEventListener('click',e=>{const t=e.target;if(performance.now()-(v._swiped||0)<400&&t.closest('.shop-body'))return;   /* the end of a swipe is not a tap on whatever it ended over */
-    if(t.closest('[data-gacha]')){sfx.tick();openGacha(true);return}
-    if(t.closest('[data-salbum]')){sfx.tick();openStampAlbum();return}   /* the stamps won from the ticket machine */   /* the machine comes up over the bookstore, which darkens behind it */
+    if(t.closest('[data-gacha]')){sfx.tick();openGacha(true);return}   /* the machine comes up over the bookstore, which darkens behind it */
     if(t.closest('[data-buy-noads]')){sfx.tick();try{window.NinesApp.buyNoAds()}catch(x){toast('Google Play is not reachable right now.',3000)}return}
     const bi=t.closest('[data-buy-item]');if(bi){sfx.tick();try{window.NinesApp.buyItem(bi.dataset.buyItem)}catch(x){toast('Google Play is not reachable right now.',3000)}return}
     if(t.closest('[data-add-stickers]')){sfx.tick();try{window.NinesApp.addStickers()}catch(x){toast('WhatsApp is not reachable right now.',3000)}return}
@@ -17272,7 +17445,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     if(t.closest('[data-tut-read]')){sfx.tick();gzOpen('tut');return}
     if(t.closest('[data-cert]')){sfx.tick();certOpen();return}
     const uc=t.closest('[data-use-cur]');if(uc){if(curNow()===uc.dataset.useCur)delete S.cursor;else S.cursor=uc.dataset.useCur;applyCursor();sfx.toggle();save();paint(true);return}
-    if(t.closest('[data-use-gilt]')){if(giltOn())S.odo4On=0;else delete S.odo4On;setCoins(S.coins);applyMediaPanel();sfx.toggle();save();paint(true);return}
+    if(t.closest('[data-use-gilt]')){if(giltOn())S.odo4On=0;else delete S.odo4On;setHint(S.hc);applyMediaPanel();sfx.toggle();save();paint(true);return}
     const ws=t.closest('[data-wear]');if(ws){const st=styleOf(ws.dataset.wear),w=wearOf();w[st.cat]=w[st.cat]===st.id?'none':st.id;applyStyle();sfx.toggle();save();paint(true);return}
     const hp=t.closest('[data-hold-plush]');if(hp){v.remove();openPlush(hp.dataset.holdPlush);return}
     const av=t.closest('[data-arrange-vase]');if(av){floraState().cur=av.dataset.arrangeVase;v.remove();openFlora();return}
@@ -17865,7 +18038,7 @@ function normaliseSave(d){
   n.pal=[1,2,3,4].includes(+d.pal)?+d.pal:2;n.ui=UIS.some(x=>x.id===d.ui)?d.ui:'press';n.press=WOODS.some(x=>x.id===d.press)?d.press:'oak';
   n.glyph=GLY.some(x=>x.id===d.glyph)?d.glyph:'num';n.scene=SCN.some(x=>x.id===d.scene)||(typeof SceneDrafts==='object'&&SceneDrafts.byId[d.scene])?d.scene:'cloth';n.scale=SCALES.some(x=>x.id===d.scale)?d.scale:'whole';n.mag=d.mag==='model'?'model':'flat';
   n.dark=d.dark===true;n.lth=['smooth','grain','croc','linen'].includes(d.lth)?d.lth:(d.leather?'grain':'smooth');n.ppr=['vellum','laid','parchment','fibre'].includes(d.ppr)?d.ppr:'vellum';n.lostStamp=d.lostStamp===true;n.moon=d.moon!==false;n.shape=['phone','tablet'].includes(d.shape)?d.shape:'auto';n.bo3hud=d.bo3hud==='sword'?'sword':'bomb';
-  n.sound=d.sound!==false;n.coins=Number.isFinite(+d.coins)?Math.max(0,Math.floor(+d.coins)):5;
+  n.sound=d.sound!==false;n.coins=Number.isFinite(+d.coins)?Math.max(0,Math.floor(+d.coins)):5;n.hc=Number.isFinite(+d.hc)?Math.max(0,Math.min(999,Math.floor(+d.hc))):9;n.hcN=Number.isFinite(+d.hcN)?Math.max(0,Math.floor(+d.hcN)):0;n.hcF={};for(const k of Object.keys(d.hcF&&typeof d.hcF==='object'?d.hcF:{}))if(/^[\w:.-]{1,48}$/.test(k))n.hcF[k]=1;   /* hint coins: everyone starts with 9; the spots already found */
   n.pages={};for(const[id,pg]of Object.entries(obj(d.pages)).sort((a,b)=>(a[0]===d.block?-1:b[0]===d.block?1:(+b[1]?.made||0)-(+a[1]?.made||0))).slice(0,PAGE_CAP))if(pg&&/^pg[A-Z0-9]{8}$/.test(id)&&typeof pg.grid==='string'&&/^[1-9.]{81}$/.test(pg.grid))n.pages[id]={id,src:['mine','received','match','gacha'].includes(pg.src)?pg.src:'received',title:plain(pg.title,40)||'A page',by:plain(pg.by,24),byId:PID_RE.test(pg.byId||'')?pg.byId:'',grid:pg.grid,made:+pg.made||0,who:plain(pg.who,24),...(pg.src==='gacha'?{rar:Gacha.TIERS.some(t=>t.id===pg.rar)?pg.rar:'N',...(pg.paid?{paid:1}:{}),...(pg.w!=null?{w:pg.w?1:0}:{})}:{})};
   n.archived={};for(const id of Object.keys(obj(d.archived)))if(BLOCKS[id]||n.pages[id])n.archived[id]=1;
   n.history=[];for(const h of arr(d.history).slice(0,60))if(h&&typeof h.grid==='string'&&/^[1-9.]{81}$/.test(h.grid))n.history.push({id:/^pg[A-Z0-9]{8}$/.test(h.id)?h.id:pageId(),when:+h.when||0,mode:String(h.mode||'duel').slice(0,8),who:plain(h.who,40),whoId:String(h.whoId||'').slice(0,60),code:String(h.code||'').slice(0,8),grid:h.grid,done:!!h.done,sheet:+h.sheet||1,archived:!!h.archived});
@@ -19498,11 +19671,11 @@ const TYPE_ROLES=[
  {id:'lives',cx:'b',n:'Hearts',m:[/\.lives\b/,/\.mheart/,/fly-heart/,/heart-spark/,/endheart/],x:'♥ ♥ ♥'},
  {id:'foot',cx:'b',n:'Page foot: page number',m:[/^\.foot\b/,/circ-strip/,/^\.tb-no$/],x:'- 1 -'},
  {id:'turn',cx:'b',n:'Page links: next page, its quote',m:[/^\.turn$/,/swipe-hint/],x:'← its quote   page 2 →'},
- {id:'chips',cx:'b',n:'Notices on the page: combo, Box!, picture caption, stamps',m:[/^\.chip$/,/^\.turn-chip$/,/^\.combo$/,/\.px-cap/,/\.stamp\b/,/\.magnify/],x:'Box! +3 coins · ×3'},
+ {id:'chips',cx:'b',n:'Notices on the page: picture caption, stamps',m:[/^\.chip$/,/^\.turn-chip$/,/^\.combo$/,/\.px-cap/,/\.stamp\b/,/\.magnify/],x:'Box! +3 coins · ×3'},
  {g:'Instrument',e:'a machine of the early 19th century; each instrument can have its own type',at:'page',id:'keysn',cx:'u',n:'Number pad in pencil mode',m:[/\.hand\.notes \.key \.gn/],x:NUMS},
  {id:'keys',cx:'u',n:'Number pad',m:[/\.key \.gn$/],x:NUMS},
  {id:'keyleft',cx:'u',n:'Number pad: how many are left',m:[/\.key \.left/],x:'9 8 7 6 5 4 3 2 1'},
- {id:'tools',cx:'u',n:'Tool buttons, coin counter, hint price',m:[/\.tool\b/,/\.lcd/,/hint-tag/,/#notesBtn/,/#eraseBtn/],x:'0 0 5 · 1'},
+ {id:'tools',cx:'u',n:'Tool buttons, hint coin counter, hint price',m:[/\.tool\b/,/\.lcd/,/\.gilt-panel/,/hint-tag/,/#notesBtn/,/#eraseBtn/],x:'0 0 5 · 1'},
  {g:'The book',e:'an Art Deco binding of the 1920s',at:'page',id:'cover',n:'Cover title',m:[/^\.cf h1$/],x:'The Book of Nines'},
  {id:'coversm',n:'Cover: the small lines',m:[/^\.cf /,/open-hint/,/\.pub-name/,/quiet-loader/],x:'Tap to open'},
  {id:'ribbons',n:'Bookmark ribbons',m:[/\.ribbon/,/toc-mark/],x:'Fin'},
@@ -19522,7 +19695,7 @@ const TYPE_ROLES=[
  {id:'shoptabs',n:'Shop tabs',m:[/shop-tab/],x:'Daily offer'},
  {id:'posters',n:'Posters',m:[/\.item\.poster/,/\.p-who/,/\.wpa/],x:'Lumière · Club · Cocktails'},
  {id:'shopitems',n:'Item names and blurbs',m:[/\.nm2/,/^\.item$/,/\.item \.blurb/,/^\.empty$/],x:'Mantel clock'},
- {id:'shopprice',n:'Prices, badges, counts',m:[/\.price/,/\.badge/,/\.have$/,/\.purse/,/\.ends$/,/\.need$/,/tagsoon/,/inb-mark/,/bsk-/,/padhint/,/see-all/],x:'500 · New! · −20%'},
+ {id:'shopprice',n:'Prices, badges, counts',m:[/\.price/,/\.badge/,/\.have$/,/\.purse/,/\.wl-n/,/\.pay-tally/,/\.ends$/,/\.need$/,/tagsoon/,/inb-mark/,/bsk-/,/padhint/,/see-all/],x:'500 · New! · −20%'},
  {id:'shopdesc',n:'Description window',m:[/^\.sd-/],x:'Ornament · A brass clock for the commode.'},
  {id:'basket',n:'Basket',m:[/\.bline/,/\.btotal/,/pid-note/],x:'Total 42'},
  {id:'receipt',n:'Receipts',m:[/^\.rc-/],x:'THANK YOU · 42'},
@@ -19904,7 +20077,7 @@ $('#pxStyleChoice')?.addEventListener('click',e=>{const b=e.target.closest('[dat
 $('#vin3dChoice')?.addEventListener('click',e=>{const b=e.target.closest('[data-vin3d]');if(!b)return;S.vin3d=+b.dataset.vin3d;applyMediaPanel();mediaPlace();save();sfx.tick?.()});
 $('#typeBtn')?.addEventListener('click',e=>{e.stopPropagation();sfx.tick();openTypeCase()});
 $('#typeProfiles')?.addEventListener('click',e=>{const b=e.target.closest('[data-typep]');if(!b)return;e.stopPropagation();sfx.toggle();typeUse(b.dataset.typep);typeProfilesPaint();document.getElementById('typeCase')&&openTypeCase()});
-$('#giltChoice')?.addEventListener('click',e=>{const b=e.target.closest('[data-gilt]');if(!b||!S.odo4)return;if(b.dataset.gilt==='1')delete S.odo4On;else S.odo4On=0;setCoins(S.coins);applyMediaPanel();save();sfx.tick?.()});
+$('#giltChoice')?.addEventListener('click',e=>{const b=e.target.closest('[data-gilt]');if(!b||!S.odo4)return;if(b.dataset.gilt==='1')delete S.odo4On;else S.odo4On=0;setHint(S.hc);applyMediaPanel();save();sfx.tick?.()});
 $('#imprintChoice')?.addEventListener('click',e=>{const b=e.target.closest('[data-imprint]');if(!b)return;if(b.dataset.imprint==='blind')S.imprint='blind';else delete S.imprint;applyMediaPanel();save();sfx.tick?.()});
 $('#koiMsgChoice')?.addEventListener('click',e=>{const b=e.target.closest('[data-koimsg]');if(!b)return;if(b.dataset.koimsg==='1')S.koiMsg=1;else delete S.koiMsg;applyMediaPanel();save();sfx.tick?.()});
 const TURN_NOTES={classic:'The page swings over on a swipe, as it always has.',curl:'Drag a page and it rolls back under your finger. Let go before the middle and it falls back.',bend:'The page swings round the spine and bends as it goes. It follows your finger.',ear:'Hold a corner and it folds up for a look at the next page; drag on to turn.',heavy:'A weighted page: it lags, hangs when it stands upright, then falls and settles.',lite:'Like the heavy page, a touch lighter: it follows your finger a little sooner and falls a little more gently. The default.',riffle:'Drag far and several pages fan past: let go on the page you want.'};
@@ -20109,15 +20282,16 @@ function adventGift(key,tries=0){const d=adventDay(key);if(!d||S.advent?.[key]||
     v.querySelector('.g-gem').animate([{transform:'rotateY(0deg) rotateX(14deg)'},{transform:'rotateY(720deg) rotateX(0deg)'}],{duration:2200,easing:'cubic-bezier(.3,.1,.2,1)',fill:'both'});
     v.querySelector('.g-face').animate([{transform:'translateZ(2px) scale(0)',opacity:0},{transform:'translateZ(2px) scale(0)',opacity:0,offset:.55},{transform:'translateZ(14px) scale(1.12)',opacity:1,offset:.85},{transform:'translateZ(10px) scale(1)',opacity:1}],{duration:2200,fill:'both'})}
   let taken=false;const take=e=>{if(taken)return;taken=true;e?.stopPropagation?.();const was=S.coins;S.advent=S.advent||{};S.advent[key]=g;adventGive(g);   /* the door remembers what it held */save();sfx.purchase?.();
-    const face=v.querySelector('.g-face'),r=face.getBoundingClientRect(),to=($(I.to)||$('#shopBtn')).getBoundingClientRect();
+    const face=v.querySelector('.g-face'),r=face.getBoundingClientRect(),to=(g.c?Wallet.show(was).querySelector('.wl-win'):($(I.to)||$('#shopBtn'))).getBoundingClientRect();
     if(!reduced){v.querySelectorAll('.sh').forEach(sh=>{const a=Math.random()*Math.PI*2,dd=220+Math.random()*200;sh.animate([{opacity:1},{transform:`translate3d(${Math.cos(a)*dd}px,${Math.sin(a)*dd}px,${Math.random()*300}px) rotate3d(1,1,0,${360+Math.random()*360}deg)`,opacity:0}],{duration:650,fill:'forwards'})});
       const fly=face.cloneNode(true);fly.className='g-fly';fly.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;document.body.appendChild(fly);face.style.visibility='hidden';
-      fly.animate([{transform:'none'},{transform:'scale(1.2) rotate(-8deg)',offset:.25},{transform:`translate(${to.left+to.width/2-r.left-r.width/2}px,${to.top+to.height/2-r.top-r.height/2}px) scale(.18) rotate(20deg)`,opacity:.9}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{fly.remove();if(g.c){setCoins(S.coins);$('#coins').closest('.lcd')?.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380})}};
+      fly.animate([{transform:'none'},{transform:'scale(1.2) rotate(-8deg)',offset:.25},{transform:`translate(${to.left+to.width/2-r.left-r.width/2}px,${to.top+to.height/2-r.top-r.height/2}px) scale(.18) rotate(20deg)`,opacity:.9}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=()=>{fly.remove();if(g.c){setCoins(S.coins);Wallet.bump();coinClink(3,1);Wallet.hide()}};
       if(g.c)setCoins(was);v.classList.add('out');setTimeout(()=>v.remove(),700)}else{v.remove();setCoins(S.coins)}
     if(I.note)setTimeout(()=>toast(`${I.name}: ${I.note}.`,3200),reduced?0:900)};
   v.addEventListener('click',take);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();take(e)}});v.tabIndex=0;setTimeout(()=>v.focus(),60);v._close=take}
 function solveDaily(){nlog('daily','solved '+(S.daily?.cur||''));setTimeout(rateSoon,0);
-  G.done=true;G.sel=-1;if(!S.daily)S.daily={};const old=S.daily[dailyKey]?.d||0,reward=G.failed?0:(old?0:G.blind?quietPay(3):3+(G.clean?2:0));stash();S.daily[dailyKey].d=1;S.coins+=reward;sfx.solve();render();save();steam(12);const key=dailyKey;setTimeout(()=>{if(playMode!=='daily'||dailyKey!==key||!G.done)return;showSolved(true,reward)},reduced?20:650);
+  G.done=true;G.sel=-1;if(!S.daily)S.daily={};const old=S.daily[dailyKey]?.d||0,hm=heartMult(),base=G.failed||old?0:DAILY_BASE,reward=base*hm,start=S.coins;stash();S.daily[dailyKey].d=1;S.coins+=reward;sfx.solve();render();setCoins(start);save();steam(12);const key=dailyKey;setTimeout(()=>{if(playMode!=='daily'||dailyKey!==key||!G.done)return;showSolved(true,reward)},reduced?20:650);
+  if(reward)setTimeout(()=>payPage(base,start,{x4:hm===4&&G.blind}),reduced?40:1300);   /* the day's page pays like a page of the fourth chapter, times the hearts */
   if(adventDay(key)&&!G.failed&&!S.advent?.[key])setTimeout(()=>adventGift(key),reduced?700:2900);   /* that day's Advent door opens */
 }
 let calView=new Date(midDate().getFullYear(),midDate().getMonth(),1),calSelected=dateKey(midDate());
@@ -22086,6 +22260,8 @@ function openTV(){
     dream:pw+'<i class="tv-knob" aria-hidden="true"></i>'+'<i class="tv-dots" aria-hidden="true"></i>',deco:'<span class="tv-moon" id="tvMoon"></span>'+pw+'<i class="tv-sun" aria-hidden="true"></i>'}[M.id];
   const extra={teletext:'<div class="tv-ttx" id="tvTtx" hidden></div>',arcade:'<div class="tv-hs" id="tvHs" hidden></div>',dream:'<div class="tv-sky" aria-hidden="true"><i class="cl a"></i><i class="cl b"></i><i class="cl c"></i><i class="mn"></i></div>'}[M.id]||'';
   const v=mpDialog(`<h2>Television</h2><div class="tv-set">${M.id==='walnut'||M.id==='trinitron'?`<svg class="tv-ant" id="tvAnt" viewBox="0 0 120 40" aria-label="Antenna: drag to adjust the picture" role="img"><path id="antL" d="M60 38 20 4"/><path id="antR" d="M60 38l40-34"/><circle cx="20" cy="4" r="3.5"/><circle cx="100" cy="4" r="3.5"/><circle cx="60" cy="38" r="4"/></svg>`:''}<div class="tv-body"><div class="tv-screen" id="tvScreen" aria-live="polite"><div class="tv-static" id="tvStatic"></div>${extra}<div class="tv-grid" role="group" aria-label="Channels">${CHANNELS.map((c,i)=>`<button type="button" class="tv-ch ${i+1===ch?'on':''}" data-ch="${i+1}" style="--c1:${c.c}" aria-label="Channel ${i+1}: ${c.n}" title="${c.n}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.i}</svg><span>${i+1} · ${c.s}</span></button>`).join('')}</div><div class="tv-show" id="tvShow" hidden></div><div class="tv-slot" id="tvSlot"></div></div><div class="tv-side">${side}</div></div><div class="tv-legs" aria-hidden="true"><i></i><i></i></div><div class="popcorn" aria-hidden="true"><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><span class="box"></span></div>${plushState().cur?`<div class="tv-pet" role="button" aria-label="${PlushCast.get(plushState().cur).name}, watching with you" title="${PlushCast.get(plushState().cur).name}"><canvas width="160" height="160"></canvas></div>`:''}</div><p class="mp-status mp-error" id="tvMsg" aria-live="polite"></p><p class="mp-status tv-left" id="tvLeft">${tvLeftText()}</p>`,'tv-card tvm-'+M.id+(plushState().cur?' with-pet':''));
+  v.querySelector('.tv-body')?.insertAdjacentHTML('beforeend','<i class="tv-disp" aria-hidden="true"></i>');   /* the ticket dispenser, front right under the screen */
+  v.querySelector('.tv-body')?.insertAdjacentHTML('beforeend','<svg class="tv-ports" viewBox="0 0 64 12" aria-hidden="true"><rect x=".5" y=".5" width="63" height="11" rx="2.4" fill="#1a120c" stroke="#8a6a3a" stroke-width=".8"/><path class="hdmi" d="M4 3.4h12v3.4l-1.6 1.8H5.6L4 6.8z" fill="#050403" stroke="#b8b8c0" stroke-width=".7"/><rect x="20" y="3.6" width="9" height="4.8" rx=".5" fill="#050403" stroke="#b8b8c0" stroke-width=".7"/><rect x="21.4" y="4.6" width="6.2" height="1.6" fill="#3a5ad8"/>'+[['#f2d020',38],['#f4f4f0',47],['#d8302a',56]].map(([c,x])=>`<circle cx="${x}" cy="6" r="3" fill="${c}" stroke="#b8b8c0" stroke-width=".5"/><circle cx="${x}" cy="6" r="1.1" fill="#050403"/>`).join('')+'</svg>');   /* the sockets: HDMI, USB, and the three AV jacks; the console is plugged into the HDMI */
   tvPet(v);TVGame.pad(v.querySelector('.tv-card'));   /* the wired controller in front of the set */
   v.classList.add('tv-on');
   /* the concert: on the glass whenever the set is on (the menu of channels comes with a tap on the glass, and goes again with tile 5);
@@ -22168,7 +22344,7 @@ function openTV(){
       thanks=true}
     catch(e){nlog('tv',`channel ${n}: interrupted (${e.message})`);show.classList.remove('xshow');show.innerHTML=`<b>CH ${n}</b><small>The broadcast was interrupted.</small>`}
     if(v.isConnected){await tvSeen();await tvZoom(v,-1)}else{nlog('tv','the set was closed during the broadcast');v._zoom?.remove()}   /* and back out of it, once the page is in view again */
-    if(thanks&&v.isConnected&&!v.dataset.off){show.classList.remove('xshow');show.innerHTML=`<b>CH ${n}</b><small>Thanks for making this game possible.</small>`;v.querySelector('#tvLeft').innerHTML=tvLeft()?tvLeftText():TV_ENOUGH}   /* said once the room is steady, so nothing shifts while it zooms out */
+    if(thanks&&v.isConnected&&!v.dataset.off){show.classList.remove('xshow');show.innerHTML=`<small class="tv-thanks">Thanks for making<br>this <span class="tv-gold">Game</span> possible.</small>`;v.querySelector('#tvLeft').innerHTML=tvLeft()?tvLeftText():TV_ENOUGH}   /* said once the room is steady, so nothing shifts while it zooms out */
     tvUnzoom(v);   /* whatever the timing on the phone, the room is back at its own size before the coins come */
     if(paid)await tvTicket(v,n);
     delete v.dataset.busy;TVB.busy=false;PageMusic.check();tvTimer=setTimeout(()=>{if(show.isConnected){show.hidden=true;v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.dataset.ch==='5'));if(!v.dataset.dead)watch(true)}},2200);   /* and after it, the concert again */
@@ -22243,14 +22419,12 @@ function tvCoins(tv,ch,was){nlog('tv',`coins for channel ${ch}: ${TV_COINS} (roo
     /* the coins hang in the air while the book opens, if it has to */
     const hold=document.createElement('div');hold.className='cg-air';document.body.appendChild(hold);
     const cs=from.map((r,i)=>{const c=document.createElement('i');c.className='cg-fly';c.innerHTML=coinSVG('f'+i);c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;hold.appendChild(c);return c});
-    if(!opened){openBook();await new Promise(r=>setTimeout(r,2000))}
-    const spot=tvSpot(tv);   /* the room stays dark and the set stays up: only the coin counter is lit, glowing, while the coins fall into it */
-    await new Promise(r=>setTimeout(r,350));
-    const to=$('#coins').getBoundingClientRect(),tx=to.left+to.width/2,ty=to.top+to.height/2;let got=0;
+    Wallet.show(was);await new Promise(r=>setTimeout(r,450));   /* the wallet slides out of the bookstore, and the coins fall into it */
+    const spot={off(){}},to=Wallet.target(),tx=to.x,ty=to.y;let got=0;
     await Promise.all(cs.map((c,i)=>new Promise(r=>{const b=c.getBoundingClientRect(),dx=tx-b.left-b.width/2,dy=ty-b.top-b.height/2;
       c.animate([{transform:'none'},{transform:`translate(${dx*.45}px,${dy*.45-90-Math.random()*60}px) scale(.8) rotate(${180+i*40}deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.32) rotate(${360+i*40}deg)`,opacity:.9}],
-        {duration:1000+i*30,delay:i*110,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).onfinish=()=>{c.remove();got++;setCoins(was+got);coinClink(got,1.15);r()}})));
-    hold.remove();setCoins(S.coins);if(S.sound&&ac())setTimeout(()=>PAY_SOUNDS.register.play(),120);$('#coins').closest('.lcd')?.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380});
+        {duration:1000+i*30,delay:i*110,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).onfinish=()=>{c.remove();got++;setCoins(was+got);Wallet.bump();coinClink(got,1.15);r()}})));
+    hold.remove();setCoins(S.coins);Wallet.hide(1200);if(S.sound&&ac())setTimeout(()=>PAY_SOUNDS.register.play(),120);
     setTimeout(()=>{spot.off();done()},700)};
   v.addEventListener('click',take);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();take(e)}});v.tabIndex=0;setTimeout(()=>v.focus(),60);
   setTimeout(()=>take(),5200)})}   /* taken on its own if left alone */
@@ -22274,25 +22448,35 @@ function ticketSVG(i,no){const n=String(no??((S.tickets|0)*37+1009)%100000).padS
   <text x="74" y="48.5" text-anchor="middle" font-family="Georgia,serif" font-size="5.2" letter-spacing=".8" fill="#f3d27a">No ${n}</text></svg>`}
 /* the television's pay: a ticket feeds out of a slot under the set, a click at a time; a tap tears it off and it is tucked into the book */
 function tvTicket(tv,ch){nlog('tv',`a ticket for channel ${ch} (now ${S.tickets|0})`);return new Promise(done=>{
-  const set=tv.querySelector('.tv-body')||tv.querySelector('.tv-set');if(!document.body.contains(tv)||!set||reduced){done();return}
-  const r=set.getBoundingClientRect(),W=Math.round(Math.min(170,Math.max(110,r.width*.4))),H=Math.round(W*56/120);
-  const slot=document.createElement('div');slot.className='tk-slot';slot.style.cssText=`left:${Math.round(r.left+r.width/2-W/2-8)}px;top:${Math.round(r.bottom-3)}px;width:${W+16}px;--h:${H}px`;
-  slot.innerHTML=`<i class="tk-lip" aria-hidden="true"></i><div class="tk-win"><div class="tk-feed" role="button" tabindex="0" aria-label="A ticket for watching ${escH(CHANNELS[ch-1].n)}. Tap to take it." style="width:${W}px;height:${H}px">${ticketSVG('tv'+Date.now().toString(36),(S.tickets|0)*37+1009)}</div></div><span class="tk-cap">A ticket · tap to take it</span>`;
-  document.body.appendChild(slot);const feed=slot.querySelector('.tk-feed');
-  if(S.sound&&ac()){for(let i=0;i<12;i++)noise({t:.15+i*.11,d:.035,g:.05,type:'bandpass',f:2400+(i%2)*600,q:2,wet:.05});tone({f:880,t:1.55,d:.25,g:.03,type:'triangle',wet:.3})}   /* the feed chatters out, then a little bell */
-  feed.animate([{transform:`translateY(-${H+4}px)`},{transform:'translateY(0)'}],{duration:1400,delay:150,easing:'steps(12,end)',fill:'both'});
-  let taken=false;const take=async e=>{if(taken)return;taken=true;e?.stopPropagation?.();if(S.sound)ac();
-    if(S.sound&&ac()){noise({d:.12,g:.09,type:'highpass',f:3000,f2:1400,wet:.1});noise({t:.25,d:.35,g:.04,type:'bandpass',f:900,f2:2600,q:.8,wet:.2})}   /* torn off, then the swish into the book */
-    slot.classList.add('torn');const a=feed.getBoundingClientRect();
-    const fly=document.createElement('div');fly.className='tk-fly';fly.innerHTML=feed.innerHTML;fly.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.appendChild(fly);feed.style.visibility='hidden';
+  /* the ticket comes out of the dispenser at the front right under the screen: a real little card, upright, fed down in steps with a whirr,
+     then it hangs and sways; a tap pulls it free and it flies to your tickets. Never skipped (with reduced motion it just does not sway) */
+  const set=tv.querySelector('.tv-body')||tv.querySelector('.tv-set');if(!document.body.contains(tv)||!set){done();return}
+  let disp=set.querySelector('.tv-disp');if(!disp){set.insertAdjacentHTML('beforeend','<i class="tv-disp" aria-hidden="true"></i>');disp=set.querySelector('.tv-disp')}
+  const d=disp.getBoundingClientRect(),Wp=Math.round(Math.max(36,d.width-8)),Hp=Math.round(Wp*120/56),id='tv'+Date.now().toString(36);
+  const slot=document.createElement('div');slot.className='tk3-slot';slot.style.cssText=`left:${Math.round(d.left+d.width/2-Wp/2-14)}px;top:${Math.round(d.bottom-3)}px;width:${Wp+28}px`;
+  slot.innerHTML=`<div class="tk3-win" style="height:${Hp+30}px"><div class="tk3" role="button" tabindex="0" aria-label="A ticket for watching ${escH(CHANNELS[ch-1].n)}. Tap to take it." style="width:${Wp}px;height:${Hp}px">${[3,2,1].map(k=>`<i class="tk3-e" style="transform:translateZ(${-k*.7}px)"></i>`).join('')}<i class="tk3-b" style="transform:translateZ(-2.8px) rotateY(180deg)"></i><div class="tk3-f"><div class="tk3-r" style="width:${Hp}px;height:${Wp}px;left:${(Wp-Hp)/2}px;top:${(Hp-Wp)/2}px">${ticketSVG(id,(S.tickets|0)*37+1009)}</div><i class="tk3-gl"></i></div></div></div><span class="tk-cap">A ticket · tap to take it</span>`;
+  document.body.appendChild(slot);const tk=slot.querySelector('.tk3');
+  if(S.sound&&ac()){for(let i=0;i<12;i++)noise({t:.12+i*.1,d:.05,g:.05,type:'bandpass',f:1300+(i%3)*300,q:1.4,wet:.05});tone({f:110,t:.1,d:1.25,g:.018,type:'sawtooth',lp:600,wet:.05});tone({f:880,t:1.45,d:.25,g:.03,type:'triangle',wet:.3})}   /* the feed whirrs, then a little bell */
+  const t0=performance.now(),out=Hp*.86;let raf=0,taken=false,y=-Hp,rx=0,ry=0,rz=0;
+  const step=now=>{const t=(now-t0)/1000,f=Math.max(0,Math.min(1,(t-.12)/1.3));y=-Hp+out*(reduced?f:Math.floor(f*12)/12);
+    const tip=-34*Math.min(1,(y+Hp)/(Hp*.5));tk.style.visibility=y+Hp>.5?'visible':'hidden';   /* nothing shows in the slot until the ticket is fed; it tips forward as it comes out */
+    if(t<1.45){rz=reduced?0:Math.sin(t*40)*.6;rx=tip;ry=0}else if(!reduced){const u=t-1.45;rx=-34+Math.sin(u*1.3)*6;ry=Math.sin(u*.85+.6)*16;rz=Math.sin(u*1.1)*2.2}else rx=-34;   /* it comes out tipped towards you, not hanging straight down */
+    tk.style.transform=`translateY(${y.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;tk.style.setProperty('--gl',(50+ry*2.6).toFixed(1)+'%');if(!taken)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
+  const take=async e=>{if(taken)return;taken=true;cancelAnimationFrame(raf);e?.stopPropagation?.();if(S.sound)ac();
+    if(S.sound&&ac()){noise({d:.12,g:.09,type:'highpass',f:3000,f2:1400,wet:.1});noise({t:.25,d:.35,g:.04,type:'bandpass',f:900,f2:2600,q:.8,wet:.2})}   /* pulled free, then the swish into the book */
+    await tk.animate([{transform:tk.style.transform},{transform:`translateY(${(y+18).toFixed(1)}px) rotateX(-12deg)`}],{duration:160,easing:'ease-out',fill:'forwards'}).finished.catch(()=>{});
+    slot.classList.add('torn');const a=tk.getBoundingClientRect();
+    const fly=document.createElement('div');fly.className='tk-fly';fly.innerHTML=slot.querySelector('.tk3-r').innerHTML;fly.style.cssText=`left:${a.left+a.width/2-Hp/2}px;top:${a.top+a.height/2-Wp/2}px;width:${Hp}px;height:${Wp}px;transform:rotate(90deg)`;document.body.appendChild(fly);tk.style.visibility='hidden';
     const g=($('#gridwrap')||document.body).getBoundingClientRect(),tx=g.left+g.width/2,ty=g.top+8,dx=tx-a.left-a.width/2,dy=ty-a.top-a.height/2;
-    await fly.animate([{transform:'rotate(0)'},{transform:'translateY(-10px) rotate(-8deg)',offset:.18},{transform:`translate(${dx*.5}px,${dy*.5-70}px) rotate(160deg) scale(.8)`,offset:.6},{transform:`translate(${dx}px,${dy}px) rotate(360deg) scale(.32)`,opacity:.85,offset:.92},{transform:`translate(${dx}px,${dy+14}px) rotate(360deg) scale(.28)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).finished.catch(()=>{});
+    await fly.animate([{transform:'rotate(90deg)'},{transform:'translateY(-10px) rotate(70deg)',offset:.18},{transform:`translate(${dx*.5}px,${dy*.5-70}px) rotate(230deg) scale(.8)`,offset:.6},{transform:`translate(${dx}px,${dy}px) rotate(450deg) scale(.32)`,opacity:.85,offset:.92},{transform:`translate(${dx}px,${dy+14}px) rotate(450deg) scale(.28)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).finished.catch(()=>{});
     fly.remove();slot.classList.add('out');setTimeout(()=>{slot.remove();done()},300)};
-  feed.addEventListener('click',take);slot.querySelector('.tk-cap').addEventListener('click',take);feed.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();take(e)}});setTimeout(()=>feed.focus({preventScroll:true}),1600);
-  setTimeout(()=>take(),6500)})}   /* taken on its own if left alone */
+  tk.addEventListener('click',take);slot.querySelector('.tk-cap').addEventListener('click',take);tk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();take(e)}});setTimeout(()=>tk.focus({preventScroll:true}),1600);
+  setTimeout(()=>take(),8000)})}   /* taken on its own if left alone */
 /* the ticket machine in the bookstore's corner: a capsule machine, with how many tickets wait for it. It takes them soon */
 /* the machine itself, drawn small from the same view (tools/make-gacha-icon.mjs) */
-const GACHA_ICON='data:image/png;base64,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';
+const GACHA_ICON='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 64"><path d="M3 60h31l3-2H6z" fill="#c8b07a"/><rect x="3" y="59" width="31" height="3" fill="#f2e0a8"/><path d="M30 33l5-3v27l-5 3z" fill="#9a1c18"/><rect x="4" y="33" width="26" height="27" fill="#d8302a"/><rect x="7" y="36" width="20" height="4" rx=".6" fill="#2a1a12"/><path d="M9 38h11" stroke="#f2b830" stroke-width="1.2"/><circle cx="16" cy="50" r="6.4" fill="#1e3a8a"/><circle cx="16" cy="50" r="4.4" fill="#dce8f4"/><path d="M13 53l6-6" stroke="#fff" stroke-width="1.2"/><circle cx="25" cy="47.6" r="1.6" fill="#f4f4f0"/>
+<path d="M4 8h26v25H4z" fill="#cfe4f0" fill-opacity=".38"/><path d="M30 8l5-3v25l-5 3z" fill="#b8d0e0" fill-opacity=".45"/><circle cx="17" cy="20" r="8.4" fill="#d8302a"/><circle cx="17" cy="20" r="6" fill="#a8201e"/>${[0,1,2].map(i=>`<circle cx="${17+Math.cos(i*2.094-1.57)*3.4}" cy="${20+Math.sin(i*2.094-1.57)*3.4}" r="1.8" fill="#4a2a1a"/>`).join('')}<circle cx="17" cy="20" r="1.4" fill="#f2c040"/><path d="M24 14h4v13h-4z" fill="#f4f0e4"/><path d="M24 17.5h4M24 21h4M24 24.5h4" stroke="#a89880" stroke-width=".5"/>
+<path d="M4 8v25M30 8v25" stroke="#e8b830" stroke-width="1.8"/><path d="M2 5h29l5-3H8z" fill="#f2c840"/><rect x="2" y="5" width="29" height="3.4" fill="#d8a020"/><path d="M31 5l5-3v3.4l-5 3z" fill="#b88a18"/><rect x="2" y="33" width="29" height="2" fill="#e8b830"/><path d="M8 9l3 23M12 9l2 23" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/></svg>`);
 function gachaBtn(){const n=S.tickets|0;return`<button type="button" class="shop-gacha" data-gacha aria-label="The ticket machine${n?`: ${n} ticket${n>1?'s':''}`:''}" title="The ticket machine">
   <img src="${GACHA_ICON}" alt="" draggable="false">${n?`<b class="sg-n">${n>99?'99+':n}</b>`:''}</button>`}
 /* ---- the ticket machine: a ticket in, the handle turned, a capsule out with a page in it (gacha.js draws it) ----
@@ -22405,6 +22589,7 @@ function gachaSounds(){return{
   tick:i=>{if(!S.sound||!ac())return;noise({d:.03,g:.09,type:'bandpass',f:2600+i*90,q:3,wet:.08});tone({f:1300,d:.04,g:.025,type:'square',lp:3000,wet:.1})},
   roll:()=>{if(!S.sound||!ac())return;for(let i=0;i<7;i++)noise({t:i*.08,d:.05,g:.05-i*.005,type:'bandpass',f:900-i*40,q:2,wet:.1});tone({f:520,t:.62,d:.12,g:.05,type:'triangle',wet:.2})},
   cup:()=>{if(!S.sound||!ac())return;tone({f:420,f2:300,d:.12,g:.06,type:'triangle',wet:.15});tone({f:380,t:.12,d:.08,g:.03,type:'triangle',wet:.15})},   /* the capsule lands in the pink cup */
+  feed:()=>{if(!S.sound||!ac())return;noise({d:.24,g:.09,type:'bandpass',f:1800,f2:900,q:1.6,wet:.06});noise({t:.22,d:.03,g:.08,type:'bandpass',f:2600,q:4,wet:.05})},   /* the ticket sliding into the eater: a paper shhk, then a little click */
   click:()=>{if(!S.sound||!ac())return;noise({d:.03,g:.1,type:'bandpass',f:2200,q:3,wet:.05});noise({t:.25,d:.3,g:.05,type:'bandpass',f:1400,f2:2400,q:1.5,wet:.1})},   /* the return button, and the ticket sliding back out */
   pop:()=>{if(!S.sound||!ac())return;tone({f:300,f2:900,d:.12,g:.07,type:'sine',wet:.2});noise({d:.06,g:.06,type:'highpass',f:3000,wet:.1})},
   open:t=>{if(!S.sound||!ac())return;const k=Gacha.TIERS.indexOf(t),notes=[[523.25,659.25,783.99],[587.33,739.99,880],[659.25,830.61,987.77,1318.5],[783.99,987.77,1174.7,1568],[880,1108.7,1318.5,1760],[1046.5,1318.5,1568,2093]][k]||[523.25];
@@ -22429,7 +22614,7 @@ function openGacha(fromShop){closePops();
   const odds=()=>{const o=Gacha.odds(gachaWheel().left);v.querySelector('.gc-odds').innerHTML=gachaSoldOut()?'Sold out: the next wheel is on its way.':Gacha.TIERS.filter(t=>!GACHA_HIDE.includes(t.id)||Object.values(S.pages||{}).some(g=>g&&g.src==='gacha'&&g.rar===t.id)).map(t=>`<span class="rar-${t.id}">${t.prize&&t.id!=='SR'?t.id:t.name} ${t.id==='N'&&Gacha.total(gachaWheel().left)===9999?'69.99':(o[t.id]*100).toFixed(2)}%</span>`).join(' · ')};   /* the odds as they stand on this wheel, not re-weighted. The rarities in GACHA_HIDE are left off until one has been drawn: the shown odds then fall short of 100% */
   /* the tray: the pages cut and not yet collected (S.gtray, kept between visits) */
   const trayCards=()=>(S.gtray||[]).map(id=>S.pages?.[id]).filter(Boolean).map(pg=>({id:pg.id,t:Gacha.tier(pg.rar),grid:pg.grid,o2:{title:pg.title,reward:gachaReward(Gacha.tier(pg.rar),pg)}}));
-  const m=Gacha.mount(v.querySelector('.gc-m'),{reduced,soldOut:gachaSoldOut,snd:gachaSounds(),onTap:w=>{if(showing)return;if(w==='slot'&&!held&&!busy)put(freeHere()?'free':'paid');else if(w==='dial'&&held&&!busy)turn();else if(w==='ret'&&held&&!busy)back();else if(w==='tray'&&!held&&!busy)collect()}}),
+  const m=Gacha.mount(v.querySelector('.gc-m'),{reduced,scraps:()=>S.gachaNo|0,soldOut:gachaSoldOut,snd:gachaSounds(),onTap:w=>{if(showing)return;if(w==='slot'&&!held&&!busy)put(freeHere()?'free':'paid');else if(w==='dial'&&held&&!busy)turn();else if(w==='ret'&&held&&!busy)back();else if(w==='tray'&&!held&&!busy)collect()}}),
     stage=v.querySelector('.gc-stage'),tierEl=v.querySelector('.gc-tier'),tkBtn=v.querySelector('.gc-n'),freeBtn=v.querySelector('.gc-free'),nextEl=v.querySelector('.gc-next'),hint=v.querySelector('.gc-hint'),show=v.querySelector('.gc-show');
   m.fill(trayCards());
   let busy=false,held=null,showing=false;   /* held: 'paid' or 'free', a ticket in the slot and the knob ready; showing: cards being collected */
@@ -22453,7 +22638,7 @@ function openGacha(fromShop){closePops();
   const put=async kind=>{if(busy||held||showing)return;if(gachaSoldOut()){sfx.tick();toast('The wheel is empty: sold out. The next wheel is on its way.',4200);return}
     if((S.gtray||[]).length>=9){sfx.tick();toast('The tray is full: tap it to take your cards out first.',3800);return}
     if(kind==='free'?!freeHere():n()<1){sfx.tick();toast(kind==='free'?'Today’s free ticket is used. The next comes tomorrow at 5:00.':'No tickets yet. The television gives one for each commercial, and the bookstore sells three a day.',4200);return}
-    busy=true;if(kind==='free')S.freeDay=day5();else S.tickets=n()-1;held=kind;save();count();if(S.sound&&ac())noise({d:.25,g:.05,type:'bandpass',f:1800,f2:900,q:1.5,wet:.1});await m.insert(kind);busy=false;count()};
+    busy=true;if(kind==='free')S.freeDay=day5();else S.tickets=n()-1;held=kind;save();count();await m.insert(kind);busy=false;count()};
   const back=async()=>{if(busy||!held)return;busy=true;count();await m.giveBack();giveHeldBack();busy=false;count()};
   /* a turn: a card is drawn off the wheel, cut from the film and laid in the tray; it goes into the Pages drawer at once */
   const turn=async()=>{if(busy||!held)return;busy=true;held=null;count();
@@ -22541,7 +22726,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 /* ================= boot ================= */
 function start(data){
   window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},UNITS,getBlock,pageGroups,addPage,gachaPay,gachaDraw,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},UNITS,getBlock,pageGroups,addPage,gachaPay,gachaDraw,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
