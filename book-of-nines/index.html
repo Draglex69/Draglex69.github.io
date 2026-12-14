@@ -894,6 +894,7 @@ body.immersed .pstickers,body.immersed .puzzle .stamp{opacity:0}   /* zoomed in,
 @keyframes hoverbob{from{transform:translate(-50%,calc(-50% - 2px)) rotate(var(--rot,0deg)) scale(1.18)}to{transform:translate(-50%,calc(-50% + 3px)) rotate(var(--rot,0deg)) scale(1.18)}}
 .rot-handle{display:none;position:absolute;right:-13px;top:-13px;width:24px;height:24px;border-radius:50%;background:#16141a;box-shadow:0 0 0 1.5px var(--gild),0 2px 4px rgba(0,0,0,.4);cursor:grab;pointer-events:auto;touch-action:none}
 .rot-handle::after{content:"";position:absolute;inset:-11px;border-radius:50%}
+.stk-menu{position:fixed;z-index:1000;display:flex;flex-direction:column;gap:2px;padding:5px;border-radius:12px;background:#16141a;box-shadow:0 0 0 1.5px var(--gild),0 8px 20px rgba(0,0,0,.45)}.stk-menu button{font:600 12px var(--deco);color:#f3ead6;background:none;border:0;border-radius:8px;padding:8px 12px;text-align:left;cursor:pointer}.stk-menu button:hover,.stk-menu button:focus-visible{background:rgba(212,175,55,.18)}
 .rot-handle svg,.placebar .pb-icon svg{width:16px;height:16px;fill:none;stroke:var(--gild);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.rot-handle svg{position:absolute;left:4px;top:4px}
 .sticker.hover .rot-handle,.board.stickering .sticker.sel .rot-handle{display:block}
 .board.stickering .sticker.sel{animation:none;z-index:2}
@@ -2498,6 +2499,16 @@ body.tc-picking .app,body.tc-picking .veil,body.tc-picking .toast{cursor:crossha
 .cg-air{position:fixed;inset:0;z-index:39;pointer-events:none}   /* just under the television's window: the coins pass behind the set */
 .cg-fly{position:absolute}
 .veil.tv-peek{background:rgba(8,5,12,.18);transition:background .35s}
+/* coins from the television: the room stays dark, only the coin counter is lit and glows */
+@property --o{syntax:'<number>';inherits:false;initial-value:0}
+.veil.tv-spot{background:transparent}.veil.tv-spot>.tv-card{position:relative;z-index:1}
+.tv-dark{position:absolute;inset:0;z-index:0;pointer-events:none;background:rgba(8,5,12,.72);--o:0;transition:--o .4s ease;
+  -webkit-mask:radial-gradient(calc(var(--rx)*var(--o)) calc(var(--ry)*var(--o)) at var(--x) var(--y),transparent 55%,#000 100%);mask:radial-gradient(calc(var(--rx)*var(--o)) calc(var(--ry)*var(--o)) at var(--x) var(--y),transparent 55%,#000 100%)}
+.tv-dark.open{--o:1}
+.tv-glow{position:fixed;z-index:0;pointer-events:none;border-radius:12px;box-shadow:0 0 0 2px rgba(255,214,110,.75),0 0 18px 6px rgba(255,200,80,.55),0 0 46px 16px rgba(255,190,60,.25);animation:tvGlow 1.2s ease-in-out infinite alternate,tvGlowIn .4s ease both}
+.tv-glow.out{animation:tvGlowOut .4s ease both}
+@keyframes tvGlow{to{box-shadow:0 0 0 2px rgba(255,224,130,.9),0 0 24px 9px rgba(255,206,90,.7),0 0 60px 22px rgba(255,190,60,.32)}}
+@keyframes tvGlowIn{from{opacity:0}}@keyframes tvGlowOut{to{opacity:0}}
 /* the almanac's way out is not a button: "Back" pressed into its paper, like the book's own imprinted Back */
 .calendar-card .cal-back{position:relative;display:block;margin:14px auto 2px;padding:.42em .9em .38em;background:none;border:0;box-shadow:none;cursor:pointer;
   font:400 clamp(16px,4.6vw,21px)/1.1 var(--cap);letter-spacing:.08em;color:rgba(70,45,22,.5);text-shadow:0 1px 0 rgba(255,250,235,.75),0 -1px 0 rgba(40,24,10,.18);transition:color .15s}
@@ -3535,7 +3546,7 @@ html.lite .star-gift .sg-rays{animation:sgfade 1s ease both}
 .appmini.arriving,.appmini.gone{visibility:hidden!important}
 .appmini.landed svg{animation:rbland .8s cubic-bezier(.3,1.7,.5,1) both}
 .appmini.tap svg{animation:rbtap .3s cubic-bezier(.3,1.7,.5,1)}
-body.immersed .appmini{display:none!important}body.stickering.tray-top .appmini{visibility:hidden}
+body.immersed .appmini,:root.overlay .appmini,body.tvgame .appmini{display:none!important}body.stickering.tray-top .appmini{visibility:hidden}
 .am-fly{position:fixed;z-index:170;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4)) drop-shadow(0 0 8px rgba(255,220,130,.55))}
 .am-fly img,.am-fly svg{position:absolute;inset:0;width:100%;height:100%;border-radius:9px}
 .am-fly svg{opacity:0;overflow:visible}
@@ -3660,7 +3671,7 @@ body.immersed .appmini{display:none!important}body.stickering.tray-top .appmini{
 @keyframes thbob{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--bx,3px),var(--by,3px))}}
 .th-rip{position:fixed;z-index:2147483100;left:0;top:0;width:62px;height:62px;border-radius:50%;pointer-events:none;opacity:0;border:2.5px solid #e6b94f;box-shadow:0 0 0 1px rgba(26,15,6,.55),inset 0 0 0 1px rgba(26,15,6,.45);transform:translate(-50%,-50%) scale(.22)}
 /* the concert on the television (concert.js): on the glass under the menu of channels; while it is watched the menu is away */
-.tv-live{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:inherit;opacity:.28;transition:opacity .5s;cursor:pointer;background:#0b0a10}
+.tv-live{position:absolute;inset:0;z-index:1;container-type:size;overflow:hidden;border-radius:inherit;opacity:.28;transition:opacity .5s;cursor:pointer;background:#0b0a10}
 .tv-screen.watching .tv-live{opacity:1}.tv-screen.watching .tv-grid{opacity:0;pointer-events:none}.tv-grid{transition:opacity .35s}
 .tv-dead .tv-live{display:none}
 .tv-concert{position:absolute;inset:0;overflow:hidden;background:#0b0a10}
@@ -3896,6 +3907,176 @@ body.tvgame #fPage{cursor:default}
 .tvg-splat{position:fixed;z-index:59;pointer-events:none;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0 35%,rgba(220,236,252,.7) 50%,rgba(255,255,255,0) 70%);animation:tvgSplat .7s steps(5) forwards}
 @keyframes tvgSplat{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
 .tvg-chunk{position:fixed;z-index:60;pointer-events:none;width:8px;height:8px;margin:-4px 0 0 -4px;background:#ffffff;box-shadow:2px 2px 0 #bcd2ea}
+
+/* the television's ticket: it feeds out of a slot under the set, is torn off and tucked into the book */
+.tk-slot{position:fixed;z-index:41;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.tk-lip{display:block;width:100%;height:7px;border-radius:0 0 6px 6px;background:linear-gradient(#1a120c,#3a2a1c);box-shadow:0 2px 4px rgba(0,0,0,.6),inset 0 2px 2px rgba(0,0,0,.8)}
+.tk-win{overflow:hidden;height:calc(var(--h) + 10px);padding:0 4px;margin-top:-2px}
+.tk-feed{pointer-events:auto;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}.tk-feed svg,.tk-fly svg,.tk-art svg{display:block;width:100%;height:100%}
+.tk-cap{pointer-events:auto;cursor:pointer;margin-top:4px;font:italic 13px/1.2 var(--fell,Georgia,serif);color:#f3e2bd;text-shadow:0 1px 2px #000;opacity:0;animation:tkCap .4s 1.6s ease forwards}
+@keyframes tkCap{to{opacity:.95}}
+.tk-slot.torn .tk-cap{opacity:0;animation:none;transition:opacity .2s}.tk-slot.out{opacity:0;transition:opacity .3s}
+.tk-fly{position:fixed;z-index:42;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.tk-art{display:grid;place-items:center}.tk-art svg{width:86%;height:auto;transform:rotate(-8deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.item .tk-again{font-size:.78em;opacity:.8}
+
+/* the ticket machine in the bookstore's corner */
+.shop-gacha{position:absolute;z-index:3;left:14px;top:auto;margin-top:-4px;width:54px;height:60px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(60,30,10,.35));transform-origin:50% 90%}
+.shop-gacha svg,.shop-gacha img{display:block;width:100%;height:100%;object-fit:contain;object-position:left bottom}.shop-gacha:active{transform:translateY(2px)}
+.shop-gacha .sg-n{position:absolute;right:-6px;top:2px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#c2352c;color:#fff3d6;font:700 12px/20px var(--deco,Georgia,serif);text-align:center;box-shadow:0 0 0 2px #f3e6c8}
+@media(max-width:600px){.shop-gacha{left:8px;width:42px;height:47px}}
+/* the ticket machine's window: like the television, no window at all. The machine stands on its own over the bookstore, which darkens behind it */
+.veil.gacha-veil{z-index:41}
+.toc.gacha-card{width:min(520px,calc(100% - 12px));max-height:calc(100% - 12px);display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:6px 6px 10px;box-sizing:border-box;background:none;border:0;box-shadow:none;overflow:visible}
+.toc.gacha-card::before,.toc.gacha-card::after{display:none}
+.toc.gacha-card h2{margin:0;text-align:center;font:400 26px/1.1 var(--deco2,Limelight,serif);letter-spacing:.12em;color:var(--gold,#e9c46a);text-shadow:0 2px 0 #000}
+.gc-stage{position:relative;flex:1 1 auto;min-height:250px;height:min(60vh,500px);overflow:visible}
+.gc-m{position:absolute;inset:0}.gc-3d,.gc-flat{position:absolute;inset:0;width:100%;height:100%;display:block}.gc-flat{object-fit:contain;padding:10%;box-sizing:border-box}
+.gc-rays{position:absolute;left:50%;top:50%;width:180%;aspect-ratio:1;translate:-50% -50%;opacity:0;transition:opacity .6s;pointer-events:none;
+  background:repeating-conic-gradient(from 0deg,var(--rc,rgba(255,255,255,.7)) 0 10deg,transparent 10deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent 75%);mask:radial-gradient(closest-side,#000 20%,transparent 75%);animation:gcSpin 16s linear infinite}
+.gc-stage.lit .gc-rays{opacity:1}@keyframes gcSpin{to{rotate:360deg}}
+.gc-stage.rar-N{--rc:rgba(143,199,239,.55)}.gc-stage.rar-R{--rc:rgba(79,143,230,.6)}.gc-stage.rar-SR{--rc:rgba(165,100,234,.65)}.gc-stage.rar-S{--rc:rgba(242,193,78,.75)}.gc-stage.rar-SS{--rc:rgba(250,92,106,.7)}
+.gc-stage.rar-SSS .gc-rays{background:repeating-conic-gradient(from 0deg,#ff6b6b 0 8deg,#ffd36b 8deg 16deg,#7ee08a 16deg 24deg,#6bb8ff 24deg 32deg,#c38bff 32deg 40deg,transparent 40deg 52deg)}
+.gc-tier{position:absolute;left:0;right:0;top:6px;display:flex;flex-direction:row;justify-content:center;align-items:baseline;gap:8px;align-items:center;pointer-events:none;opacity:0;transform:translateY(-8px)}
+.gc-tier.on{opacity:1;transform:none;transition:opacity .4s .1s,transform .4s .1s}
+.gc-tier b{font:400 30px/1 var(--deco2,Limelight,serif);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 14px var(--tc,#4f8fe6)}.gc-tier span{font:italic 17px/1.2 var(--fell,Georgia,serif);color:#f3e2bd;text-shadow:0 1px 2px #000}
+.gc-tier small{margin-top:2px;font:13px/1.2 var(--fell,Georgia,serif);color:#5a3a1c}
+.gc-tier.rar-N{--tc:#5aa0de}.gc-tier.rar-R{--tc:#2f6fd8}.gc-tier.rar-SR{--tc:#8a3fe0}.gc-tier.rar-S{--tc:#e0a020}.gc-tier.rar-SS{--tc:#e0304a}.gc-tier.rar-SSS{--tc:#ff9de0}
+.gc-tier.rar-SSS b{background:linear-gradient(90deg,#ff6b6b,#ffd36b,#7ee08a,#6bb8ff,#c38bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gc-bar{display:flex;align-items:center;justify-content:center;gap:12px}.gc-bar[hidden]{display:none}
+.gc-n{display:flex;align-items:center;gap:8px;padding:4px 8px;border:0;background:none;cursor:pointer;font:700 22px/1 var(--deco,Georgia,serif);color:#f3e2bd;text-shadow:0 1px 2px #000;transition:transform .15s}.gc-n:active{transform:scale(.94)}.gc-n.empty{opacity:.55;cursor:default}.gc-n.in{opacity:.6}
+.gc-bar{flex-direction:column;gap:2px}.gc-hint{font:italic 13px/1.2 var(--fell,Georgia,serif);color:#d8c7a4;text-shadow:0 1px 2px #000;min-height:16px}.gc-tk{display:block;width:84px;height:39px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}.gc-n:not(.empty):not(.in) .gc-tk{animation:gcTk 2.4s ease-in-out infinite}@keyframes gcTk{50%{transform:translateY(-3px) rotate(-3deg)}}.gc-tk svg{display:block;width:100%;height:100%}
+.gacha-card .px.gc-go,.gacha-card .px.gc-play,.gacha-card .px.gc-again{background:#c2352c;color:#fff6e0;border-color:#8a1f18}.gacha-card .px.gc-go.empty{opacity:.6}
+.gc-odds{margin:0;text-align:center;font:12px/1.4 var(--fell,Georgia,serif);color:#d8c7a4;text-shadow:0 1px 2px #000}
+.gc-odds .rar-R{color:#8fb8ff}.gc-odds .rar-SR{color:#c9a2ff}.gc-odds .rar-S{color:#ffd86a}.gc-odds .rar-SS{color:#ff8f9a}.gc-odds .rar-SSS{color:#fff;font-weight:700}
+/* only the machine and its buttons catch a tap; a tap anywhere else falls through to the darkness and leaves */
+.toc.gacha-card{pointer-events:none}.gacha-card .gc-3d,.gacha-card button,.gacha-card .gc-flat{pointer-events:auto}
+/* a machine page's rarity in the Pages drawer */
+.cm-cell.pg .rar{position:absolute;right:4px;top:4px;z-index:2;padding:1px 5px;border-radius:6px;font:700 10px/1.3 var(--deco,Georgia,serif);font-style:normal;color:#fff;background:#5aa0de;box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.cm-cell.pg .rar-R{background:#2f6fd8}.cm-cell.pg .rar-SR{background:#8a3fe0}.cm-cell.pg .rar-S{background:#d8961a}.cm-cell.pg .rar-SS{background:#d8304a}.cm-cell.pg .rar-SSS{background:linear-gradient(90deg,#ff6b6b,#ffd36b,#7ee08a,#6bb8ff,#c38bff);color:#2a1c10}
+.cm-cell.pg{position:relative}
+.gacha-card .px.gc-go.ready{animation:gcReady 1s ease-in-out infinite}@keyframes gcReady{50%{box-shadow:0 0 0 3px rgba(255,214,110,.9),0 0 18px 4px rgba(255,200,80,.6)}}
+.gacha-card .px.gc-ret{background:#3a2a1c;color:#f3e2bd;border-color:#1c140c}.gc-ret[hidden]{display:none}
+/* the ticket sits dead centre; its count hangs off its right side without pushing it over */
+.gc-n{position:relative}.gc-n b{position:absolute;left:100%;top:50%;transform:translateY(-50%);white-space:nowrap}
+.shop .bonus{margin:4px 0 0;font:italic 13px/1.3 var(--fell,Georgia,serif);color:#8a2a20}
+/* under the machine: today's free ticket (gold) beside your own; when it is used, yours is back in the middle and a note sits to its left */
+.gc-tks{position:relative;display:flex;justify-content:center;align-items:center;gap:34px;width:100%}
+.gc-free{display:flex;padding:4px 8px;border:0;background:none;cursor:pointer;transition:transform .15s}.gc-free[hidden]{display:none}.gc-free:active{transform:scale(.94)}.gc-free.in{opacity:.6}
+.gc-free .gc-tk{animation:gcTk 2.4s .4s ease-in-out infinite}
+.gc-next{position:absolute;right:calc(50% + 62px);top:50%;transform:translateY(-50%);max-width:30%;text-align:right;font:italic 12px/1.25 var(--fell,Georgia,serif);color:#d8c7a4;text-shadow:0 1px 2px #000;pointer-events:none}
+.gc-next:empty{display:none}
+
+/* the foil of a ticket-machine card on its page (see pageFoil): it sits over the paper and the numbers, light enough to play through */
+.pfoil{position:absolute;inset:0;z-index:39;pointer-events:none;overflow:hidden;border-radius:inherit;--fx:.5;--fy:.5}
+.pfoil b{position:absolute;inset:0}
+#page[data-foil=R] .pfoil,#page[data-foil=SR] .pfoil{-webkit-mask:conic-gradient(#000 25%,transparent 0 50%,#000 0 75%,transparent 0) 0 0/6px 6px;mask:conic-gradient(#000 25%,transparent 0 50%,#000 0 75%,transparent 0) 0 0/6px 6px}
+#page[data-foil=R] .pfoil b:first-child,#page[data-foil=SR] .pfoil b:first-child{inset:-40% -120%;background:linear-gradient(118deg,transparent 44%,var(--fc) 49% 51%,transparent 56%);
+  translate:calc((var(--fx) - .5)*38%) calc((var(--fy) - .5)*12%);transition:translate .4s ease-out;animation:pfoilSweep 9s ease-in-out infinite alternate}
+#page[data-foil=R]{--fc:rgba(196,214,245,.85)}#page[data-foil=SR]{--fc:rgba(255,200,80,.85)}
+@keyframes pfoilSweep{from{transform:translateX(-14%)}to{transform:translateX(14%)}}
+#page[data-foil=S] .pfoil,#page[data-foil=SS] .pfoil,#page[data-foil=SSS] .pfoil{-webkit-mask:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,.28) 45%,#000 100%);mask:radial-gradient(ellipse 75% 70% at 50% 50%,rgba(0,0,0,.28) 45%,#000 100%)}
+#page[data-foil=S] .pfoil b:nth-child(-n+2),#page[data-foil=SS] .pfoil b:nth-child(-n+2),#page[data-foil=SSS] .pfoil b:nth-child(-n+2){inset:-20%;background:var(--cos) 0 0/96px 96px;opacity:.75;image-rendering:pixelated;
+  translate:calc((var(--fx) - .5)*-26px) calc((var(--fy) - .5)*-26px);transition:translate .4s ease-out,filter .4s}
+#page[data-foil] .pfoil b:nth-child(2){background-size:150px 150px;background-position:41px 23px;translate:calc((var(--fx) - .5)*34px) calc((var(--fy) - .5)*34px);opacity:.5}
+#page[data-foil=S]{--cos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges' fill='none' stroke-width='2'%3E%3Crect x='9' y='13' width='3' height='3' fill='%23d9a21f'/%3E%3Crect x='57' y='26' width='9' height='9' stroke='%23c98f16'/%3E%3Cpath d='M80 69v12M74 75h12' stroke='%23b9800f'/%3E%3Crect x='29' y='69' width='3' height='3' fill='%23f0c24a'/%3E%3Cpath d='M40 6v10M35 11h10' stroke='%23e8b13a'/%3E%3Crect x='81' y='9' width='7' height='7' stroke='%23d9a21f'/%3E%3Crect x='9' y='44' width='8' height='8' stroke='%23b9800f'/%3E%3Cpath d='M66 51l7 7M73 51l-7 7' stroke='%23f0c24a'/%3E%3Crect x='49' y='85' width='3' height='3' fill='%23e8b13a'/%3E%3Crect x='88' y='40' width='2' height='2' fill='%23e8b13a'/%3E%3C/svg%3E")}
+#page[data-foil=SS],#page[data-foil=SSS]{--cos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges' fill='none' stroke-width='2'%3E%3Crect x='9' y='13' width='3' height='3' fill='%23ff5c9a'/%3E%3Crect x='57' y='26' width='9' height='9' stroke='%2341c8ff'/%3E%3Cpath d='M80 69v12M74 75h12' stroke='%23ffd84a'/%3E%3Crect x='29' y='69' width='3' height='3' fill='%239b6bff'/%3E%3Cpath d='M40 6v10M35 11h10' stroke='%234be3a0'/%3E%3Crect x='81' y='9' width='7' height='7' stroke='%23ff5c9a'/%3E%3Crect x='9' y='44' width='8' height='8' stroke='%23ffd84a'/%3E%3Cpath d='M66 51l7 7M73 51l-7 7' stroke='%239b6bff'/%3E%3Crect x='49' y='85' width='3' height='3' fill='%2341c8ff'/%3E%3Crect x='88' y='40' width='2' height='2' fill='%234be3a0'/%3E%3C/svg%3E")}
+#page[data-foil=SS] .pfoil b:nth-child(-n+2),#page[data-foil=SSS] .pfoil b:nth-child(-n+2){filter:hue-rotate(calc(var(--fx)*240deg + var(--fy)*120deg))}
+#page[data-foil=SSS] .pfoil b:nth-child(3){inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' shape-rendering='crispEdges' fill='none' stroke-width='2'%3E%3Cpath d='M20 14v12M14 20h12' stroke='%23fff'/%3E%3Cpath d='M70 58v8M66 62h8' stroke='%23fff'/%3E%3Cpath d='M46 84v6M43 87h6' stroke='%23fff'/%3E%3Cpath d='M84 18v6M81 21h6' stroke='%23fff'/%3E%3C/svg%3E") 0 0/120px 120px;animation:pfoilTwinkle 2.4s steps(4) infinite}
+#page[data-foil=SSS] .pfoil::after{content:"";position:absolute;inset:0;border-radius:inherit;border:4px solid transparent;
+  background:conic-gradient(from var(--fa,0deg),#ff5c9a,#ffd84a,#4be3a0,#41c8ff,#9b6bff,#ff5c9a) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);opacity:.85;animation:pfoilFrame 4s linear infinite}
+@property --fa{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes pfoilFrame{to{--fa:360deg}}
+@keyframes pfoilTwinkle{0%{opacity:.2;background-position:0 0}25%{opacity:.9;background-position:37px 61px}50%{opacity:.3;background-position:73px 19px}75%{opacity:.95;background-position:23px 89px}100%{opacity:.2;background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.pfoil b,.pfoil::after{animation:none!important;transition:none!important}}
+#page[data-foil] .head{position:relative;z-index:40}   /* the hearts and the difficulty stay clear of the foil */
+
+/* the set tuning in while the next commercial is on its way: a flicker of snow over the glass */
+#tvScreen.tv-tuning::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 5px);animation:tvTune .12s steps(2) infinite;mix-blend-mode:screen}
+@keyframes tvTune{to{background-position:0 3px,4px 0}}
+@media (prefers-reduced-motion:reduce){#tvScreen.tv-tuning::after{animation:none}}
+
+.shop-gacha{width:40px;height:72px;margin-top:-14px}@media(max-width:600px){.shop-gacha{width:32px;height:58px}}   /* the little 3D machine: tall and narrow */
+.shop-gacha .sg-n{right:-18px;top:-2px}
+/* the ticket machine's reveal on solving a coin card: a scratch card whose silver comes off */
+.g-scratch{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:rgba(12,7,3,.5);animation:gsIn .3s ease-out;cursor:pointer}
+.g-scratch.out{opacity:0;transition:opacity .3s}
+@keyframes gsIn{from{opacity:0}}
+.gs-card{width:min(270px,74vw);padding:14px 16px 10px;border-radius:12px;background:#f3e6c8;color:#2a1a0c;text-align:center;box-shadow:0 0 0 3px #c9a86a,0 14px 36px rgba(0,0,0,.55);font-family:var(--deco,Georgia,serif);animation:gsPop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes gsPop{from{transform:scale(.6) rotate(-4deg)}}
+.gs-card b{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#7a4a14}
+.gs-N b{color:#2d6fa8}.gs-R b{color:#1f4fa8}.gs-SR b{color:#6a2fb0}
+.gs-win{position:relative;margin:10px 0 8px;height:78px;border-radius:7px;background:#fff8e6;border:1px dashed #c9a86a;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.gs-win span{font-size:27px;font-weight:700;line-height:1.1}
+.gs-win.won span{color:#a8202e}
+.gs-win small{font-size:12px;opacity:.75;margin-top:3px}
+.gs-foil{position:absolute;inset:0;background:repeating-linear-gradient(135deg,#aeb3bb 0 5px,#d9dde3 5px 10px);clip-path:inset(0 0 0 0);transition:clip-path 1s ease-in-out}
+.g-scratch.go .gs-foil{clip-path:inset(0 0 0 100%)}
+.gs-card em{font-size:11px;opacity:.55}
+@media (prefers-reduced-motion:reduce){.gs-card{animation:none}.gs-foil{transition:none}}
+/* the stamp in the reveal */
+.gs-win.st{height:auto;min-height:78px;padding:10px 8px 8px;box-sizing:border-box}
+.gs-stamp{display:grid;place-items:center;min-height:120px}
+.gs-stamp svg{width:auto;max-width:180px;max-height:170px;height:auto;filter:drop-shadow(0 3px 4px rgba(60,30,10,.35))}
+.gs-sn{display:block;margin-top:6px;font-size:13px!important;opacity:.85!important}
+.gs-card .gs-album{margin:2px auto 6px;display:block;background:#2f5a3a;color:#f3e6c8;border-color:#1c3a24}
+/* the Stamp Album: from the bookstore and the ticket machine */
+.shop-album{position:absolute;z-index:3;right:14px;top:auto;margin-top:-2px;width:40px;height:44px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(60,30,10,.35))}
+.shop-album svg{display:block;width:100%;height:100%}.shop-album:active{transform:translateY(2px)}
+@media(max-width:600px){.shop-album{right:8px;width:34px;height:38px}}
+.gacha-card .gc-album{align-self:center;display:flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border:1px solid #c9a86a;border-radius:18px;background:rgba(30,18,8,.75);color:#f3e2bd;font:400 14px/1 var(--deco,Georgia,serif);cursor:pointer}
+.gacha-card .gc-album svg{width:22px;height:24px}
+.veil.stamp-veil{z-index:1100}
+.toc.stamp-album{width:min(560px,calc(100% - 16px));max-height:calc(100% - 16px);display:flex;flex-direction:column;gap:6px;padding:14px 12px 12px;box-sizing:border-box;position:relative}
+.stamp-album h2{margin:0;text-align:center}
+.stamp-album .sa-count{margin:0;text-align:center;font-style:italic;opacity:.8}
+.sa-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;flex:none}
+.sa-tab{flex:none;padding:5px 10px;border:1px solid #b89a64;border-radius:14px;background:#f6ecd2;color:#3a2a1c;font:400 13px/1.2 var(--deco,Georgia,serif);white-space:nowrap;cursor:pointer}
+.sa-tab i{font-style:normal;opacity:.6;font-size:11px}.sa-tab.none{opacity:.55}
+.sa-tab.on{background:#2f5a3a;color:#f3e6c8;border-color:#1c3a24;opacity:1}
+.sa-page{flex:1;min-height:180px;overflow-y:auto;padding:4px 2px;border-top:1px solid rgba(120,90,50,.3)}
+.sa-page h3{margin:4px 0 8px;text-align:center;font:400 17px/1.2 var(--deco,Georgia,serif);letter-spacing:.06em}
+.sa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;align-items:center;justify-items:center}
+.sa-st,.sa-gap{position:relative;width:100%;max-width:110px;box-sizing:border-box}
+.sa-st{padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 2px 2px rgba(60,30,10,.3))}
+.sa-st svg{display:block;width:100%;height:100%}
+.sa-st b{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:10px;background:#c2352c;color:#fff3d6;font:700 11px/20px var(--deco,Georgia,serif);text-align:center;box-shadow:0 0 0 2px #f3e6c8}
+.sa-st.new::after{content:'New';position:absolute;left:-4px;top:-6px;padding:1px 5px;border-radius:8px;background:#e9c46a;color:#3a2a1c;font:700 10px/1.4 var(--deco,Georgia,serif)}
+.sa-gap{border:1.5px dashed rgba(120,90,50,.45);border-radius:3px;background:rgba(120,90,50,.06);display:grid;place-items:center}
+.sa-gap i{font:400 12px var(--deco,Georgia,serif);font-style:normal;opacity:.45}
+.sa-wait{text-align:center;font-style:italic;opacity:.7;margin-top:40px}
+.sa-zoom{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;background:rgba(246,236,210,.97);border-radius:inherit;text-align:center}
+.sa-zoom[hidden]{display:none}
+.sa-big svg{width:auto;max-width:min(300px,80vw);max-height:52vh;height:auto;filter:drop-shadow(0 6px 10px rgba(60,30,10,.4))}
+.sa-name{margin:8px 0 0;font:400 20px/1.2 var(--deco,Georgia,serif)}.sa-sub{margin:0;font-style:italic;opacity:.75}
+.sa-fin{margin:2px 0 8px;font-size:13px}.sa-fin .f-R{color:#5a6a80}.sa-fin .f-SR{color:#6a2fb0}
+/* a stamp on its own (stamp3d): no window, the game darkened behind it; it tilts and turns in 3D under the finger */
+.s3-veil{position:fixed;inset:0;z-index:1300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(8,5,2,0);transition:background .3s;touch-action:none;-webkit-user-select:none;user-select:none}
+.s3-veil.on{background:rgba(8,5,2,.88)}.s3-veil.out{background:rgba(8,5,2,0);opacity:0;transition:background .3s,opacity .3s}
+.s3-stage{position:relative;perspective:900px;display:grid;place-items:center;min-height:200px;animation:s3In .5s cubic-bezier(.2,1.3,.4,1)}
+@keyframes s3In{from{transform:translateY(40px) scale(.6);opacity:0}}
+.s3-wait{color:#f3e2bd;font:italic 16px var(--deco,Georgia,serif);opacity:.8;max-width:70vw;text-align:center}
+.s3-card{position:relative;transform-style:preserve-3d;cursor:grab;will-change:transform}
+.s3-card:active{cursor:grabbing}
+.s3-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.s3-face svg{display:block;width:100%;height:100%}
+.s3-edge{backface-visibility:visible;-webkit-backface-visibility:visible}
+.s3-back{transform:translateZ(-2.8px) rotateY(180deg)}
+.s3-front{transform:translateZ(.6px)}
+.s3-glare,.s3-holo{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--mask) center/100% 100% no-repeat;mask:var(--mask) center/100% 100% no-repeat}
+.s3-glare{background:radial-gradient(circle at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.55),rgba(255,255,255,0) 45%);mix-blend-mode:soft-light;opacity:calc(.35 + var(--ga,0)*.5)}
+.f-R .s3-glare{background:linear-gradient(115deg,transparent calc(var(--gx,50%) - 22%),rgba(255,255,255,.85) var(--gx,50%),transparent calc(var(--gx,50%) + 22%));mix-blend-mode:screen;opacity:calc(.25 + var(--ga,0)*.9)}
+.f-SR .s3-glare{background:radial-gradient(circle at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.75),rgba(255,255,255,0) 40%);mix-blend-mode:screen;opacity:calc(.3 + var(--ga,0)*.7)}
+.s3-holo{background:linear-gradient(125deg,#ff6aa8,#ffd36a,#7affc0,#6ad0ff,#b88aff,#ff6aa8,#ffd36a);background-size:300% 300%;background-position:var(--gx,50%) var(--gy,50%);mix-blend-mode:color-dodge;opacity:calc(.12 + var(--ga,0)*.55)}
+.f-R .s3-holo{background:linear-gradient(125deg,#9aa4b4,#ffffff,#b8c0cc,#f4f6fa,#9aa4b4);background-size:300% 300%;background-position:var(--gx,50%) var(--gy,50%);mix-blend-mode:overlay;opacity:calc(.1 + var(--ga,0)*.5)}
+.s3-shadow{position:absolute;left:12%;right:12%;bottom:-26px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));filter:blur(2px)}
+.s3-info{text-align:center;color:#f3e2bd;margin-top:28px;opacity:0;transition:opacity .4s;text-shadow:0 1px 3px #000}
+.s3-veil.on .s3-info{opacity:1}
+.s3-name{margin:0;font:400 22px/1.2 var(--deco,Georgia,serif);letter-spacing:.04em}
+.s3-sub{margin:4px 0 8px;font:italic 15px var(--deco,Georgia,serif);opacity:.85}
+.s3-album{background:#2f5a3a;color:#f3e6c8;border-color:#1c3a24}
+.s3-hint{margin:10px 0 0;font:12px var(--deco,Georgia,serif);opacity:.5}
+@media (prefers-reduced-motion:reduce){.s3-stage{animation:none}}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -4029,7 +4210,7 @@ body.tvgame #fPage{cursor:default}
  </div>
  <div class="placebar" id="placebar" data-side="bottom" hidden aria-label="Sticker box">
    <div class="pb-drawer" id="pbDrawer"></div>
-   <div class="pb-tools"><span id="placeMsg"></span><button class="pb-icon" data-turn="-15" aria-label="Turn it to the left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M7 2.5v4.6h4.6"/></svg></button><button class="pb-icon" data-turn="15" aria-label="Turn it to the right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M17 2.5v4.6h-4.6"/></svg></button><button id="placeStick">Stick it</button><button class="pb-icon pb-x" id="placeCancel" aria-label="Put it back in the drawer">✕</button><button id="placeDone">Done</button><button class="pb-icon" id="placeSide" aria-label="Move the box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button></div>
+   <div class="pb-tools"><span id="placeMsg"></span><button class="pb-icon" data-turn="-15" aria-label="Turn it to the left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.2-5.1"/><path d="M7 2.5v4.6h4.6"/></svg></button><button class="pb-icon" data-turn="15" aria-label="Turn it to the right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M17 2.5v4.6h-4.6"/></svg></button><button class="pb-icon" data-layer="front" aria-label="Bring it to the front" title="Bring to front"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1.5" fill="currentColor" fill-opacity=".35"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/></svg></button><button class="pb-icon" data-layer="back" aria-label="Send it to the back" title="Send to back"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="11" height="11" rx="1.5" fill="currentColor" fill-opacity=".35"/><rect x="9" y="9" width="11" height="11" rx="1.5"/></svg></button><button id="placeStick">Stick it</button><button class="pb-icon pb-x" id="placeCancel" aria-label="Put it back in the drawer">✕</button><button id="placeDone">Done</button><button class="pb-icon" id="placeSide" aria-label="Move the box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg></button></div>
  </div>
  <div class="cornerui" id="cornerui">
    <button class="cu" id="fsBtn" aria-label="Full screen" hidden></button>
@@ -5417,11 +5598,396 @@ const Concert=(()=>{
     <rect x="-220" y="88" width="540" height="240" fill="#0c0a12"/><path d="M-220 88h540" stroke="#000" stroke-width=".6" opacity=".6"/>
     <g fill="#050408">${row}</g>`}
   const svg=()=>`<svg class="xs-art cc-art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art()}</svg>`;
-  /* on the glass: the scene's square as tall as the glass (the curtains run out to its sides), the title small in a corner */
+  /* on the glass (sized in container units of .tv-live, so it always fits the glass as it is now): the scene's square as tall as the glass (the curtains run out to its sides), the title small in a corner */
   const html=(w,h)=>{const side=Math.max(60,Math.min(w*1.1,h));
-    return`<div class="tv-concert" style="--xs:${side.toFixed(1)}px"><div class="cc-stage">${svg()}</div><div class="cc-third"><i>5</i><div><b>Nine Quiet Pages</b><small>Alexander Tea, piano</small></div></div></div>`};
+    return`<div class="tv-concert" style="--xs:${side.toFixed(1)}px;--xs:max(60px,min(105.6cqw,96cqh))"><div class="cc-stage">${svg()}</div><div class="cc-third"><i>5</i><div><b>Nine Quiet Pages</b><small>Alexander Tea, piano</small></div></div></div>`};
   const still=el=>{el&&el.querySelectorAll('svg.cc-art').forEach(v=>{try{v.pauseAnimations()}catch(e){}})};
   return{svg,html,still,BAR}})();
+</script>
+<script>
+/* gacha.js */
+/* gacha.js: the ticket machine, a Japanese capsule machine (a gachagacha) drawn in 3D, low-poly and flat-shaded like the gift box,
+   in WebGL with no library. A ticket goes into the slot, the handle turns, a capsule rolls out of the chute, jumps up in front
+   of you, splits open, and the page inside comes out as a card you can turn round with a finger.
+   Gacha.TIERS            the rarities and their odds (Normal 69%, Rare 22%, Super Rare 7.77%, S 1%, SS 0.2%, SSS 0.03%)
+   Normal, Rare and Super Rare cards pay 9, 99 and 999 coins, but only one card in eleven (Gacha.PAY, 9%) pays; S, SS and SSS give a special item
+   Gacha.roll(r)          a rarity for a number in [0,1)
+   Gacha.tier(id)         a rarity by its id ('N','R','SR','S','SS','SSS')
+   Gacha.card(t,grid,o)   the card's face as a canvas (also used flat where there is no WebGL)
+   Gacha.mount(el,o)      the machine in el: {ok, play(tier,grid,o):Promise, reset(), destroy()}; drag turns it (or the card, once out).
+                          o.snd: {tick, clunk, roll, pop, open(tier)} sounds, each optional */
+const Gacha=(()=>{
+const TIERS=[
+ {id:'N',name:'Normal',p:.6999,coins:9,cap:[.56,.79,.95],glow:[.55,.75,1],ink:'#2d6fa8',diff:[1,2]},
+ {id:'R',name:'Rare',p:.21,coins:99,cap:[.29,.55,.92],glow:[.45,.65,1],ink:'#1f4fa8',diff:[2,3]},
+ {id:'SR',name:'Super Rare',p:.0777,coins:999,cap:[.65,.4,.92],glow:[.78,.55,1],ink:'#6a2fb0',diff:[3,4]},
+ {id:'S',name:'S rank',p:.01,prize:true,cap:[.96,.76,.3],glow:[1,.85,.45],ink:'#9a6a10',diff:[4,5]},
+ {id:'SS',name:'SS rank',p:.002,prize:true,cap:[.98,.36,.42],glow:[1,.6,.55],ink:'#a8202e',diff:[4,5]},
+ {id:'SSS',name:'SSS rank',p:.0003,prize:true,cap:'rainbow',glow:[1,1,1],ink:'#2a1c10',diff:[5,5]}];
+const tier=id=>TIERS.find(t=>t.id===id)||TIERS[0];
+const FOIL={R:1,SR:2,S:3,SS:4,SSS:5};   /* the foil each rarity's card wears */
+/* the wheels: each holds 9,999 cards, so the odds move with every card taken off (WHEELS[n] is the n-th wheel; a later one may differ) */
+const WHEELS=[{N:6999,R:2100,SR:777,S:100,SS:20,SSS:3}];
+TIERS.forEach(t=>{t.p=WHEELS[0][t.id]/9999});   /* the base odds are the first wheel's own: card counts over 9,999 */
+const total=left=>TIERS.reduce((a,t)=>a+(left?.[t.id]|0),0);
+const odds=left=>{const n=total(left);return Object.fromEntries(TIERS.map(t=>[t.id,n?(left[t.id]|0)/n:0]))};
+/* a rarity for a number in [0,1): from the cards left on the wheel when given, else from the base odds */
+function roll(r=Math.random(),left){if(left&&total(left)){const n=total(left);let a=0;for(const t of TIERS){a+=(left[t.id]|0)/n;if(r<a&&(left[t.id]|0)>0)return t}return TIERS.filter(t=>left[t.id]>0).pop()}
+  let a=0;for(const t of TIERS){a+=t.p;if(r<a)return t}return TIERS[0]}
+const hsl=(h,s,l)=>{const k=n=>(n+h*12)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return[f(0),f(8),f(4)]};
+const capCol=(t,k=0)=>t.cap==='rainbow'?hsl((k*.13)%1,.8,.62):t.cap;
+const css=c=>`rgb(${c.map(v=>Math.round(v*255)).join(',')})`;
+
+/* ---------- the card: the page that comes out of the capsule ---------- */
+function card(t,grid,o={}){const W=512,H=680,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const frame=()=>{if(t.cap==='rainbow'){const l=g.createLinearGradient(0,0,W,H);for(let i=0;i<=6;i++)l.addColorStop(i/6,css(hsl(i/6,.85,.6)));return l}
+    if(t.id==='S'){const l=g.createLinearGradient(0,0,W,H);l.addColorStop(0,'#fff0b0');l.addColorStop(.45,'#e2a62a');l.addColorStop(.55,'#ffe58a');l.addColorStop(1,'#b8801a');return l}
+    return css(capCol(t))};
+  g.fillStyle=frame();g.fillRect(0,0,W,H);
+  g.fillStyle=o.back?'#2a1c10':'#fbf4e4';g.beginPath();g.roundRect(18,18,W-36,H-36,14);g.fill();
+  if(o.back){/* the back: the rarity's letters over a pattern of little capsules */
+    g.save();g.beginPath();g.roundRect(18,18,W-36,H-36,14);g.clip();
+    for(let y=0;y<9;y++)for(let x=0;x<7;x++){const cx=40+x*72+(y%2)*36,cy=46+y*72,cc=capCol(t,x+y);g.fillStyle=css(cc);g.globalAlpha=.22;g.beginPath();g.arc(cx,cy,20,Math.PI,0);g.fill();g.fillStyle='#fbf4e4';g.beginPath();g.arc(cx,cy,20,0,Math.PI);g.fill()}
+    g.restore();g.globalAlpha=1;g.fillStyle=frame();g.font='700 150px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t.id,W/2,H/2-20);
+    g.fillStyle='#f3e2bd';g.font='italic 30px Georgia,serif';g.fillText('The Book of Nines',W/2,H/2+90);return c}
+  /* the face: the rarity at the top, the page's numbers, and where it came from */
+  g.fillStyle=frame();g.fillRect(18,18,W-36,96);
+  g.fillStyle=t.id==='S'||t.cap==='rainbow'?'#2a1c10':'#fff';g.textAlign='left';g.textBaseline='middle';g.font='700 54px Georgia,serif';g.fillText(t.id,40,68);
+  g.textAlign='right';g.font='italic 30px Georgia,serif';g.fillText(t.name,W-40,68);
+  const N=9,gx=56,gy=146,cs=(W-112)/N;g.fillStyle='#fffdf6';g.fillRect(gx,gy,cs*N,cs*N);
+  g.fillStyle='#2a1c10';g.textAlign='center';g.font=`${Math.round(cs*.62)}px Georgia,serif`;
+  for(let i=0;i<81;i++){const ch=grid?grid[i]:'.';if(ch&&ch!=='.'&&ch!=='0')g.fillText(ch,gx+(i%9+.5)*cs,gy+((i/9|0)+.55)*cs)}
+  g.strokeStyle='#2a1c10';for(let i=0;i<=9;i++){g.lineWidth=i%3?1:3;g.beginPath();g.moveTo(gx+i*cs,gy);g.lineTo(gx+i*cs,gy+N*cs);g.stroke();g.beginPath();g.moveTo(gx,gy+i*cs);g.lineTo(gx+N*cs,gy+i*cs);g.stroke()}
+  g.fillStyle='#5a3a1c';g.font='italic 26px Georgia,serif';g.fillText(o.title||'A page from the ticket machine',W/2,gy+N*cs+46);
+  g.font='22px Georgia,serif';g.fillStyle=t.ink;g.fillText(o.reward||'',W/2,gy+N*cs+84);
+  /* stars for the rarity, down the frame */
+  const n=TIERS.indexOf(t)+1;g.fillStyle=t.id==='S'||t.cap==='rainbow'?'#2a1c10':'#fff';for(let i=0;i<n;i++){const x=W/2+(i-(n-1)/2)*30,y=H-6-6;star(g,x,y-4,9)}
+  return c}
+function star(g,x,y,r){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
+/* the ticket going into the slot, and the sign on the roof */
+function ticketTile(){const c=document.createElement('canvas');c.width=256;c.height=120;const g=c.getContext('2d');g.fillStyle='#c2352c';g.beginPath();g.roundRect(4,4,248,112,6);g.fill();
+  g.fillStyle='#fbf4e4';g.beginPath();g.arc(4,60,14,0,7);g.arc(252,60,14,0,7);g.fill();g.strokeStyle='#f3d27a';g.setLineDash([6,4]);g.lineWidth=2;g.strokeRect(18,16,220,88);g.setLineDash([]);
+  g.fillStyle='#fff3d6';g.font='700 34px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('ADMIT ONE',140,60);return c}
+/* the free ticket of the day: gold, FREE TICKET on it */
+function freeTile(){const c=document.createElement('canvas');c.width=256;c.height=120;const g=c.getContext('2d');const l=g.createLinearGradient(0,0,256,120);l.addColorStop(0,'#fff0b0');l.addColorStop(.5,'#e2a62a');l.addColorStop(1,'#b8801a');
+  g.fillStyle=l;g.beginPath();g.roundRect(4,4,248,112,6);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(4,60,14,0,7);g.arc(252,60,14,0,7);g.fill();g.globalCompositeOperation='source-over';
+  g.strokeStyle='#7a4a10';g.setLineDash([6,4]);g.lineWidth=2;g.strokeRect(18,16,220,88);g.setLineDash([]);g.fillStyle='#4a2a08';g.font='700 30px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('FREE TICKET',132,60);return c}
+/* a card's back as it lies in the tray: the film card's own back, an empty grid and a question mark (its rarity is not given away) */
+function backTile(){const c=document.createElement('canvas');c.width=360;c.height=480;const g=c.getContext('2d');g.fillStyle='#2a2320';g.fillRect(0,0,360,480);g.fillStyle='#fbf4e4';g.beginPath();g.roundRect(14,14,332,452,10);g.fill();
+  g.strokeStyle='rgba(90,60,30,.28)';const x0=36,y0=86,cs=32;for(let i=0;i<=9;i++){g.lineWidth=i%3?1:3;g.beginPath();g.moveTo(x0+i*cs,y0);g.lineTo(x0+i*cs,y0+9*cs);g.stroke();g.beginPath();g.moveTo(x0,y0+i*cs);g.lineTo(x0+9*cs,y0+i*cs);g.stroke()}
+  g.textAlign='center';g.textBaseline='middle';g.font='700 210px Georgia,serif';g.lineWidth=14;g.strokeStyle='#fbf4e4';g.strokeText('?',180,232);g.fillStyle='#c2352c';g.fillText('?',180,232);
+  g.fillStyle='#8a6a3a';g.font='italic 24px Georgia,serif';g.fillText('The Book of Nines',180,428);return c}
+function signTile(){/* the name across the top of the cabinet, in the manner of a Japanese capsule shop: red with a faint wave pattern
+   (seigaiha), gold rules, TICKET MACHINE in white between two gold blossoms */
+  const c=document.createElement('canvas');c.width=768;c.height=104;const g=c.getContext('2d');const l=g.createLinearGradient(0,0,0,104);l.addColorStop(0,'#e8463c');l.addColorStop(1,'#b8261f');
+  g.fillStyle=l;g.fillRect(0,0,768,104);
+  g.save();g.globalAlpha=.16;g.strokeStyle='#fff';g.lineWidth=2;for(let y=0;y<140;y+=20)for(let x=-24;x<800;x+=40){const xx=x+((y/20)%2)*20;for(const r of[18,12,6]){g.beginPath();g.arc(xx,y,r,Math.PI,0);g.stroke()}}g.restore();
+  g.fillStyle='#f3c95a';g.fillRect(0,6,768,4);g.fillRect(0,94,768,4);
+  const bloom=(x,y,r)=>{g.fillStyle='#f6d06a';for(let i=0;i<5;i++){const a=-Math.PI/2+i*Math.PI*2/5;g.beginPath();g.ellipse(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55,r*.5,r*.34,a,0,7);g.fill()}g.fillStyle='#b8261f';g.beginPath();g.arc(x,y,r*.22,0,7);g.fill()};
+  bloom(60,52,30);bloom(708,52,30);
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.font='700 50px Georgia,"Times New Roman",serif';g.save();g.shadowColor='rgba(80,10,5,.6)';g.shadowOffsetY=3;g.fillText('TICKET MACHINE',384,54);g.restore();return c}
+function plateTile(){/* the price, a round orange sticker */const c=document.createElement('canvas');c.width=128;c.height=128;const g=c.getContext('2d');g.fillStyle='#f4a62a';g.beginPath();g.arc(64,64,62,0,7);g.fill();
+  g.strokeStyle='#fff3c8';g.lineWidth=4;g.beginPath();g.arc(64,64,52,0,7);g.stroke();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='700 46px Georgia,serif';g.fillText('1',64,50);g.font='700 19px Georgia,serif';g.fillText('TICKET',64,86);return c}
+/* the ring painted round the knob: navy, with orange arrows on it turning clockwise, each trailing dots */
+function ringTile(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d'),C=256,RO=250,RI=176,RM=(RO+RI)/2;
+  g.fillStyle='#1d2c8c';g.beginPath();g.arc(C,C,RO,0,Math.PI*2);g.moveTo(C+RI,C);g.arc(C,C,RI,0,Math.PI*2,true);g.fill();
+  g.strokeStyle='#f6a623';g.fillStyle='#f6a623';g.lineCap='round';const d=Math.PI/180;
+  for(let k=0;k<3;k++){const a0=(-205+k*120)*d,a1=a0+46*d;g.lineWidth=24;g.beginPath();g.arc(C,C,RM,a0,a1);g.stroke();
+    [[14,11],[25,9],[34,7]].forEach(([o,r])=>{const a=a0-o*d;g.beginPath();g.arc(C+Math.cos(a)*RM,C+Math.sin(a)*RM,r,0,7);g.fill()});   /* the dots it trails */
+    const hx=C+Math.cos(a1)*RM,hy=C+Math.sin(a1)*RM,tx=-Math.sin(a1),ty=Math.cos(a1),nx=Math.cos(a1),ny=Math.sin(a1);   /* the head, pointing on round the ring (clockwise) */
+    g.beginPath();g.moveTo(hx+tx*30,hy+ty*30);g.lineTo(hx+nx*26-tx*4,hy+ny*26-ty*4);g.lineTo(hx-nx*26-tx*4,hy-ny*26-ty*4);g.closePath();g.fill()}
+  return c}
+/* the wheel's band: a strip of film, dark with sprocket holes at both edges, each frame a little Sudoku card */
+function bandTile(){const c=document.createElement('canvas');c.width=1024;c.height=128;const g=c.getContext('2d');g.fillStyle='#2a2320';g.fillRect(0,0,1024,128);
+  for(let f=0;f<8;f++){g.save();g.translate(f*128+64,64);g.rotate(-Math.PI/2);   /* each card stands upright as the drum rolls toward you */
+    /* only the card's back shows: an empty grid, faint, as a pattern, with a big question mark over it (no numbers, no hint of its rarity) */
+    g.fillStyle='#fbf4e4';g.fillRect(-46,-52,92,104);g.strokeStyle='rgba(90,60,30,.28)';const c0=-42,cs=9.33;
+    for(let i=0;i<=9;i++){g.lineWidth=i%3?.8:2;g.beginPath();g.moveTo(c0+i*cs,c0);g.lineTo(c0+i*cs,c0+9*cs);g.stroke();g.beginPath();g.moveTo(c0,c0+i*cs);g.lineTo(c0+9*cs,c0+i*cs);g.stroke()}
+    g.textAlign='center';g.textBaseline='middle';g.font='700 62px Georgia,serif';g.lineWidth=5;g.strokeStyle='#fbf4e4';g.strokeText('?',0,c0+4.5*cs+3);g.fillStyle='#c2352c';g.fillText('?',0,c0+4.5*cs+3);
+    g.fillStyle='#8a6a3a';g.font='italic 7px Georgia,serif';g.fillText('No '+(101+f*37),0,c0+9*cs+6);g.restore()}
+  g.fillStyle='#e8d9b8';for(let x=6;x<1024;x+=16){g.fillRect(x,4,8,8);g.fillRect(x,116,8,8)}return c}
+/* the wheel's side discs, a film reel's: red, a rolled rim, four round holes between the spokes, a gold hub */
+function discTile(){const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');
+  g.fillStyle='#c22f28';g.beginPath();g.arc(256,256,252,0,7);g.fill();g.strokeStyle='#8e1d18';g.lineWidth=14;g.beginPath();g.arc(256,256,244,0,7);g.stroke();
+  g.globalCompositeOperation='destination-out';for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4;g.beginPath();g.arc(256+Math.cos(a)*150,256+Math.sin(a)*150,72,0,7);g.fill()}g.globalCompositeOperation='source-over';
+  g.strokeStyle='#8e1d18';g.lineWidth=6;for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4;g.beginPath();g.arc(256+Math.cos(a)*150,256+Math.sin(a)*150,74,0,7);g.stroke()}
+  const h=g.createRadialGradient(240,240,6,256,256,62);h.addColorStop(0,'#fff0b0');h.addColorStop(1,'#c8922a');g.fillStyle=h;g.beginPath();g.arc(256,256,60,0,7);g.fill();g.fillStyle='#5a3a10';g.beginPath();g.arc(256,256,14,0,7);g.fill();return c}
+/* the old LCD above the knob: grey-green glass, dark blocky letters, the ghosts of the unlit segments behind */
+/* the old LCD: a dot-matrix character display, sixteen cells of 5 by 7 square dots, amber on black, the unlit dots faint in their grid,
+   a slight glow, fine scan lines, darker glass at the edges. The font is the old character-LCD one (as on an HD44780) */
+const DOTS={A:'01110 10001 10001 11111 10001 10001 10001',B:'11110 10001 10001 11110 10001 10001 11110',C:'01110 10001 10000 10000 10000 10001 01110',D:'11100 10010 10001 10001 10001 10010 11100',
+ E:'11111 10000 10000 11110 10000 10000 11111',F:'11111 10000 10000 11110 10000 10000 10000',G:'01110 10001 10000 10111 10001 10001 01111',H:'10001 10001 10001 11111 10001 10001 10001',I:'01110 00100 00100 00100 00100 00100 01110',
+ K:'10001 10010 10100 11000 10100 10010 10001',L:'10000 10000 10000 10000 10000 10000 11111',M:'10001 11011 10101 10101 10001 10001 10001',N:'10001 10001 11001 10101 10011 10001 10001',O:'01110 10001 10001 10001 10001 10001 01110',
+ P:'11110 10001 10001 11110 10000 10000 10000',R:'11110 10001 10001 11110 10100 10010 10001',S:'01111 10000 10000 01110 00001 00001 11110',T:'11111 00100 00100 00100 00100 00100 00100',U:'10001 10001 10001 10001 10001 10001 01110',
+ W:'10001 10001 10001 10101 10101 10101 01010',Y:'10001 10001 01010 00100 00100 00100 00100','!':'00100 00100 00100 00100 00100 00000 00100','.':'00000 00000 00000 00000 00000 01100 01100',' ':'00000 00000 00000 00000 00000 00000 00000',
+ v:'00100 00100 00100 00100 10101 01110 00100',dn:'01110 01110 01110 11111 11111 01110 00100'};
+function lcdTile(msg,arrow){const W=1024,H=168,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#0a0805';g.fillRect(0,0,W,H);   /* the glass's own shape, so the dots stay square */
+  const N=16,cw=W/N,pd=10.4,ox=(cw-5*pd)/2,oy=(H-7*pd)/2;
+  const cells=Array(N).fill(' ');const AK=14;   /* the arrow's cell: right above the middle of the ticket eater */
+  const txt=(msg||'').slice(0,arrow!=null?13:N),room=arrow!=null?13:N,st=Math.floor((room-txt.length)/2);[...txt].forEach((ch,i)=>cells[st+i]=ch);
+  const dot=(x,y,on)=>{g.fillRect(x,y,pd-1.8,pd-1.8)};
+  for(let k=0;k<N;k++){const gl=DOTS[k===AK&&arrow!=null?'dn':cells[k]]||DOTS[' '],rows=gl.split(' '),lit=k===AK&&arrow!=null?(arrow?1:.35):1;
+    for(let r=0;r<7;r++)for(let q=0;q<5;q++){const on=rows[r][q]==='1',x=k*cw+ox+q*pd,y=oy+r*pd;
+      if(on){g.save();g.globalAlpha=lit;g.shadowColor='rgba(255,140,20,.9)';g.shadowBlur=9;g.fillStyle='#ffa726';dot(x,y);g.restore()}else{g.fillStyle='rgba(255,140,30,.07)';dot(x,y)}}}
+  g.fillStyle='rgba(0,0,0,.22)';for(let y=0;y<H;y+=3)g.fillRect(0,y,W,1);   /* fine scan lines */
+  const v=g.createRadialGradient(W/2,H/2,H*.4,W/2,H/2,W*.62);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.55)');g.fillStyle=v;g.fillRect(0,0,W,H);   /* darker glass at the edges */
+  const gl2=g.createLinearGradient(0,0,0,H);gl2.addColorStop(0,'rgba(255,255,255,.08)');gl2.addColorStop(.4,'rgba(255,255,255,0)');g.fillStyle=gl2;g.fillRect(0,0,W,H);   /* a sheen on the glass */
+  return c}
+/* the prize: a ticket in its rarity's colour, with the rarity on it */
+function prizeTile(t){const c=document.createElement('canvas');c.width=512;c.height=240;const g=c.getContext('2d');
+  const fill=t.cap==='rainbow'?(()=>{const l=g.createLinearGradient(0,0,512,240);for(let i=0;i<=6;i++)l.addColorStop(i/6,css(hsl(i/6,.85,.6)));return l})():t.id==='S'?(()=>{const l=g.createLinearGradient(0,0,512,240);l.addColorStop(0,'#fff0b0');l.addColorStop(.5,'#e2a62a');l.addColorStop(1,'#b8801a');return l})():css(capCol(t));
+  g.fillStyle=fill;g.beginPath();g.roundRect(4,4,504,232,10);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(4,120,26,0,7);g.arc(508,120,26,0,7);g.fill();g.globalCompositeOperation='source-over';
+  g.strokeStyle='rgba(255,255,255,.85)';g.setLineDash([10,7]);g.lineWidth=3;g.strokeRect(36,26,440,188);g.setLineDash([]);
+  const ink=t.id==='S'||t.cap==='rainbow'?'#2a1c10':'#fff';g.fillStyle=ink;g.textAlign='center';g.textBaseline='middle';g.font='700 92px Georgia,serif';g.fillText(t.id,256,106);
+  g.font='italic 34px Georgia,serif';g.fillText(t.name,256,176);return c}
+/* the little blue screen beside the slot: it asks for a ticket, then says the dial is ready */
+function screenTile(msg,lit){const c=document.createElement('canvas');c.width=256;c.height=128;const g=c.getContext('2d');g.fillStyle='#10306a';g.fillRect(0,0,256,128);
+  g.fillStyle=lit?'#2a6ad8':'#173e86';g.fillRect(8,8,240,112);g.fillStyle='rgba(255,255,255,.06)';for(let y=10;y<120;y+=6)g.fillRect(8,y,240,2);
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle=lit?'#e8f6ff':'#5f8ad0';g.font='700 30px "Courier New",monospace';const L=msg.split('\n');L.forEach((t,i)=>g.fillText(t,128,64+(i-(L.length-1)/2)*36));return c}
+
+/* ---------- geometry ---------- */
+function geo(){const parts={};let T=[];const tri=(a,b,c,col,uv)=>T.push({a,b,c,col,uv}),quad=(a,b,c,d,col,uv)=>{tri(a,b,c,col,uv&&[uv[0],uv[1],uv[2]]);tri(a,c,d,col,uv&&[uv[0],uv[2],uv[3]])};
+  const done=name=>{parts[name]=pack(T);T=[]};
+  const box=(x0,y0,z0,x1,y1,z1,C)=>{const c=k=>Array.isArray(C)?C:(C[k]||C.c),p=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+    quad(p[4],p[5],p[6],p[7],c('f'));quad(p[1],p[0],p[3],p[2],c('b'));quad(p[0],p[4],p[7],p[3],c('s'));quad(p[5],p[1],p[2],p[6],c('s'));quad(p[3],p[7],p[6],p[2],c('t'));quad(p[0],p[1],p[5],p[4],c('u'))};
+  /* a box with its four upright edges rounded off (n steps a corner), for the cabinet */
+  const rbox=(x0,y0,z0,x1,y1,z1,r,n,side,top)=>{const P=[];const cs=[[x1-r,z1-r,0],[x1-r,z0+r,-Math.PI/2],[x0+r,z0+r,Math.PI],[x0+r,z1-r,Math.PI/2]];
+    for(const [cx,cz,a0] of cs)for(let k=0;k<=n;k++){const a=a0+k/n*Math.PI/2;P.push([cx+Math.cos(a)*r,cz+Math.sin(a)*r])}
+    for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];quad([A[0],y0,A[1]],[B[0],y0,B[1]],[B[0],y1,B[1]],[A[0],y1,A[1]],typeof side==='function'?side(A,B):side)}
+    const cx=(x0+x1)/2,cz=(z0+z1)/2;for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length];tri([cx,y1,cz],[B[0],y1,B[1]],[A[0],y1,A[1]],top);tri([cx,y0,cz],[A[0],y0,A[1]],[B[0],y0,B[1]],top)}};
+  const cylZ=(cx,cy,z0,z1,r,n,side,cap)=>{for(let k=0;k<n;k++){const a=k/n*Math.PI*2,b=(k+1)/n*Math.PI*2,P=(an,z)=>[cx+Math.cos(an)*r,cy+Math.sin(an)*r,z];
+    quad(P(a,z0),P(b,z0),P(b,z1),P(a,z1),k%2?side:mixK(side,.06));tri([cx,cy,z1],P(a,z1),P(b,z1),cap)}};
+  const cylY=(cx,cz,y0,y1,r,n,side,cap,r1)=>{const rt=r1??r;for(let k=0;k<n;k++){const a=k/n*Math.PI*2,b=(k+1)/n*Math.PI*2,P=(an,y,rr)=>[cx+Math.cos(an)*rr,y,cz+Math.sin(an)*rr];
+    quad(P(a,y0,r),P(b,y0,r),P(b,y1,rt),P(a,y1,rt),k%2?side:mixK(side,.05));tri([cx,y1,cz],P(b,y1,rt),P(a,y1,rt),cap);tri([cx,y0,cz],P(a,y0,r),P(b,y0,r),cap)}};
+  /* part of a sphere, between two heights of its latitude (t from -pi/2 to pi/2), round a centre, squashed by sy */
+  const ball=(cx,cy,cz,r,t0,t1,col,lat=8,lon=18,sy=1)=>{for(let i=0;i<lat;i++){const a0=t0+(t1-t0)*i/lat,a1=t0+(t1-t0)*(i+1)/lat;for(let k=0;k<lon;k++){const b0=k/lon*Math.PI*2,b1=(k+1)/lon*Math.PI*2;
+    const P=(t,an)=>[cx+Math.cos(t)*Math.cos(an)*r,cy+Math.sin(t)*r*sy,cz+Math.cos(t)*Math.sin(an)*r],cc=typeof col==='function'?col(i,k):col;quad(P(a0,b0),P(a0,b1),P(a1,b1),P(a1,b0),cc)}}};
+  const hemi=(r,up,col,f=v=>v,lat=4,lon=10)=>{for(let i=0;i<lat;i++){const t0=i/lat*Math.PI/2,t1=(i+1)/lat*Math.PI/2;for(let k=0;k<lon;k++){const a=k/lon*Math.PI*2,b=(k+1)/lon*Math.PI*2;
+      const P=(t,an)=>f([Math.cos(t)*Math.cos(an)*r,up*Math.sin(t)*r,Math.cos(t)*Math.sin(an)*r]),cc=typeof col==='function'?col(i,k):col;
+      if(i===lat-1)tri(P(t0,a),P(t0,b),P(t1,a),cc);else quad(P(t0,a),P(t0,b),P(t1,b),P(t1,a),cc)}}};
+  const RED=[.86,.2,.17],RED2=[.72,.14,.12],CREAM=[.99,.95,.86],WHITE=[.97,.97,.95],DARK=[.14,.09,.08],GOLD=[.95,.76,.3],SILV=[.86,.88,.92],PINK=[.98,.6,.72],ORANGE=[.98,.6,.18],YEL=[.99,.85,.35];
+  const FZ=.42;   /* the cabinet's front */
+  /* the cabinet: a plinth, the red body with rounded upright edges, a cream band at the top where the globe sits */
+  rbox(-.56,0,-.46,.56,.08,.46,.08,3,[.98,.86,.62],[.99,.9,.7]);
+  rbox(-.5,.08,-.42,.5,.94,.42,.09,4,(A,B)=>Math.abs(A[1]-B[1])<1e-6&&A[1]>0?RED:RED2,RED);
+  /* the wheel's stand: two gold uprights from the cabinet's top to its axle, and a gold mouth where the strip goes in */
+  /* the front, top to bottom: the old LCD, the knob in its painted ring with the ticket eater at its top right and the return button
+     under that, and the dispenser under the knob */
+  const DX=0,DY=.47;
+  box(-.33,.77,FZ,.33,.91,FZ+.02,{c:[.22,.2,.2],s:[.16,.15,.15]});   /* the LCD's bezel */
+  box(.17,.66,FZ,.33,.73,FZ+.03,{c:GOLD,s:mixK(GOLD,.1)});box(.19,.687,FZ+.03,.31,.703,FZ+.034,{c:DARK});   /* its right edge under the screen's */   /* the ticket eater, gold-mouthed */
+  cylZ(.25,.585,FZ,FZ+.012,.05,16,[.2,.32,.75],[.24,.38,.82]);   /* the return button's socket */
+  box(-.2,.13,FZ,.2,.23,FZ+.05,{c:[.22,.2,.2],s:[.16,.15,.15],t:[.3,.28,.28]});box(-.17,.175,FZ+.05,.17,.19,FZ+.054,{c:DARK});   /* the dispenser: a dark mouth (the cards slide out into the tray below) */
+  /* the tray in front of the dispenser, for the cards it cuts: a shallow gold-rimmed tray lined with dark felt, up to nine cards */
+  box(-.19,.075,FZ,.19,.088,FZ+.48,{c:GOLD,s:mixK(GOLD,.1),t:[.18,.14,.12]});box(-.197,.088,FZ+.466,.197,.106,FZ+.48,{c:GOLD,s:mixK(GOLD,.1),t:[1,.88,.5]});   /* narrow and long: a card lies in it at full size */
+  [-1,1].forEach(sd=>box(sd*.19-.007,.088,FZ,sd*.19+.007,.106,FZ+.48,{c:GOLD,s:mixK(GOLD,.1),t:[1,.88,.5]}));
+  done('body');
+  cylZ(0,0,0,.028,.038,14,[.86,.9,.98],[.95,.97,1]);box(-.004,-.026,.028,.004,.026,.033,{c:[.2,.32,.75]});done('retbtn');   /* the return button: round, a line across it */
+  /* the screen beside the slot and the price sticker */
+  {const z=FZ+.004,R0=.225,cx=0,cy=.47;quad([cx-R0,cy-R0,z],[cx+R0,cy-R0,z],[cx+R0,cy+R0,z],[cx-R0,cy+R0,z],[1,1,1],[[0,0],[1,0],[1,1],[0,1]])}done('ring');
+  {const z=FZ+.013,cx=-.305,cy=.66,r=.07;quad([cx-r,cy-r,z],[cx+r,cy-r,z],[cx+r,cy+r,z],[cx-r,cy+r,z],[1,1,1],[[0,0],[1,0],[1,1],[0,1]])}done('plate');
+  /* the LCD's glass */
+  {const z=FZ+.022,a=[-.305,.79,z],b=[.305,.79,z],c=[.305,.89,z],d=[-.305,.89,z];quad(a,b,c,d,[1,1,1],[[0,0],[1,0],[1,1],[0,1]])}done('lcd');
+  /* the dial's face and its handle: a silver disc with a bar across and a knob at the end */
+  /* the knob: a raised pale-blue disc with a grip ridge right across it; the whole of it turns */
+  cylZ(0,0,0,.03,.168,28,[.62,.74,.92],[.8,.88,.98]);cylZ(0,0,.03,.036,.14,28,[.74,.84,.97],[.86,.92,1]);box(-.15,-.028,.036,.15,.028,.075,{c:[.95,.97,1],s:[.8,.86,.95],t:[1,1,1]});done('crank');
+  /* the wheel: a drum with the strip of Sudoku cards round it, between two reel discs; it turns on its axle */
+  {const N=32,r=.4,zw=.13;for(let k=0;k<N;k++){const a=k/N*Math.PI*2,b=(k+1)/N*Math.PI*2,P=(an,z)=>[Math.cos(an)*r,Math.sin(an)*r,z];quad(P(a,-zw),P(b,-zw),P(b,zw),P(a,zw),[1,1,1],[[k/N,0],[(k+1)/N,0],[(k+1)/N,1],[k/N,1]])}}done('drum');
+  {const r0=.235,r1=.4,N=36,rings=7;for(const z of[.128,-.128])for(let j=0;j<rings;j++){const ra=r0+(r1-r0)*j/rings,rb=r0+(r1-r0)*(j+1)/rings,col=j%2?[.16,.12,.1]:[.24,.19,.15];   /* layer on layer of film, wound tight */
+     for(let k=0;k<N;k++){const a=k/N*Math.PI*2,b=(k+1)/N*Math.PI*2;quad([Math.cos(a)*ra,Math.sin(a)*ra,z],[Math.cos(b)*ra,Math.sin(b)*ra,z],[Math.cos(b)*rb,Math.sin(b)*rb,z],[Math.cos(a)*rb,Math.sin(a)*rb,z],col)}}
+   for(let k=0;k<N;k++){const a=k/N*Math.PI*2,b=(k+1)/N*Math.PI*2;quad([Math.cos(a)*r0,Math.sin(a)*r0,-.128],[Math.cos(b)*r0,Math.sin(b)*r0,-.128],[Math.cos(b)*r0,Math.sin(b)*r0,.128],[Math.cos(a)*r0,Math.sin(a)*r0,.128],[.55,.45,.3])}}done('roll');   /* and the core it is wound on */
+  {const R0=.45;for(const z of[.15,-.15])quad([-R0,-R0,z],[R0,-R0,z],[R0,R0,z],[-R0,R0,z],[1,1,1],[[0,0],[1,0],[1,1],[0,1]])}done('disc');
+  cylZ(0,0,-.3,.3,.045,12,mixK(GOLD,.1),[1,.9,.55]);done('axle');   /* long enough to rest on both uprights */
+  /* the glass case over the wheel: gold edges, a gold base and a red roof with a gold rim; its panes are drawn last, see-through */
+  {const Y0=.94,Y1=1.98,e=.018,G2=mixK(GOLD,.1),PX=.474,PZ=.394;
+   rbox(-.5,Y0,-.42,.5,Y0+.035,.42,.09,4,GOLD,[1,.88,.5]);   /* the base: the cabinet's own outline, so the case runs straight on from it */
+   for(const [x,z] of [[-PX,-PZ],[PX,-PZ],[-PX,PZ],[PX,PZ]])box(x-e,Y0,z-e,x+e,Y1,z+e,{c:GOLD,s:G2});
+   for(const z of[-PZ,PZ])box(-PX-e,Y1-e,z-e,PX+e,Y1+e,z+e,{c:GOLD,s:G2});for(const x of[-PX,PX])box(x-e,Y1-e,-PZ-e,x+e,Y1+e,PZ+e,{c:GOLD,s:G2});
+   rbox(-.52,Y1,-.44,.52,Y1+.055,.44,.1,4,RED,RED);rbox(-.53,Y1+.055,-.45,.53,Y1+.075,.45,.1,4,GOLD,[1,.88,.5]);
+   box(-.06,Y1+.075,-.06,.06,Y1+.13,.06,{c:RED,s:RED2});cylY(0,0,Y1+.13,Y1+.16,.07,14,GOLD,[1,.88,.5])}
+  done('case');
+  {box(-.474,.975,-.394,.474,1.98,.394,{c:[.86,.94,1]})}done('glass');
+  {const Z=.396,X=.476,W=[1,1,1];const streak=(x0,w,sk,z,side)=>{const y0=1.0,y1=1.95,P=side?(u,y)=>[X,y,u]:(u,y)=>[u,y,z];quad(P(x0,y0),P(x0+w,y0),P(x0+w+sk,y1),P(x0+sk,y1),W)};
+   streak(-.38,.12,.28,Z,false);streak(-.2,.04,.28,Z,false);streak(.2,.05,.22,Z,false);streak(-.3,.1,.22,0,true);streak(-.1,.035,.22,0,true)}done('gloss');
+  /* the wheel's stand, round its axle (it is turned with the wheel, 45 degrees): two gold uprights, a gold mouth below, the strip going into it */
+  [-1,1].forEach(sd=>{box(sd*.225-.025,-.445,-.03,sd*.225+.025,0,.03,{c:GOLD,s:mixK(GOLD,.12)});cylZ(sd*.225,0,-.04,.04,.04,12,mixK(GOLD,.08),[1,.88,.5])});
+  box(-.13,-.445,-.06,.13,-.39,.06,{c:GOLD,s:mixK(GOLD,.12),t:DARK});done('stand');
+  /* the strip coming off the bottom of the wheel into the gold mouth */
+  {const zw=.1,r=.3,ph=.42,P0=[-r*Math.cos(ph),r*Math.sin(ph)],T=[-Math.sin(ph),-Math.cos(ph)],P2=[-.39,0],P1=[P0[0]+T[0]*.07,P0[1]+T[1]*.07],n=8;   /* (y, z): it leaves the roll at its front, bottom, along its turn, and bends down into the mouth */
+   const B=u=>[(1-u)*(1-u)*P0[0]+2*u*(1-u)*P1[0]+u*u*P2[0],(1-u)*(1-u)*P0[1]+2*u*(1-u)*P1[1]+u*u*P2[1]];
+   for(let i=0;i<n;i++){const a=B(i/n),b=B((i+1)/n),u0=.5-i/n*.25,u1=.5-(i+1)/n*.25;quad([-zw,a[0],a[1]],[zw,a[0],a[1]],[zw,b[0],b[1]],[-zw,b[0],b[1]],[1,1,1],[[u0,0],[u0,1],[u1,1],[u1,0]])}}done('strip');
+  return parts}
+function capsuleGeo(t){const parts={};let T=[];const tri=(a,b,c,col,uv)=>T.push({a,b,c,col,uv});
+  {const w=.24,h=.112;tri([-w,-h,.004],[w,-h,.004],[w,h,.004],[1,1,1],[[0,0],[1,0],[1,1]]);tri([-w,-h,.004],[w,h,.004],[-w,h,.004],[1,1,1],[[0,0],[1,1],[0,1]]);tri([w,-h,-.004],[-w,-h,-.004],[-w,h,-.004],[1,1,1],[[0,0],[1,0],[1,1]]);tri([w,-h,-.004],[-w,h,-.004],[w,h,-.004],[1,1,1],[[0,0],[1,1],[0,1]]);parts.prize=pack(T);T=[]}
+  const quad=(a,b,c,d,col)=>{tri(a,b,c,col);tri(a,c,d,col)};
+  const hemi=(r,up,col,lat=5,lon=14)=>{for(let i=0;i<lat;i++){const t0=i/lat*Math.PI/2,t1=(i+1)/lat*Math.PI/2;for(let k=0;k<lon;k++){const a=k/lon*Math.PI*2,b=(k+1)/lon*Math.PI*2;
+    const P=(tt,an)=>[Math.cos(tt)*Math.cos(an)*r,up*Math.sin(tt)*r,Math.cos(tt)*Math.sin(an)*r],cc=typeof col==='function'?col(i,k):col;if(i===lat-1)tri(P(t0,a),P(t0,b),P(t1,a),cc);else quad(P(t0,a),P(t0,b),P(t1,b),P(t1,a),cc)}}};
+  hemi(.11,1,(i,k)=>t.cap==='rainbow'?hsl(k/14,.85,.62):mixK(t.cap,i%2?.04:0));parts.top=pack(T);T=[];
+  hemi(.11,-1,(i,k)=>[.97,.96,.93]);for(let k=0;k<14;k++){const a=k/14*Math.PI*2,b=(k+1)/14*Math.PI*2;quad([Math.cos(a)*.111,0,Math.sin(a)*.111],[Math.cos(b)*.111,0,Math.sin(b)*.111],[Math.cos(b)*.111,.012,Math.sin(b)*.111],[Math.cos(a)*.111,.012,Math.sin(a)*.111],[.9,.88,.84])}
+  parts.bot=pack(T);T=[];
+  /* the card: a thin slab, its face and back textured */
+  const w=.45,h=.6,d=.01;quad([-w,-h,d],[w,-h,d],[w,h,d],[-w,h,d],[1,1,1]);T.forEach(q=>q.uv=true);parts.face=pack(T,true);T=[];
+  quad([w,-h,-d],[-w,-h,-d],[-w,h,-d],[w,h,-d],[1,1,1]);parts.back=pack(T,true,true);T=[];
+  const E=[.95,.9,.8];quad([-w,-h,-d],[-w,-h,d],[-w,h,d],[-w,h,-d],E);quad([w,-h,d],[w,-h,-d],[w,h,-d],[w,h,d],E);quad([-w,h,d],[w,h,d],[w,h,-d],[-w,h,-d],E);quad([-w,-h,-d],[w,-h,-d],[w,-h,d],[-w,-h,d],E);parts.edge=pack(T);
+  return parts}
+const mixK=(c,k)=>c.map(v=>v*(1-k));
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+/* triangles into buffers; a textured part maps its quad's corners (back: mirrored so the back reads the right way round) */
+function pack(T,tex,back){const n=T.length*3,pos=new Float32Array(n*3),col=new Float32Array(n*3),nrm=new Float32Array(n*3),uv=new Float32Array(n*3);
+  T.forEach((t,k)=>{const {a,b,c}=t;const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+    const U=t.uv&&Array.isArray(t.uv)?t.uv:null;
+    [a,b,c].forEach((q,j)=>{const o=(k*3+j)*3;pos.set(q,o);col.set(t.col,o);nrm.set([nx,ny,nz],o);
+      if(tex){const w=.45,h=.6;let u=(q[0]+w)/(2*w),v=(q[1]+h)/(2*h);if(back)u=1-u;uv.set([u,v,2],o)}else if(U)uv.set([U[j][0],U[j][1],2],o);else uv.set([0,0,0],o)})});
+  return{pos,col,nrm,uv,n}}
+
+/* ---------- drawing ---------- */
+const VS=`attribute vec3 p;attribute vec3 c;attribute vec3 u;attribute vec3 q;uniform mat4 MV;uniform mat4 Pm;varying vec3 vp;varying vec3 vc;varying vec3 vu;varying vec3 vn;void main(){vec4 e=MV*vec4(p,1.0);vp=e.xyz;vc=c;vu=u;vn=(MV*vec4(q,0.0)).xyz;gl_Position=Pm*e;}`;
+const FS=`#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec3 vp;varying vec3 vc;varying vec3 vu;varying vec3 vn;uniform vec3 L;uniform sampler2D tx;uniform float A;uniform vec3 E;uniform float F;uniform vec2 TL;uniform float TM;
+float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+vec3 hue(float h){return clamp(abs(mod(h*6.0+vec3(0.0,4.0,2.0),6.0)-3.0)-1.0,0.0,1.0);}
+/* the foil, by rarity: 1 silver stripe, 2 gold stripe (a band of light, dithered in pixels, that moves as the card turns); 3 gold cosmos,
+   4 rainbow cosmos (three sheets of little shapes, each picking its colour from the tilt), 5 rainbow cosmos with sparkles and a shimmering frame */
+vec3 foil(vec3 col,vec2 uv){vec2 g=vec2(96.0,128.0),pu=(floor(uv*g)+.5)/g;float dz=hs(floor(uv*g));
+  bool edge=pu.x<.045||pu.x>.955||pu.y<.035||pu.y>.965||pu.y>.83;   /* the frame and the band at the top (the texture is flipped: y runs up) */
+  float inner=step(.11,pu.x)*step(pu.x,.89)*step(.2,pu.y)*step(pu.y,.8);   /* the numbers: the foil only breathes over them, so they stay easy to read */
+  float k0=edge?1.0:inner>.5?.22:.55;
+  if(F<2.5){float d=pu.x*.8+pu.y*.6-(.7+TL.x*.9+TL.y*.35+sin(TM*.5)*.25);float band=exp(-d*d*34.0);
+    vec3 sc=F<1.5?vec3(.93,.96,1.0):vec3(1.0,.84,.42);if(dz<band*.85)col=mix(col,sc,.75*k0);return col;}
+  float amt=0.0;vec3 sc=vec3(0.0);
+  for(int i=0;i<3;i++){float fi=float(i),k=9.0+fi*7.0;vec2 c=floor(pu*k+fi*3.1),l=fract(pu*k+fi*3.1)-.5;float h=hs(c+fi*17.0);if(hs(c+fi*5.3)<.55)continue;
+    float r=length(l),on=h<.33?step(r,.14):h<.66?step(abs(r-.24),.05):max(step(abs(l.x),.05)*step(abs(l.y),.26),step(abs(l.y),.05)*step(abs(l.x),.26));
+    float hh=h+TL.x*(.6+.3*fi)+TL.y*.4+fi*.33;vec3 cc=F<3.5?mix(vec3(1.0,.78,.3),vec3(1.0,.96,.72),fract(hh)):hue(fract(hh));
+    if(on>.5){amt=edge?.8:inner>.5?.1:.2;sc=cc;}}
+  col=mix(col,sc,amt);
+  if(F>4.5){vec2 c=floor(uv*vec2(6.0,8.0));float ph=hs(c),tw=max(0.0,1.0-abs(fract(TM*.35+ph)-.5)*9.0);vec2 l=fract(uv*vec2(6.0,8.0))-.5;
+    float sp=max(step(abs(l.x),.02)*step(abs(l.y),.18),step(abs(l.y),.02)*step(abs(l.x),.13))*tw*step(.6,hs(c+3.0));col=mix(col,vec3(1.0),sp*(inner>.5?.45:1.0));
+    if(edge){float s2=fract((pu.x+pu.y)*1.5-TM*.25);col+=hue(fract(pu.x+pu.y+TM*.1))*.25*exp(-pow((s2-.5)*8.0,2.0));}}
+  return col;}
+void main(){vec3 n=vn;float nl=length(n);n=nl>1e-4?n/nl:vec3(0.0,0.0,1.0);if(dot(n,vp)>0.0)n=-n;float dl=dot(n,L);float v=dl>.55?1.06:dl>.18?.93:dl>-.2?.8:.66;
+  vec4 tc=texture2D(tx,vu.xy);if(vu.z>1.5&&tc.a<.5)discard;vec3 base=vu.z>1.5?tc.rgb:vc;float sh=vu.z>1.5?mix(1.0,v,.3):v;float r1=1.0-abs(n.z);
+  vec3 col=min(base*sh,vec3(1.0))+vec3(1.0,.95,.85)*r1*r1*.08+E;if(F>.5&&vu.z>1.5)col=foil(col,vu.xy);gl_FragColor=vec4(min(col,vec3(1.0))*A,A);}`;
+function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let x=0;for(let k=0;k<4;k++)x+=a[k*4+j]*b[i*4+k];o[i*4+j]=x}return o}
+const persp=(f,asp,n,fa)=>{const t=1/Math.tan(f/2);return new Float32Array([t/asp,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0])};
+const RY=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])},RX=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([1,0,0,0,0,c,s,0,0,-s,c,0,0,0,0,1])},
+  RZ=a=>{const c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1])},TR=(x,y,z)=>new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,x,y,z,1]),SC=k=>new Float32Array([k,0,0,0,0,k,0,0,0,0,k,0,0,0,0,1]);
+const M=(...m)=>m.reduce((a,b)=>mul(a,b));
+const xf=(m,p)=>[m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12],m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13],m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];   /* a point through a matrix */
+const ease=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3),c01=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k;
+
+function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=document.createElement('canvas');cv.className='gc-3d';cv.setAttribute('role','img');cv.setAttribute('aria-label','The ticket machine: a wheel of Sudoku cards on a red cabinet, with an old screen, a knob, a ticket slot and a dispenser');
+  const none={ok:false,insert:()=>Promise.resolve(),giveBack:()=>Promise.resolve(),turn:()=>Promise.resolve(),fill(){},reveal:()=>Promise.resolve(null),putAway:()=>Promise.resolve(),reset(){},destroy(){},phase:'idle',tray:0};
+  let gl=null;try{gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,depth:true,preserveDrawingBuffer:true})}catch(e){}
+  if(!gl)return none;
+  const sh=(t,s2)=>{const x=gl.createShader(t);gl.shaderSource(x,s2);gl.compileShader(x);return gl.getShaderParameter(x,gl.COMPILE_STATUS)?x:null},vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS),pr=vs&&fs&&gl.createProgram();
+  if(pr){gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr)}if(!pr||!gl.getProgramParameter(pr,gl.LINK_STATUS))return none;
+  gl.useProgram(pr);const at=['p','c','u','q'].map(n=>gl.getAttribLocation(pr,n));at.forEach(l=>gl.enableVertexAttribArray(l));
+  const U={MV:gl.getUniformLocation(pr,'MV'),P:gl.getUniformLocation(pr,'Pm'),A:gl.getUniformLocation(pr,'A'),E:gl.getUniformLocation(pr,'E'),F:gl.getUniformLocation(pr,'F'),TL:gl.getUniformLocation(pr,'TL'),TM:gl.getUniformLocation(pr,'TM')};
+  gl.uniform1i(gl.getUniformLocation(pr,'tx'),0);{const l=[-.45,.75,.55],k=Math.hypot(...l);gl.uniform3fv(gl.getUniformLocation(pr,'L'),l.map(v=>v/k))}
+  const buf=g=>({b:['pos','col','uv','nrm'].map(k=>{const b2=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b2);gl.bufferData(gl.ARRAY_BUFFER,g[k],gl.STATIC_DRAW);return b2}),n:g.n});
+  const texOf=c=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);return t};
+  const G=geo(),B={};for(const k in G)B[k]=buf(G[k]);
+  const capT0=(g=>({face:buf(g.face),back:buf(g.back),edge:buf(g.edge)}))(capsuleGeo(TIERS[0]));   /* the card's slab, its face and back textured */
+  const TX={sign:texOf(signTile()),plate:texOf(plateTile()),ticket:texOf(ticketTile()),free:texOf(freeTile()),cback:texOf(backTile()),ring:texOf(ringTile()),band:texOf(bandTile()),disc:texOf(discTile()),
+    insert:texOf(screenTile('INSERT\nTICKET',true)),dim:texOf(screenTile('INSERT\nTICKET',false)),turn:texOf(screenTile('TURN THE\nDIAL',true)),luck:texOf(screenTile('GOOD\nLUCK!',true)),thanks:texOf(screenTile('THANK\nYOU!',true)),back:texOf(screenTile('TICKET\nRETURNED',true))};
+  B.ticket=buf(pack([{a:[-.12,-.055,0],b:[.12,-.055,0],c:[.12,.055,0],col:[1,1,1],uv:[[0,0],[1,0],[1,1]]},{a:[-.12,-.055,0],b:[.12,.055,0],c:[-.12,.055,0],col:[1,1,1],uv:[[0,0],[1,1],[0,1]]}]));
+  const FZ=.42,DX=0,DY=.47,SLOT=[.25,.695,FZ+.03],RET=[.25,.585,FZ],MOUTH=[0,.183,FZ+.05];
+  const LCD={},lcd=(m,ar)=>LCD[m+'|'+ar]||(LCD[m+'|'+ar]=texOf(lcdTile(m,ar)));let wheel=0;const tray=[];let held='paid',cur=null;   /* tray: the cards cut and waiting (face down); cur: the card being shown */
+  const TRAY=[0,.09,FZ+.235],cardFor=(t,grid,o2)=>({t,grid,o2,tx:null}),texFor=c=>c.tx||(c.tx={f:texOf(card(c.t,c.grid,c.o2)),b:TX.cback});
+  B.blade=buf(pack([{a:[-.115,-.006,0],b:[.115,-.006,0],c:[.115,.006,0],col:[.9,.93,1]},{a:[-.115,-.006,0],b:[.115,.006,0],c:[-.115,.006,0],col:[.9,.93,1]}]));   /* the cutting blade, seen for an instant at the mouth */
+  const draw=(part,Mx,o2={})=>{const P=B[part]||part;if(!P)return;P.b.forEach((x,j)=>{gl.bindBuffer(gl.ARRAY_BUFFER,x);gl.vertexAttribPointer(at[j],3,gl.FLOAT,false,0,0)});
+    if(o2.tx){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,o2.tx)}gl.uniform1f(U.A,o2.a??1);gl.uniform3fv(U.E,o2.e||[0,0,0]);gl.uniform1f(U.F,o2.f||0);gl.uniformMatrix4fv(U.MV,false,Mx);gl.drawArrays(gl.TRIANGLES,0,P.n)};
+  el.appendChild(cv);
+  /* the view: dragged round; once the card is out, the drag turns the card. A tap on the dial, the slot or the return button presses it */
+  let yaw=-.32,pitch=.14,cy=0,cp=0,drag=null,auto=true,lastV=null,lastP=null;const S={ph:'idle',t0:0,tier:null,res:null,crank:0,ret:0};
+  const now=()=>(performance.now()-T0)/1000;
+  const knobAng=e=>{const q=scr([DX,DY,FZ]);return q?Math.atan2(e.clientY-q[1],e.clientX-q[0]):0};
+  cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,cy,cp,moved:false};try{cv.setPointerCapture(e.pointerId)}catch(x){}
+    /* on the knob, with a ticket in: the finger turns it */
+    if(S.ph==='ready'){const q=scr([DX,DY,FZ]),k=Math.max(18,cv.getBoundingClientRect().height*.05)*2.2;if(q&&Math.hypot(q[0]-e.clientX,q[1]-e.clientY)<k){drag.knob=true;drag.a=knobAng(e)}}});
+  cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)/Math.max(160,cv.clientWidth),dy=(e.clientY-drag.y)/Math.max(160,cv.clientHeight);if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;auto=false}
+    if(drag.knob&&S.ph==='ready'){const a=knobAng(e);let d=a-drag.a;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;drag.a=a;   /* screen angles run clockwise */
+      if(d>0){const before=Math.floor(S.crank/(Math.PI/3));S.crank=Math.min(Math.PI*2,S.crank+d);if(Math.floor(S.crank/(Math.PI/3))>before)snd.tick?.(Math.floor(S.crank/(Math.PI/3)));
+        if(S.crank>=Math.PI*2){drag.knob=false;S.turned=true;o.onTap?.('dial')}}return}
+    if(!drag.moved)return;if(S.ph==='card'){cy=drag.cy+dx*Math.PI*2.2;cp=Math.max(-.9,Math.min(.9,drag.cp+dy*2.4))}else{yaw=drag.yaw+dx*Math.PI*1.6;pitch=Math.max(-.12,Math.min(.55,drag.pitch+dy*1.4))}});
+  const scr=p3=>{if(!lastV||!lastP)return null;const v=xf(lastV,p3),w=lastP[11]*v[2]+lastP[15],x=(lastP[0]*v[0]+lastP[8]*v[2]+lastP[12])/w,y=(lastP[5]*v[1]+lastP[9]*v[2]+lastP[13])/w,r=cv.getBoundingClientRect();return[r.left+(x+1)/2*r.width,r.top+(1-y)/2*r.height]};
+  const up=e=>{const d=drag;drag=null;if(!d||d.moved||d.knob&&S.crank>.15||S.ph==='card')return;const hit=(p3,rad)=>{const q=scr(p3);return q&&Math.hypot(q[0]-e.clientX,q[1]-e.clientY)<rad};
+    const k=Math.max(18,cv.getBoundingClientRect().height*.05);if(hit(TRAY,k*2.4)&&tray.length&&S.ph==='idle')o.onTap?.('tray');else if(hit([DX,DY,FZ],k*2.2))o.onTap?.('dial');else if(hit(RET,k))o.onTap?.('ret');else if(hit(SLOT,k*1.3))o.onTap?.('slot')};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{drag=null});cv.style.touchAction='none';
+  let W=0,H=0;const fit=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(r.width*dpr)),h=Math.max(1,Math.round(r.height*dpr));if(w!==W||h!==H){W=cv.width=w;H=cv.height=h}};
+  let alive=true,raf=0;const T0=performance.now();
+  function frame(nowMs){if(!alive)return;if(!cv.isConnected){destroy();return}raf=requestAnimationFrame(frame);fit();const t=(nowMs-T0)/1000;
+    gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);
+    const asp=W/H,Pm=persp(asp<.8?.78:.62,asp,.1,30);gl.uniformMatrix4fv(U.P,false,Pm);lastP=Pm;
+    if(auto&&(S.ph==='idle'||S.ph==='ready')&&!reduced)yaw=-.32+Math.sin(t*.35)*.2;
+    const e=t-S.t0,dist=asp<.8?4.05:3.6,V=M(TR(0,-.02,-dist),RX(pitch),RY(yaw),TR(0,-1.06,0));lastV=V;
+    let jig=0;if(S.ph==='crank'){S.crank=S.c0+(Math.PI*2-S.c0)*ease(e/1.5);jig=Math.sin(e*40)*.006*(1-c01(e/1.5))}
+    /* ready: the dial glows and pulses, asking to be turned */
+    const ready=S.ph==='ready',glowD=ready?(.5+.5*Math.sin(t*6))*.11:0;
+    draw('body',V);draw('case',V);draw('plate',V,{tx:TX.plate});draw('ring',V,{tx:TX.ring});
+    /* the wheel turns with the knob, a little more than once a turn; at rest it creeps round */
+    const wa=wheel+(S.ph==='crank'||S.ph==='ready'?S.crank*.9:0)+(reduced?0:t*.05),Ms=M(V,TR(0,1.42,0),RY(Math.PI/4)),Mw=M(Ms,RY(Math.PI/2),RZ(wa),SC(.75));   /* turned 45 degrees in its case; on its axle the cards roll forward */draw('drum',Mw,{tx:TX.band});draw('roll',Mw);draw('disc',Mw,{tx:TX.disc});draw('axle',Mw);draw('stand',Ms);draw('strip',M(Ms,TR(0,jig,0)),{tx:TX.band});
+    /* the LCD says what to do, and then what came out */
+    const msg=S.ph==='idle'&&o.soldOut?.()?'SOLD OUT':S.ph==='idle'?'INSERT TICKET':S.ph==='ticket'||ready?'TURN THE KNOB':S.ph==='back'?'TICKET BACK':S.ph==='crank'?'GOOD LUCK':S.ph==='cut'?'CUTTING...':(S.ph==='reveal'||S.ph==='card')&&cur?cur.t.name.toUpperCase()+'!':tray.length?'COLLECT CARDS':'';draw('lcd',V,{tx:msg==='INSERT TICKET'?lcd(msg,true):lcd(msg)});   /* waiting for a ticket: the arrow points down at the ticket eater, always lit */
+    draw('crank',M(V,TR(DX,DY,FZ+.004),RZ(.62-S.crank),SC(.9)),{e:[glowD,glowD*.7,glowD*.1]});   /* turned clockwise, as the arrows say */
+    const press=S.ph==='back'?Math.max(0,1-Math.abs(e-.15)/.15):0;draw('retbtn',M(V,TR(RET[0],RET[1],RET[2]+.012-press*.018)));
+    /* the ticket: in from in front of you to the slot; or, given back, out of the slot again */
+    if(S.ph==='ticket'){const k=ease(e/.9),x=lerp(.05,SLOT[0],k),y=lerp(1.05,SLOT[1],k),z=lerp(1.3,SLOT[2]+.02,k),sc=lerp(1.3,.62,c01((e-.55)/.35));if(e<.95)draw('ticket',M(V,TR(x,y,z),RX(lerp(-.4,0,k)),SC(sc)),{tx:held==='free'?TX.free:TX.ticket})}
+    if(S.ph==='back'){const k=ease(c01((e-.25)/.8)),x=lerp(SLOT[0],.05,k),y=lerp(SLOT[1],1.0,k),z=lerp(SLOT[2]+.02,1.4,k);if(e>.25)draw('ticket',M(V,TR(x,y,z),RX(lerp(0,-.4,k)),SC(lerp(.62,1.3,k))),{tx:held==='free'?TX.free:TX.ticket,a:1-c01((e-.9)/.25)})}
+    /* the cards in the tray, face down, a little askew, one on another */
+    const TS=.36,flat=(i)=>M(V,TR(TRAY[0]+Math.sin(i*2.3)*.005,TRAY[1]+.006+i*.006,TRAY[2]+Math.cos(i*1.7)*.005),RY(Math.sin(i*1.3)*.025),RX(Math.PI/2),SC(TS));   /* small enough to lie inside the rims, one on another */
+    const inTray=tray.length-(S.ph==='cut'&&e<1.15?1:0)-(S.ph==='reveal'?1:0);
+    for(let i=0;i<inTray;i++){const c=tray[i],tx=texFor(c);draw(capT0.face,flat(i),{tx:tx.f});draw(capT0.back,flat(i),{tx:tx.b});draw(capT0.edge,flat(i))}
+    /* cut: the film is fed in, the blade snaps, and the clean card slides out of the mouth into the tray */
+    if(S.ph==='cut'&&tray.length&&e>.55){const c=tray[tray.length-1],tx=texFor(c),k=ease(c01((e-.55)/.6)),i=tray.length-1;
+      const Mf=k<1?M(V,TR(0,lerp(MOUTH[1]-.01,TRAY[1]+.006+i*.006,k*k),lerp(MOUTH[2]-.06,TRAY[2],k)),RX(lerp(Math.PI/2-.25,Math.PI/2,k)),SC(TS)):flat(i);
+      draw(capT0.face,Mf,{tx:tx.f});draw(capT0.back,Mf,{tx:tx.b});draw(capT0.edge,Mf)}
+    if(S.ph==='cut'&&e>.42&&e<.66){const q=c01((e-.42)/.24),dy=q<.35?lerp(.05,-.018,q/.35):lerp(-.018,.05,(q-.35)/.65);draw('blade',M(V,TR(MOUTH[0],MOUTH[1]+dy,MOUTH[2]+.014)),{e:[.5,.5,.55]})}
+    /* the reveal: the top card rises off the tray, turns over, and stands in front of you; then it is yours to turn */
+    if(cur&&(S.ph==='reveal'||S.ph==='card'||S.ph==='away')){const tx=texFor(cur),glow=cur.t.glow,pulse=.5+.5*Math.sin(t*3),E=glow.map(v=>v*(cur.t.prize?.1:.04)*pulse);const fitK=Math.min(.95,asp*1.3),HOLD=[0,-.1,-2.4];let Mk;
+      if(S.ph==='reveal'){const q=ease(c01(e/1.1)),a2=xf(V,[TRAY[0],TRAY[1]+.05,TRAY[2]]);Mk=M(TR(lerp(a2[0],HOLD[0],q),lerp(a2[1],HOLD[1],q)+Math.sin(q*Math.PI)*.3,lerp(a2[2],HOLD[2],q)),RX(lerp(1.2,0,q)),RY(lerp(Math.PI,0,c01((e-.25)/.85))),SC(lerp(.36,fitK,q)))}
+      else if(S.ph==='away'){const q=ease(c01(e/.5));Mk=M(TR(HOLD[0],lerp(HOLD[1],1.6,q),HOLD[2]),RY(cy+q*1.5),RX(cp),SC(lerp(fitK,.2,q)))}
+      else{const sw=!drag&&!reduced?Math.sin(t*.9)*.12:0;Mk=M(TR(...HOLD),RY(cy+sw),RX(cp),SC(fitK))}
+      const tl=S.ph==='card'?[Math.sin(cy+(drag||reduced?0:Math.sin(t*.9)*.12)),cp]:[0,0];gl.uniform2fv(U.TL,tl);gl.uniform1f(U.TM,t);
+      draw(capT0.face,Mk,{tx:tx.f,e:E,f:FOIL[cur.t.id]||0});draw(capT0.back,Mk,{tx:tx.b,e:E});draw(capT0.edge,Mk,{e:E})}
+    /* the globe last, seen through */
+    /* the glass case last: the panes faint, the streaks of shine brighter, sliding a little as the machine is turned */
+    gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw('glass',V,{a:.13});draw('gloss',M(V,TR(-yaw*.12,0,0)),{a:.22});gl.depthMask(true);gl.disable(gl.BLEND);
+    step(e)}
+  const go=ph=>{S.ph=ph;S.t0=now()};
+  function step(e){
+    if(S.ph==='ticket'&&e>1){go('ready');snd.clunk?.();const r=S.res;S.res=null;r&&r()}
+    else if(S.ph==='back'&&e>1.2){go('idle');const r=S.res;S.res=null;r&&r()}
+    else if(S.ph==='crank'&&e>1.6){wheel+=Math.PI*2*.9;S.crank=0;go('cut');S.fed=0;S.snap=0}
+    else if(S.ph==='cut'&&e<.5&&Math.floor(e*16)>(S.fed|0)){S.fed=Math.floor(e*16);snd.tick?.(S.fed)}   /* the film fed in, frame by frame */
+    else if(S.ph==='cut'&&e>.5&&!S.snap){S.snap=1;snd.cut?.()}   /* the blade */
+    else if(S.ph==='cut'&&e>1.2){go('idle');snd.cup?.();const r=S.res;S.res=null;r&&r()}   /* into the tray */
+    else if(S.ph==='reveal'&&e>.7&&!S.told){S.told=1;snd.open?.(cur.t)}
+    else if(S.ph==='reveal'&&e>1.15){go('card');cy=0;cp=0;const r=S.res;S.res=null;r&&r()}
+    else if(S.ph==='away'&&e>.5){cur=null;go(tray.length?'idle':'idle');const r=S.res;S.res=null;r&&r()}}
+  /* a ticket in (the dial is then ready), a ticket given back, a turn of the dial */
+  function insert(kind='paid'){return new Promise(res=>{if(S.ph!=='idle'){res();return}held=kind;S.res=res;auto=true;yaw=-.22;if(reduced){go('ready');res();S.res=null;return}go('ticket')})}
+  function giveBack(){return new Promise(res=>{if(S.ph!=='ready'){res();return}S.res=res;S.crank=0;snd.click?.();if(reduced){go('idle');res();S.res=null;return}go('back')})}
+  /* a turn: the knob goes round, the film is fed in and cut, the card lands in the tray (face down) */
+  function turn(t,grid,o2={}){return new Promise(res=>{tray.push(cardFor(t,grid,o2));S.res=res;auto=true;
+    if(reduced){S.crank=0;go('idle');res();S.res=null;return}
+    if(S.turned){S.turned=false;S.crank=0;wheel+=Math.PI*2*.9;go('cut');S.fed=0;S.snap=0;return}   /* turned all the way by hand */
+    S.c0=S.crank||0;go('crank');snd.clunk?.();for(let i=1;i<=6;i++)setTimeout(()=>alive&&snd.tick?.(i),i*220)})}
+  /* the cards already waiting in the tray (from before) */
+  function fill(list){tray.length=0;list.forEach(c=>tray.push(cardFor(c.t,c.grid,c.o2||{})))}
+  /* collecting: the top card rises, turns over and is shown; then put away, and the next */
+  function reveal(){return new Promise(res=>{if(!tray.length||S.ph!=='idle'){res(null);return}cur=tray[tray.length-1];S.told=0;S.res=()=>res(cur);if(reduced){tray.pop();go('card');snd.open?.(cur.t);res(cur);S.res=null;return}go('reveal')}).then(c=>{if(c&&tray[tray.length-1]===c)tray.pop();return c})}
+  function putAway(){return new Promise(res=>{if(S.ph!=='card'){res();return}S.res=res;if(reduced){cur=null;go('idle');res();S.res=null;return}go('away')})}
+  function reset(){S.ph='idle';cur=null;S.crank=0;auto=true}
+  function destroy(){alive=false;cancelAnimationFrame(raf);try{gl.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}}
+  raf=requestAnimationFrame(frame);
+  return{ok:true,insert,giveBack,turn,fill,reveal,putAway,reset,destroy,get phase(){return S.ph},get tray(){return tray.length},get knob(){return scr([DX,DY,FZ])},get trayAt(){return scr(TRAY)}}}
+return{TIERS,WHEELS,FOIL,PAY:.09,total,odds,tier,roll,card,mount}})();
 </script>
 <script>
 /* brushes.js */
@@ -10554,7 +11120,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.89 · built 2026-12-13 18:10 UTC';
+const NINES_BUILD='1.0.89 · built 2026-12-14 12:25 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -10701,8 +11267,8 @@ const PID_RE=/^PL-[A-Z0-9]{4}-[A-Z0-9]{4}$/;const PAGE_CAP=300,MAX_CLUES=64,PAGE
 function ensurePid(){if(!S.owner)return null;if(!PID_RE.test(S.pid||''))S.pid=mintPid();return S.pid}   // a player has an ID once their book has a name
 /* a page someone made: a block of one sheet, built from the record in S.pages */
 function getBlock(id){if(BLOCKS[id])return BLOCKS[id];const pg=S.pages?.[id];if(!pg)return null;
-  return{id,title:pg.title,sub:pg.src==='mine'?'Your own page':pg.src==='match'?`From a match · ${pg.who||'wireless'}`:`From ${pg.by||'a player'}`,pages:1,custom:true,names:[pg.title],diffs:[Math.max(0,Math.min(5,5-Math.floor((pg.grid.replace(/\./g,'').length-20)/5)))],grids:[pg.grid],
-    credit:(pg.src==='mine'?'Made in your own hand':pg.src==='match'?'Played over the wireless':`Printed from ${pg.by||'a player'}’s code`)+(pg.made?' · '+new Date(pg.made).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'')}}
+  return{id,title:pg.title,sub:pg.src==='gacha'?`Ticket machine · ${Gacha.tier(pg.rar).name}`:pg.src==='mine'?'Your own page':pg.src==='match'?`From a match · ${pg.who||'wireless'}`:`From ${pg.by||'a player'}`,pages:1,custom:true,names:[pg.title],diffs:[Math.max(0,Math.min(5,5-Math.floor((pg.grid.replace(/\./g,'').length-20)/5)))],grids:[pg.grid],
+    credit:(pg.src==='gacha'?`Out of the ticket machine · ${Gacha.tier(pg.rar).name}`:pg.src==='mine'?'Made in your own hand':pg.src==='match'?'Played over the wireless':`Printed from ${pg.by||'a player'}’s code`)+(pg.made?' · '+new Date(pg.made).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'')}}
 const libraryHas=id=>!!getBlock(id)&&(!BLOCKS[id]?.shop||!!(S.lib&&S.lib[id]));
 const isArchived=id=>!!(S.archived&&S.archived[id]);
 /* page codes: NP-PAGE.<base64url json> and a QR of the same */
@@ -10715,12 +11281,12 @@ function readPageCode(code){const t=String(code||'').replace(/\s/g,'');if(!t.sta
 function addPage(rec,src){S.pages=S.pages||{};
   // the same grid printed again is the same page, with its progress and its one first-solve reward
   const same=Object.values(S.pages).find(p=>p.grid===rec.grid);if(same){if(S.archived)delete S.archived[same.id];save();return same.id}
-  const id=pageId();S.pages[id]={id,src,title:plain(rec.title,40)||'A page',by:plain(rec.by,24),byId:rec.byId||'',grid:rec.grid,made:rec.made||Date.now(),who:rec.who||''};
+  const id=pageId();S.pages[id]={id,src,title:plain(rec.title,40)||'A page',by:plain(rec.by,24),byId:rec.byId||'',grid:rec.grid,made:rec.made||Date.now(),who:rec.who||'',...(rec.rar?{rar:rec.rar}:{}),...(rec.w!=null?{w:rec.w?1:0}:{})};
   // a full shelf lets the oldest loose page go (never the one in the book)
-  const all=Object.values(S.pages).sort((a,b)=>a.made-b.made);for(const p of all){if(Object.keys(S.pages).length<=PAGE_CAP)break;if(p.id===S.block||p.id===id)continue;delete S.pages[p.id];if(S.shelf)delete S.shelf[p.id];if(S.archived)delete S.archived[p.id]}
+  const all=Object.values(S.pages).sort((a,b)=>a.made-b.made);for(const p of all){if(Object.keys(S.pages).length<=PAGE_CAP)break;if(p.id===S.block||p.id===id||p.src==='gacha')continue;delete S.pages[p.id];if(S.shelf)delete S.shelf[p.id];if(S.archived)delete S.archived[p.id]}
   save();return id}
-function pageGroups(blocks){const gs=new Map();for(const b of blocks){const pg=S.pages[b.id];const key=pg.src==='mine'?'mine':pg.src==='match'?'match':'from:'+(pg.byId||pg.by||'?');if(!gs.has(key))gs.set(key,{key,cap:pg.src==='mine'?'Your own pages':pg.src==='match'?'From wireless matches':`From ${escH(pg.by||'a player')}`,items:[]});gs.get(key).items.push(b)}
-  return[...gs.values()].sort((a,b)=>(a.key==='mine'?0:a.key==='match'?2:1)-(b.key==='mine'?0:b.key==='match'?2:1))}
+function pageGroups(blocks){const gs=new Map();for(const b of blocks){const pg=S.pages[b.id];const key=pg.src==='gacha'?'gacha':pg.src==='mine'?'mine':pg.src==='match'?'match':'from:'+(pg.byId||pg.by||'?');if(!gs.has(key))gs.set(key,{key,cap:pg.src==='gacha'?'From the ticket machine':pg.src==='mine'?'Your own pages':pg.src==='match'?'From wireless matches':`From ${escH(pg.by||'a player')}`,items:[]});gs.get(key).items.push(b)}
+  const o=k=>k==='gacha'?0:k==='mine'?1:k==='match'?3:2;return[...gs.values()].sort((a,b)=>o(a.key)-o(b.key))}
 function recordHistory(entry){S.history=S.history||[];S.history.unshift({id:pageId(),when:Date.now(),...entry});S.history=S.history.slice(0,60);save()}
 const block=()=>getBlock(S.block)||BLOCKS.nines;
 /* book styles, bought in the shop and chosen in Design */
@@ -12605,9 +13171,21 @@ const TVGame=(()=>{
     try{const jpg=previewPic().toDataURL('image/jpeg',.8).split(',')[1];if(Net.pic&&jpg.length<280000)await Promise.race([Net.pic(jpg),new Promise(r=>setTimeout(r,1800))])}catch(e){}
     if(!on||ending||!coop)return;
     const code=coop.room.code,url=inviteUrl(code),text=`Join my fight against the ${FOES[foe].name} in The Book of Nines. Tap the link and you drop right in beside me.`;
-    try{if(navigator.share&&!window.claude){await navigator.share({title:'The Book of Nines',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
     if(window.claude){say(`ROOM ${code}`,'A FRIEND JOINS WITH THIS CODE AT THE FAX MACHINE');try{await navigator.clipboard.writeText(code)}catch(e){}return}
-    try{await navigator.clipboard.writeText(text+' '+url);say('INVITE COPIED','PASTE THE LINK INTO A MESSAGE TO A FRIEND')}catch(e){say('INVITE',url)}}
+    shareBox(code,url,text)}
+  /* the invite, once the room is open: by now the tap on SEND PLAYER is seconds old, and a browser only opens its share screen straight
+     from a tap. So the box asks for one more: SEND opens the share screen at once (the app's own in the Android app); COPY LINK copies it */
+  function shareBox(code,url,text){document.querySelector('.tvg-ask')?.remove();const v=document.createElement('div');v.className='tvg-ask tvg-say tvg-share';
+    v.innerHTML=`<div class="tvg-q"><p>INVITE READY</p><small>ROOM ${code}  \u00b7  SEND IT TO A FRIEND</small><div><button type="button" class="sel" data-send>SEND</button><button type="button" data-copy>COPY LINK</button></div></div>`;
+    const copy=()=>{navigator.clipboard.writeText(text+' '+url).then(()=>say('INVITE COPIED','PASTE THE LINK INTO A MESSAGE TO A FRIEND'),()=>say('INVITE',url))};
+    v.addEventListener('click',e=>{e.stopPropagation();
+      if(e.target.closest('[data-send]')){S8.sel();
+        try{if(window.NinesApp?.shareFile&&window.NinesApp.shareFile('','',text+' '+url)){v.remove();return}}catch(x){}
+        if(navigator.share){navigator.share({title:'The Book of Nines',text,url}).then(()=>v.remove(),x=>{if(x&&x.name==='AbortError')return;copy()});return}
+        copy();return}
+      if(e.target.closest('[data-copy]')){S8.sel();copy();return}
+      if(e.target===v){v.remove();S8.ok()}});
+    document.body.appendChild(v);setTimeout(()=>v.querySelector('[data-send]')?.focus(),50)}
   function say(big,small){document.querySelector('.tvg-ask')?.remove();const v=document.createElement('div');v.className='tvg-ask tvg-say';v.innerHTML=`<div class="tvg-q"><p>${big}</p><small>${small}</small><div><button type="button" class="sel">OK</button></div></div>`;
     v.addEventListener('click',e=>{e.stopPropagation();if(e.target===v||e.target.closest('button')){v.remove();S8.ok()}});document.body.appendChild(v)}
   /* a link was opened (or a code typed at the fax machine): in as player 2 */
@@ -13160,6 +13738,7 @@ function conflicts(){
   return bad;
 }
 function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset.book!==tb)de.dataset.book=tb}
+  {const gp=S.pages?.[S.block],fo=gp?.src==='gacha'&&gp.rar&&gp.rar!=='N'?gp.rar:'';if((pageEl.dataset.foil||'')!==fo)pageFoil(fo)}   /* a card from the ticket machine keeps its foil on the page */
   pageEl.classList.toggle('dead',!!G.failed);   /* a page that lost all its hearts to mistakes goes grey and lifeless */
   const bad=conflicts(),sel=G.sel,sv=sel>=0?G.vals[sel]:0,hv=sv||G.hl;
   const counts=new Array(10).fill(0);
@@ -13415,7 +13994,8 @@ function solved(){PerfWatch.watch(2500);const lastCell=cells[G.sel]?.getBounding
   if(playMode==='multi'){solveMulti();return}
   G.done=true;G.sel=-1;
   const first=!S.solved[S.page],{c}=chapterOf(S.page);
-  const reward=G.failed?0:G.blind?(first?quietPay(2+c):1):(first?(2+c)+(G.clean?2:0):1);
+  let reward=G.failed?0:G.blind?(first?quietPay(2+c):1):(first?(2+c)+(G.clean?2:0):1);
+  {const gp=S.pages?.[S.block];if(gp?.src==='gacha')reward=G.failed||gp.paid?0:gachaPay(gp,reward)}   /* a page from the ticket machine pays by its rarity, once: if it is one of the lucky ones, else the page's own coins */
   const firstSolve=!solvedAny();const zeroWas=zeroOpen();S.solved[S.page]=1;if(firstSolve)setTimeout(()=>{adsBegin();mediaAskSoon()},5200);   /* the first page done: now the book may ask */if((S.block||'nines')==='nines'&&!S.v2told&&vol1Done()){S.v2told=1;setTimeout(()=>toast('Volume I is complete. 99 Sheets + 1 Vol. 2 has arrived at the bookstore.'),4200)}   /* the second volume goes on sale */
   if(S.block==='nines2'&&!S.v3told&&vol2Done()){S.v3told=1;setTimeout(()=>toast('Volume II is complete. 99 Sheets + 1 Vol. 3 has arrived at the bookstore.'),4200)}   /* and the third */
   S.maxPage=Math.max(S.maxPage,S.page+1);versoBadge();
@@ -15079,7 +15659,7 @@ function openCommode(back){
       empty:'<p class="empty">No stickers yet. The bookstore keeps a whole counter of them.</p>',
       acts:()=>(stk().placed.length+Object.values(stk().pages).reduce((a,l)=>a+l.length,0)?'<button class="px" data-arrange>Move or peel off</button>':'')+'<button class="px" data-shop="stickers">To the bookstore</button>'}),
     pages:()=>({w:96,h:112,list:pageGroups(Object.values(S.pages||{}).filter(p=>!isArchived(p.id)).map(p=>getBlock(p.id))).flatMap(g=>g.items.map(b=>[b,g.cap])),
-      html:([b,cap])=>`<button type="button" class="cm-cell pg${b.id===cur?' bound':''}" data-block="${b.id}"><span class="mini">${miniGrid(b.grids[0])}</span><span class="nm">${escH(b.title)}</span><small>${b.id===cur?'in the book now':cap}</small></button>`,
+      html:([b,cap])=>`<button type="button" class="cm-cell pg${b.id===cur?' bound':''}" data-block="${b.id}">${S.pages[b.id]?.rar?`<i class="rar rar-${S.pages[b.id].rar}">${S.pages[b.id].rar}</i>`:''}<span class="mini">${miniGrid(b.grids[0])}</span><span class="nm">${escH(b.title)}</span><small>${b.id===cur?'in the book now':cap}</small></button>`,
       empty:'<p class="empty">No loose pages yet. Make one in Design, or print one from a player’s code in Multiplayer.</p>',acts:()=>''}),
     styles:()=>({w:96,h:108,list:[...STYLES.filter(x=>S.styles?.[x.id]).map(x=>['sty',x]),...PAL2.filter(p=>inkOwned(p.id)).map(p=>['ink',p]),...SCN.filter(g=>OPEN_SCENES.includes(g.id)&&sceneOwned(g.id)).map(g=>['scn',g])],
       html:([k,x])=>k==='scn'?`<button type="button" class="cm-cell" data-cm-scene="${x.id}"><span class="art">${sceneArt(x.id)}</span><span class="nm">${x.label}</span><small>${S.scene===x.id?'In use':'Use it'}</small></button>`:k==='sty'?`<button type="button" class="cm-cell" data-wear="${x.id}"><span class="art"><span class="style-swatch ${x.id}"></span></span><span class="nm">${x.name}</span><small>${wearOf()[x.cat]===x.id?'Worn':'Wear it'}</small></button>`:
@@ -15247,6 +15827,7 @@ const ADS=[{"id":"nocturne","name":"Nocturne No. 9","tag":"A parfum for the even
 const SHOP_TABS=[['offer','Daily offer','tag'],['new','New arrivals','spark'],['stickers','Stickers','sticker'],['styles','Book styles','book'],['plush','Plushies','bear'],['flowers','Flowers','flower',1],['vases','Vases','vase',1],['decor','Ornaments','lamp'],['scenes','Scenes','scene'],['books','Sudoku books','books'],['patron','The Patron’s Counter','banknote']];   /* the last: the only things bought with real money */
 const SHOP_TEST=/[?&]test\b/.test(location.search);let shopDealsOn=!SHOP_TEST;   /* the tests run with steady prices unless they ask for sales */
 const dayNo=(t=Date.now())=>{const d=new Date(t);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const day5=(t=Date.now())=>dayNo(t-5*36e5);   /* the shop's and the television's day: it turns over at 5:00 in the morning, local time */
 const adDay=()=>dayNo(Date.now()-5*36e5);   /* posters go up at five in the morning, with the post: before that it is still yesterday's wall */
 /* what came in when: new arrivals for a month after */
 const shopAdded=key=>key==='sty:pink'?'2026-12-02':/^stk:a-/.test(key)||/^sty:(onyx|midnight|oxblood|jade|tassel|buckle)$/.test(key)||/^ink:/.test(key)?'2026-11-06':/^(or|sc):/.test(key)?'2026-11-07':null;
@@ -15288,6 +15869,9 @@ function shopCat(){const L=[],k=stk(),ps=plushState(),fs=floraState(),btn=(a,t,d
   PlushCast.CAST.forEach(C=>L.push({key:'pl:'+C.id,tab:'plush',hid:!plushShown(C.id)||xmasHid(C.xmas,ps.own[C.id]!=null),xm:C.xmas,name:C.name,price:C.price,blurb:C.tag,own:ps.own[C.id]!=null,legacy:`data-buy-plush="${C.id}"`,plush:C.id,
     k3:'plush',art:`<div class="art"><img class="plush-art" data-plush="${C.id}" src="${plushArt(C.id)}" alt=""></div>`,
     give:()=>{ps.own[C.id]=C.startBond;ps.life=ps.life||{};ps.life[C.id]=C.startLife||0;if(!ps.lifeAt)ps.lifeAt=Date.now();ps.cur=C.id;ps.tvEmpty=0},use:()=>btn(`data-hold-plush="${C.id}"`,'Hold')}));
+  {const left=tkLeft();L.push({key:'tk:day',tab:'tickets',name:left===TK_DAY||left===0?'A ticket':`A ticket · ${left} left today`,price:TICKET_PRICE,blurb:`A red admit-one, up to ${TK_DAY} a day. For the ticket machine in the corner of the bookstore.`,
+    many:left>0?1:0,own:left===0,max:left,have:S.tickets|0,art:`<div class="art tk-art">${ticketSVG('shop',(S.tickets|0)*37+1009)}</div>`,
+    give:()=>{if(tkLeft()<1)return;S.tkN=TK_DAY-tkLeft()+1;S.tkDay=day5();S.tickets=(S.tickets|0)+1},use:()=>'<span class="price tk-again">again tomorrow</span>'})}   /* three a day; sold out it stays on the shelf */
   L.push({key:'hat:santa',tab:'plush',name:'Santa hat',price:15,blurb:'Red felt with a white bobble. It fits every plushie, and ears come through it. One hat for one head.',many:1,have:S.hats|0,xm:1,hid:xmasHid(1,(S.hats|0)>0),legacy:'data-buy-hat="1"',
     k3:'cut',art:`<div class="art"><img class="plush-art" src="${Xmas.objArt('hat')}" alt=""></div>`,give:()=>{S.hats=Math.min(99,(S.hats|0)+1)}});
   Flora.FLOWERS.forEach(F=>L.push({key:'fl:'+F.id,tab:'flowers',hid:!S.flowers,name:F.name,price:F.price,blurb:F.blurb,many:1,have:floraHave(F.id),legacy:`data-buy-flower="${F.id}"`,
@@ -16486,13 +17070,15 @@ const priceOf=(it,D=shopDeals())=>{const d=D[it.key];return d?Math.max(1,Math.ro
 const basket=()=>S.basket||(S.basket=[]);
 const canHave=it=>!!it&&!it.hid&&(it.many||!it.own);
 /* paying: the coins go, each thing is given, and the house catches up (the plushie sits down, the book is restyled, the vase appears) */
-function shopGive(lines){const D=shopDeals(),L=lines.map(([key,n])=>[shopItem(key),n]).filter(([it])=>canHave(it));const total=L.reduce((a,[it,n])=>a+priceOf(it,D)*n,0);
+function shopGive(lines){const D=shopDeals(),L=lines.map(([key,n])=>{const it=shopItem(key);return[it,it&&it.max!=null?Math.min(n,it.max):n]}).filter(([it,n])=>canHave(it)&&n>0);   /* a thing with a day's limit: no more than is left */const total=L.reduce((a,[it,n])=>a+priceOf(it,D)*n,0);
   if(!L.length||S.coins<total)return null;S.coins-=total;let plush=null,vase=0;const books=[];
   for(const [it,n] of L){for(let i=0;i<n;i++)it.give();if(it.plush)plush=it.plush;if(it.vase)vase=1;if(it.book)books.push(it.book)}
-  S.rcNo=(S.rcNo|0)+1;const rc={id:'rc'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),when:Date.now(),no:S.rcNo,rows:L.map(([it,n])=>[it.name,n,priceOf(it,D)*n]),total,left:S.coins,st:RECEIPTS[S.receiptStyle]?S.receiptStyle:'thermal'};
+  const bonus=Math.floor(total/BONUS_PER);if(bonus)S.tickets=(S.tickets|0)+bonus;   /* a free ticket for every 99 coins of one purchase; what is left over does not carry */
+  S.rcNo=(S.rcNo|0)+1;const rc={id:'rc'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),when:Date.now(),no:S.rcNo,rows:[...L.map(([it,n])=>[it.name,n,priceOf(it,D)*n]),...(bonus?[[`Free ticket${bonus>1?'s':''} (every ${BONUS_PER} coins)`,bonus,0]]:[])],total,left:S.coins,st:RECEIPTS[S.receiptStyle]?S.receiptStyle:'thermal'};
   S.receipts=[rc,...(S.receipts||[])].slice(0,60);   /* kept in the Archive drawer */
   sfx.purchase();save();render();if(plush)renderPlushIcon(true);if(vase)renderVaseIcon();
-  return{total,plush,books,count:L.reduce((a,[,n])=>a+n,0),rc}}
+  if(bonus)setTimeout(()=>toast(`${bonus} free ticket${bonus>1?'s':''} for spending ${total} coins`,3600),900);
+  return{total,plush,books,count:L.reduce((a,[,n])=>a+n,0),rc,bonus}}
 
 const SHOP_TURN_MARGIN=14;   /* px round a thing in the shop where a drag still turns it */
 function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watch(1500);if(!adsOff())adsBegin();koiLive();
@@ -16505,7 +17091,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     /* the shop window slides back out to the right; it stops being a .veil at once, so nothing waits on it */
     if(reduced){rm();return}v.classList.remove('veil');v.classList.add('shop-leave');setTimeout(rm,300)}}
   if(shopTuneNow()!=='off'){const t=shopTuneNow();ShopTunes.play(t,{delay:door?1.1:.9,fade:1.6,shop:true,...shopTuneOpts(t)})}   /* the music comes up once the bell has rung */
-  v.innerHTML=`<div class="toc shop${shopXmasOn()?' xmas':''}" role="dialog" aria-label="Bookstore"><div class="awning" aria-hidden="true"></div>${shopXmasOn()?shopXmas():''}<h2>Bookstore</h2><p class="slogan">More than just Books!</p>
+  v.innerHTML=`<div class="toc shop${shopXmasOn()?' xmas':''}" role="dialog" aria-label="Bookstore"><div class="awning" aria-hidden="true"></div>${shopXmasOn()?shopXmas():''}${gachaBtn()}<button type="button" class="shop-album" data-salbum aria-label="The Stamp Album" title="The Stamp Album">${stampAlbumIcon()}</button><h2>Bookstore</h2><p class="slogan">More than just Books!</p>
     <div class="shop-tabs" data-tabstrip><b class="padhint" data-tabstep="-1" aria-hidden="true"></b><div class="tabs-row" role="tablist"></div><b class="padhint" data-tabstep="1" aria-hidden="true"></b></div>
     <div class="shop-body"></div>
     <div class="shop-foot"><button class="px close" aria-label="Back to the book">${spr('undo')}<span>Back</span></button>
@@ -16548,8 +17134,8 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     if(e.key==='Escape'&&rcEnd&&v.querySelector('.rc-wrap')){e.preventDefault();e.stopPropagation();rcEnd();return}
     if(e.key==='Escape'&&desc){e.preventDefault();e.stopPropagation();closeDesc()}},true);
   const card=(it,D,extra='')=>{const d=D[it.key],p=priceOf(it,D),own=!it.many&&it.own,short=Math.max(0,p-S.coins),inB=basket().find(l=>l.k===it.key);
-    const sold=extra==='sel'&&!it.many&&it.own;   /* bought today from today's selection */
-    const badge=sold?'<i class="badge sold">Sold</i>':d?`<i class="badge sale">−${Math.round(d.off*100)}%</i><i class="badge-ends">${d.left?d.left===1?'until tomorrow':`${d.left+1} days left`:'ends tonight'}</i>`:shopIsNew(it.key)?'<i class="badge new">New!</i>':'';
+    const sold=extra==='sel'&&!it.many&&it.own||it.key==='tk:day'&&it.own;   /* bought today from today's selection */
+    const badge=sold?`<i class="badge sold">${it.key==='tk:day'?'Sold out':'Sold'}</i>`:d?`<i class="badge sale">−${Math.round(d.off*100)}%</i><i class="badge-ends">${d.left?d.left===1?'until tomorrow':`${d.left+1} days left`:'ends tonight'}</i>`:shopIsNew(it.key)?'<i class="badge new">New!</i>':'';
     const lab=own?`${it.name}: yours. Hold for more`:inB&&!it.many?`${it.name}: in the basket. Hold for more`:`${it.name}, ${p} coins: tap to put it in the basket, hold for more`;
     return`<div class="item${own?' owned':''}${sold?' sold':''}${d&&!own?' sale':''}${short&&!own?' unaffordable':''}${inB?' inb':''}${it.k3?' k3-'+it.k3:''}" data-key="${it.key}" ${own?'':it.legacy} role="button" tabindex="0" aria-label="${lab}">${badge}`+
       (inB?`<i class="inb-mark" aria-hidden="true">${spr('basket')}${it.many&&inB.n>1?`<b>${inB.n}</b>`:''}</i>`:'')+
@@ -16615,7 +17201,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     const inApp=!!(window.NinesApp||window.NINES_APP),cursors=inApp?'':card(cursorPackArt(),'Gold and ink cursors','The book’s pointer, hourglass and pen for your Windows computer: seventeen cursors, two of them animated, with an installer.',
       packRow(CURSOR_SHOP_URL))+card(frostPackArt(),'Hearth and Frost cursors','The Christmas pointers for your Windows computer: a frosted nib with holly, a knitted mitten, a snow globe that swirls and a candle that flickers. Seventeen cursors, two of them animated, with an installer.',packRow(FROST_SHOP_URL));
     return`<p class="offer-note">Everything else in the bookstore is paid in coins. Here, with real money${inApp?', through Google Play':''}: it keeps the bookstore open.</p>`+
-      sec('The Patron’s Counter','real money',`<div class="patron">${card(noAdsArt(),'No ads, for a lifetime','No commercials in the bookstore and none on the television, on every phone you use with this Google account. The television still pays its coins, without the ad.',foot,own)}
+      sec('The Patron’s Counter','real money',`<div class="patron">${card(noAdsArt(),'No ads, for a lifetime','No commercials in the bookstore and none on the television, on every phone you use with this Google account. The television still gives its tickets, without the ad.',foot,own)}
         ${inApp&&!sapp?'':card(stickerPackArt(),'The Book of Nines stickers','Thirty stickers for WhatsApp: Pookie, Grump, Cloud and Awa say yay, hmph, love u, nighty night and one more page.',sfoot,kOwn)}${cursors}</div>`)+
       (app&&!(own&&kOwn)?'<button type="button" class="pc-restore pc-privacy" data-restore>Already bought something? Restore</button>':'')+
       (privacy?'<button type="button" class="pc-restore pc-privacy" data-adprivacy>Ad privacy choices</button>':'')};
@@ -16625,7 +17211,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
       /* a peek at every shelf: what is on sale there first, then what the player has not got, four at most; the sign goes to the whole shelf */
       const peek=t=>{const all=by(t),R=mulberry(dayNo()*53+t.length*101),mix=all.map(it=>[(D[it.key]?0:canHave(it)?1:2)+R()*.9,it]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return mix.filter(it=>!shown.has(it.key)).slice(0,4)};
       return`<p class="offer-note"><b>${m}</b> · ${SEASON_NOTE[new Date().getMonth()]} · the Year of the ${ya[0].toUpperCase()+ya.slice(1)}</p>`+
-        sec('Today’s selection','',shelf(pick,D,'sel'))+(adsOff()?'':sec('Commercials','',adShelf()))+
+        sec('Today’s selection','',shelf((tk=>tk?[tk,...pick.slice(0,3)]:pick)(L.find(it=>it.key==='tk:day')),D,'sel'))+(adsOff()?'':sec('Commercials','',adShelf()))+
         (fresh.length?secTo('New arrivals','just in','new',shelf(fresh4,D)):'')+
         tabs().filter(([id])=>id!=='offer'&&id!=='new').map(([id,label])=>{const list=peek(id);return list.length?secTo(label,'','',shelf(list,D),id):''}).join('')}
     if(cur==='new'){const fresh=L.filter(it=>shopIsNew(it.key)),nx=releaseOn?relNext():null,
@@ -16643,9 +17229,9 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     return`<h3>Your basket<b></b><em>${L.reduce((a,[,n])=>a+n,0)} things</em></h3><div class="bsk-list">`+L.map(([it,n,key])=>`<div class="bline">${it.art}<span class="nm">${it.name}${D[key]?` <i class="badge sale in">−${Math.round(D[key].off*100)}%</i>`:''}</span>
         ${it.many?`<span class="qty"><button data-dec="${key}" aria-label="One fewer">−</button><b>${n}</b><button data-inc="${key}" aria-label="One more">+</button></span>`:'<span class="qty"></span>'}
         <span class="lp"><i class="coin"></i>${priceOf(it,D)*n}</span><button class="rm" data-rm="${key}" aria-label="Take ${it.name} out of the basket">×</button></div>`).join('')+
-      `</div><div class="btotal"><span>Total</span><span><i class="coin"></i><b>${total}</b></span></div>${short?`<p class="need center">${short} more needed</p>`:''}
+      `</div><div class="btotal"><span>Total</span><span><i class="coin"></i><b>${total}</b></span></div>${short?`<p class="need center">${short} more needed</p>`:''}<p class="bonus center">${Math.floor(total/BONUS_PER)?`This earns ${Math.floor(total/BONUS_PER)} free ticket${Math.floor(total/BONUS_PER)>1?'s':''}`:`${BONUS_PER-total} coins more in this basket for a free ticket`}</p>
       <div class="bpay"><button class="px close keep" data-keep>Keep shopping</button><button class="px pay" data-pay ${short?'disabled':''}>Pay ${total} coins</button></div>`};
-  const paint=(keep)=>{const y=keep?body.scrollTop:0;
+  const paint=(keep)=>{const y=keep?body.scrollTop:0;{const g=v.querySelector('.shop-gacha');if(g&&g.querySelector('.sg-n')?.textContent!==String(S.tickets|0||''))g.outerHTML=gachaBtn()}   /* the machine's count follows a ticket bought just now */
     row.innerHTML=tabs().map(([id,label,ico])=>`<button class="shop-tab t-${id}${id===cur&&view==='shelf'?' on':''}" role="tab" aria-selected="${id===cur&&view==='shelf'}" data-tab="${id}" aria-label="${label}" title="${label}">${spr(ico)}<span>${label}</span></button>`).join('');
     v.querySelectorAll('[data-tabstep]').forEach(b=>b.textContent=typeof PadSets!=='undefined'?PadSets.label(b.dataset.tabstep<0?'LB':'RB',PAD.fam):'');
     body.innerHTML=view==='basket'?basketView():shelfView();fitAds();body.scrollTop=y;if(keep&&desc)openDesc(desc);else closeDesc();
@@ -16662,6 +17248,8 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     if(r.books.length)toast(`${r.books.join(' and ')} ${r.books.length>1?'are':'is'} now on the Commode Shelf.`);else if(r.count>1)toast(`Paid ${r.total} coins for ${r.count} things.`);return false};
   paint();shopRepaint=()=>{if(v.isConnected)paint(true)};posterAds.open(v,body);
   v.addEventListener('click',e=>{const t=e.target;if(performance.now()-(v._swiped||0)<400&&t.closest('.shop-body'))return;   /* the end of a swipe is not a tap on whatever it ended over */
+    if(t.closest('[data-gacha]')){sfx.tick();openGacha(true);return}
+    if(t.closest('[data-salbum]')){sfx.tick();openStampAlbum();return}   /* the stamps won from the ticket machine */   /* the machine comes up over the bookstore, which darkens behind it */
     if(t.closest('[data-buy-noads]')){sfx.tick();try{window.NinesApp.buyNoAds()}catch(x){toast('Google Play is not reachable right now.',3000)}return}
     const bi=t.closest('[data-buy-item]');if(bi){sfx.tick();try{window.NinesApp.buyItem(bi.dataset.buyItem)}catch(x){toast('Google Play is not reachable right now.',3000)}return}
     if(t.closest('[data-add-stickers]')){sfx.tick();try{window.NinesApp.addStickers()}catch(x){toast('WhatsApp is not reachable right now.',3000)}return}
@@ -17006,7 +17594,7 @@ function startPlacing(id){if(!(stk().owned[id]>0))return;placing={id,x:50,y:44,r
 function startArranging(){placing=null;selSticker=-1;enterStickering();renderStickers()}
 /* the sticker mode: the box comes out, the cover or the page takes stickers, and swipes turn the pages under them */
 function enterStickering(){if(stickering)return;stickering=true;if(immersed)setImmersed(false);closePops();board.classList.add('stickering');document.body.classList.add('stickering');$('#placebar').hidden=false;applyTray()}
-function endEdit(){placing=null;stickering=false;selSticker=-1;$('#placebar').hidden=true;board.classList.remove('stickering','placing');document.body.classList.remove('stickering');applyTray();
+function endEdit(){closeStkMenu();placing=null;stickering=false;selSticker=-1;$('#placebar').hidden=true;board.classList.remove('stickering','placing');document.body.classList.remove('stickering');applyTray();
   const k=stk();for(const key of Object.keys(k.pages))if(!k.pages[key].length)delete k.pages[key];renderStickers();save()}
 const TRAY_SIDES=['bottom','right','top','left'];
 function applyTray(){const side=TRAY_SIDES.includes(S.stkBox)?S.stkBox:'bottom',b=$('#placebar');b.dataset.side=side;TRAY_SIDES.forEach(x=>document.body.classList.toggle('tray-'+x,stickering&&x===side));
@@ -17015,7 +17603,8 @@ function renderTray(){const b=$('#placebar');board.classList.toggle('placing',!!
   $('#pbDrawer').innerHTML=owned.length?owned.map(([id,n])=>{const st=STK.find(x=>x.id===id);return st?`<button type="button" data-pick="${id}" class="${placing&&placing.id===id?'on':''}" title="${st.name}" aria-label="${st.name}, ${n} in the drawer">${stickSVG(st)}<b>${n}</b></button>`:''}).join(''):'<button type="button" class="pb-shop" data-shop>Drawer empty · to the shop</button>';
   $('#placeStick').hidden=!placing||!s;const x=$('#placeCancel');x.hidden=!placing&&selSticker<0;x.title=x.ariaLabel=placing?'Put it back in the drawer':'Peel it off';
   b.querySelectorAll('[data-turn]').forEach(t=>t.disabled=!placing&&selSticker<0);
-  $('#placeMsg').textContent=!s?'Stickers go on the cover and on the pages of the book: swipe to one.':placing?'Drag it into place and turn it, then stick it. Swipe to turn the page.':selSticker>=0?'Drag to move, turn with the handle; ✕ peels it off.':`Tap a sticker in the box to add one, or one on the ${s.key==='cover'?'cover':'page'} to move it. Swipe to turn the page.`}
+  b.querySelectorAll('[data-layer]').forEach(t=>{t.hidden=!!placing||selSticker<0;t.disabled=!s||s.list.length<2})   /* only for a sticker already on the page */;
+  $('#placeMsg').textContent=!s?'Stickers go on the cover and on the pages of the book: swipe to one.':placing?'Drag it into place and turn it, then stick it. Swipe to turn the page.':selSticker>=0?'Drag to move (it comes out on top), turn with the handle; hold it to send it to the back; ✕ peels it off.':`Tap a sticker in the box to add one, or one on the ${s.key==='cover'?'cover':'page'} to move it. Swipe to turn the page.`}
 const HANDLE='<i class="rot-handle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.2-5.1"/><path d="M17 2.5v4.6h-4.6"/></svg></i>';
 function renderHover(){const s=placing&&stkSurface();document.querySelectorAll('.sticker.hover').forEach(e=>{if(!s||e.parentElement!==s.box)e.remove()});if(!s)return;
   const st=STK.find(x=>x.id===placing.id);if(!st)return;let e=s.box.querySelector('.sticker.hover');if(!e||e.dataset.id!==placing.id){e?.remove();e=document.createElement('div');e.className='sticker hover'+(st.tape?' tapebit':'');e.dataset.id=placing.id;e.innerHTML=stickSVG(st)+HANDLE;s.box.appendChild(e)}
@@ -17027,11 +17616,22 @@ function stickIt(){if(!placing)return;const s=stkSurface();if(!s)return;const k=
   if(e&&!reduced)e.animate([{transform:`translate(-50%,-50%) rotate(${r}deg) scale(1.18)`,filter:'drop-shadow(5px 14px 7px rgba(0,0,0,.38))'},{transform:`translate(-50%,-50%) rotate(${r}deg) scale(.93)`,offset:.65},{transform:`translate(-50%,-50%) rotate(${r}deg) scale(1)`}],{duration:300,easing:'cubic-bezier(.3,.7,.4,1)'});
   sfx.stamp();save()}
 function peelOff(i){const s=stkSurface();if(!s)return;const p=s.list.splice(i,1)[0];if(!p)return;stk().owned[p.id]=(stk().owned[p.id]||0)+1;selSticker=-1;renderStickers();sfx.erase();save()}
+/* a sticker can lie on another: the list order is the stack, the last one on top. layerSticker moves one to the top or the bottom */
+function layerSticker(i,where){const s=stkSurface();if(!s||i<0||i>=s.list.length)return;const last=s.list.length-1;if(where==='front'?i===last:i===0){closeStkMenu();return}
+  const p=s.list.splice(i,1)[0];if(where==='front')s.list.push(p);else s.list.unshift(p);selSticker=where==='front'?s.list.length-1:0;closeStkMenu();renderStickers();sfx.tick();save()}
+let stkMenu=null;
+function closeStkMenu(){stkMenu?.remove();stkMenu=null}
+/* a long press on a sticker opens a little menu beside it */
+function openStkMenu(i,el){closeStkMenu();const r=el.getBoundingClientRect(),m=document.createElement('div');m.className='stk-menu';m.setAttribute('role','menu');
+  m.innerHTML='<button type="button" role="menuitem" data-lay="front">Bring to front</button><button type="button" role="menuitem" data-lay="back">Send to back</button>';
+  document.body.appendChild(m);const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';m.style.top=(r.top-h-8>6?r.top-h-8:r.bottom+8)+'px';
+  m.addEventListener('pointerdown',e=>e.stopPropagation());m.addEventListener('click',e=>{const b=e.target.closest('[data-lay]');if(b)layerSticker(i,b.dataset.lay)});stkMenu=m;navigator.vibrate?.(12)}
+addEventListener('pointerdown',e=>{if(stkMenu&&!e.target.closest('.stk-menu'))closeStkMenu()},true);
 function turnBy(d){if(placing){placing.r+=d;renderHover();sfx.tick();return}const s=stkSurface(),p=s&&s.list[selSticker];if(p){p.r=tidyTurn((p.r||0)+d);renderStickers();save();sfx.tick()}}
 $('#placeStick').addEventListener('click',stickIt);$('#placeCancel').addEventListener('click',()=>{if(placing){placing=null;renderStickers();sfx.erase()}else if(selSticker>=0)peelOff(selSticker)});
 $('#placeDone').addEventListener('click',endEdit);
 $('#placeSide').addEventListener('click',()=>{S.stkBox=TRAY_SIDES[(TRAY_SIDES.indexOf(S.stkBox)+1)%4]||'bottom';applyTray();sfx.toggle();save()});
-$('#placebar').addEventListener('click',e=>{const t=e.target.closest('[data-turn]');if(t){turnBy(+t.dataset.turn);return}const pk=e.target.closest('[data-pick]');if(pk){startPlacing(pk.dataset.pick);return}if(e.target.closest('[data-shop]'))openShop('stickers')});
+$('#placebar').addEventListener('click',e=>{const t=e.target.closest('[data-turn]');if(t){turnBy(+t.dataset.turn);return}const ly=e.target.closest('[data-layer]');if(ly){layerSticker(selSticker,ly.dataset.layer);return}const pk=e.target.closest('[data-pick]');if(pk){startPlacing(pk.dataset.pick);return}if(e.target.closest('[data-shop]'))openShop('stickers')});
 coverEl.addEventListener('click',e=>{if(stickering)e.stopImmediatePropagation()},true);
 /* a swipe in the sticker mode turns the page (or opens and shuts the book) under whatever is in hand */
 function turnUnder(fwd){if(flipping)return;if(!opened){if(fwd&&!introOn())openBook();return}pageTurn(fwd)}
@@ -17054,7 +17654,7 @@ function wireStickerLayer(box){const pts=new Map();let mv=null,drag=null,gest=nu
    const now=performance.now();if(selSticker!==i){selSticker=i;renderStickers()}const el2=box.querySelector(`[data-i="${i}"]`);
    if(e.target.closest('.rot-handle')){const p=list()[i],c=centre(p.x,p.y);drag={el:el2,i,turn:true,c,a0:Math.atan2(e.clientY-c.y,e.clientX-c.x),r0:p.r||0,moved:true};return}
    if(now-lastTap.t<320&&lastTap.i===i){lastTap={i:-1,t:0};drag=null;gest=null;peelOff(i);return}
-   lastTap={i,t:now};drag={el:el2,i,x:e.clientX,y:e.clientY,moved:false}});
+   lastTap={i,t:now};drag={el:el2,i,x:e.clientX,y:e.clientY,moved:false};const d0=drag;d0.lp=setTimeout(()=>{if(drag===d0&&!d0.moved&&pts.size===1){d0.menu=true;openStkMenu(i,el2)}},550)});
  box.addEventListener('pointermove',e=>{if(!live()||!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
    if(placing){if(!mv)return;
      if(mv.kind==='twist'&&pts.size>=2)placing.r=mv.r0+(twist()-mv.a0)*180/Math.PI;
@@ -17063,14 +17663,16 @@ function wireStickerLayer(box){const pts=new Map();let mv=null,drag=null,gest=nu
      renderHover();return}
    if(!drag)return;const p=list()[drag.i];if(!p)return;
    if(drag.turn){p.r=drag.r0+(Math.atan2(e.clientY-drag.c.y,e.clientX-drag.c.x)-drag.a0)*180/Math.PI;drag.el.style.setProperty('--rot',p.r+'deg');return}
-   if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6)drag.moved=true;const q=at(e);p.x=clamp(q.x);p.y=clamp(q.y);drag.el.style.left=p.x+'%';drag.el.style.top=p.y+'%'});
+   if(drag.menu)return;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.moved=true;clearTimeout(drag.lp)}const q=at(e);p.x=clamp(q.x);p.y=clamp(q.y);drag.el.style.left=p.x+'%';drag.el.style.top=p.y+'%'});
  const lift=e=>{if(!pts.delete(e.pointerId))return;
    if(pts.size){if(mv?.kind==='twist'){const q=[...pts.values()][0],r=box.getBoundingClientRect();mv={kind:'move',dx:placing.x-(q.x-r.left)/r.width*100,dy:placing.y-(q.y-r.top)/r.height*100}}return}
    const g=gest,f=e.type==='pointerup'&&g&&!(mv&&mv.kind!=='move')&&!(drag&&drag.turn)?flick(g,e):0;gest=null;mv=null;held(false);
    if(f){/* a swipe: whatever moved with the finger goes back where it was, and the page turns underneath */
-     if(placing&&g.before)Object.assign(placing,g.before);if(drag&&g.pos){const p=list()[drag.i];if(p)Object.assign(p,g.pos)}drag=null;lastTap={i:-1,t:0};renderStickers();turnUnder(f>0);return}
+     if(placing&&g.before)Object.assign(placing,g.before);if(drag)clearTimeout(drag.lp);if(drag&&g.pos){const p=list()[drag.i];if(p)Object.assign(p,g.pos)}drag=null;lastTap={i:-1,t:0};renderStickers();turnUnder(f>0);return}
    if(placing){placing.r=tidyTurn(placing.r);renderHover()}
-   if(drag){if(drag.turn){const p=list()[drag.i];if(p)p.r=tidyTurn(p.r)}if(drag.moved)lastTap={i:-1,t:0};drag=null;save();renderStickers()}};
+   if(drag){clearTimeout(drag.lp);if(drag.menu){drag=null;lastTap={i:-1,t:0};return}if(drag.turn){const p=list()[drag.i];if(p)p.r=tidyTurn(p.r)}
+     if(drag.moved){lastTap={i:-1,t:0};const L=list();if(!drag.turn&&drag.i<L.length-1){L.push(L.splice(drag.i,1)[0]);selSticker=L.length-1}}   /* what you move last lies on top */
+     drag=null;save();renderStickers()}};
  box.addEventListener('pointerup',lift);box.addEventListener('pointercancel',lift)}
 wireStickerLayer($('#stickers'));wireStickerLayer($('#pstickers'));wireStickerLayer(vst());
 /* the shop is a miniature bookstore in the corner, in one of four designs (Design → Bookstore) */
@@ -17264,7 +17866,7 @@ function normaliseSave(d){
   n.glyph=GLY.some(x=>x.id===d.glyph)?d.glyph:'num';n.scene=SCN.some(x=>x.id===d.scene)||(typeof SceneDrafts==='object'&&SceneDrafts.byId[d.scene])?d.scene:'cloth';n.scale=SCALES.some(x=>x.id===d.scale)?d.scale:'whole';n.mag=d.mag==='model'?'model':'flat';
   n.dark=d.dark===true;n.lth=['smooth','grain','croc','linen'].includes(d.lth)?d.lth:(d.leather?'grain':'smooth');n.ppr=['vellum','laid','parchment','fibre'].includes(d.ppr)?d.ppr:'vellum';n.lostStamp=d.lostStamp===true;n.moon=d.moon!==false;n.shape=['phone','tablet'].includes(d.shape)?d.shape:'auto';n.bo3hud=d.bo3hud==='sword'?'sword':'bomb';
   n.sound=d.sound!==false;n.coins=Number.isFinite(+d.coins)?Math.max(0,Math.floor(+d.coins)):5;
-  n.pages={};for(const[id,pg]of Object.entries(obj(d.pages)).sort((a,b)=>(a[0]===d.block?-1:b[0]===d.block?1:(+b[1]?.made||0)-(+a[1]?.made||0))).slice(0,PAGE_CAP))if(pg&&/^pg[A-Z0-9]{8}$/.test(id)&&typeof pg.grid==='string'&&/^[1-9.]{81}$/.test(pg.grid))n.pages[id]={id,src:['mine','received','match'].includes(pg.src)?pg.src:'received',title:plain(pg.title,40)||'A page',by:plain(pg.by,24),byId:PID_RE.test(pg.byId||'')?pg.byId:'',grid:pg.grid,made:+pg.made||0,who:plain(pg.who,24)};
+  n.pages={};for(const[id,pg]of Object.entries(obj(d.pages)).sort((a,b)=>(a[0]===d.block?-1:b[0]===d.block?1:(+b[1]?.made||0)-(+a[1]?.made||0))).slice(0,PAGE_CAP))if(pg&&/^pg[A-Z0-9]{8}$/.test(id)&&typeof pg.grid==='string'&&/^[1-9.]{81}$/.test(pg.grid))n.pages[id]={id,src:['mine','received','match','gacha'].includes(pg.src)?pg.src:'received',title:plain(pg.title,40)||'A page',by:plain(pg.by,24),byId:PID_RE.test(pg.byId||'')?pg.byId:'',grid:pg.grid,made:+pg.made||0,who:plain(pg.who,24),...(pg.src==='gacha'?{rar:Gacha.TIERS.some(t=>t.id===pg.rar)?pg.rar:'N',...(pg.paid?{paid:1}:{}),...(pg.w!=null?{w:pg.w?1:0}:{})}:{})};
   n.archived={};for(const id of Object.keys(obj(d.archived)))if(BLOCKS[id]||n.pages[id])n.archived[id]=1;
   n.history=[];for(const h of arr(d.history).slice(0,60))if(h&&typeof h.grid==='string'&&/^[1-9.]{81}$/.test(h.grid))n.history.push({id:/^pg[A-Z0-9]{8}$/.test(h.id)?h.id:pageId(),when:+h.when||0,mode:String(h.mode||'duel').slice(0,8),who:plain(h.who,40),whoId:String(h.whoId||'').slice(0,60),code:String(h.code||'').slice(0,8),grid:h.grid,done:!!h.done,sheet:+h.sheet||1,archived:!!h.archived});
   /* the books bought for the library. For a few hours on 6 Nov 2026 the library icon's choice was saved under the same name and wrote over them;
@@ -17344,6 +17946,12 @@ function normaliseSave(d){
     for(const [k,w] of Object.entries(obj(g.wait)).slice(0,100))if(bid.test(k)&&w&&typeof w.code==='string'&&w.code.length<16000&&/^NG[23]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(w.code))n.gift.wait[k]={code:w.code};
     for(const [k,c] of Object.entries(obj(g.spare)).slice(0,400))if(/^[opc]:[A-Za-z0-9_-]{1,30}$/.test(k)&&(c|0)>0)n.gift.spare[k]=Math.min(999,c|0);
     for(const r of (Array.isArray(g.got)?g.got:[]).slice(0,200))if(r&&bid.test(r.id||'')&&+r.at>0&&Array.isArray(r.items))n.gift.got.push({id:r.id,from:String(r.from||'').replace(/[|<>"&]/g,'').slice(0,18)||'A friend',at:+r.at,opened:+r.opened||0,items:r.items.slice(0,80).filter(i=>Array.isArray(i)&&/^[sfopc]$/.test(i[0])&&/^[A-Za-z0-9_-]{1,30}$/.test(i[1]||'')).map(i=>[i[0],i[1],Math.max(1,Math.min(99,i[2]|0))]),msg:String(r.msg||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,'').slice(0,600),w:Number.isInteger(r.w)?r.w:-1,...(gPgClean(r.pg)?{pg:gPgClean(r.pg)}:{})})}
+  {const w=obj(d.gwheel);if(Number.isInteger(w.no)&&w.no>=0&&Gacha.WHEELS[w.no]){const L={};for(const t of Gacha.TIERS)L[t.id]=Math.max(0,Math.min(Gacha.WHEELS[w.no][t.id]|0,Number.isInteger(w.left?.[t.id])?w.left[t.id]:Gacha.WHEELS[w.no][t.id]|0));n.gwheel={no:w.no,left:L}}}   /* the wheel and the cards left on it */
+  if(Number.isInteger(d.freeDay))n.freeDay=d.freeDay;n.gtray=arr(d.gtray).filter(x=>typeof x==='string'&&x.length<16).slice(0,9);   /* the free ticket's day; the cards waiting in the tray */
+  n.tickets=Number.isInteger(d.tickets)&&d.tickets>0?Math.min(9999,d.tickets):0;if(Number.isInteger(d.tkDay))n.tkDay=d.tkDay;if(Number.isInteger(d.tkN)&&d.tkN>=0)n.tkN=Math.min(TK_DAY,d.tkN);n.gachaNo=Number.isInteger(d.gachaNo)&&d.gachaNo>0?d.gachaNo:0;   /* tickets, the day's ticket bought, the machine's capsule numbers */
+  n.gachaPrizes=arr(d.gachaPrizes).filter(x=>x&&Gacha.TIERS.some(t=>t.id===x.tier&&(t.prize||t.id==='SR'))).slice(0,500).map(x=>({tier:x.tier,page:String(x.page||'').slice(0,12),at:+x.at||0}));   /* one-of-a-kind prizes won, waiting to be made */
+  {const st={};for(const[id,o]of Object.entries(obj(d.stamps)).slice(0,2000)){if(!/^[a-z0-9]{1,40}$/.test(id)||!o||typeof o!=='object')continue;let left=9;const e={};for(const f of ['SR','R','N']){const c=Math.min(left,Number.isInteger(o[f])&&o[f]>0?o[f]:0);if(c){e[f]=c;left-=c}}if(Object.keys(e).length)st[id]=e}if(Object.keys(st).length)n.stamps=st;
+   const nw=arr(d.stampNew).filter(x=>typeof x==='string'&&st[x]).slice(0,24);if(nw.length)n.stampNew=nw;if(typeof d.stampSer==='string'&&/^[a-z]{1,24}$/.test(d.stampSer))n.stampSer=d.stampSer}   /* the stamps won: at most 9 of any one, by the card they came from */
   n.hats=Number.isInteger(d.hats)&&d.hats>0?Math.min(99,d.hats):0;n.hatOn={};for(const id of Object.keys(obj(d.hatOn)))if(PlushCast.CAST.some(C=>C.id===id)&&Object.keys(n.hatOn).length<n.hats)n.hatOn[id]=1;
   if(typeof d.keyDay==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.keyDay))n.keyDay=d.keyDay;
   {const c=obj(d.xc);if(Number.isFinite(c.left)&&c.left>0&&c.left<=1)n.xc={left:c.left,lit:Number.isFinite(c.lit)&&c.lit>0?c.lit:0}}
@@ -20971,7 +21579,7 @@ function rateBtnSync(){let b=$('#rateBtn');const on=rateWaits();
   if(!b){b=document.createElement('button');b.id='rateBtn';b.className='ratebtn';b.type='button';b.setAttribute('aria-label','Rate the book');b.title='Rate the book';
     b.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path class="rb-s" d="M24 5l5.4 12 13 1.4-9.8 8.7 2.8 12.8L24 33.2l-11.4 6.7 2.8-12.8-9.8-8.7 13-1.4z"/><path class="rb-g" d="M38 4v6M35 7h6"/></svg>';
     b.addEventListener('click',e=>{e.stopPropagation();if(b._lock)return;b._lock=1;setTimeout(()=>b._lock=0,600);sfx.tick?.();b.classList.remove('tap');void b.offsetWidth;b.classList.add('tap');setTimeout(()=>rateAsk(true),reduced?0:220)});
-    document.body.appendChild(b);addEventListener('resize',rateBtnPlace);new MutationObserver(()=>requestAnimationFrame(rateBtnPlace)).observe(document.body,{attributes:true,attributeFilter:['class']})}
+    ($('#dayBtn')?.parentNode||document.body).appendChild(b);addEventListener('resize',rateBtnPlace);   /* with the day button, behind the windows */new MutationObserver(()=>requestAnimationFrame(rateBtnPlace)).observe(document.body,{attributes:true,attributeFilter:['class']})}
   rateBtnPlace();return b}
 setTimeout(rateBtnSync,0);
 /* "Later": the star over the binder's word flies up and shrinks onto the little star by the lamp */
@@ -21016,7 +21624,8 @@ function appMiniWaits(){let l=0;try{l=localStorage.getItem('nines.appBarLater')=
 function appMiniSync(){let m=$('#appMini');if(!appMiniWaits()){m?.remove();return null}
   if(!m){m=document.createElement('button');m.id='appMini';m.type='button';m.className='appmini';m.setAttribute('aria-label','The Book of Nines app');m.title='The Book of Nines app';m.innerHTML=APP_MINI;
     m.addEventListener('click',e=>{e.stopPropagation();sfx.tick?.();m.classList.add('tap');setTimeout(()=>{m.remove();appBar(true)},reduced?0:200)});
-    document.body.appendChild(m);addEventListener('resize',()=>lampSpot($('#appMini')));new MutationObserver(()=>requestAnimationFrame(()=>lampSpot($('#appMini')))).observe(document.body,{attributes:true,attributeFilter:['class']})}
+    ($('#dayBtn')?.parentNode||document.body).appendChild(m);addEventListener('resize',()=>lampSpot($('#appMini')))   /* on the day button's own layer: behind the bookstore and every other window */
+    ;;new MutationObserver(()=>requestAnimationFrame(()=>lampSpot($('#appMini')))).observe(document.body,{attributes:true,attributeFilter:['class']})}
   m.classList.remove('gone');lampSpot(m);return m}
 function appMiniFly(b){const m=appMiniSync(),ic=b.querySelector('.appbar-ic');if(!m||!ic||reduced)return;
   m.classList.add('arriving');const from=ic.getBoundingClientRect(),to=m.getBoundingClientRect();
@@ -21203,9 +21812,10 @@ const CHANNELS=[
 /* ---- ads, and the lifetime switch ----
    In the Android app a broadcast is a real rewarded ad (Google AdMob, through the NinesApp bridge) and the shop shows a banner along its foot;
    in the web and Claude editions a broadcast is a 6-second test card. "No ads, for a lifetime" is bought once with real money on Google Play
-   and gives the player a switch: off (where it starts once bought) means no ads anywhere, and the television pays its coins without one.
+   and gives the player a switch: off (where it starts once bought) means no ads anywhere, and the television gives its tickets without one.
    Either way the television pays for TV_DAILY broadcasts a day. */
-const TV_DAILY=10,TV_COINS=9;   /* nine coins a broadcast, ten a day */
+const TV_DAILY=9,TV_COINS=9,TICKET_PRICE=9,TK_DAY=3,BONUS_PER=99;
+const tkLeft=()=>S.tkDay===day5()?Math.max(0,TK_DAY-(S.tkN??1)):TK_DAY;   /* tickets the bookstore still sells today */   /* a ticket a broadcast, nine a day (TV_COINS: what a broadcast paid before tickets) */
 const NA=n=>{try{return!!window.NinesApp&&typeof window.NinesApp[n]==='function'}catch(e){return false}};
 function stickersOwned(){if(NA('itemOwned'))try{return!!window.NinesApp.itemOwned('stickers')}catch(e){}return false}
 /* WhatsApp's answer after "Add to WhatsApp": 'added', 'cancelled', 'error' or 'nowhatsapp' */
@@ -21215,8 +21825,8 @@ window.ninesStickers=state=>{nlog('stickers',state);if(state==='added'){toast('T
   try{shopRepaint&&shopRepaint()}catch(e){}};
 function noAdsOwned(){if(NA('noAdsOwned'))try{return!!window.NinesApp.noAdsOwned()}catch(e){}return!!(SHOP_TEST&&S.noAdsTest)}
 const adsOff=()=>noAdsOwned()&&S.adsOn!==1;
-const tvLeft=()=>S.tvWatch&&S.tvWatch.d===dayNo()?Math.max(0,TV_DAILY-S.tvWatch.n):TV_DAILY;
-const tvCounted=()=>{const d=dayNo();if(!S.tvWatch||S.tvWatch.d!==d)S.tvWatch={d,n:0};S.tvWatch.n++};
+const tvLeft=()=>S.tvWatch&&S.tvWatch.d===day5()?Math.max(0,TV_DAILY-S.tvWatch.n):TV_DAILY;
+const tvCounted=()=>{const d=day5();if(!S.tvWatch||S.tvWatch.d!==d)S.tvWatch={d,n:0};S.tvWatch.n++};
 const runCard=(T,onProgress,res)=>new Promise(ok=>{const t0=performance.now();const step=()=>{const f=Math.min(1,(performance.now()-t0)/T);onProgress(f);if(f<1)requestAnimationFrame(step);else ok(res)};requestAnimationFrame(step)});
 /* ---- web ads (Google AdSense / H5 Games Ads), the web edition only ----
    SWITCHED OFF until a domain and an AdSense account exist: put the publisher id (pub-…) and the ad unit's slot id below, and it
@@ -21542,7 +22152,10 @@ function openTV(){
     if(CHANNELS[n-1].live){sfx.tick();msg.textContent='';v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x===b));watch(true);return}   /* 5: back to the concert */
     S.tv=n;save();v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x===b));
     if(!tvLeft()){msg.textContent='';v.querySelector('#tvLeft').innerHTML=TV_ENOUGH;sfx.tick();return}   /* the day's broadcasts are watched */
-    if(!NinesAds.ready()){nlog('tv',`channel ${n}: no ad loaded yet`);adsBegin();msg.textContent='Tuning in… nothing is on the air yet. Try again in a moment.';return}
+    if(!NinesAds.ready()){nlog('tv',`channel ${n}: no ad loaded yet, waiting`);adsBegin();v.dataset.busy='1';msg.textContent='Tuning in…';v.querySelector('#tvScreen')?.classList.add('tv-tuning');   /* the next commercial is still on its way: the set keeps tuning in (up to ten seconds) and starts the moment it arrives */
+      const t0=performance.now();while(!NinesAds.ready()&&performance.now()-t0<10000&&v.isConnected)await new Promise(r=>setTimeout(r,300));
+      delete v.dataset.busy;v.querySelector('#tvScreen')?.classList.remove('tv-tuning');if(!v.isConnected)return;
+      if(!NinesAds.ready()){nlog('tv',`channel ${n}: still nothing after 10 s`);msg.textContent='Nothing is on the air yet. Try again in a moment.';return}msg.textContent=''}
     nlog('tv',`channel ${n}: tuning in (${tvLeft()} left today)`);
     v.dataset.busy='1';TVB.busy=true;PageMusic.check();sfx.tick();show.hidden=false;   /* a broadcast: the concert waits */
     {const xa=NinesAds.standIn()&&carolTime();   /* at Christmas, where there is no real commercial, the channel's own Christmas programme (xshows.js) */
@@ -21551,13 +22164,13 @@ function openTV(){
     await tvBuzz(v);   /* the set changes channel with a buzz and a burst of snow */
     await tvZoom(v,1);   /* then into the set, then the programme */
     let paid=false,thanks=false,was=S.coins;
-    try{await NinesAds.play(n,f=>{const bar=v.querySelector('#tvBar');if(bar)bar.style.width=(f*100)+'%'});tvCounted();was=S.coins;S.coins+=TV_COINS;save();paid=true;   /* kept at once; the counter shows it after the presentation */
+    try{await NinesAds.play(n,f=>{const bar=v.querySelector('#tvBar');if(bar)bar.style.width=(f*100)+'%'});tvCounted();S.tickets=(S.tickets|0)+1;save();paid=true;   /* kept at once; the counter shows it after the presentation */
       thanks=true}
     catch(e){nlog('tv',`channel ${n}: interrupted (${e.message})`);show.classList.remove('xshow');show.innerHTML=`<b>CH ${n}</b><small>The broadcast was interrupted.</small>`}
     if(v.isConnected){await tvSeen();await tvZoom(v,-1)}else{nlog('tv','the set was closed during the broadcast');v._zoom?.remove()}   /* and back out of it, once the page is in view again */
-    if(thanks&&v.isConnected&&!v.dataset.off){show.classList.remove('xshow');show.innerHTML=`<b>CH ${n}</b><small>Thanks for watching ${CHANNELS[n-1].n}.</small>`;v.querySelector('#tvLeft').innerHTML=tvLeft()?tvLeftText():TV_ENOUGH}   /* said once the room is steady, so nothing shifts while it zooms out */
+    if(thanks&&v.isConnected&&!v.dataset.off){show.classList.remove('xshow');show.innerHTML=`<b>CH ${n}</b><small>Thanks for making this game possible.</small>`;v.querySelector('#tvLeft').innerHTML=tvLeft()?tvLeftText():TV_ENOUGH}   /* said once the room is steady, so nothing shifts while it zooms out */
     tvUnzoom(v);   /* whatever the timing on the phone, the room is back at its own size before the coins come */
-    if(paid)await tvCoins(v,n,was);
+    if(paid)await tvTicket(v,n);
     delete v.dataset.busy;TVB.busy=false;PageMusic.check();tvTimer=setTimeout(()=>{if(show.isConnected){show.hidden=true;v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.dataset.ch==='5'));if(!v.dataset.dead)watch(true)}},2200);   /* and after it, the concert again */
   }));
 }
@@ -21602,7 +22215,7 @@ function tvZoom(v,dir){return new Promise(ok=>{
   a.onfinish=()=>{nlog('tv',`zoom ${dir>0?'in':'out'} finished`);if(dir<0){v._zin?.cancel();v._zin=null;a.cancel();v._zout=null;card.style.transformOrigin='';card.style.willChange='';snow.remove();v._zoom=null}
     else if(!NA('showRewarded')||adsOff())snow.animate([{opacity:1},{opacity:.12}],{duration:400,fill:'forwards'});   /* no real ad to cover it: the programme shows through the snow */
     ok()}})}
-const TV_ENOUGH='<b>Don’t watch too much television.</b> The channels pay again tomorrow.';
+const TV_ENOUGH='<b>Don’t watch too much television.</b> The channels give tickets again tomorrow.';
 /* the television's pay, presented like a page's sticker: nine gold coins burst out and spin, the player takes them, and they
    drop behind the set into the book's counter (the book opens first if it is shut, so the counter can be seen) */
 function coinSVG(i){return`<svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="tc${i}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff4c4"/><stop offset=".45" stop-color="#f2cd62"/><stop offset="1" stop-color="#a4741e"/></radialGradient></defs>
@@ -21631,16 +22244,240 @@ function tvCoins(tv,ch,was){nlog('tv',`coins for channel ${ch}: ${TV_COINS} (roo
     const hold=document.createElement('div');hold.className='cg-air';document.body.appendChild(hold);
     const cs=from.map((r,i)=>{const c=document.createElement('i');c.className='cg-fly';c.innerHTML=coinSVG('f'+i);c.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;hold.appendChild(c);return c});
     if(!opened){openBook();await new Promise(r=>setTimeout(r,2000))}
-    tv.classList.add('tv-peek');   /* the room behind the set shows: the coins fall into the book, behind the television */
+    const spot=tvSpot(tv);   /* the room stays dark and the set stays up: only the coin counter is lit, glowing, while the coins fall into it */
     await new Promise(r=>setTimeout(r,350));
     const to=$('#coins').getBoundingClientRect(),tx=to.left+to.width/2,ty=to.top+to.height/2;let got=0;
     await Promise.all(cs.map((c,i)=>new Promise(r=>{const b=c.getBoundingClientRect(),dx=tx-b.left-b.width/2,dy=ty-b.top-b.height/2;
       c.animate([{transform:'none'},{transform:`translate(${dx*.45}px,${dy*.45-90-Math.random()*60}px) scale(.8) rotate(${180+i*40}deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.32) rotate(${360+i*40}deg)`,opacity:.9}],
         {duration:1000+i*30,delay:i*110,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).onfinish=()=>{c.remove();got++;setCoins(was+got);coinClink(got,1.15);r()}})));
     hold.remove();setCoins(S.coins);if(S.sound&&ac())setTimeout(()=>PAY_SOUNDS.register.play(),120);$('#coins').closest('.lcd')?.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:380});
-    setTimeout(()=>{tv.classList.remove('tv-peek');done()},500)};
+    setTimeout(()=>{spot.off();done()},700)};
   v.addEventListener('click',take);v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();take(e)}});v.tabIndex=0;setTimeout(()=>v.focus(),60);
   setTimeout(()=>take(),5200)})}   /* taken on its own if left alone */
+/* a light on the coin counter: the darkness over the room gets a soft hole just where the counter is, with a gold glow round it;
+   the television stays in front of it all */
+function tvSpot(veil){const pu=$('#purse');if(!pu||!veil.isConnected)return{off(){}};
+  const r=pu.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,rx=Math.round(r.width*.78),ry=Math.round(r.height*1.25);
+  const dark=document.createElement('div');dark.className='tv-dark';dark.style.cssText=`--x:${cx}px;--y:${cy}px;--rx:${rx}px;--ry:${ry}px`;
+  const glow=document.createElement('div');glow.className='tv-glow';glow.style.cssText=`left:${r.left-4}px;top:${r.top-4}px;width:${r.width+8}px;height:${r.height+8}px`;
+  veil.prepend(glow);veil.prepend(dark);veil.classList.add('tv-spot');requestAnimationFrame(()=>requestAnimationFrame(()=>dark.classList.add('open')));
+  return{off(){dark.classList.remove('open');glow.classList.add('out');setTimeout(()=>{veil.classList.remove('tv-spot');dark.remove();glow.remove()},450)}}}
+/* the ticket: a red admit-one, notched at both sides, a perforation between its stub and the rest; vector only */
+function ticketSVG(i,no){const n=String(no??((S.tickets|0)*37+1009)%100000).padStart(5,'0');
+  return`<svg viewBox="0 0 120 56" aria-hidden="true"><defs><linearGradient id="tkg${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0453b"/><stop offset="1" stop-color="#a8231d"/></linearGradient></defs>
+  <path d="M4 2h112a2 2 0 0 1 2 2v17a7 7 0 0 0 0 14v17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V35a7 7 0 0 0 0-14V4a2 2 0 0 1 2-2Z" fill="url(#tkg${i})" stroke="#6e1410" stroke-width="1.2"/>
+  <rect x="7" y="6" width="106" height="44" rx="2" fill="none" stroke="#f3d27a" stroke-width="1" stroke-dasharray="3 2" opacity=".9"/>
+  <path d="M32 4v48" stroke="#5e110d" stroke-width="1.4" stroke-dasharray="1.6 2.4" stroke-linecap="round"/>
+  <path d="M19 21l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6Z" fill="#f3d27a"/>
+  <text x="74" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#fff3d6">ADMIT</text>
+  <text x="74" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#fff3d6">ONE</text>
+  <text x="74" y="48.5" text-anchor="middle" font-family="Georgia,serif" font-size="5.2" letter-spacing=".8" fill="#f3d27a">No ${n}</text></svg>`}
+/* the television's pay: a ticket feeds out of a slot under the set, a click at a time; a tap tears it off and it is tucked into the book */
+function tvTicket(tv,ch){nlog('tv',`a ticket for channel ${ch} (now ${S.tickets|0})`);return new Promise(done=>{
+  const set=tv.querySelector('.tv-body')||tv.querySelector('.tv-set');if(!document.body.contains(tv)||!set||reduced){done();return}
+  const r=set.getBoundingClientRect(),W=Math.round(Math.min(170,Math.max(110,r.width*.4))),H=Math.round(W*56/120);
+  const slot=document.createElement('div');slot.className='tk-slot';slot.style.cssText=`left:${Math.round(r.left+r.width/2-W/2-8)}px;top:${Math.round(r.bottom-3)}px;width:${W+16}px;--h:${H}px`;
+  slot.innerHTML=`<i class="tk-lip" aria-hidden="true"></i><div class="tk-win"><div class="tk-feed" role="button" tabindex="0" aria-label="A ticket for watching ${escH(CHANNELS[ch-1].n)}. Tap to take it." style="width:${W}px;height:${H}px">${ticketSVG('tv'+Date.now().toString(36),(S.tickets|0)*37+1009)}</div></div><span class="tk-cap">A ticket · tap to take it</span>`;
+  document.body.appendChild(slot);const feed=slot.querySelector('.tk-feed');
+  if(S.sound&&ac()){for(let i=0;i<12;i++)noise({t:.15+i*.11,d:.035,g:.05,type:'bandpass',f:2400+(i%2)*600,q:2,wet:.05});tone({f:880,t:1.55,d:.25,g:.03,type:'triangle',wet:.3})}   /* the feed chatters out, then a little bell */
+  feed.animate([{transform:`translateY(-${H+4}px)`},{transform:'translateY(0)'}],{duration:1400,delay:150,easing:'steps(12,end)',fill:'both'});
+  let taken=false;const take=async e=>{if(taken)return;taken=true;e?.stopPropagation?.();if(S.sound)ac();
+    if(S.sound&&ac()){noise({d:.12,g:.09,type:'highpass',f:3000,f2:1400,wet:.1});noise({t:.25,d:.35,g:.04,type:'bandpass',f:900,f2:2600,q:.8,wet:.2})}   /* torn off, then the swish into the book */
+    slot.classList.add('torn');const a=feed.getBoundingClientRect();
+    const fly=document.createElement('div');fly.className='tk-fly';fly.innerHTML=feed.innerHTML;fly.style.cssText=`left:${a.left}px;top:${a.top}px;width:${a.width}px;height:${a.height}px`;document.body.appendChild(fly);feed.style.visibility='hidden';
+    const g=($('#gridwrap')||document.body).getBoundingClientRect(),tx=g.left+g.width/2,ty=g.top+8,dx=tx-a.left-a.width/2,dy=ty-a.top-a.height/2;
+    await fly.animate([{transform:'rotate(0)'},{transform:'translateY(-10px) rotate(-8deg)',offset:.18},{transform:`translate(${dx*.5}px,${dy*.5-70}px) rotate(160deg) scale(.8)`,offset:.6},{transform:`translate(${dx}px,${dy}px) rotate(360deg) scale(.32)`,opacity:.85,offset:.92},{transform:`translate(${dx}px,${dy+14}px) rotate(360deg) scale(.28)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).finished.catch(()=>{});
+    fly.remove();slot.classList.add('out');setTimeout(()=>{slot.remove();done()},300)};
+  feed.addEventListener('click',take);slot.querySelector('.tk-cap').addEventListener('click',take);feed.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();take(e)}});setTimeout(()=>feed.focus({preventScroll:true}),1600);
+  setTimeout(()=>take(),6500)})}   /* taken on its own if left alone */
+/* the ticket machine in the bookstore's corner: a capsule machine, with how many tickets wait for it. It takes them soon */
+/* the machine itself, drawn small from the same view (tools/make-gacha-icon.mjs) */
+const GACHA_ICON='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAF0AAAC0CAMAAADB5NC7AAABIFBMVEXMLScAAACfIx7eslC0ws/u35vZ4OcmIB7e4t/T4vJLMimkXVHOV1Hpx2ZiWFWokVsUKIuzvcfRWzTfmTGjWTPYtV7trk+sHxqjnJevvMxaRzSikGCrrKXl2J+xjjzVsJi1ws3csEiwdjS5z+hdL2X/AACtqV307KX//wDJr5H79HMyLXfEuaGgkGfk1aeRM012ciOyJiGzJSDi4Mi+vjysmouqYGF/CgqisNOujDtYX6bztT3jxXL/fHyVdzSjgzluitH/YQD7raU0Q5Z/f3+IZ5GqVVWqqqrKLSc8QWxhYGNOc9CzdXhwg72ObS27wbfBmTwvVsTiZDnLusPEucz8zlIAAH82SDY+QT9VcY1ydIN+gHV8hoK7fIDDmT3/qv9dKz8QAAAAYHRSTlP+AP77Pfte/v44/vv+/P71/0X9/funFBD+PP6dVJz2/ERfDP//AQYSAZYE/mBpXP4KYqOQA5OkAv+g/wafAlBp/wIF/wL/AwOy/6j/ev+hSpX/qGT/dwIO/wlt/5pxbAOPrigbAAAO7klEQVR42q2cC2PaRhLHkYQAafUwIGPAvOLYYMDB7tkmjp20aR7XpEmvvWt778f3/xY3M7srraSVEHEmLQ4Y/Wb0393Zp1IzqtorY/X7y0ML/vzyy3fpX52/OjnpcTu5mSu/qFWmr4yXPpiFNjk5P7n6frUi4M2q8Bqgn4PpfnWGv7h69Wo1R8RN7+EQwd1OJ5qE6W/+Y/7s+JDbL/998qDQVz1x4xQGGMUz72kc1oSZbnSyEko8ASOvvi/v7InRU2I/eejN/6cT+qH3kCAA0ul0ut2upZgfMzvcoiiyelBEkv47qGmFYWjhfRGEWw4hNU8MXHWkydsyzT8YJ8nd0jXoUsGoBCshqJgCI7oxP7k5QZFXtSee+NSsjMhaOvbohRK7IT/ddb1q3W6mACyO7yA9nLx4xkuqV+t94PRo1/XlJr4eAYixUBSYVTP+gvTI+jo2iSL4L4r4nTwBOoW6Pyi0QpY2pIcE5/gPoPuhr7+a7W3okoXEnyD/w7xmPEGPidH3LsH2ZV8inV2aIHtI/BrUGOMJNKbj+mh0fJxxwS1Sry81j2JnWKj8Br45l3Sy0ehW46Jcfl/blPH6F4ZQ5rjeBhtIH/I2+OW2jZfSC72JEYeJLZfLC0wexyNhS8t6cdYTdKeN3EF71m5zF7PRMUQwXi43Y7LrRuPiokHmFNgY6XRxuz5DunGSogtrt2f1QX0DdLimEZsj3sW4RtqI7owgPtChmM7dXwA9dbXTcMpiF/Q2hafSwyJ6Kr5s6F+V7pTTGyp9FtN7X50OlQNL9btiep3r7uSEqURvzw6r0PeQvZBuVaA7lemD+myWij2sRC8XhujPHkd3KtKX+9EbDZWec6TQ6wPIJ5ai+256CinAjQI6tKY6/P1bQe+G9cEO+n+22+2S3wBSL7bbzxl4Gb1eTt/CUAJSvQBeMOj6TXObhI/feZmhf1eVzkzmgTGGqbt9Sz2RBx+mYgd6Nx37VSX6LbEJ32q1ptMpvCA/Yjl6fW/6UsI9z0R8a4ovQcASfIY+i+krpM/yxZrQE3gGD2+3TtzODgtj19A3kr5U4B4bBi1phI/rakKH+s7pfyyOfWP5oQidRYIdRR4LbEm3/wXaUPBa+gnSqTXp6RZd5XnBkItjDgMY34Dg8D+8wOvWi+IcAfQJV2Y2i+lGAX0k6LfebYAagCrBMAiA3owt+NGLPos+QKGT7t2EPsrRByPLDrkwt0MePMAheDMMEgu3HpPJE+kjMahIx66j+5zuLYMhQDkd/oNbiMu1j8G3C+hXUGfOCuk20ZceijxEafAHaMTCvoKPvM96ehfpPRxia+j1me2H1yqd/xyyyFUrJfO2Feg5a3A6wyqOEKIDH4WX+aDVD+H3jTx9FtMtLX0g6LIwJR3+xgIA2y0L0w0oZV7wxJ/QqfeoFDvKnaX3SXgPg4cGEN0W0c8L6TOgW9eYwaIgpQy02GaQymVblT4g+gjofyumDxoN2wb6r5waMk/gXWiyPHaiM/jNrar7gHT/ORN7W09f8noewrQF6QxqIN4Mgi2qkh95sTp70esKnaHsUPZEZ5iFw6TC97V0VAZWfmo3WvpgJui3PKl7FkxpKHh422FB3J76zSBPrwv6WRG9IehTaMkApOkT9nyUKwOFHrAC+mQ3fWwDFQ3mYrYlsrwaO3UhS0zxCn2QoT/L6s7pAOd0nOLFdG/YDPrSUCtOT/LVoDx2lD1Nh/mln8TeV1J8P0+vty+E7g80Hc7EjsIQfWoRfRqqdM/9u+vGdFTG0dAnuPqjpdcbUncQBIzmxoruYXMY9x8YO04HS+iZ6cFMxt6g+XWI1d33oc542TozRd0vsvRZhp6KfZDQoRHB2CCkJQaPaWokxE7DS6LzOjPIxZ6mN1J0O4Q8Qys2YZhrTVTfY90pck5/AWu7Wno9pju+pGNGoIUPSmd2KhM4aXq9nD5L0UH3gEk6ZjGTKZ0T7/qQr9BnGbpaqlwYpN8S3Q9Pg5juyhxptzzS3cvRFWVO8lP5LN0OXaKjMNh7iL7Jotj7OvqshF5P0aG1MhfbDIWOyThy+TAeX1D2ER9lq8osVXp6CWWmoQ+JzkSvjbFPbVtUmV8zdFCG6Dc6uhAmofuSzmg84w2pykztuMo0YjpVDoU+x0HwLvppwEdLNLIxlaFekBRqQgdL0dO6S7qvxI6lOnSHfByptNTQYxeOswd9lqevaYQdUfAdGiy1bEruoRUL00jogzr0JMewyp9XRgoj6DbFzsT4XUwPcORB6TfkCTJDr1en21ac2FEZhrODOP2C13EZ/VWuVFN07FF9ZU7GcIDdnyYZzNpNV3WfKfTjDB1HH0EqPVr+oUI/1tKVxaVYmMYyplumMl+1W9ATQlMiOPML6c8SeqihQ29+jJXe8sfbSIFPp30ZObPsEvqVUTvnyz9JBtbQXzpixspn2jg+7QcBrHpghdpNT4ojkR3ptyg+0nEJJYI/OI6hrhqqy3aLoyj8JdE3Cb2dpUtlEmHqKt1xPm+3MFrt9zF32TjZg8920OdV6bRk9W+eG7E6smDkYCaCxjDO0+sK/YGUyck+G/uWfR3H7jgj7JKwxqDqx6g0VahxhdhTYw20jRie4u7BS74GBKHbfOwYBOsf/9nm9JdiQinosFpYnxXRGwldGZ/CaCzgoy/Ik0PMNrhvcS1id5Q6M+C2iz62bYXu862kMLWRgmVKrvnmBWJwH0OMyL9F+hku0MR0Icx1S7D5HgqVXm5fRuywyG/auF0av/F9QRcLBTPc7iA03HGWrttP8+20CToOli1a4lDoIFYd10Ku05f48aZQaoPJ1hjRLaEeLM8AWdJ/Tqut4GOWFpmm4y4ZYyaZIel+N7Qfb3yLTLBhA/o57g2/wqkNLzBf+eF/GV3CM3QrmkzK9/Iq0FkMV+i0Szzp4NA83nfevXOooUdmlg6vR7BLHOU3ztVN7jJfSrtjbpZ+dn5Exydcs8rWvtxSz98M6t5VYj/idONInCjA130PEoBhRReb5pMyutl0ucnvVHUjdvijqJyeMTftrRDPN+KVQq1EL/Vlps5vZGx/usaZWUT/RkvnCwBu063oYT86kV1XvEboxB02C51VoZvp2F3+ZyjvYIgOoM8j0dOO3F26Q2s1s7rL2IfiHf8oauLKCadHFWPn553KStWl2JvDYUJ3I+7EfDw9VU1k7NXpsTKu29zPdtOfx/T4e6LZfA36kfGHhJ49QhW7+vr0Ik9u9fqu0Dvx6alaBU9mlUzA6fiFjg+ZGk5K7W+l9A/8bJ8PXU63uwvf8fIn1irQu0hHfLk4XXVA2SmiH2WUcbG7BG0g/nRceEZKKfGu2p9G1el0Yg3jT1CnpwfCTqWHrjUcRnL0s5v+vaBHMJWhY4Ux/ZK4QXCwZgE64PRJXB8ne9BNiwsvdTcp7u5BEB4EcEvowOS6YwyTSTTcI3bT7dBpvrjOrIHNDtZcmIABn8IXx+542ZbQn6fp0Jxw2NBV4GjrgwDUh3fAD4Q6YizT7dT2ocNVcXmKwnzf/w0mqHf99+uDjwn+8lStRmX0I+Mbrrv6fV6g6/e/tZ4K6zMMn+ODT68//flyH3o6jfHI+8DmqzHIh/ARf1m7fI23o+D3pF9iPUR4vDiI/P76AMUx3wO71Xp9X0o/K6afBlBD7lU44d+vSZtp6w6iv9uHrupuQg2fvH2agiP/LqDS6Lfu7h5FZ931T62cPe1TVbqn2D+d7qOMMj04BX0P7vL01h2j4D3QTJF9fzp7q4G3sGDBzA4c9SyD76Tf6+BCmstdXVNCP9HSAz2dl+vpY+n62FtPvwId64yODnzImkEF+nP53EEB/e1TrTQV6fFTDUdieqBOWNcfu8Gdlh5gMn4kHYSP7rWlenrA2GPpkAqYls7r++Xj6NR56GUPurx/3UE/M+QIW0M3oavo5yskhB5Aue4c6NG0qZgOGZ6xT3fZHMn7w8vddKecjtoEb+9SkbfuD9aQ39e1CrE/d5wyugn9XHDwk1LrIQusu9T17aSbjlEeO+JhPPP2tYj/7v4AR025pqSlw+5og8d+VkBHPO8s7u9/un8LaZ3p4Xp6q+WU0sVYjw/FcDDWZWsdXKW7DHenTA/XsjbldKg5fEQW0OAYR5Kn5VMP15zSGpldiQ5Vh/jBJPiImdfcMbFxaaNryldPF4V0ZY3PPCUP6/TgTkunXeMWrDTn6ep4RmzkMVy/3GdSZvPQy+m4YOAqp/3gyYyy+WwMt2Torevr8eYNp/MlFDdNjxcednuJ6dQwYK154YgcuVosFvMSus6LWUaH0J8ZhvPDondec1JLKCV0xUuzlA6hz3+QsdOGQWd37Jq1By2dQhePDNYcksrDtZnInnrWFJpa54vpNsLDd+/kk18bnqI8+IY1lUdL7OkXxz5VQge62KCBg2HTqVxKhz0xPPcw3JceYejHyvN8G9rEsfK7KfyjPp5x3YOORXq+k+5HfL9N3A7cr+qkkE6hJ0+BCnqYg8vlI9jlD2IndCtwFo0XvUZ3DN15l6Vr4Ok1KtfFW5FOeNFjWXlehn5svFOe61zABhbWlevrhrNYbGgTUIG7mYUwcBLaYeICnVjTKKHP352nnl9dbDYATj4aa+CqF9gQS90oNRehO9TGRerpWEc8WrtwnNV8sZqXwgEf+pOMjlMJZ5B0s8/ernpzIIundxe74IE9mdo5PJ4isUira0ewcs8NE3xYCh/amrahFkNrrGhT2wvuNm3rT5tx6YbcofGDjl4FHvoRPp0KlWszLnCy1NIrwe0JbPnGV2udHBpv8vQq8MAOv6V27qzeLHoScrZYjFOx5+kOh5dZ0wXR4XBGYs5qMV9QGTaoWRXRHWdhY+TqnlWODmubi6v8c9xnzgpuXNKnvXyN5I+p41G5OKlrRIcSfad/ZH1hOLTdPt70DCf3nHwPT7zJ58XpsJ+b8cFFvyl6Ip6QK0f+LU3nJyJSW7905i/2Ac0oI3oWT/q/mTuG9hn/hx4+Z571YUmxIHHOn5+V/zMA55pn/EXZiJ/wVLzqQ96Ij83oytjTktjPv58/PFxJFz3x6H7sQ9T0L6VLJ/Ne/M8jqD5eKA/XfzmduzhfPdzIf6JgRQXy1/P94cb/AfDjaN3QSsTJAAAAAElFTkSuQmCC';
+function gachaBtn(){const n=S.tickets|0;return`<button type="button" class="shop-gacha" data-gacha aria-label="The ticket machine${n?`: ${n} ticket${n>1?'s':''}`:''}" title="The ticket machine">
+  <img src="${GACHA_ICON}" alt="" draggable="false">${n?`<b class="sg-n">${n>99?'99+':n}</b>`:''}</button>`}
+/* ---- the ticket machine: a ticket in, the handle turned, a capsule out with a page in it (gacha.js draws it) ----
+   Normal, Rare and Super Rare pages pay 9, 99 and 999 coins when solved, but only the lucky 9% (settled when drawn, shown when solved);
+   the rest pay the page's usual coins. S and up give a one-of-a-kind prize, not yet made: it is kept in
+   S.gachaPrizes so it can be handed over once it exists. The pages go into the Pages drawer, under "From the ticket machine". */
+/* today's free ticket: gold, FREE TICKET on it */
+function freeTicketSVG(){return`<svg viewBox="0 0 120 56" aria-hidden="true"><defs><linearGradient id="ftg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#e2a62a"/><stop offset="1" stop-color="#b8801a"/></linearGradient></defs>
+  <path d="M4 2h112a2 2 0 0 1 2 2v17a7 7 0 0 0 0 14v17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V35a7 7 0 0 0 0-14V4a2 2 0 0 1 2-2Z" fill="url(#ftg)" stroke="#7a4a10" stroke-width="1.2"/>
+  <rect x="7" y="6" width="106" height="44" rx="2" fill="none" stroke="#7a4a10" stroke-width="1" stroke-dasharray="3 2" opacity=".8"/>
+  <text x="60" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#4a2a08">FREE</text>
+  <text x="60" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#4a2a08">TICKET</text></svg>`}
+/* ---- the stamps (source/stamps.js with flags.js and microflags.js): a coin card from the ticket machine that does not pay gives a stamp instead.
+   The drawings are a file of their own beside the book (stamps/stamps.js, with their lettering), fetched the first time one is shown; the Claude
+   edition has them built in. Any stamp can come, the same one again too (more likely the fuller the album), up to 9 of any one stamp.
+   S.stamps = {id:{N:k,R:k,SR:k}}: how many of a stamp, by the card it came from, which gives it its gloss (Rare a silver sheen, Super Rare a rainbow foil) ---- */
+const STAMP_IDS=["siamese","mainecoon","persian","calico","russianblue","robin","kingfisher","swallow","bluetit","hoopoe","eth","oxford","cambridge","harvard","tokyo","starrynight","greatwave","monalisa","pearl","scream","pythagoras","euclid","euler","gauss","lovelace","turing","socrates","aristotle","confucius","laozi","descartes","diogenes","leonardo","michelangelo","marcusaurelius","adler","relativity","enso","silentfilm","lofi","yinyang","swallowtail","monarch","peacock","morpho","apollo","shirleytemple","virginmojito","pinacolada","arnoldpalmer","virginmary","cola","rootbeer","gingerale","creamsoda","lemonade","jasmine","oolong","englishbreakfast","rooibos","peppermint","chamomile","hibiscus","espresso","cappuccino","mocha","lattemacchiato","doppio","hotchocolate","caramelmacchiato","pizza","fries","fondue","sushi","ramen","pho","croissant","mango","pomegranate","lychee","durian","kiwi","redrose","damask","tearose","whiterose","dogrose","climbing","blackbaccara","rugosa","rocket","flyingscotsman","orientexpress","glacierexpress","shinkansen","transsiberian","darjeeling","ghan","bigboy","berninaexpress","wrightflyer","dawnbiplane","seaplane","nightmail","jumbo","supersonic","glider","bushplane","cropduster","aerobatic","takeoff","storm","bizjet","islandhopper","propliner","spiritstlouis","racer","arcticcargo","cityjet","paperplane","eiffel","tokyotower","twintowers","pyramids","pisa","colosseum","louvre","siamesekitten","mainecoonkitten","persiankitten","calicokitten","russianbluekitten","pineapple","seastar","sponge","candybarphone","perch","pike","browntrout","whitefish","grayling","rollerskates","inlineskates","skateboard","heelwheels","sidewheel","iceskates","waveboard","ketchup","mayonnaise","mustard","soysauce","saltmill","peppermill","lemonjuice","sriracha","peppersauce","sydneyopera","palaisgarnier","lascala","bolshoi","globe","viennaopera","epidaurus","kabukiza","teatrocolon","alberthall","bbqsauce","garlicsauce","monobloc","tzatziki","edisonbulb","fireplace","oliveoil","hawaii","napoletana","marinara","quattroformaggi","quattrostagioni","diavola","capricciosa","prosciuttofunghi","calzone","deepdish","cinderella","redhood","snowwhite","hanselgretel","rapunzel","sleepingbeauty","beanstalk","threepigs","goldilocks","frogprince","rumpelstiltskin","pussinboots","littlemermaid","uglyduckling","snowqueen","thumbelina","princesspea","emperorclothes","tinsoldier","matchgirl","piedpiper","bremen","saci","elvesshoemaker","bravetailor","beautybeast","pinocchio","aladdin","alibaba","sinbad","maui","firebird","babayaga","kolobok","goldenfish","mitten","waweldragon","momotaro","urashima","cranewife","bamboocutter","issunboshi","cowherdweaver","whitesnake","heungbu","monkeycroc","anansi","billygoats","eastofthesun","childrenoflir","valaisblacknose","merino","suffolk","jacob","herdwick","icelandic","racka","saanen","blackneck","chamoisgoat","nubian","angora","boer","pygmygoat","advent","sleigh","snowman","iceskating","mulledwine","gingerbreadman","christmasmarket","sledging","samichlaus","grittibaenz","christmastree","nutcracker","windowcandle","snowflake","chestnuts","skiing","raclette","robinsnow","auroracabin","reindeer","stockings","baubles","mistletoe","herrnhutstar","titanic","santamaria","mayflower","victory","cuttysark","endeavour","vasa","oseberg","treasureship","queenmary","beagle","endurance","kontiki","goldenhind","greateastern","campstars","beachbonfire","augustfire","midsummer","cervelat","terracepit","lohri","desertfire","cowboyfire","guyfawkes","asado","snowfirepit","beachfish","scoutcamp","easterfire","matterhorn","eigermoenchjungfrau","everest","k2","fuji","kilimanjaro","denali","montblanc","tablemountain","uluru","huaynapicchu","aconcagua","olympus","kinabalu","saentis","pilatus","ararat","kirkjufell","aoraki","trecime","lauterbrunnen","yosemite","valleykings","deathvalley","grandcanyon","riftvalley","monumentvalley","douro","verzasca","jiuzhaigou","glencoe","assemblyline","bournville","meissen","valleedejoux","wolfsburg","kilchberg","stjamesgate","fagus","vannelle","lingotto","zollverein","tomioka","newlanark","clownfishpair","clownfisheggs","babyclownfish","regalbluetang","bluetangschool","moorishidol","yellowtang","royalgramma","humbugdamsel","porcupinefish","cleanershrimp","seastar","pelican","greenseaturtle","turtlehatchlings","moonjelly","greatwhite","hammerheads","mako","anglerfish","eagleray","barracuda","bluewhale","seahorse","flapjackoctopus","reefpack","scubadiver","dboatroll","danchorline","dshipwreck","dkelp","dcave","dwhaleshark","dwall","dnightdive","trbear","trportrait","trsanjuan","trbigstick","trmuir","trsteamshovel","trbullmoose","trriverofdoubt","trnobel","trrushmore","arthur","guinevere","merlin","lancelot","gawain","galahad","percival","tristan","bedivere","kay","gareth","bors","lamorak","ywain","greenknight","morganlefay","mordred","morgause","nimue","ladylake","swordstone","camelot","holygrail","roundtable","avalon","dragons","excalibur","durendal","joyeuse","kusanagi","zulfiqar","goujian","honjomasamune","tizona","wallacesword","ulfberht","gram","sevenbranched","damocles","firstsmiley","loading","filmcamera","clapperboard","marquee","projector","filmreel","redcarpet","popcorn","goldenstar","boxoffice","tango","flamenco","charleston","cancan","breakdance","waltz","laendler","haka","liondance","flag-af","flag-al","flag-dz","flag-ad","flag-ao","flag-ag","flag-ar","flag-am","flag-au","flag-at","flag-az","flag-bs","flag-bh","flag-bd","flag-bb","flag-by","flag-be","flag-bz","flag-bj","flag-bt","flag-bo","flag-ba","flag-bw","flag-br","flag-bn","flag-bg","flag-bf","flag-bi","flag-cv","flag-kh","flag-cm","flag-ca","flag-cf","flag-td","flag-cl","flag-cn","flag-co","flag-km","flag-cg","flag-cr","flag-ci","flag-hr","flag-cu","flag-cy","flag-cz","flag-dk","flag-dj","flag-dm","flag-do","flag-cd","flag-ec","flag-eg","flag-sv","flag-gq","flag-er","flag-ee","flag-sz","flag-et","flag-fj","flag-fi","flag-fr","flag-ga","flag-gm","flag-ge","flag-de","flag-gh","flag-gr","flag-gd","flag-gt","flag-gn","flag-gw","flag-gy","flag-ht","flag-hn","flag-hu","flag-is","flag-in","flag-id","flag-ir","flag-iq","flag-ie","flag-il","flag-it","flag-jm","flag-jp","flag-jo","flag-kz","flag-ke","flag-ki","flag-xk","flag-kw","flag-kg","flag-la","flag-lv","flag-lb","flag-ls","flag-lr","flag-ly","flag-li","flag-lt","flag-lu","flag-mg","flag-mw","flag-my","flag-mv","flag-ml","flag-mt","flag-mh","flag-mr","flag-mu","flag-mx","flag-fm","flag-md","flag-mc","flag-mn","flag-me","flag-ma","flag-mz","flag-mm","flag-na","flag-nr","flag-np","flag-nl","flag-nz","flag-ni","flag-ne","flag-ng","flag-kp","flag-mk","flag-no","flag-om","flag-pk","flag-pw","flag-ps","flag-pa","flag-pg","flag-py","flag-pe","flag-ph","flag-pl","flag-pt","flag-qa","flag-ro","flag-ru","flag-rw","flag-kn","flag-lc","flag-vc","flag-ws","flag-sm","flag-st","flag-sa","flag-sn","flag-rs","flag-sc","flag-sl","flag-sg","flag-sk","flag-si","flag-sb","flag-so","flag-za","flag-kr","flag-ss","flag-es","flag-lk","flag-sd","flag-sr","flag-se","flag-ch","flag-sy","flag-tw","flag-tj","flag-tz","flag-th","flag-tl","flag-tg","flag-to","flag-tt","flag-tn","flag-tr","flag-tm","flag-tv","flag-ug","flag-ua","flag-ae","flag-gb","flag-us","flag-uy","flag-uz","flag-vu","flag-va","flag-ve","flag-vn","flag-ye","flag-zm","flag-zw","flag-ax","flag-as","flag-ai","flag-aq","flag-aw","flag-sh-ac","flag-pt-20","flag-es-pv","flag-bm","flag-bq-bo","flag-bv","flag-io","flag-vg","flag-ic","flag-bq","flag-es-ct","flag-ky","flag-cx","flag-cp","flag-cc","flag-ck","flag-cw","flag-dg","flag-gb-eng","flag-fk","flag-fo","flag-gf","flag-pf","flag-tf","flag-es-ga","flag-gi","flag-gl","flag-gp","flag-gu","flag-gg","flag-hm","flag-hk","flag-im","flag-je","flag-iq-kr","flag-mo","flag-pt-30","flag-mq","flag-yt","flag-ms","flag-nc","flag-nu","flag-nf","flag-gb-nir","flag-mp","flag-pn","flag-pr","flag-re","flag-bl","flag-sh-hl","flag-sh","flag-mf","flag-pm","flag-gb-sct","flag-bq-se","flag-sx","flag-gs","flag-sj","flag-tk","flag-sh-ta","flag-tc","flag-um","flag-vi","flag-gb-wls","flag-wf","flag-abkhazia","flag-northcyprus","flag-somaliland","flag-southossetia","flag-transnistria","flag-eh","flag-akhzivland","flag-asgardia","flag-christiania","flag-conch","flag-huttriver","flag-kugelmugel","flag-ladonia","flag-liberland","flag-molossia","flag-northsudan","flag-baldonia","flag-redonda","flag-saugeais","flag-sealand","flag-seborga","flag-talossa","flag-uzupis"],STAMP_CAP=9,STAMP_FIN={N:'Normal',R:'Rare',SR:'Super Rare'};let stampsP=null;
+function stampsReady(){if(typeof Stamps!=='undefined')return Promise.resolve(Stamps);if(stampsP)return stampsP;
+  stampsP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='stamps/stamps.js';sc.async=true;
+    sc.onload=()=>{if(typeof Stamps!=='undefined')ok(Stamps);else{stampsP=null;no(new Error('no stamps in the file'))}};sc.onerror=()=>{stampsP=null;sc.remove();no(new Error('the stamps did not load'))};document.head.appendChild(sc)});return stampsP}
+const stampN=id=>{const o=S.stamps?.[id];return o?(o.N|0)+(o.R|0)+(o.SR|0):0};
+const stampBest=id=>{const o=S.stamps?.[id]||{};return o.SR?'SR':o.R?'R':o.N?'N':''};
+const stampOwned=()=>STAMP_IDS.filter(id=>stampN(id)>0).length;
+/* a repeat is rare: 0.9% with an empty album, rising evenly to 9% as it fills (STAMP_DUP); once every stamp is in, every one is a repeat (up to 9 of each) */
+const STAMP_DUP=[.009,.09],stampDupChance=()=>{const own=stampOwned(),n=STAMP_IDS.length;return own>=n?1:own?STAMP_DUP[0]+(STAMP_DUP[1]-STAMP_DUP[0])*own/n:0};
+function stampGive(fin,r=Math.random()){const fresh=STAMP_IDS.filter(id=>!stampN(id)),again=STAMP_IDS.filter(id=>stampN(id)&&stampN(id)<STAMP_CAP);
+  const pool=(again.length&&(!fresh.length||r<stampDupChance()))?again:fresh;if(!pool.length)return null;const id=pool[Math.floor(Math.random()*pool.length)];
+  S.stamps=S.stamps||{};const o=S.stamps[id]=S.stamps[id]||{};o[fin]=(o[fin]|0)+1;S.stampNew=[id,...(S.stampNew||[]).filter(x=>x!==id)].slice(0,24);save();nlog('stamps',`a ${fin} ${id} (now ${stampN(id)})`);return id}
+/* rarities left off the odds line (they stay in the machine at their own odds, nothing is re-weighted): S, SS and SSS until their special
+   items exist (14 Dec 2026). Each shows once one has been drawn. To show them again, take them out of this list (SSS stays hidden on purpose). */
+const GACHA_HIDE=['S','SS','SSS'];
+function gachaPay(pg,base=0){const t=Gacha.tier(pg.rar),old=pg.w==null;pg.paid=1;nlog('gacha',`paid for a ${t.id} page${t.coins&&!old?(pg.w?' (a lucky one)':' (a stamp)'):''}`);
+  if(old&&t.id==='N')return 99;if(old&&t.id==='R')return 999;   /* drawn before the 9% rule: it pays what its card promised */
+  if(t.coins&&!old){if(pg.w){setTimeout(()=>gachaReveal(t,true),2400);return t.coins}
+    const id=stampGive(t.id);if(!id)return base;setTimeout(()=>gachaReveal(t,false,id),2400);return 0}   /* the rest give a stamp (with every stamp 9 times over, the page's own coins) */
+  S.gachaPrizes=[...(S.gachaPrizes||[]),{tier:t.id,page:pg.id,at:Date.now()}];save();
+  setTimeout(()=>toast(`${t.name}! A one-of-a-kind prize is yours. It is still being made, and it will come to the book.`,6500),3200);return 0}
+/* the reveal, like a scratch card: the silver comes off and shows the coins, or the stamp won */
+function gachaReveal(t,won,id){document.querySelector('.g-scratch')?.remove();if(id&&!won){stamp3d(id,{fin:t.id,won:t});return}const d=document.createElement('div');d.className='g-scratch';d.setAttribute('role','status');const n=id?stampN(id):0;
+  d.innerHTML=`<div class="gs-card gs-${t.id}"><b>${t.name} card</b><div class="gs-win${won?' won':''}${id?' st':''}">${won?`<span>${t.coins} coins!</span><small>One of the lucky ones</small>`:`<div class="gs-stamp"><small>A stamp…</small></div><small class="gs-sn"></small>`}<i class="gs-foil"></i></div>${id?'<button type="button" class="px gs-album">Stamp Album</button>':''}<em>Tap to close</em></div>`;
+  document.body.appendChild(d);let gone=false;const end=()=>{if(gone)return;gone=true;d.classList.add('out');setTimeout(()=>d.remove(),300)};
+  d.addEventListener('click',e=>{if(e.target.closest('.gs-album')){end();openStampAlbum(id);return}end()});
+  const go=()=>{if(gone)return;d.classList.add('go');try{sfx.tick()}catch(e){}setTimeout(()=>{try{sfx.solve()}catch(e){}},1000)};
+  if(!id){setTimeout(go,500);setTimeout(end,6500);return}
+  stampsReady().then(St=>{const s=St.get(id);if(!s||gone)return;d.querySelector('.gs-stamp').innerHTML=St.svg(s,{finish:t.id});
+    d.querySelector('.gs-sn').textContent=`${s.name} · ${n>1?`you have ${n} of it now`:'new in your album'}`;setTimeout(go,350);setTimeout(end,9000)})
+   .catch(()=>{if(gone)return;d.querySelector('.gs-stamp').innerHTML='<small>A stamp for your album. It shows once you are online.</small>';setTimeout(go,350);setTimeout(end,6500)})}
+const gachaReward=(t,pg)=>{const old=pg&&pg.w==null;if(old&&t.id==='N')return'Solve it for 99 coins';if(old&&t.id==='R')return'Solve it for 999 coins';
+  return t.coins&&!(old&&t.id==='SR')?`Solve it: ${t.coins} coins (${Math.round(Gacha.PAY*100)}%) or a stamp`:'Solve it for a one-of-a-kind prize'};
+/* a stamp on its own, as a thing: the game darkens and the stamp floats in the middle, with its back, its thickness and a shadow.
+   Dragged it tilts and turns (the light on it follows: a matte Normal, Rare's silver sheen, Super Rare's rainbow foil); let go it swings back.
+   o.fin: the gloss; o.won: the card it came from (it then arrives face down and turns over) */
+function stamp3d(id,o={}){document.querySelector('.s3-veil')?.remove();const v=document.createElement('div');v.className='s3-veil';v.setAttribute('role','dialog');v.setAttribute('aria-label','A stamp');
+  v.innerHTML=`<div class="s3-stage"><div class="s3-wait">A stamp…</div></div><div class="s3-info"></div>`;document.body.appendChild(v);requestAnimationFrame(()=>v.classList.add('on'));
+  let gone=false,raf=0,dragged=false;const end=()=>{if(gone)return;gone=true;cancelAnimationFrame(raf);v.classList.remove('on');v.classList.add('out');setTimeout(()=>v.remove(),320)};
+  v.addEventListener('click',e=>{if(e.target.closest('.s3-album')){end();openStampAlbum(id);return}if(dragged){dragged=false;return}if(!e.target.closest('.s3-card')){sfx.tick();end()}});
+  stampsReady().then(St=>{const s=St.get(id);if(!s||gone)return;const fin=o.fin||stampBest(id)||'N',n=stampN(id),own=S.stamps?.[id]||{};
+    const W=Math.min(innerWidth*.66,300,innerHeight*.5*s.w/s.h),H=W*s.h/s.w,back=St.svg(s,{back:1}),edge=St.svg(s,{back:'edge'}),mask=`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(back.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
+    const st=v.querySelector('.s3-stage');st.innerHTML=`<div class="s3-shadow"></div><div class="s3-card f-${fin}" style="width:${W.toFixed(0)}px;height:${H.toFixed(0)}px;--mask:${mask}">
+      ${[3,2,1].map(i=>`<div class="s3-face s3-edge" style="transform:translateZ(${-i*.7}px)">${edge}</div>`).join('')}
+      <div class="s3-face s3-back">${back}</div><div class="s3-face s3-front">${St.svg(s,{finish:fin==='N'?'':fin})}<i class="s3-glare"></i>${fin!=='N'?'<i class="s3-holo"></i>':''}</div></div>`;
+    v.querySelector('.s3-info').innerHTML=`<p class="s3-name">${escH(s.name)}</p><p class="s3-sub">${o.won?(n>1?`You have ${n} of it now`:'New in your album'):['N','R','SR'].filter(f=>own[f]).map(f=>`${STAMP_FIN[f]} ×${own[f]}`).join(' · ')}</p>${o.won?'<button type="button" class="px s3-album">Stamp Album</button>':''}<p class="s3-hint">Drag it to turn it · tap outside to close</p>`;
+    const card=st.querySelector('.s3-card'),sh=st.querySelector('.s3-shadow');let rx=0,ry=o.won&&!reduced?180:0,tx=0,ty=0,hold=null,t0=performance.now(),last=performance.now();
+    if(o.won){setTimeout(()=>{if(!gone){ty=0;try{sfx.tick()}catch(e){}setTimeout(()=>{try{fin==='N'?sfx.tick():sfx.solve()}catch(e){}},450)}},650);ty=180}
+    const draw=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!hold){const k=1-Math.pow(.004,dt);rx+=(tx-rx)*k;ry+=(ty-ry)*k}
+      const fl=reduced||hold?0:Math.sin((now-t0)/1400)*4,fx=reduced||hold?0:Math.cos((now-t0)/1900)*3;
+      card.style.transform=`rotateX(${(rx+fl).toFixed(2)}deg) rotateY(${(ry+fx).toFixed(2)}deg)`;
+      const a=(ry+fx)*Math.PI/180,b=(rx+fl)*Math.PI/180;card.style.setProperty('--gx',(50+Math.sin(a)*60).toFixed(1)+'%');card.style.setProperty('--gy',(50-Math.sin(b)*60).toFixed(1)+'%');card.style.setProperty('--ga',(Math.abs(Math.sin(a))+Math.abs(Math.sin(b))).toFixed(3));
+      sh.style.transform=`translate(${(Math.sin(a)*-14).toFixed(1)}px,${(16+Math.sin(b)*8).toFixed(1)}px) scale(${(1-Math.abs(Math.sin(a))*.25).toFixed(3)},1)`;
+      raf=requestAnimationFrame(draw)};raf=requestAnimationFrame(draw);
+    card.addEventListener('pointerdown',e=>{hold={x:e.clientX,y:e.clientY,rx,ry};card.setPointerCapture?.(e.pointerId);e.preventDefault()});
+    card.addEventListener('pointermove',e=>{if(!hold)return;const dx=e.clientX-hold.x,dy=e.clientY-hold.y;if(Math.abs(dx)+Math.abs(dy)>6)dragged=true;ry=hold.ry+dx*.6;rx=Math.max(-50,Math.min(50,hold.rx-dy*.5))});
+    const up=()=>{if(!hold)return;hold=null;tx=0;ty=Math.round(ry/360)*360};   /* back to its face, the nearest way round */
+    card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+    if(o.won)setTimeout(()=>{if(!gone)v.classList.add('settled')},1400)})
+   .catch(()=>{if(!gone)v.querySelector('.s3-stage').innerHTML='<div class="s3-wait">A stamp for your album. It shows once you are online.</div>'})}
+/* the Stamp Album: a page for each series, the stamps you have in their places (with their gloss and how many), the rest as empty spaces */
+function stampAlbumIcon(){return`<svg viewBox="0 0 40 44" aria-hidden="true"><rect x="4" y="3" width="31" height="38" rx="3" fill="#2f5a3a"/><rect x="4" y="3" width="5" height="38" rx="2" fill="#244a2e"/><rect x="7.4" y="3" width="1" height="38" fill="#c9a86a"/>
+  <g transform="translate(13 10)"><rect width="17" height="21" fill="#f3ead6"/>${Array.from({length:6},(_,i)=>`<circle cx="${1.4+i*2.85}" cy="0" r=".9" fill="#2f5a3a"/><circle cx="${1.4+i*2.85}" cy="21" r=".9" fill="#2f5a3a"/>`).join('')}${Array.from({length:8},(_,i)=>`<circle cx="0" cy="${1.3+i*2.63}" r=".9" fill="#2f5a3a"/><circle cx="17" cy="${1.3+i*2.63}" r=".9" fill="#2f5a3a"/>`).join('')}
+  <rect x="2.4" y="2.4" width="12.2" height="16.2" fill="#c2352c"/><circle cx="8.5" cy="9" r="3.2" fill="#f0cf70"/><path d="M2.4 18.6l4-5 3 3 2-2 3.2 4z" fill="#7a1f18"/></g></svg>`}
+function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;const v=document.createElement('div');v.className='veil stamp-veil';
+  v.innerHTML=`<div class="toc paper stamp-album" role="dialog" aria-label="Stamp Album"><h2>Stamp Album</h2><p class="sa-count"></p><div class="sa-tabs" role="tablist"></div><div class="sa-page"><p class="sa-wait">Fetching the stamps…</p></div><div class="sa-zoom" hidden></div><button type="button" class="px sa-close">Close</button></div>`;
+  document.body.appendChild(v);const close=()=>{v.remove()};v.addEventListener('click',e=>{if(e.target===v||e.target.closest('.sa-close')){sfx.tick();close()}});
+  const page=v.querySelector('.sa-page'),tabs=v.querySelector('.sa-tabs'),zoom=v.querySelector('.sa-zoom');
+  stampsReady().then(St=>{if(!v.isConnected)return;const ser=Object.keys(St.SERIES).filter(k=>St.of(k).length);let cur=focus?St.get(focus)?.series:S.stampSer;if(!ser.includes(cur))cur=ser[0];
+    const have=k=>St.of(k).filter(s=>stampN(s.id)).length;
+    v.querySelector('.sa-count').textContent=`${stampOwned()} of ${STAMP_IDS.length} stamps`;
+    const drawTabs=()=>{tabs.innerHTML=ser.map(k=>`<button type="button" role="tab" class="sa-tab${k===cur?' on':''}${have(k)?'':' none'}" data-ser="${k}">${escH(St.SERIES[k])} <i>${have(k)}/${St.of(k).length}</i></button>`).join('');tabs.querySelector('.on')?.scrollIntoView({inline:'center',block:'nearest'})};
+    const drawPage=()=>{const L=St.of(cur);page.innerHTML=`<h3>${escH(St.SERIES[cur])}</h3><div class="sa-grid">${L.map((s,i)=>{const n=stampN(s.id),r=`aspect-ratio:${s.w}/${s.h}`;
+        return n?`<button type="button" class="sa-st${S.stampNew?.includes(s.id)?' new':''}" data-st="${s.id}" style="${r}" aria-label="${escH(s.name)}${n>1?', '+n+' of them':''}">${St.svg(s,{finish:stampBest(s.id)})}${n>1?`<b>×${n}</b>`:''}</button>`
+          :`<span class="sa-gap" style="${r}"><i>${i+1}</i></span>`}).join('')}</div>`;page.scrollTop=0;S.stampSer=cur};
+    const show=id=>{const s=St.get(id),o=S.stamps?.[id]||{};if(!s)return;zoom.hidden=false;
+      zoom.innerHTML=`<div class="sa-big">${St.svg(s,{finish:stampBest(id)})}</div><p class="sa-name">${escH(s.name)}</p><p class="sa-sub">${escH(St.subOf(s).t||s.sub||'')}</p><p class="sa-fin">${['N','R','SR'].filter(f=>o[f]).map(f=>`<span class="f-${f}">${STAMP_FIN[f]} ×${o[f]}</span>`).join(' · ')}</p><button type="button" class="px sa-back">Back to the page</button>`;
+      if(S.stampNew?.includes(id)){S.stampNew=S.stampNew.filter(x=>x!==id);save()}};
+    tabs.addEventListener('click',e=>{const b=e.target.closest('[data-ser]');if(!b)return;sfx.tick();cur=b.dataset.ser;drawTabs();drawPage()});
+    page.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;sfx.tick();b.classList.remove('new');if(S.stampNew?.includes(b.dataset.st)){S.stampNew=S.stampNew.filter(x=>x!==b.dataset.st);save()}stamp3d(b.dataset.st)});
+    zoom.addEventListener('click',e=>{if(e.target.closest('.sa-back')||e.target===zoom){sfx.tick();zoom.hidden=true;zoom.innerHTML=''}});
+    drawTabs();drawPage()})
+   .catch(()=>{if(v.isConnected)page.innerHTML='<p class="sa-wait">The stamps could not be fetched. They come once you are online again.</p>'})}
+/* the player's wheel: S.gwheel = {no, left:{N,R,SR,S,SS,SSS}}. Each card drawn comes off it; once it is empty the machine is sold out,
+   unless the next wheel (Gacha.WHEELS[no+1]) is ready, which then goes on */
+function gachaWheel(){let w=S.gwheel;if(!w||!w.left){w=S.gwheel={no:0,left:{...Gacha.WHEELS[0]}}}
+  if(!Gacha.total(w.left)&&Gacha.WHEELS[w.no+1]){w.no++;w.left={...Gacha.WHEELS[w.no]};nlog('gacha',`wheel ${w.no+1} goes on`)}return w}
+const gachaSoldOut=()=>!Gacha.total(gachaWheel().left);
+function gachaDraw(){const w=gachaWheel(),t=Gacha.roll(Math.random(),w.left);w.left[t.id]=Math.max(0,(w.left[t.id]|0)-1);const R=mulberry((Date.now()^(Math.random()*1e9))|0),d=t.diff[0]+Math.floor(R()*(t.diff[1]-t.diff[0]+1)),{puz}=generatedPuzzle((Date.now()+Math.random()*1e6)|0,d);
+  S.gachaNo=(S.gachaNo|0)+1;const title=`Card No ${String(S.gachaNo).padStart(4,'0')}`,grid=puz.map(x=>x||'.').join('');
+  const id=addPage({title,by:'The ticket machine',grid,rar:t.id,...(t.coins?{w:Math.random()<Gacha.PAY?1:0}:{})},'gacha');return{t,grid,title,id}}   /* whether a coin card pays is settled here, and shown only once it is solved */
+function gachaSounds(){return{
+  clunk:()=>{if(!S.sound||!ac())return;noise({d:.08,g:.12,type:'lowpass',f:700,wet:.1});tone({f:180,f2:90,d:.14,g:.08,type:'triangle',wet:.1})},
+  tick:i=>{if(!S.sound||!ac())return;noise({d:.03,g:.09,type:'bandpass',f:2600+i*90,q:3,wet:.08});tone({f:1300,d:.04,g:.025,type:'square',lp:3000,wet:.1})},
+  roll:()=>{if(!S.sound||!ac())return;for(let i=0;i<7;i++)noise({t:i*.08,d:.05,g:.05-i*.005,type:'bandpass',f:900-i*40,q:2,wet:.1});tone({f:520,t:.62,d:.12,g:.05,type:'triangle',wet:.2})},
+  cup:()=>{if(!S.sound||!ac())return;tone({f:420,f2:300,d:.12,g:.06,type:'triangle',wet:.15});tone({f:380,t:.12,d:.08,g:.03,type:'triangle',wet:.15})},   /* the capsule lands in the pink cup */
+  click:()=>{if(!S.sound||!ac())return;noise({d:.03,g:.1,type:'bandpass',f:2200,q:3,wet:.05});noise({t:.25,d:.3,g:.05,type:'bandpass',f:1400,f2:2400,q:1.5,wet:.1})},   /* the return button, and the ticket sliding back out */
+  pop:()=>{if(!S.sound||!ac())return;tone({f:300,f2:900,d:.12,g:.07,type:'sine',wet:.2});noise({d:.06,g:.06,type:'highpass',f:3000,wet:.1})},
+  open:t=>{if(!S.sound||!ac())return;const k=Gacha.TIERS.indexOf(t),notes=[[523.25,659.25,783.99],[587.33,739.99,880],[659.25,830.61,987.77,1318.5],[783.99,987.77,1174.7,1568],[880,1108.7,1318.5,1760],[1046.5,1318.5,1568,2093]][k]||[523.25];
+    notes.forEach((f,i)=>tone({f,t:i*.09,d:.8+k*.15,g:.05,type:'triangle',wet:.5}));if(k>=2)for(let i=0;i<8;i++)tone({f:2000+Math.random()*2400,t:.3+i*.07,d:.15,g:.02,type:'sine',wet:.6})}}}
+/* the foil of a ticket-machine card, laid over its page while it is played: Rare a silver stripe, Super Rare a gold one, S gold cosmos,
+   SS rainbow cosmos, SSS rainbow cosmos with sparkles and a shimmering frame. It follows the finger round the page */
+function pageFoil(fo){let f=pageEl.querySelector(':scope>.pfoil');if(!fo){delete pageEl.dataset.foil;f?.remove();return}pageEl.dataset.foil=fo;
+  if(!f){f=document.createElement('i');f.className='pfoil';f.setAttribute('aria-hidden','true');f.innerHTML='<b></b><b></b><b></b>';pageEl.appendChild(f)}
+  if(!pageEl._foil){pageEl._foil=1;const mv=e=>{if(!pageEl.dataset.foil)return;const r=pageEl.getBoundingClientRect();pageEl.style.setProperty('--fx',Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)).toFixed(3));pageEl.style.setProperty('--fy',Math.max(0,Math.min(1,(e.clientY-r.top)/r.height)).toFixed(3))};
+    pageEl.addEventListener('pointerdown',mv,{passive:true});pageEl.addEventListener('pointermove',mv,{passive:true})}}
+function openGacha(fromShop){closePops();
+  const n=()=>S.tickets|0,freeHere=()=>S.freeDay!==day5(),tk=`<span class="gc-tk">${ticketSVG('gc')}</span>`;
+  const html=(`<h2>Ticket Machine</h2><div class="gc-stage"><div class="gc-rays" aria-hidden="true"></div><div class="gc-m"></div><div class="gc-tier" aria-live="polite"></div></div>
+    <div class="gc-bar"><div class="gc-tks"><span class="gc-next"></span><button type="button" class="gc-free" aria-label="Put today's free ticket into the machine"><span class="gc-tk">${freeTicketSVG()}</span></button><button type="button" class="gc-n" aria-label="Put a ticket into the machine">${tk}<b>× ${n()}</b></button></div><span class="gc-hint" aria-live="polite"></span></div>
+    <div class="gc-bar gc-show" hidden><button type="button" class="px gc-play">Play this one</button><button type="button" class="px gc-nextc">Next card</button></div>
+    <p class="gc-odds"></p><button type="button" class="gc-album" aria-label="The Stamp Album">${stampAlbumIcon()}<span>Stamp Album</span></button>
+`);
+  let v;if(fromShop&&document.querySelector('.shop-veil')){v=document.createElement('div');v.className='veil gacha-veil';v.innerHTML=`<div class="toc gacha-card" role="dialog" aria-label="Ticket Machine">${html}</div>`;document.body.appendChild(v);
+    v.addEventListener('click',e=>{if(e.target===v){sfx.tick();close()}})}   /* a tap anywhere round the machine goes back to the bookstore (cards not yet shown stay in the tray) */
+  else v=mpDialog(html,'gacha-card gacha-alone');
+  if(!v.classList.contains('gacha-veil'))v.addEventListener('click',e=>{if(e.target===v){e.stopImmediatePropagation();close()}},true);   /* outside the bookstore too, it leaves the same way */
+  const odds=()=>{const o=Gacha.odds(gachaWheel().left);v.querySelector('.gc-odds').innerHTML=gachaSoldOut()?'Sold out: the next wheel is on its way.':Gacha.TIERS.filter(t=>!GACHA_HIDE.includes(t.id)||Object.values(S.pages||{}).some(g=>g&&g.src==='gacha'&&g.rar===t.id)).map(t=>`<span class="rar-${t.id}">${t.prize&&t.id!=='SR'?t.id:t.name} ${t.id==='N'&&Gacha.total(gachaWheel().left)===9999?'69.99':(o[t.id]*100).toFixed(2)}%</span>`).join(' · ')};   /* the odds as they stand on this wheel, not re-weighted. The rarities in GACHA_HIDE are left off until one has been drawn: the shown odds then fall short of 100% */
+  /* the tray: the pages cut and not yet collected (S.gtray, kept between visits) */
+  const trayCards=()=>(S.gtray||[]).map(id=>S.pages?.[id]).filter(Boolean).map(pg=>({id:pg.id,t:Gacha.tier(pg.rar),grid:pg.grid,o2:{title:pg.title,reward:gachaReward(Gacha.tier(pg.rar),pg)}}));
+  const m=Gacha.mount(v.querySelector('.gc-m'),{reduced,soldOut:gachaSoldOut,snd:gachaSounds(),onTap:w=>{if(showing)return;if(w==='slot'&&!held&&!busy)put(freeHere()?'free':'paid');else if(w==='dial'&&held&&!busy)turn();else if(w==='ret'&&held&&!busy)back();else if(w==='tray'&&!held&&!busy)collect()}}),
+    stage=v.querySelector('.gc-stage'),tierEl=v.querySelector('.gc-tier'),tkBtn=v.querySelector('.gc-n'),freeBtn=v.querySelector('.gc-free'),nextEl=v.querySelector('.gc-next'),hint=v.querySelector('.gc-hint'),show=v.querySelector('.gc-show');
+  m.fill(trayCards());
+  let busy=false,held=null,showing=false;   /* held: 'paid' or 'free', a ticket in the slot and the knob ready; showing: cards being collected */
+  const count=()=>{odds();v.querySelector('.gc-n b').textContent='× '+n();const fr=freeHere();freeBtn.hidden=!fr&&held!=='free';freeBtn.classList.toggle('in',held==='free');
+    nextEl.textContent=fr||held==='free'?'':'Next free ticket tomorrow, 5:00';tkBtn.classList.toggle('empty',n()<1);tkBtn.classList.toggle('in',held==='paid');
+    const tn=(S.gtray||[]).length;hint.textContent=held?'Turn the knob, or press the little button for your ticket back':tn?`Tap the tray to collect your card${tn>1?'s':''} (${tn})`:n()||fr?'':'No tickets yet'};count();
+  const giveHeldBack=()=>{if(held==='free')S.freeDay=null;else if(held==='paid')S.tickets=n()+1;held=null;save()};
+  /* it comes down from above and lands with a bounce; leaving, it goes back up the same way */
+  const mEl=v.querySelector('.gc-m'),rest=[...v.querySelectorAll('.gacha-card h2,.gc-bar,.gc-odds')];
+  const arrive=()=>{if(reduced)return;mEl.animate([{transform:'translateY(-115vh) rotate(-6deg)'},{transform:'translateY(0) rotate(1.5deg) scaleY(.9)',offset:.62,easing:'cubic-bezier(.3,0,.5,1)'},{transform:'translateY(-7%) rotate(-.6deg) scaleY(1.03)',offset:.8},{transform:'none'}],{duration:900,easing:'cubic-bezier(.55,0,.9,.4)'});
+    v.animate([{backgroundColor:'rgba(8,5,12,0)'},{backgroundColor:'rgba(8,5,12,.72)'}],{duration:450,fill:'backwards'});rest.forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350,delay:620+i*70,fill:'backwards'}));
+    setTimeout(()=>{if(v.isConnected&&S.sound&&ac()){tone({f:90,f2:45,d:.35,g:.12,type:'sine',wet:.2});noise({d:.15,g:.08,type:'lowpass',f:500,wet:.15})}},560)};   /* a thud as it lands */
+  let leaving=false;
+  function close(){if(leaving)return;leaving=true;const under=v.classList.contains('gacha-veil'),end=()=>{if(held)giveHeldBack();m.destroy();v.remove();if(!under)MP.overlay=null;try{shopRepaint&&shopRepaint()}catch(e){}};   /* back to the bookstore, still open underneath */
+    if(reduced){end();return}
+    rest.forEach(el=>el.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'}));
+    mEl.animate([{transform:'none'},{transform:'translateY(4%) scaleY(.94)',offset:.22,easing:'cubic-bezier(.3,0,.6,1)'},{transform:'translateY(-115vh) rotate(5deg)'}],{duration:620,easing:'cubic-bezier(.5,0,.8,.5)',fill:'forwards'});
+    v.animate([{backgroundColor:'rgba(8,5,12,.72)'},{backgroundColor:'rgba(8,5,12,0)'}],{duration:620,fill:'forwards'});
+    if(S.sound&&ac())tone({f:300,f2:900,d:.4,g:.04,type:'triangle',wet:.3});setTimeout(end,600)}
+  /* a ticket into the slot: the free one of the day or one of your own, whichever is tapped. The little button gives it back */
+  const put=async kind=>{if(busy||held||showing)return;if(gachaSoldOut()){sfx.tick();toast('The wheel is empty: sold out. The next wheel is on its way.',4200);return}
+    if((S.gtray||[]).length>=9){sfx.tick();toast('The tray is full: tap it to take your cards out first.',3800);return}
+    if(kind==='free'?!freeHere():n()<1){sfx.tick();toast(kind==='free'?'Today’s free ticket is used. The next comes tomorrow at 5:00.':'No tickets yet. The television gives one for each commercial, and the bookstore sells three a day.',4200);return}
+    busy=true;if(kind==='free')S.freeDay=day5();else S.tickets=n()-1;held=kind;save();count();if(S.sound&&ac())noise({d:.25,g:.05,type:'bandpass',f:1800,f2:900,q:1.5,wet:.1});await m.insert(kind);busy=false;count()};
+  const back=async()=>{if(busy||!held)return;busy=true;count();await m.giveBack();giveHeldBack();busy=false;count()};
+  /* a turn: a card is drawn off the wheel, cut from the film and laid in the tray; it goes into the Pages drawer at once */
+  const turn=async()=>{if(busy||!held)return;busy=true;held=null;count();
+    const d=gachaDraw();nlog('gacha',`a ${d.t.id} page: ${d.id}`);S.gtray=[...(S.gtray||[]),d.id];save();
+    await m.turn(d.t,d.grid,{title:d.title,reward:gachaReward(d.t,S.pages?.[d.id])});busy=false;if(v.isConnected)count()};
+  /* collecting: the cards come up one by one, each turned over and shown; Next puts it away, Play this one opens it in the book */
+  let shown=null;
+  const showNext=async()=>{const c=await m.reveal();if(!v.isConnected)return;
+    if(!c){const pg=S.pages?.[S.gtray?.[S.gtray.length-1]];if(!m.ok&&pg){const t=Gacha.tier(pg.rar),cv=Gacha.card(t,pg.grid,{title:pg.title,reward:gachaReward(t,pg)});cv.className='gc-flat';v.querySelector('.gc-m').replaceChildren(cv);shown={id:pg.id,t};gachaSounds().open(t)}else{endShow();return}}
+    else shown={id:(S.gtray||[])[S.gtray.length-1],t:c.t};
+    S.gtray=(S.gtray||[]).filter(id=>id!==shown.id);save();
+    stage.className='gc-stage lit rar-'+shown.t.id;tierEl.className='gc-tier on rar-'+shown.t.id;tierEl.innerHTML=`<b>${shown.t.id}</b><span>${shown.t.name}</span>`;
+    const left=(S.gtray||[]).length;v.querySelector('.gc-nextc').textContent=left?`Next card (${left} more)`:'Done';busy=false};
+  const endShow=()=>{if(!m.ok)v.querySelector('.gc-m').replaceChildren();showing=false;shown=null;tierEl.className='gc-tier';tierEl.innerHTML='';stage.className='gc-stage';show.hidden=true;v.querySelector('.gc-bar').hidden=false;busy=false;count()};
+  const collect=async()=>{if(busy||showing||!(S.gtray||[]).length)return;showing=true;busy=true;v.querySelector('.gc-bar').hidden=true;show.hidden=false;sfx.tick();await showNext()};
+  v.querySelector('.gc-album').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openStampAlbum()});
+  v.querySelector('.gc-nextc').addEventListener('click',async e=>{e.stopPropagation();if(busy)return;busy=true;sfx.tick();tierEl.className='gc-tier';stage.className='gc-stage';await m.putAway();
+    if((S.gtray||[]).length)await showNext();else endShow()});
+  v.querySelector('.gc-play').addEventListener('click',e=>{e.stopPropagation();if(!shown)return;sfx.tick();const id=shown.id;m.destroy();document.querySelectorAll('.veil').forEach(x=>x.remove());MP.overlay=null;
+    if(!opened)openBook();setTimeout(()=>switchBlock(id),opened?0:2100)});
+  tkBtn.addEventListener('click',e=>{e.stopPropagation();if(!held)put('paid')});
+  freeBtn.addEventListener('click',e=>{e.stopPropagation();if(!held)put('free')});
+  v._m=m;v._tap=w=>{if(w==='slot'&&!held&&!busy)put(freeHere()?'free':'paid');else if(w==='dial'&&held&&!busy)turn();else if(w==='ret'&&held&&!busy)back();else if(w==='tray'&&!held&&!busy)collect()};   /* the machine's own parts (the tests use them too) */
+  arrive();return v}
 function tvLeftText(){return tvLeft()?'':TV_ENOUGH}   /* nothing to count, no quirks told: the set only speaks up when the day's watching is done */
 applyTV();
 $('#tvChoice').addEventListener('click',e=>{const b=e.target.closest('[data-tvm]');if(!b)return;S.tvm=b.dataset.tvm;applyTV();sfx.toggle();save()});
@@ -21704,7 +22541,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 /* ================= boot ================= */
 function start(data){
   window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},UNITS,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},UNITS,getBlock,pageGroups,addPage,gachaPay,gachaDraw,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
