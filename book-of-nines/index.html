@@ -1082,6 +1082,9 @@ body.radio-side .radiobtn{left:auto;margin-left:0;right:max(11px,env(safe-area-i
 .shop .shop-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;margin:0 -18px;padding:4px 18px 16px}
 .shop-tabs{flex:0 0 auto;display:flex;align-items:center;gap:6px;margin:10px -8px 0;padding:0 0 8px;border-bottom:1.5px dashed rgba(80,50,20,.3)}
 .shop-tabs .tabs-row{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px 3px 4px;scroll-padding:0 40px}.shop-tabs .tabs-row::-webkit-scrollbar{display:none}
+/* where the tabs do not fill the row (a tablet, a wide window) they stand in the middle; where they overflow it they still start at the left
+   and scroll (auto margins, never cut off) (the owner's Tab S4, 15 Dec 2026) */
+.shop-tabs .tabs-row>:first-child{margin-left:auto}.shop-tabs .tabs-row>:last-child{margin-right:auto}
 .shop-tab{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:38px;min-width:38px;margin:0;padding:0 9px;border-radius:19px;background:#fbf8f1;color:#3a2614;box-shadow:inset 0 0 0 1.5px rgba(80,50,20,.3),0 2px 0 rgba(80,50,20,.18);font:700 12px var(--deco);letter-spacing:.05em;white-space:nowrap;transition:background .2s,color .2s}
 .shop-tab .spr{width:18px;height:18px}.shop-tab span{display:none}
 .shop-tab.t-offer{background:#f6d27a}.shop-tab.on{background:#3a2614;color:#f3e2b8;box-shadow:0 2px 0 rgba(0,0,0,.3)}.shop-tab.on span{display:inline}.shop-tab.t-offer.on{background:#b8323a;color:#fff6e0}
@@ -3682,7 +3685,14 @@ body.immersed .appmini,:root.overlay .appmini,body.tvgame .appmini{display:none!
 .tv-concert .cc-third i{font:400 calc(var(--xs)*.05)/1 Limelight,serif;font-style:normal;color:#1a1410;background:linear-gradient(180deg,#fbe3a0,#d9a441);width:calc(var(--xs)*.078);height:calc(var(--xs)*.078);border-radius:50%;display:grid;place-items:center}
 .tv-concert .cc-third>div{min-width:0}.tv-concert .cc-third i{flex:none}.tv-concert .cc-third b,.tv-concert .cc-third small{overflow:hidden;text-overflow:ellipsis}.tv-concert .cc-third b{display:block;font:400 calc(var(--xs)*.044)/1.1 Limelight,serif;letter-spacing:.03em;color:#ffe9a8;white-space:nowrap}
 .tv-concert .cc-third small{display:block;font:italic calc(var(--xs)*.032)/1.15 var(--fell);color:#efe4cc;opacity:.9;white-space:nowrap}
-.tv-ch[data-ch="5"]{box-shadow:inset 0 0 0 1.5px #e9c46a}
+.tv-ch[data-ch="7"]{box-shadow:inset 0 0 0 1.5px #e9c46a}
+.tv-notes{position:absolute;inset:0;pointer-events:none}
+.tv-ch svg.tv-note{position:absolute;transform:none;width:16%;height:22%;fill:#fbe3a0;stroke:#fbe3a0;stroke-width:1.3;stroke-linecap:round;opacity:0;filter:drop-shadow(0 1px 0 rgba(0,0,0,.5))}
+.tv-ch svg.tv-note:nth-child(1){left:70%;top:22%}.tv-ch svg.tv-note:nth-child(2){left:13%;top:16%;width:19%}.tv-ch svg.tv-note:nth-child(3){left:76%;top:6%;width:12%;height:17%}
+/* the concert tile's notes rise while the piano plays (.tv-music on the set, the tile lit) */
+.tv-music .tv-ch.on svg.tv-note{animation:tvnote 2.4s ease-out infinite}.tv-music .tv-ch.on svg.tv-note:nth-child(2){animation-delay:.8s}.tv-music .tv-ch.on svg.tv-note:nth-child(3){animation-delay:1.6s}
+@keyframes tvnote{0%{opacity:0;transform:translate(0,40%) rotate(-8deg) scale(.7)}20%{opacity:1}70%{opacity:.9}100%{opacity:0;transform:translate(30%,-70%) rotate(10deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.tv-music .tv-ch.on svg.tv-note{animation:none;opacity:.9}}html.lite .tv-music .tv-ch.on svg.tv-note{animation-duration:3.2s}
 /* the little set in the corner while the concert is on: a warm glass, a grand and a moon on it */
 .tvbtn .mini{display:none;fill:#0b0a10;stroke:#0b0a10;stroke-width:1;stroke-linecap:round}.tvbtn .mini circle{fill:#fff1c4;stroke:none}
 .tvbtn.live .mini{display:block}.tvbtn.live .glow{fill:#e9c46a;opacity:.5;animation:tvwarm 3.2s ease-in-out infinite}@keyframes tvwarm{0%,100%{opacity:.42}50%{opacity:.62}}
@@ -3858,6 +3868,7 @@ body.tvgame #fPage.tvg-up{color:#d8431a}body.tvgame #fPage.tvg-flare{animation:t
 @keyframes tvghealed{0%{box-shadow:inset 0 0 0 3px #ffe36a,inset 0 0 16px #fff3b0;background:rgba(255,240,170,.6)}100%{box-shadow:inset 0 0 0 0 transparent}}
 /* Brave Quest: the sheets are a grimoire's leaves, cut straight (no torn top, no perforation) */
 body.tvgame .daily-page,.tvg-snap.daily-page{clip-path:none}
+.daily-page.daily-card{clip-path:none}html .daily-page.daily-card::before{border-top:none}   /* a Toy Machine card is cut clean by the machine: no torn edge along its top, as an almanac page has */
 body.tvgame .daily-page::before,.tvg-snap.daily-page::before{display:none}
 body.tvgame .puzzle.daily-page{box-shadow:inset 0 2px 0 rgba(120,80,30,.28),inset 3px 0 6px -2px rgba(60,36,12,.35)}
 /* a leaf turning: the page's picture on the front, plain paper behind; it turns about its left edge */
@@ -4335,6 +4346,45 @@ body.tvgame #fPage{cursor:default}
 .f-N .s3-holo{background:linear-gradient(125deg,#8a4f1e,#e0a878,#b87333);background-size:300% 300%;background-position:var(--gx,50%) var(--gy,50%);mix-blend-mode:soft-light;opacity:calc(.05 + var(--ga,0)*.25)}
 .sa-fin .f-N{color:#8a4f1e}.sa-fin .f-R{color:#5d6b80}.sa-fin .f-SR{color:#9a6a10}
 .shop .item[data-key="hat:santa"] .obj.cut .ly img{transform:translate(14%,22%)}   /* the hat is drawn as it sits on a head: brought to the middle of its card */
+
+/* ================= a Toy Machine card, played on its own (daily-card): the card's own look, whatever the hour or the ink =================
+   walnut ground with a faint gold hatch, a gold double rule, Art Deco fans in the corners, a cream linen panel round the grid with a gold
+   rule inside it, the rarity along the top in gold, the card's number at the foot, a small gold diamond under the panel (all drawn in the
+   page's own background: its ::before is the dead page's grey wash). The frame's outer rule is the rarity's */
+html .puzzle.daily-page.daily-card,html[data-dark] .puzzle.daily-page.daily-card,html[data-pal] .puzzle.daily-page.daily-card{--paper:#fffdf6;--paper2:#f6eedb;--paperLo:#c9a24a;--edge:#e8d6b2;--ink:#2a1c10;--pen:#2c477a;--err:#c0261c;--hintc:#9a5a12;--sel:rgba(201,162,74,.38);--same:rgba(110,80,40,.16);--peer:rgba(110,80,40,.07);--key:#f6ead0;--hint:#b5652a;--gold:#e9c46a;color-scheme:light;--cframe:#b87333;
+  background-color:#231812;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.6'%3E%3Cpath d='M22 0A22 22 0 0 1 0 22'/%3E%3Cpath d='M34 0A34 34 0 0 1 0 34'/%3E%3Cpath d='M46 0A46 46 0 0 1 0 46'/%3E%3Cpath d='M10.0 0.0L46.0 0.0'/%3E%3Cpath d='M9.7 2.6L44.4 11.9'/%3E%3Cpath d='M8.7 5.0L39.8 23.0'/%3E%3Cpath d='M7.1 7.1L32.5 32.5'/%3E%3Cpath d='M5.0 8.7L23.0 39.8'/%3E%3Cpath d='M2.6 9.7L11.9 44.4'/%3E%3Cpath d='M0.0 10.0L0.0 46.0'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='7' fill='%23e9c46a'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.6'%3E%3Cpath d='M38 0A22 22 0 0 0 60 22'/%3E%3Cpath d='M26 0A34 34 0 0 0 60 34'/%3E%3Cpath d='M14 0A46 46 0 0 0 60 46'/%3E%3Cpath d='M50.0 0.0L14.0 0.0'/%3E%3Cpath d='M50.3 2.6L15.6 11.9'/%3E%3Cpath d='M51.3 5.0L20.2 23.0'/%3E%3Cpath d='M52.9 7.1L27.5 32.5'/%3E%3Cpath d='M55.0 8.7L37.0 39.8'/%3E%3Cpath d='M57.4 9.7L48.1 44.4'/%3E%3Cpath d='M60.0 10.0L60.0 46.0'/%3E%3C/g%3E%3Ccircle cx='60' cy='0' r='7' fill='%23e9c46a'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.6'%3E%3Cpath d='M22 60A22 22 0 0 0 0 38'/%3E%3Cpath d='M34 60A34 34 0 0 0 0 26'/%3E%3Cpath d='M46 60A46 46 0 0 0 0 14'/%3E%3Cpath d='M10.0 60.0L46.0 60.0'/%3E%3Cpath d='M9.7 57.4L44.4 48.1'/%3E%3Cpath d='M8.7 55.0L39.8 37.0'/%3E%3Cpath d='M7.1 52.9L32.5 27.5'/%3E%3Cpath d='M5.0 51.3L23.0 20.2'/%3E%3Cpath d='M2.6 50.3L11.9 15.6'/%3E%3Cpath d='M0.0 50.0L0.0 14.0'/%3E%3C/g%3E%3Ccircle cx='0' cy='60' r='7' fill='%23e9c46a'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23c9a24a' stroke-width='1.6'%3E%3Cpath d='M38 60A22 22 0 0 1 60 38'/%3E%3Cpath d='M26 60A34 34 0 0 1 60 26'/%3E%3Cpath d='M14 60A46 46 0 0 1 60 14'/%3E%3Cpath d='M50.0 60.0L14.0 60.0'/%3E%3Cpath d='M50.3 57.4L15.6 48.1'/%3E%3Cpath d='M51.3 55.0L20.2 37.0'/%3E%3Cpath d='M52.9 52.9L27.5 27.5'/%3E%3Cpath d='M55.0 51.3L37.0 20.2'/%3E%3Cpath d='M57.4 50.3L48.1 15.6'/%3E%3Cpath d='M60.0 50.0L60.0 14.0'/%3E%3C/g%3E%3Ccircle cx='60' cy='60' r='7' fill='%23e9c46a'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M10 0l10 10-10 10L0 10z' fill='%23c9a24a'/%3E%3C/svg%3E"),repeating-linear-gradient(0deg,rgba(90,58,28,.06) 0 1px,transparent 1px 3px),linear-gradient(#f6eedb,#f6eedb),linear-gradient(#c9a24a,#c9a24a),linear-gradient(#f6eedb,#f6eedb),repeating-linear-gradient(45deg,rgba(233,196,106,.07) 0 1px,transparent 1px 14px);
+  background-position:5px 5px,calc(100% - 5px) 5px,5px calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),50% calc(100% - 6px),12px 50px,17.4px 55.4px,16px 54px,12px 50px,0 0;background-size:34px 34px,34px 34px,34px 34px,34px 34px,11px 11px,calc(100% - 24px) calc(100% - 72px),calc(100% - 34.8px) calc(100% - 82.8px),calc(100% - 32px) calc(100% - 80px),calc(100% - 24px) calc(100% - 72px),auto;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat;
+  box-shadow:inset 0 0 0 3px var(--cframe),inset 0 0 0 5px #231812,inset 0 0 0 6.5px #c9a24a,0 0 0 2px rgba(0,0,0,.35);padding:12px 12px 24px;--gsc:min(calc(var(--gs,297px) * .96),calc(var(--pw,320px) - 52px))}
+.puzzle.daily-card>*{--gs:var(--gsc)}   /* the grid a little smaller, inside the cream panel (its numbers sized to match) */
+.puzzle.daily-card.rar-R{--cframe:#cfd8e6}.puzzle.daily-card.rar-SR,.puzzle.daily-card.rar-S{--cframe:#f2c840}.puzzle.daily-card.rar-SS{--cframe:#e84a4a}.puzzle.daily-card.rar-SSS{--cframe:#b48cff}
+html .puzzle.daily-page.daily-card .head{flex-direction:column;justify-content:center;align-items:center;gap:3px;height:auto;min-height:22px;flex:none;margin-top:2px}   /* the rarity along the top as on the card, the hearts under it */
+.puzzle.daily-card .gridwrap{margin:auto 0}
+html .puzzle.daily-page.daily-card .head .ch{color:#e9c46a;font:600 12px/1 Georgia,serif;letter-spacing:.2em;text-transform:uppercase;opacity:.92;text-shadow:none;flex:none;height:auto;min-height:13px;max-width:100%}
+.puzzle.daily-card #hDiff{display:none}
+.puzzle.daily-card .foot{margin-top:0}.puzzle.daily-card .foot .pn{color:#5a3a1c;font:italic 17px/1.1 Georgia,serif;letter-spacing:0}
+.puzzle.daily-card .daily-motif{display:none}
+
+/* a card held up from the Pages drawer (cardView): turned with a finger, its back the machine's */
+.cv-veil{position:fixed;inset:0;z-index:1300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(8,5,2,0);transition:background .3s;touch-action:none;-webkit-user-select:none;user-select:none}
+.cv-veil.on{background:rgba(8,5,2,.88)}.cv-veil.out{background:rgba(8,5,2,0);opacity:0;transition:background .3s,opacity .3s}
+.cv-stage{position:relative;perspective:1000px;display:grid;place-items:center;animation:s3In .5s cubic-bezier(.2,1.3,.4,1)}
+.cv-card{position:relative;transform-style:preserve-3d;cursor:grab;will-change:transform}.cv-card:active{cursor:grabbing}
+.cv-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;overflow:hidden}
+.cv-face .cv-art{display:block;width:100%;height:100%}
+.cv-back{transform:rotateY(180deg)}.cv-edge{background:#3a2a1c;backface-visibility:visible;-webkit-backface-visibility:visible}
+.cv-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.45),rgba(255,255,255,0) 45%);mix-blend-mode:soft-light}
+.cv-won{position:absolute;right:9%;bottom:15%;padding:4px 12px;border:3px double #9a2a1c;border-radius:4px;color:#9a2a1c;font:700 20px/1 Georgia,serif;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-12deg);background:rgba(255,250,235,.55)}
+.cv-shadow{position:absolute;left:12%;right:12%;bottom:-26px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent)}
+.cv-info{text-align:center;color:#f3e2bd;margin-top:30px;opacity:0;transition:opacity .4s;text-shadow:0 1px 3px #000}.cv-veil.on .cv-info{opacity:1}
+.cv-name{margin:0;font:400 22px/1.2 var(--deco,Georgia,serif);letter-spacing:.04em}.cv-sub{margin:4px 0 12px;font:italic 15px var(--deco,Georgia,serif);opacity:.9}
+.cv-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* the room's code beside SP while a friend may join; and the fight slowed while one is sent for (TVGame warp) */
+.tvg-room{font:inherit;font-size:9px;letter-spacing:.08em;color:#ffe36a;padding:2px 5px;border:1px solid rgba(255,227,106,.5);border-radius:3px;margin-right:6px;white-space:nowrap;align-self:center}
+.tvg-slow canvas{filter:saturate(.75) brightness(.92);transition:filter .3s}
+/* the last heart cracked by the Winter King's fist (a dark zigzag across it), and the two halves of a heart he breaks */
+.lives i.cracked{position:relative;filter:brightness(.9)}
+.lives i.cracked::after{content:"";position:absolute;left:32%;top:12%;width:36%;height:66%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 24'%3E%3Cpath d='M6 0L3 6l4 4-4 5 3 4-2 5' fill='none' stroke='%232a0a08' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.tvg-halfheart{position:fixed;z-index:1400;pointer-events:none;font-style:normal;color:#c0261c;line-height:1}.tvg-halfheart.l{clip-path:inset(0 50% 0 0)}.tvg-halfheart.r{clip-path:inset(0 0 0 50%)}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -5734,7 +5784,9 @@ const CarolSynth=(()=>{
       if(pan){g.connect(pan);pan.connect(bus)}else g.connect(bus);let rv=null;if(send){rv=ctx.createGain();rv.gain.value=0;(pan||g).connect(rv);rv.connect(send)}return strips[ch]={g,pan,rv}};
     const control=(e,t)=>{const s=strip(e.ch);if(e.cc===7)s.g.gain.setValueAtTime(Math.pow(e.v/127,3),t);else if(e.cc===10&&s.pan)s.pan.pan.setValueAtTime(Math.max(-1,Math.min(1,(e.v-64)/63)),t);else if(e.cc===91&&s.rv)s.rv.gain.setValueAtTime(e.v/127,t)};
     const keep=(src,g)=>{const v={src,g};live.add(v);src.onended=()=>{live.delete(v);try{g.disconnect()}catch(e){}};return v};
-    function note(n,t){
+    /* a slow device: at most 28 notes ringing at once; the oldest lets go (softly) for a new one */
+    const CAP=typeof window!=='undefined'&&window.NINES_LITE?28:0;
+    function note(n,t){if(CAP&&live.size>=CAP){for(const v of live){try{v.g.gain.setTargetAtTime(0,t,.04);v.src.stop(t+.25)}catch(e){}live.delete(v);break}}
       if(n.ch===9){const D=B.i.drums[n.key],b=D&&B.buf.get(D.s);if(!b)return;
         if(D.ex){for(const v of ex[D.ex]||[]){try{v.g.gain.setTargetAtTime(0,t,.012);v.src.stop(t+.12)}catch(e){}}ex[D.ex]=[]}   /* a closed hi-hat stops the open one */
         const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;g.gain.value=D.g*n.vel/100;src.connect(g);
@@ -5752,9 +5804,12 @@ const CarolSynth=(()=>{
   function play(ctx,out,B,song,{when,from=0,verb=null,gain=1,onended}={}){const S=stage(ctx,out,B,song,verb,gain),N=song.notes,t0=(when??ctx.currentTime+.06)-from;let i=0,c=0,done=false,timer=0;
     while(i<N.length&&N[i].t<from-.001)i++;                                     /* taken up in the middle: what was sounding before is let go */
     for(;c<song.cc.length&&song.cc[c].t<=from+.001;c++)S.control(song.cc[c],ctx.currentTime);
-    const tick=()=>{if(done)return;const now=ctx.currentTime,lim=now+2;
+    /* a slow device (window.NINES_LITE): notes laid down further ahead, and a note a busy moment made late is still played (a
+       little late) instead of left out, so the music doesn't fall silent when the screen is busy (15 Dec) */
+    const lite=typeof window!=='undefined'&&!!window.NINES_LITE,AH=lite?4:2,LATE=lite?.6:.03;
+    const tick=()=>{if(done)return;const now=ctx.currentTime,lim=now+AH;
       for(;c<song.cc.length&&t0+song.cc[c].t<lim;c++)S.control(song.cc[c],Math.max(now,t0+song.cc[c].t));
-      for(;i<N.length&&t0+N[i].t<lim;i++){const t=t0+N[i].t;if(t>=now-.03)S.note(N[i],Math.max(now,t))}
+      for(;i<N.length&&t0+N[i].t<lim;i++){const t=t0+N[i].t;if(t>=now-LATE)S.note(N[i],Math.max(now,t))}
       if(i>=N.length&&now>=t0+song.dur){done=true;clearInterval(timer);S.kill();onended&&onended()}};
     tick();timer=setInterval(tick,250);
     return{stop(){if(done)return;done=true;clearInterval(timer);S.kill()},get time(){return ctx.currentTime-t0},get voices(){return S.live.size}}}
@@ -5763,7 +5818,7 @@ const CarolSynth=(()=>{
 </script>
 <script>
 /* concert.js */
-/* The concert on channel 5: Nine Quiet Pages, played at night on a grand stage. One vector scene that moves by itself (SMIL), in the
+/* The concert on channel 7: Nine Quiet Pages, played at night on a grand stage. One vector scene that moves by itself (SMIL), in the
    manner of the Christmas programmes (xshows.js): its picture is the square 0 0 100 100, the hall running out beyond it on every side.
    A tall arched window on the night sky behind the stage, velvet curtains with gold cords, a chandelier, footlights, a spotlight with
    dust in it, a black grand with its lid up and a candelabrum on it, and the pianist in tails, swaying a bar at a time; the hall's
@@ -5858,7 +5913,7 @@ const Concert=(()=>{
   const svg=()=>`<svg class="xs-art cc-art" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${art()}</svg>`;
   /* on the glass (sized in container units of .tv-live, so it always fits the glass as it is now): the scene's square as tall as the glass (the curtains run out to its sides), the title small in a corner */
   const html=(w,h)=>{const side=Math.max(60,Math.min(w*1.1,h));
-    return`<div class="tv-concert" style="--xs:${side.toFixed(1)}px;--xs:max(60px,min(105.6cqw,96cqh))"><div class="cc-stage">${svg()}</div><div class="cc-third"><i>5</i><div><b>Nine Quiet Pages</b><small>Alexander Tea, piano</small></div></div></div>`};
+    return`<div class="tv-concert" style="--xs:${side.toFixed(1)}px;--xs:max(60px,min(105.6cqw,96cqh))"><div class="cc-stage">${svg()}</div><div class="cc-third"><i>7</i><div><b>Nine Quiet Pages</b><small>Alexander Tea, piano</small></div></div></div>`};
   const still=el=>{el&&el.querySelectorAll('svg.cc-art').forEach(v=>{try{v.pauseAnimations()}catch(e){}})};
   return{svg,html,still,BAR}})();
 </script>
@@ -6214,7 +6269,8 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
   const knobAng=e=>{const q=scr([DX,DY,FZ]);return q?Math.atan2(e.clientY-q[1],e.clientX-q[0]):0};
   cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch,cy,cp,moved:false,f0:fun};try{cv.setPointerCapture(e.pointerId)}catch(x){}
     /* on the knob, with a ticket in: the finger turns it */
-    {const q=scr([DX,DY,FZ]),k=dialR();if(q&&Math.hypot(q[0]-e.clientX,q[1]-e.clientY)<k&&(S.ph==='ready'||S.ph==='idle')){drag.knob=S.ph==='ready'?true:'fun';drag.a=knobAng(e)}}});
+    {const q=scr([DX,DY,FZ]),k=dialR();if(q&&Math.hypot(q[0]-e.clientX,q[1]-e.clientY)<k&&S.ph!=='card'&&S.ph!=='poster'){drag.knob=S.ph==='ready'?true:S.ph==='idle'?'fun':'lock';drag.a=knobAng(e)}}});
+  /* a finger that came down on the knob keeps to the knob (the owner, 15 Dec 2026): however it slides, the machine is not turned round under it */
   /* without a ticket the knob still turns, just for fun: it clicks round, and every sixth of a turn the works inside go clunk */
   /* how far from the knob's middle a finger still has it: the whole dial with its ring of arrows */
   const dialR=()=>{const a=scr([DX,DY,FZ]),b=scr([DX+.21,DY,FZ]);return a&&b?Math.max(36,Math.hypot(b[0]-a[0],b[1]-a[1])*1.15):60};
@@ -6225,10 +6281,11 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     if(drag.knob==='fun'){const a=knobAng(e);let d=a-drag.a;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;drag.a=a;funTurn(d);return}
     if(drag.knob&&S.ph==='ready'){const a=knobAng(e);let d=a-drag.a;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;drag.a=a;   /* screen angles run clockwise */
       if(d>0){const before=Math.floor(S.crank/(Math.PI/3));S.crank=Math.min(Math.PI*2,S.crank+d);if(Math.floor(S.crank/(Math.PI/3))>before)snd.tick?.(Math.floor(S.crank/(Math.PI/3)));
-        if(S.crank>=Math.PI*2){drag.knob=false;S.turned=true;o.onTap?.('dial')}}return}
+        if(S.crank>=Math.PI*2){drag.knob='lock';S.turned=true;o.onTap?.('dial')}}return}
+    if(drag.knob)return;   /* 'lock': on the knob, nothing to turn just now; the machine stays where it is */
     if(!drag.moved)return;if(S.ph==='card'||S.ph==='poster'){cy=drag.cy+dx*Math.PI*2.2;cp=Math.max(-.9,Math.min(.9,drag.cp+dy*2.4))}else{yaw=drag.yaw+dx*Math.PI*1.6}   /* round and round, never up and down */});
   const scr=p3=>{if(!lastV||!lastP)return null;const v=xf(lastV,p3),w=lastP[11]*v[2]+lastP[15],x=(lastP[0]*v[0]+lastP[8]*v[2]+lastP[12])/w,y=(lastP[5]*v[1]+lastP[9]*v[2]+lastP[13])/w,r=cv.getBoundingClientRect();return[r.left+(x+1)/2*r.width,r.top+(1-y)/2*r.height]};
-  const up=e=>{const d=drag;drag=null;{const T2=Math.PI*2;yaw=HOME+((((yaw-HOME)%T2)+T2*1.5)%T2-Math.PI)}   /* back the short way round */if(!d||d.moved||d.knob===true&&S.crank>.15)return;if(d.knob==='fun'&&Math.abs(fun-d.f0)>.15)return;
+  const up=e=>{const d=drag;drag=null;{const T2=Math.PI*2;yaw=HOME+((((yaw-HOME)%T2)+T2*1.5)%T2-Math.PI)}   /* back the short way round */if(!d||d.moved||d.knob===true&&S.crank>.15||d.knob==='lock'&&S.ph!=='ready'&&S.ph!=='idle')return;if(d.knob==='fun'&&Math.abs(fun-d.f0)>.15)return;
     if(S.ph==='card'){o.onTap?.('cardoff');return}
     const k=Math.max(18,cv.getBoundingClientRect().height*.05),dist=p3=>{const q=scr(p3);return q?Math.hypot(q[0]-e.clientX,q[1]-e.clientY):1e9};
     /* the parts sit close together: the nearest one within its reach is the one pressed */
@@ -6251,11 +6308,12 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     const ready=S.ph==='ready',glowD=ready?(.5+.5*Math.sin(t*6))*.11:0;
     draw('body',V);draw('case',V);draw('plate',V,{tx:TX.plate});draw('ring',V,{tx:TX.ring});
     /* the wheel turns with the knob, a little more than once a turn, and only then */
-    const wa=wheel+(S.ph==='crank'||S.ph==='ready'?S.crank*.9:0),Ms=M(V,TR(0,1.42,0),RY(Math.PI/4)),Mw=M(Ms,RY(Math.PI/2),RZ(wa),SC(.75));   /* turned 45 degrees in its case; on its axle the cards roll forward */draw('drum',Mw,{tx:TX.band});draw('roll',Mw);draw('disc',Mw,{tx:TX.disc});draw('axle',Mw);draw('stand',Ms);draw('strip',M(Ms,TR(0,jig,0)),{tx:TX.band});
+    const spinA=S.ph==='spin'?SPIN_A*spinEase(c01(e/SPIN)):0;if(S.ph==='spin'){const k=Math.floor(spinA/(Math.PI/6));if(k>(S.sp|0)){S.sp=k;snd.whirr?.(k,c01(e/SPIN))}}   /* a tick for every card going by */
+    const wa=wheel+spinA+(S.ph==='crank'||S.ph==='ready'?S.crank*.9:0),Ms=M(V,TR(0,1.42,0),RY(Math.PI/4)),Mw=M(Ms,RY(Math.PI/2),RZ(wa),SC(.75));   /* turned 45 degrees in its case; on its axle the cards roll forward */draw('drum',Mw,{tx:TX.band});draw('roll',Mw);draw('disc',Mw,{tx:TX.disc});draw('axle',Mw);draw('stand',Ms);draw('strip',M(Ms,TR(0,jig,0)),{tx:TX.band});
     if(B.poster&&typeof o.poster==='function'&&(t>1.5&&!S.pst1||t>4&&!S.pst2)){if(t>4)S.pst2=1;S.pst1=1;try{const c2=o.poster();gl.bindTexture(gl.TEXTURE_2D,TX.poster);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c2)}catch(x){}}   /* drawn again once the plushies' models have come */
     if(B.poster&&S.ph!=='poster'&&S.ph!=='posterIn')draw('poster',M(V,TR(-.228,1.29,.388),RZ(.03)),{tx:TX.poster});   /* taped inside the front pane, bottom left, a little askew */
     /* the LCD says what to do, and then what came out */
-    const sinceCut=now()-(S.cutAt||-99),msg=S.ph==='idle'&&tray.length&&sinceCut<1.6?'DONE!':S.ph==='idle'&&tray.length?'READY TO PICK UP':S.ph==='idle'&&o.soldOut?.()?'SOLD OUT':S.ph==='idle'?'INSERT TICKET':S.ph==='ticket'?'READING...':ready?'TURN THE KNOB!':S.ph==='back'?'TICKET BACK':S.ph==='crank'?'GOOD LUCK':S.ph==='cut'?'CUTTING...':(S.ph==='reveal'||S.ph==='card')&&cur?cur.t.name.toUpperCase()+'!':tray.length?'COLLECT CARDS':'';const lfr=reduced?-1:Math.floor(t*10)%16;draw('lcd',V,{tx:msg==='INSERT TICKET'?lcd(msg,true,lfr):msg==='TURN THE KNOB!'||msg==='DONE!'||msg==='READY TO PICK UP'?lcd(msg,undefined,lfr):lcd(msg)});   /* waiting for a ticket: the arrow points down at the ticket eater, always lit */
+    const sinceCut=now()-(S.cutAt||-99),msg=S.ph==='idle'&&tray.length&&sinceCut<1.6?'DONE!':S.ph==='idle'&&tray.length?'READY TO PICK UP':S.ph==='idle'&&o.soldOut?.()?'SOLD OUT':S.ph==='idle'?'INSERT TICKET':S.ph==='ticket'?'READING...':ready?'TURN THE KNOB!':S.ph==='back'?'TICKET BACK':S.ph==='crank'||S.ph==='latch'?'GOOD LUCK':S.ph==='spin'?'SPINNING...':S.ph==='cut'?'PRINTING...':(S.ph==='reveal'||S.ph==='card')&&cur?cur.t.name.toUpperCase()+'!':tray.length?'COLLECT CARDS':'';const lfr=reduced?-1:Math.floor(t*10)%16;draw('lcd',V,{tx:msg==='INSERT TICKET'?lcd(msg,true,lfr):msg==='TURN THE KNOB!'||msg==='DONE!'||msg==='READY TO PICK UP'?lcd(msg,undefined,lfr):lcd(msg)});   /* waiting for a ticket: the arrow points down at the ticket eater, always lit */
     if(funSpin){const st=Math.PI/3,tg=Math.ceil((fun+.001)/st)*st;fun=Math.min(tg,fun+.12);if(fun>=tg-1e-3)funSpin=0}
     draw('crank',M(V,TR(DX,DY,FZ+.004),RZ(.62-S.crank-fun),SC(.9)),{e:[glowD,glowD*.7,glowD*.1]});   /* turned clockwise, as the arrows say */
     const press=S.ph==='back'?Math.max(0,1-Math.abs(e-.15)/.15):0;draw('retbtn',M(V,TR(RET[0],RET[1],RET[2]+.012-press*.018)));
@@ -6272,11 +6330,11 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     const tkIn=e2=>{if(e2<.9){const k=1-ease(c01(e2/.9));return tkAt(1,-3.2*k)}const q=e2-.9;if(!S.spit)return tkAt(1,Math.min(1.3,c01(q/2.6)**1.3*1.3));   /* slowly, steadily: the rollers have it */
       if(q<1)return tkAt(1,ease(c01(q))*.75);if(q<1.5)return tkAt(1,.75-ease(c01((q-1)/.5))*.6);if(q<1.9)return tkAt(1,.15);return tkAt(1,Math.min(1.3,.15+ease(c01((q-1.9)/1.6))*1.15))};
     const tkEnd=()=>S.spit?.9+3.5:.9+2.6;
-    if(S.ph==='ticket'){const q=e-.9;
-      if(q>0&&!S.fed){S.fed=1;snd.feed?.();snd.motor?.(S.spit?1:2.6)}
-      if(S.spit&&q>1&&S.fed===1){S.fed=2;snd.motor?.(.5);snd.clunk?.()}   /* the rollers run backwards: out it comes */
-      if(S.spit&&q>1.9&&S.fed===2){S.fed=3;snd.feed?.();snd.motor?.(1.6)}
-      if(e<tkEnd()){const Mt=tkIn(e);if(!tkGone)draw('ticket',Mt,{tx:held==='free'?TX.free:TX.ticket})}}
+    if(S.ph==='ticket'){const eT=e*TKX,q=eT-.9;   /* TKX: the ticket goes in quicker than it used to (the owner, 15 Dec 2026) */
+      if(q>0&&!S.fed){S.fed=1;snd.feed?.();snd.motor?.((S.spit?1:2.6)/TKX)}
+      if(S.spit&&q>1&&S.fed===1){S.fed=2;snd.motor?.(.5/TKX);snd.clunk?.()}   /* the rollers run backwards: out it comes */
+      if(S.spit&&q>1.9&&S.fed===2){S.fed=3;snd.feed?.();snd.motor?.(1.6/TKX)}
+      if(eT<tkEnd()){const Mt=tkIn(eT);if(!tkGone)draw('ticket',Mt,{tx:held==='free'?TX.free:TX.ticket})}}
     if(S.ph==='back'){if(e>.25){const q=e-.25;const Mb=q<1?tkAt(1,1.3*(1-ease(c01(q)))):tkAt(1,-3.2*ease(c01((q-1)/.9)));if(!tkGone)draw('ticket',Mb,{tx:held==='free'?TX.free:TX.ticket,a:1-c01((q-1.7)/.2)})}}
     if(false){if(e>.25){const q=e-.25;draw('ticket',q<1?tkAt(1,1.3*(1-ease(c01(q)))):tkAt(1,-3.2*ease(c01((q-1)/.9))),{tx:held==='free'?TX.free:TX.ticket,a:1-c01((q-1.7)/.2)})}}
     /* behind: the chute, the bin, and the cut film: one strip hanging from the chute into the bin and lying there in folds, higher the more cards
@@ -6291,7 +6349,7 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
         for(let k=0;k<pts.length-1;k++){const [za,ya]=pts[k],[zb,yb]=pts[k+1],len=Math.hypot(zb-za,yb-ya);if(len<1e-4)continue;const al=-Math.atan2(ya-yb,za-zb);draw('wseg',M(V,TR(0,ya,za),RX(al),RY(Math.PI/2),SV(len+.002,1,1)),T)}}}
     /* the cards in the tray, face down, a little askew, one on another */
     const TS=.36,flat=(i)=>M(V,TR(TRAY[0]+Math.sin(i*2.3)*.005,TRAY[1]+.006+i*.006,TRAY[2]+Math.cos(i*1.7)*.005),RY(Math.sin(i*1.3)*.025),RX(Math.PI/2),SC(TS));   /* small enough to lie inside the rims, one on another */
-    const inTray=tray.length-((S.ph==='cut'&&e<1.15)||S.ph==='crank'?1:0)-(S.ph==='reveal'?1:0);   /* the card being drawn is not in the tray till it has been cut and has slid in */
+    const inTray=tray.length-((S.ph==='cut'&&e<1.15)||S.ph==='crank'||S.ph==='latch'||S.ph==='spin'?1:0)-(S.ph==='reveal'?1:0);   /* the card being drawn is not in the tray till it has been cut and has slid in */
     for(let i=0;i<inTray;i++){const c=tray[i],tx=texFor(c);draw(capT0.face,flat(i),{tx:tx.f});draw(capT0.back,flat(i),{tx:tx.b});draw(capT0.edge,flat(i))}
     /* cut: the film is fed in, the blade snaps, and the clean card slides out of the mouth into the tray */
     if(S.ph==='cut'&&tray.length&&e>.55){const c=tray[tray.length-1],tx=texFor(c),k=ease(c01((e-.55)/.6)),i=tray.length-1;
@@ -6313,10 +6371,13 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);draw('glass',V,{a:.13});draw('gloss',M(V,TR(-Math.sin(yaw)*.05,0,0)),{a:.22});gl.depthMask(true);gl.disable(gl.BLEND);
     step(e)}
   const go=ph=>{S.ph=ph;S.t0=now()};
+  const TKX=2.2,LATCH=.75,SPIN=2.6,SPIN_A=Math.PI*2*3.5,spinEase=x=>1-(1-x)**3;   /* the ticket's speed; the breath after the click; the spin, how long and how far */
   function step(e){
-    if(S.ph==='ticket'&&e>(S.spit?.9+3.6:.9+2.7)){S.fed=0;S.spit=0;go('ready');snd.clunk?.();const r=S.res;S.res=null;r&&r()}
+    if(S.ph==='ticket'&&e*TKX>(S.spit?.9+3.6:.9+2.7)){S.fed=0;S.spit=0;go('ready');snd.clunk?.();snd.ready?.();const r=S.res;S.res=null;r&&r()}   /* in: a bright little call, the knob is ready */
     else if(S.ph==='back'&&e>2.2){go('idle');const r=S.res;S.res=null;r&&r()}
-    else if(S.ph==='crank'&&e>1.6){wheel+=Math.PI*2*.9;S.crank=0;go('cut');S.fed=0;S.snap=0}
+    else if(S.ph==='crank'&&e>1.6){wheel+=Math.PI*2*.9;S.crank=0;latch()}
+    else if(S.ph==='latch'&&e>LATCH){go('spin');S.sp=0;snd.spin?.(SPIN)}   /* a breath, then the wheel is off */
+    else if(S.ph==='spin'&&e>SPIN+.12){wheel+=SPIN_A;go('cut');S.fed=0;S.snap=0;snd.print?.(1.1)}   /* it stops; the card is printed and cut */
     else if(S.ph==='cut'&&e<.5&&Math.floor(e*16)>(S.fed|0)){S.fed=Math.floor(e*16);snd.tick?.(S.fed)}   /* the film fed in, frame by frame */
     else if(S.ph==='cut'&&e>.5&&!S.snap){S.snap=1;snd.cut?.()}   /* the blade */
     else if(S.ph==='cut'&&e>1.2){go('idle');S.cutAt=now();snd.cup?.();const r=S.res;S.res=null;r&&r()}   /* into the tray */
@@ -6324,13 +6385,16 @@ function mount(el,o={}){const reduced=!!o.reduced,snd=o.snd||{};const cv=documen
     else if(S.ph==='reveal'&&e>1.15){go('card');cy=0;cp=0;const r=S.res;S.res=null;r&&r()}
     else if(S.ph==='posterIn'&&e>.45){S.ph=pBack;S.t0=now()-9;o.onPoster?.(false)}
     else if(S.ph==='away'&&e>.5){cur=null;go(tray.length?'idle':'idle');const r=S.res;S.res=null;r&&r()}}
+  /* the turn done: the knob clicks home and stops; a breath (LATCH s); the wheel spins up and runs down (SPIN s, SPIN_A round), ticking
+     past its cards slower and slower; then the card is printed (the film fed through, a printer's chatter) and cut. The owner, 15 Dec 2026 */
+  function latch(){go('latch');snd.latch?.()}
   /* a ticket in (the dial is then ready), a ticket given back, a turn of the dial */
   function insert(kind='paid'){return new Promise(res=>{if(S.ph!=='idle'){res();return}held=kind;S.res=res;auto=true;S.fed=0;S.spit=Math.random()<(o.spitChance??.12)?1:0;go('ticket')})}   /* never skipped, even with reduced motion: the ticket is seen going in */
   function giveBack(){return new Promise(res=>{if(S.ph!=='ready'){res();return}S.res=res;S.crank=0;snd.click?.();snd.motor?.(1);if(reduced){go('idle');res();S.res=null;return}go('back')})}
   /* a turn: the knob goes round, the film is fed in and cut, the card lands in the tray (face down) */
   function turn(t,grid,o2={}){return new Promise(res=>{tray.push(cardFor(t,grid,o2));S.res=res;auto=true;
     if(reduced){S.crank=0;go('idle');res();S.res=null;return}
-    if(S.turned){S.turned=false;S.crank=0;wheel+=Math.PI*2*.9;go('cut');S.fed=0;S.snap=0;return}   /* turned all the way by hand */
+    if(S.turned){S.turned=false;S.crank=0;wheel+=Math.PI*2*.9;latch();return}   /* turned all the way by hand */
     S.c0=S.crank||0;go('crank');snd.clunk?.();for(let i=1;i<=6;i++)setTimeout(()=>alive&&snd.tick?.(i),i*220)})}
   /* the cards already waiting in the tray (from before) */
   function fill(list){tray.length=0;list.forEach(c=>tray.push(cardFor(c.t,c.grid,c.o2||{})))}
@@ -11477,7 +11541,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.90 · built 2026-12-14 23:27 UTC';
+const NINES_BUILD='1.0.91 · built 2026-12-15 10:37 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -11741,6 +11805,12 @@ function load(){let raw=null,d=null;try{raw=localStorage.getItem(KEY)}catch(e){}
   // the same checks a record gets; one-time migrations still run for a book that never had them
   try{const n=normaliseSave(d);if(!d.mig23)n.mig23=0;if(!d.mig24)n.mig24=0;Object.assign(S,n)}
   catch(e){keepAside()}}
+/* a Toy Machine card bound into the book (as cards were until 15 Dec 2026) leaves it: its progress goes with the card (S.cards), the book
+   gets its own pages back, and the card is played on its own, in its own look, from the Pages drawer (startCard) */
+function unbindCards(){const id=S.block;if(!id||S.pages?.[id]?.src!=='gacha')return;S.cards=S.cards||{};
+  if(!S.cards[id]&&S.prog?.[1])S.cards[id]={...S.prog[1],d:S.solved?.[1]?1:0};if(S.solved?.[1]&&!S.pages[id].won)S.pages[id].won=Date.now();
+  S.shelf=S.shelf||{};const back=S.shelf.nines||{page:1,maxPage:1,solved:{},prog:{}};delete S.shelf[id];delete S.shelf.nines;
+  S.block='nines';S.page=back.page??1;S.maxPage=back.maxPage||1;S.solved=back.solved||{};S.prog=back.prog||{};nlog('gacha',`card ${id} taken out of the book: it plays on its own now`)}
 let saveT=0;
 let binding=false;   /* set while the window reloads into a bound record (or one written by another window): nothing may be saved over it */
 const put=()=>{if(binding)return;try{stash();if((S.coins|0)>(S.coinPeak|0))S.coinPeak=S.coins|0;localStorage.setItem(KEY,JSON.stringify(S));saveFailed=false}catch(e){if(!saveFailed){saveFailed=true;setTimeout(()=>toast('The book could not be saved on this phone (its storage may be full).'+(S.savePage?' Keep a save code from the Binder’s Record.':'')),0)}}};
@@ -11748,25 +11818,41 @@ function save(){clearTimeout(saveT);saveT=setTimeout(put,150)}
 function saveNow(){clearTimeout(saveT);put()}
 addEventListener('pagehide',saveNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveNow()});
 let swapping=false;
-function stash(){if(!G.puz||swapping)return;const rec={v:G.vals.slice(),n:G.notes.slice(),h:G.hint.slice(),u:G.hu|0,c:G.clean,l:G.lives,b:G.boxes,m:G.combo,s:G.sh|0};if(G.blind){rec.z=1;rec.q=G.bl.slice()}if(playMode==='daily'&&dailyKey){if(!S.daily)S.daily={};S.daily[dailyKey]={...rec,d:S.daily[dailyKey]?.d||0}}else if(playMode==='book')S.prog[S.page]=rec;else if(playMode==='multi')stashMulti()}
+function stash(){if(!G.puz||swapping)return;const rec={v:G.vals.slice(),n:G.notes.slice(),h:G.hint.slice(),u:G.hu|0,c:G.clean,l:G.lives,b:G.boxes,m:G.combo,s:G.sh|0};if(G.blind){rec.z=1;rec.q=G.bl.slice()}if(playMode==='daily'&&dailyKey&&cardKey(dailyKey)){const id=dailyKey.slice(5);S.cards=S.cards||{};S.cards[id]={...rec,d:S.cards[id]?.d||0}}   /* a Toy Machine card keeps its own progress, never among the almanac's days */
+  else if(playMode==='daily'&&dailyKey){if(!S.daily)S.daily={};S.daily[dailyKey]={...rec,d:S.daily[dailyKey]?.d||0}}else if(playMode==='book')S.prog[S.page]=rec;else if(playMode==='multi')stashMulti()}
 
 /* ================= audio ================= */
-let AC=null,master,verb,nbuf;
+let AC=null,master,verb,nbuf,mdry,mwet;   /* mdry, mwet: where the music goes (the book's piano, the bookstore's tunes and carols), and its send to the room: Duck lowers both */
 document.addEventListener('visibilitychange',()=>{if(!AC)return;try{if(document.hidden)AC.suspend();else if(S.sound!==false||RADIO.id)AC.resume()}catch(e){}});
 function ac(){
   if(!AC){
     const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
-    AC=new A();master=AC.createGain();master.gain.value=.75;
+    /* a slow device (the light book): bigger sound buffers, so a busy moment on the screen doesn't make the music stutter or stop (15 Dec) */
+    AC=window.NINES_LITE?(()=>{try{return new A({latencyHint:'playback'})}catch(e){return new A()}})():new A();master=AC.createGain();master.gain.value=.75;
     const comp=AC.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;
     master.connect(comp);comp.connect(AC.destination);
-    verb=AC.createConvolver();const len=AC.sampleRate*2.4,ib=AC.createBuffer(2,len,AC.sampleRate);
+    verb=AC.createConvolver();const len=AC.sampleRate*(window.NINES_LITE?1.2:2.4),   /* a shorter room on a slow device: less for the sound to work out */ib=AC.createBuffer(2,len,AC.sampleRate);
     for(let ch=0;ch<2;ch++){const d=ib.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
     verb.buffer=ib;const vg=AC.createGain();vg.gain.value=.3;verb.connect(vg);vg.connect(comp);
+    mdry=AC.createGain();mdry.connect(master);mwet=AC.createGain();mwet.connect(verb);
     nbuf=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const nd=nbuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   }
   if((AC.state==='suspended'||AC.state==='interrupted')&&!document.hidden)AC.resume();
   return AC;
 }
+/* ================= the music steps back (the owner, 15 Dec 2026: "that piano, it should be considerate") =================
+   The book's piano and the bookstore's music play into mdry (and their send to the room into mwet). Duck lowers both while something is
+   won, solved or received, quickly, and brings them back slowly once it has been taken. Duck.hold(id,level) / Duck.free(id) for a stretch
+   (the lowest level held wins); Duck.blip(id,sec) for a sound that ends by itself. While a gift, a stamp, a doll or a ticket is held up on
+   the screen the music stays down (the 'show' hold, watched below), and comes back over a few seconds once it is tapped away. */
+const Duck=(()=>{const held=new Map(),timers={};let lvl=1;
+  const ramp=(to,f)=>{if(!AC||!mdry)return;const T=AC.currentTime;for(const g of [mdry,mwet]){try{g.gain.cancelScheduledValues(T);g.gain.setValueAtTime(g.gain.value,T);g.gain.linearRampToValueAtTime(to,T+f)}catch(e){}}};
+  const apply=f=>{const to=held.size?Math.min(...held.values()):1;if(Math.abs(to-lvl)<1e-3)return;const down=to<lvl;lvl=to;ramp(to,f??(down?.3:2.8))};
+  const D={hold(id,level=.18,fade){held.set(id,level);clearTimeout(timers[id]);apply(fade)},free(id,fade){clearTimeout(timers[id]);if(held.delete(id))apply(fade)},
+    blip(id,sec,level=.22){D.hold(id,level);timers[id]=setTimeout(()=>D.free(id),sec*1000)},get level(){return lvl},get held(){return[...held.keys()]}};
+  const SHOW='.gift3d,.s3-veil,.dl-veil,.star-gift,.tk3-win,.gc-stage.lit';   /* something being received, held up on the screen */
+  setInterval(()=>{if(!AC)return;const up=!!document.querySelector(SHOW);if(up&&!held.has('show'))D.hold('show',.16);else if(!up&&held.has('show'))D.free('show')},250);
+  return D})();
 /* toneBus: while set, tone() and noise() play into it instead (a sound that may have to be cut off, as a foe's wind-up) */
 let toneBus=null;
 function out(node,wet){node.connect(toneBus?toneBus.m:master);if(wet){const g=AC.createGain();g.gain.value=wet;node.connect(g);g.connect(toneBus?toneBus.v:verb)}}
@@ -12014,7 +12100,7 @@ const ShopTunes=(()=>{
   /* play: a tune fades in (after `delay` s); `length` s, if given, and it fades out on its own (the Design preview) */
   function play(id,{delay=0,fade=1.4,length=0,first=0,shop=false}={}){stop(.25);if(id==='carols')return Carols.play({delay,fade,length,shop});const P=TUNES[id];if(!P||!S.sound||RADIO.id)return false;const c=ac();if(!c)return false;ctx=c;
     const T0=c.currentTime,out=c.createGain(),w=c.createGain(),hush=shop&&shopHush();out.gain.setValueAtTime(0,T0);out.gain.setValueAtTime(0,T0+delay);if(!hush)out.gain.linearRampToValueAtTime(VOL*P.vol,T0+delay+fade);
-    out.connect(master);w.gain.value=P.wet;out.connect(w);w.connect(verb);
+    out.connect(mdry);w.gain.value=P.wet;out.connect(w);w.connect(mwet);   /* Duck lowers it while something is won */
     const me={id,out,live:true,bar:0,next:T0+delay+.05,first,shop,full:VOL*P.vol,hushed:hush};
     const tick=()=>{if(!me.live)return;if(!S.sound||RADIO.id){if(cur===me)stop(.3);return}ctx=AC;bus=me.out;while(me.next<AC.currentTime+1.1){const d=P.bar(me.next,me.bar++,P.beat,me);me.next+=d||P.beats*P.beat}};
     cur=me;tick();me.iv=setInterval(tick,250);if(length)me.to=setTimeout(()=>{if(cur===me)stop(1.2)},length*1000);return true}
@@ -12085,7 +12171,7 @@ const Carols=(()=>{
   let g=null,on=false,list=null,title='',to=null,watch=null,fail=null,seq=0,shop=false,hushed=false,waiting=false,
       buf=null,bufFile='',file='',node=null,at0=0,pos=0,playing=false;const hear=new Set();
   const tell=()=>hear.forEach(f=>{try{f()}catch(e){}});
-  function wire(){if(g)return true;const c=ac();if(!c)return false;try{g=c.createGain();g.gain.value=0;g.connect(master)}catch(e){g=null;return false}return true}
+  function wire(){if(g)return true;const c=ac();if(!c)return false;try{g=c.createGain();g.gain.value=0;g.connect(mdry)}catch(e){g=null;return false}return true}
   const LEVEL=.14;   /* as loud as the records were (a carol comes out of CarolSynth as loud as its recording did: about -17.5 dB against the records' -38.5 dB, measured) */
   /* a carol is its MIDI file, played on the bank of instruments (CarolSynth); the bank is fetched once. In the Claude edition both are packed into the page */
   const b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
@@ -12161,7 +12247,12 @@ const TVGame=(()=>{
   const FOES={necro:{name:'Necromancer',minion:'skeleton'},dragon:{name:'Dragon',minion:'ember'},king:{name:'Winter King',minion:'snowman'}};
   let on=false,foe='necro',hp=HP,shown=HP,sheet=0,seed=0,struck=new Set(),minions=[],band=null,cv=null,cx=null,layer=null,crt=null,raf=0,last=0,spawnAt=0,
     shots=[],sparks=[],floats=[],shake=0,flash=0,hurt=0,cast=0,pcast=0,ending='',endAt=0,wasImmersed=false,busy=false,W=160,H=100,FW=160,OX=0,t0=0,look='pixel';   /* W×H: the scene, always a narrow phone's shape; FW: the picture's full width, the scene OX in from its left (a wide screen gets more room either side) */
-  const R=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(R(a,b+1)),now=()=>performance.now()/1000;
+  const R=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(R(a,b+1));
+  /* the game's clock: real time, unless it is slowed (warp: while a friend is being sent for, the fight goes on at a third of its pace,
+     so the player can share the link without being beaten meanwhile; the owner, 15 Dec 2026). It never jumps: slowed and sped up again
+     it carries on from where it stood */
+  let warpK=1,warpR=0,warpG=0;const now=()=>warpG+(performance.now()/1000-warpR)*warpK;
+  const warp=k=>{if(k===warpK)return;const g=now();warpR=performance.now()/1000;warpG=g;warpK=k;band?.classList.toggle('tvg-slow',k<1)};
   const key=k=>typeof k==='string'&&k.startsWith('tvg:');
   const sheetKey=n=>`tvg:${seed}:${n}`;
   const info=k=>{const n=+k.split(':')[2]||1;return{key:k,title:`Magic sheet ${n} of ${SHEETS}`,diff:DIFF,season:'winter',motif:'star',cls:'magic',seed:(seed*31+n)>>>0,event:false,eventName:''}};
@@ -12521,7 +12612,9 @@ const TVGame=(()=>{
     if(ko>0)for(let k=0;k<3;k++)P(c,hx+Math.cos(T*9+k*2.09)*6,hy-15+Math.sin(T*9+k*2.09)*2,k?1:2,k?1:2,k%2?'#ffe36a':'#ffffff');
     blizzard(c,now())}
   /* ---------- the scene ---------- */
-  function frame(){if(!on)return;raf=requestAnimationFrame(frame);const T=now(),dt=Math.min(.05,T-last);last=T;const t=T-t0;if(T>catchAt){catchAt=T+.4;catchUp()}
+  let skip9=0;   /* a slow device (the light book): the picture is drawn every other frame, 30 a second; the game itself runs on as before */
+  function frame(){if(!on)return;raf=requestAnimationFrame(frame);if(window.NINES_LITE&&(++skip9&1))return;if(!window.NINES_LITE&&typeof PerfWatch!=='undefined'&&!(skip9++%180))PerfWatch.watch(1600);   /* the game's frames count too: a slow device turns light by itself */
+    const T=now(),dt=Math.min(.05,T-last);last=T;const t=T-t0;if(T>catchAt){catchAt=T+.4;catchUp()}
     cast=Math.max(0,cast-dt);pcast=Math.max(0,pcast-dt);hurt=Math.max(0,hurt-dt);flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt);
     if(shown>hp)shown=Math.max(hp,shown-dt*40);
     const c=cx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);const sc=cv.width/FW;c.setTransform(sc,0,0,sc,(OX+(shake?Math.round(R(-2,2)):0))*sc,0);
@@ -13032,6 +13125,13 @@ const TVGame=(()=>{
   function rageGo(T,l){rage=l;if(wind){hushWind();wind=null}kact={kind:'rage',t0:T,dur:l>1?2.6:1.7,lvl:l,n:0};S8.rage(l);shake=Math.max(shake,.6);flash=Math.max(flash,.2);scare=kact.dur+2.5;scareAt=T;laughJ=laughT=0;
     if(jin.mode==='guard')jin={mode:'back',t0:T};spawnAt=T+kact.dur+(l>1?.6:1.6);try{buzz('heart')}catch(x){}}
   function kingDo(kind,T){if(kind==='summon'){kact={kind:'throw',t0:T,n:windN,r:BALLR[windN||1],flip:!!lastFlip,hit:0};S8.lunge();return}kact={kind,t0:T,n:0,hit:0};if(kind==='punch'){kact.tg=punchTargets();S8.lunge()}}
+  /* the last heart under his fist (the owner, 15 Dec 2026): the first blow cracks it (G.crk: the sheet whose heart is cracked), the second
+     breaks it in two and the page dies, as it would of mistakes; the game then burns the dead sheet away as ever */
+  function lastHeart(){const l=document.getElementById('lives'),h=l&&[...l.querySelectorAll('i')].filter(x=>!x.classList.contains('lost')).pop();
+    if(G.crk!==G.puz){G.crk=G.puz;S8.crack();render();save();if(l){l.classList.remove('tvg-ow');void l.offsetWidth;l.classList.add('tvg-ow');setTimeout(()=>l.classList.remove('tvg-ow'),600)}return}
+    if(h){const r=h.getBoundingClientRect();for(const side of [-1,1]){const p=document.createElement('i');p.className='tvg-halfheart '+(side<0?'l':'r');p.textContent='\u2665';p.style.left=r.left+'px';p.style.top=r.top+'px';p.style.fontSize=getComputedStyle(h).fontSize;document.body.appendChild(p);
+      if(!reduced)p.animate([{transform:'none',opacity:1},{transform:`translate(${side*26}px,40px) rotate(${side*50}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.3,.6,.5,1)',fill:'forwards'}).onfinish=()=>p.remove();else p.remove()}}
+    S8.crack();G.crk=null;G.lives=0;G.failed=true;try{buzz('destroyed')}catch(x){}render();save();try{Drama.go('lost')}catch(x){}showLost()}
   /* whom a punch is for: one of you; when he is really angry two; at the last straw he rushes at every one of you in turn */
   function punchTargets(){const n=Math.min(4,nP()),all=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=ri(0,i);[all[i],all[j]]=[all[j],all[i]]}return rage===2?all:all.slice(0,rage===1?Math.min(2,n):1)}
   /* the sack comes down: the room jumps, the page jumps, a number of yours falls out (two with the last blow) */
@@ -13108,7 +13208,7 @@ const TVGame=(()=>{
         if(cur<a.tg.length&&a.hit<=cur&&e1>=.14){a.hit=cur+1;const mine=a.tg[cur]===(two()?meIdx():0);shake=Math.max(shake,mine?.4:.15);flash=Math.max(flash,mine?.12:.04);S8.punch();
           if(mine){ko=1.3;try{buzz('heart')}catch(x){}
             if(G.puz&&!G.done&&!G.failed&&G.lives>1){G.lives--;render();save();const l=document.getElementById('lives');if(l){l.classList.remove('tvg-ow');void l.offsetWidth;l.classList.add('tvg-ow');setTimeout(()=>l.classList.remove('tvg-ow'),600)}}
-            else shakeOut(1)}   /* at your last heart his fist knocks a number out of the page instead */
+            else if(G.puz&&!G.done&&!G.failed)lastHeart()}   /* at your last heart: the first blow cracks it, the second breaks it, and the page dies */
           if(!rage)laugh(1.6)}
         if(e>=a.tg.length*PUNCH1)kact=null}
       else if(a.kind==='rage'){while(a.n<Math.floor(e/.4)+1&&a.n<Math.floor(a.dur/.4)){a.n++;shake=Math.max(shake,a.lvl>1?.5:.35);S8.thud();const TW=Math.round(H*.2);
@@ -13433,7 +13533,7 @@ const TVGame=(()=>{
       for(const st of ['base','hot','tense']){const s=Brave.song(piece,st,k);if(s)T.plays.push(CarolSynth.play(AC,gains[st],Brave.bank,s,{when,from,verb}))}
       T.chip=Brave.song(piece,'chip',k);if(T.chip){const N=T.chip.notes;while(T.ci<N.length&&N[T.ci].t<from-.001)T.ci++}
       T.at0=pageAt(when);return T}
-    function chip(T,lim){const N=T.chip?T.chip.notes:[];const keep=toneBus;toneBus=chipBus;try{
+    function chip(T,lim){if(window.NINES_LITE)lim=Math.max(lim,AC.currentTime+1.2);   /* a slow device: the chip notes laid down further ahead */const N=T.chip?T.chip.notes:[];const keep=toneBus;toneBus=chipBus;try{
         for(;T.ci<N.length;T.ci++){const n=N[T.ci],t=T.when+n.t-T.from;if(t>lim)break;if(t<AC.currentTime-.02)continue;const [type,g]=VOICE[n.prog]||VOICE[0];
           tone({f:hz(n.key),type,t:t-AC.currentTime,a:.006,d:Math.max(.04,n.d*.95),g:g*n.vel/64,wet:.14,lp:type==='square'?3400:undefined})}}finally{toneBus=keep}}
     function tick(my){if(my!==ses)return;const T0=AC.currentTime;
@@ -13548,32 +13648,40 @@ const TVGame=(()=>{
     const sy=py+ph-44;for(let k=1;k<=SHEETS;k++){const g=pages[k]&&pages[k].st==='gone',X=px+20+(k-1)*27;x.fillStyle='#05040a';x.fillRect(X-2,sy-2,24,28);x.fillStyle=g?'#3a3648':k===sheet?'#9fd8ff':'#ece6d2';x.fillRect(X,sy,20,24)}
     txt(left()+' OF '+SHEETS+' SHEETS LEFT',px+20+SHEETS*27+14,sy+13,18,'#ece6d2');
     txt('JOIN THE FIGHT',px,py+ph+38,30,'#ffe36a');txt('BRAVE QUEST  \u00b7  THE BOOK OF NINES',px+pw,py+ph+38,20,'#9fb6c8','right');return c}
-  function invite(){if(!on||ending||nP()>=MAXP||document.querySelector('.tvg-ask'))return;S8.sel();ask('SEND PLAYER?',()=>sendInvite(),null);
+  function invite(){if(!on||ending||nP()>=MAXP||document.querySelector('.tvg-ask'))return;S8.sel();warp(.33);ask('SEND PLAYER?',()=>sendInvite(),()=>warp(1));   /* the fight slows while he sends for a friend */
     try{const q=document.querySelector('.tvg-ask .tvg-q');if(q){const im=new Image();im.className='tvg-prev';im.alt='What your friend will see: the fight as it stands';im.src=previewPic().toDataURL('image/jpeg',.85);q.insertBefore(im,q.firstChild);const sm=document.createElement('small');sm.textContent=nP()>1?`PLAYER ${nP()+1} OF ${MAXP} GETS THIS PICTURE WITH THE LINK`:'YOUR FRIEND GETS THIS PICTURE WITH THE LINK';q.insertBefore(sm,im.nextSibling)}}catch(e){}}
   async function sendInvite(){if(!on||ending)return;const b=band.querySelector('.tvg-2p');
     if(MP.room){toast('Finish or leave your wireless match first.');return}
     if(!coop){if(b.classList.contains('wait'))return;b.classList.add('wait');S8.sel();
       try{Net.useNet();const d=await Net.create({name:faxName(),tag:S.pid||'',mode:'tv',minutes:3,foe,hp,hero:heroId});if(!on||ending){try{Net.leave()}catch(e){}return}coopOn(d);S8.ok()}
-      catch(e){toast(e.message||'The wireless line did not answer.');S8.no();return}finally{b.classList.remove('wait')}}
-    if(nP()>=MAXP)return;
+      catch(e){toast(e.message||'The wireless line did not answer.');S8.no();warp(1);return}finally{b.classList.remove('wait')}}
+    if(nP()>=MAXP){warp(1);return}
     /* the picture goes to the room first (a moment at most), so the link shows it wherever it is pasted */
-    try{const jpg=previewPic().toDataURL('image/jpeg',.8).split(',')[1];if(Net.pic&&jpg.length<280000)await Promise.race([Net.pic(jpg),new Promise(r=>setTimeout(r,1800))])}catch(e){}
-    if(!on||ending||!coop)return;
-    const code=coop.room.code,url=inviteUrl(code),text=`Join my fight against the ${FOES[foe].name} in The Book of Nines. Tap the link and you drop right in beside me.`;
-    if(window.claude){say(`ROOM ${code}`,'A FRIEND JOINS WITH THIS CODE AT THE FAX MACHINE');try{await navigator.clipboard.writeText(code)}catch(e){}return}
+    try{const jpg=previewPic().toDataURL('image/jpeg',.8).split(',')[1];if(Net.pic&&jpg.length<280000)await Promise.race([Net.pic(jpg),new Promise(r=>setTimeout(r,1200))])}catch(e){}
+    if(!on||ending||!coop){warp(1);return}
+    const code=coop.room.code,url=inviteUrl(code),text=`Join my fight against the ${FOES[foe].name} in The Book of Nines (room ${code}). Tap the link and you drop right in beside me.`;
+    roomTag(code);
+    if(window.claude){say(`ROOM ${code}`,'A FRIEND JOINS WITH THIS CODE AT THE FAX MACHINE');try{await navigator.clipboard.writeText(code)}catch(e){}warp(1);return}
+    /* straight to the share screen (WhatsApp, copy link and the rest), the room's code in the message and on the set: no box in between
+       (the owner, 15 Dec 2026). The app has its own; a browser opens its own if the tap is still fresh enough, else one tap more (shareBox) */
+    try{if(window.NinesApp?.shareFile&&window.NinesApp.shareFile('','',text+' '+url)){warp(1);return}}catch(x){}
+    if(navigator.share){try{await navigator.share({title:'The Book of Nines',text,url});warp(1);return}catch(x){if(x&&x.name==='AbortError'){warp(1);return}}}
     shareBox(code,url,text)}
+  /* the room's code on the set, beside SP, while there is a seat for a friend */
+  function roomTag(code){if(!band)return;let t=band.querySelector('.tvg-room');if(!t){t=document.createElement('span');t.className='tvg-room';band.querySelector('.tvg-2p')?.before(t)}t.textContent='ROOM '+code;t.title='A friend joins with this code at the fax machine'}
   /* the invite, once the room is open: by now the tap on SEND PLAYER is seconds old, and a browser only opens its share screen straight
      from a tap. So the box asks for one more: SEND opens the share screen at once (the app's own in the Android app); COPY LINK copies it */
   function shareBox(code,url,text){document.querySelector('.tvg-ask')?.remove();const v=document.createElement('div');v.className='tvg-ask tvg-say tvg-share';
-    v.innerHTML=`<div class="tvg-q"><p>INVITE READY</p><small>ROOM ${code}  \u00b7  SEND IT TO A FRIEND</small><div><button type="button" class="sel" data-send>SEND</button><button type="button" data-copy>COPY LINK</button></div></div>`;
-    const copy=()=>{navigator.clipboard.writeText(text+' '+url).then(()=>say('INVITE COPIED','PASTE THE LINK INTO A MESSAGE TO A FRIEND'),()=>say('INVITE',url))};
+    v.innerHTML=`<div class="tvg-q"><p>ROOM ${code}</p><small>SEND IT TO A FRIEND</small><div><button type="button" class="sel" data-send>SHARE</button><button type="button" data-wa>WHATSAPP</button><button type="button" data-copy>COPY LINK</button></div></div>`;
+    const copy=()=>{warp(1);navigator.clipboard.writeText(text+' '+url).then(()=>say('INVITE COPIED','PASTE THE LINK INTO A MESSAGE TO A FRIEND'),()=>say('INVITE',url))};
     v.addEventListener('click',e=>{e.stopPropagation();
       if(e.target.closest('[data-send]')){S8.sel();
-        try{if(window.NinesApp?.shareFile&&window.NinesApp.shareFile('','',text+' '+url)){v.remove();return}}catch(x){}
-        if(navigator.share){navigator.share({title:'The Book of Nines',text,url}).then(()=>v.remove(),x=>{if(x&&x.name==='AbortError')return;copy()});return}
+        try{if(window.NinesApp?.shareFile&&window.NinesApp.shareFile('','',text+' '+url)){v.remove();warp(1);return}}catch(x){}
+        if(navigator.share){navigator.share({title:'The Book of Nines',text,url}).then(()=>{v.remove();warp(1)},x=>{if(x&&x.name==='AbortError')return;copy()});return}
         copy();return}
       if(e.target.closest('[data-copy]')){S8.sel();copy();return}
-      if(e.target===v){v.remove();S8.ok()}});
+      if(e.target.closest('[data-wa]')){S8.sel();try{window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener')}catch(x){}v.remove();warp(1);return}
+      if(e.target===v){v.remove();S8.ok();warp(1)}});
     document.body.appendChild(v);setTimeout(()=>v.querySelector('[data-send]')?.focus(),50)}
   function say(big,small){document.querySelector('.tvg-ask')?.remove();const v=document.createElement('div');v.className='tvg-ask tvg-say';v.innerHTML=`<div class="tvg-q"><p>${big}</p><small>${small}</small><div><button type="button" class="sel">OK</button></div></div>`;
     v.addEventListener('click',e=>{e.stopPropagation();if(e.target===v||e.target.closest('button')){v.remove();S8.ok()}});document.body.appendChild(v)}
@@ -13635,7 +13743,7 @@ const TVGame=(()=>{
     size();addEventListener('resize',size);t0=last=now();raf=requestAnimationFrame(frame);Shake.on();gestures(true)}
   function size(){if(!band)return;const r={width:band.clientWidth,height:band.clientHeight};   /* not its box on screen: the picture is still opening from a line */W=foe==='king'?204:160;H=Math.max(56,Math.round(W*r.height/Math.max(1,Math.min(r.width,r.height*1.75))));FW=Math.max(W,Math.round(r.width*H/Math.max(1,r.height)));OX=(FW-W)/2;   /* a small picture, big pixels; never stretched, only widened */
     const k=look==='3d'?Math.min(4,Math.ceil(r.width*devicePixelRatio/FW)):1;cv.width=FW*k;cv.height=H*k;cv.classList.toggle('smooth',look==='3d');cx.imageSmoothingEnabled=look==='3d';band.style.setProperty('--px',(r.width/FW).toFixed(3)+'px')}   /* one of the picture's pixels on screen: the lettering over it is drawn in the same pixels */
-  function out(how){if(!on)return;kact=null;elfAbort();drag=null;over=null;rings=[];document.querySelectorAll('.tvg-flip,.tvg-leaf,.tvg-under,.tvg-burnaway,.tvg-burnfx,.tvg-bloomaway,.tvg-bloomfx').forEach(n=>n.remove());pageEl.style.visibility='';hushWind();risers=[];fxs=[];Shake.off();gestures(false);clearCharges();wind=null;grab=null;coopOff(true);cancelAnimationFrame(raf);clearMinions();Tune.stop();Blow.stop();removeEventListener('resize',size);
+  function out(how){if(!on)return;warp(1);kact=null;elfAbort();drag=null;over=null;rings=[];document.querySelectorAll('.tvg-flip,.tvg-leaf,.tvg-under,.tvg-burnaway,.tvg-burnfx,.tvg-bloomaway,.tvg-bloomfx').forEach(n=>n.remove());pageEl.style.visibility='';hushWind();risers=[];fxs=[];Shake.off();gestures(false);clearCharges();wind=null;grab=null;coopOff(true);cancelAnimationFrame(raf);clearMinions();Tune.stop();Blow.stop();removeEventListener('resize',size);
     if(how==='won'){backToSet();return}
     const off=document.createElement('div');off.className='tvg-off'+(how==='lost'?' lost':'');document.body.appendChild(off);if(how!=='lost')S8.leave();
     setTimeout(()=>{finish();setTimeout(()=>off.remove(),reduced?0:1400)},reduced?0:1400)}
@@ -13781,7 +13889,7 @@ const TVGame=(()=>{
     if(n==='A'||n==='Start')a._ok();else if(n==='B')a._pick(false);else if(['Left','Right'].includes(n))a._move();return true};
   /* a game left half-way by a reload: its sheets are swept out of the record */
   function sweep(){if(S.daily)for(const k of Object.keys(S.daily))if(key(k))delete S.daily[k];if(playMode==='daily'&&key(dailyKey))leaveDaily(false)}
-  return{pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:i=>isSealed(i)||i>=0&&foe==='king'&&ice[i]>0,scrawled:i=>on&&foe==='king'&&scr[i]>0&&G.vals[i]===scr[i],scrawlNo,tapIce,get ice(){return ice},get frost(){return frost},get scr(){return scr},get elf(){return elf},get jingle(){return jin.mode},get kact(){return kact},get ko(){return ko},
+  return{get pace(){return warpK},pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:i=>isSealed(i)||i>=0&&foe==='king'&&ice[i]>0,scrawled:i=>on&&foe==='king'&&scr[i]>0&&G.vals[i]===scr[i],scrawlNo,tapIce,get ice(){return ice},get frost(){return frost},get scr(){return scr},get elf(){return elf},get jingle(){return jin.mode},get kact(){return kact},get ko(){return ko},
     _king:k=>{spawnAt=now()+60;startWind(now(),k)},get kd(){return kd},set kd(v){kd=kdShown=v},_kingDo:k=>kingDo(k,now()),_dmg:(d,big)=>damage(d,big),get guard(){return kingHurt&&!wind&&!kact&&!kWalk&&!kTumble&&!kDrop&&!kStun},_elf:()=>{if(!elf)elfGo(now())},_guard:d=>{jin={mode:'guard',t0:now()-1,dur:d||5}},_freeze:v=>{FREEZE=v},_snow:to=>minion(to),get rage(){return rage},get kingHurt(){return kingHurt},get scare(){return scare},_plan:()=>{lastKing='';return kingPlan()},_flick:()=>{const f=elf;if(!f)return false;f.svg?.remove();f.svg=null;f.phase='thrown';f.k=0;f.sx=f.x;f.sy=f.y;return true},_prime:()=>{sealed.clear();charged.clear();struck.clear();prime(sheet)},_quiet:()=>{spawnAt=elfAt=guardAt=gigNext=now()+600},get hero(){return heroId},mendable,turnOver,turnBack,get over(){return!!over},verso,turnStart,turnMove,turnEnd,get turning(){return!!drag},_burnAway:()=>burnAway(),_bloom:()=>bloomAway(),_scatter:()=>scatterAway(),_shot:(sp,big)=>{shots.push({k:0,d:big?.33:.39,big:!!big,c:'#fff',sp,go:()=>{hurt=.35;shake=big?.3:.12;S8.hit()}})},_charge:()=>{sheetFin=true;charged.clear();revive()},mend,get burn(){return burn},set _hero(v){if(HEROES[v])heroId=v},heroes:HERO_IDS,heroAt,get pages(){return pages.slice(1).map(p=>p.st)},get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
     _spawn:()=>spawn(true),_jingle:n=>Tune.jingle(n),_bravePre:()=>Brave.load(),_burnTime:v=>{BURN=v},_blow:()=>puff(),_hp:v=>{hp=v;shown=v},_calm:()=>{rage=0},get charged(){return[...charged]},set catchOff(v){catchOff=v;baseFor=-1},get sealedBoxes(){return[...sealed]},get windBus(){return windBus},_break:()=>{if(wind)damage(1,false)},SPELLS,get spellName(){return spellName()},_finale:sp=>finale(sp,()=>{}),_wind:()=>{spawnAt=now()+60;startWind(now())},throwBox,throwGrid,get charged(){return[...charged]},get gridCharged(){return !!gridCharged},get wind(){return wind},_shake:()=>shakeOff(),_small:v=>{small=!!v;spawnAt=now()+60},join,invite,get coop(){return coop},get two(){return two()},get players(){return nP()},previewPic,get hpMax(){return hpMax()},heroAt,Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
 /* tvgame.js: end */
@@ -13805,10 +13913,10 @@ const PageMusic=(()=>{
   const load=()=>loadP||(loadP=Promise.all([PAGES_PACK?b64(PAGES_PACK.bank):fetchAB(BASE+'pages.bank'),PAGES_PACK?b64(PAGES_PACK.mid):fetchAB(BASE+FILE+'.mid')])
     .then(async([b,m])=>{const B=CarolSynth.bank(b),sg=CarolSynth.read(m);bars=CarolSynth.bars(m);await CarolSynth.ready(AC,B,sg);bank=B;song=sg;return true})
     .catch(e=>{loadP=null;fail=performance.now();throw e}));
-  const wire=()=>{if(mg)return;mg=AC.createGain();mg.gain.value=0;mg.connect(master);const w=AC.createGain();w.gain.value=.35;mg.connect(w);w.connect(verb)};
+  const wire=()=>{if(mg)return;mg=AC.createGain();mg.gain.value=0;mg.connect(mdry);if(window.NINES_LITE)return;const w=AC.createGain();w.gain.value=.35;mg.connect(w);w.connect(mwet)};   /* through Duck: it steps back for wins */   /* a slow device: no room on it */
   const where=()=>node?Math.max(0,AC.currentTime-t0):pos;
   /* the brush, laid down a few bars at a time just ahead of the music (three figures at most, a scrub may need three bars more) */
-  function lay(){if(!node||!bars||!bg)return;const now=AC.currentTime;
+  function lay(){if(!node||!bars||!bg||window.NINES_LITE)return;const now=AC.currentTime;   /* a slow device: the piano alone, no brush */
     while(bk<bars.length&&t0+bars[bk][0]<now+3){const chunk=bars.slice(bk,bk+6).map(b=>b.map(t=>t+t0));if(!chunk.length)break;
       const n=Brushes.play(AC,'rock',bg,0,1e9,{bars:chunk,upto:Math.min(3,chunk.length-1),st:bst});bk+=Math.max(1,n);if(chunk.length<2)bk=bars.length}}
   function sound(from){halt();const T=AC.currentTime+.08,my=seq;t0=T-from;
@@ -13977,6 +14085,11 @@ const sfx={
   tune(){if(!this.live())return;[392,440,493.88,523.25,493.88,440,392,329.63,392].forEach((f,i)=>{tone({f,type:'square',t:i*.22,g:.028,d:.2,lp:1500,wet:.3});tone({f:f/2,type:'triangle',t:i*.22,g:.03,d:.2,wet:.2})});noise({type:'highpass',f:5000,d:2,g:.012,a:.1,wet:0})},
   fitted(){if(!this.live())return;noise({type:'lowpass',f:700,d:.045,g:.4,wet:0});tone({f:210,f2:95,type:'triangle',g:.35,d:.16,wet:.08});tone({f:1480,t:.03,g:.05,d:.08,wet:.1})},
   slam(){if(!this.live())return;noise({type:'lowpass',f:900,d:.05,g:.5,wet:0});tone({f:150,f2:40,type:'triangle',g:.7,d:.34,wet:.15});noise({type:'bandpass',f:2600,q:2,t:.02,d:.04,g:.22,wet:.05});tone({f:62,t:.04,g:.35,d:.5,wet:.3})},
+  /* a Toy Machine card solved: a short brass fanfare (a pickup, a held chord), bells over it; grander the rarer the card */
+  victory(r='N'){if(!this.live())return;const k=Math.max(0,['N','R','SR','S','SS','SSS'].indexOf(r)),up=2**(k/12);
+    [[392,0,.12],[523.25,.13,.12],[659.25,.26,.12],[783.99,.39,1.5]].forEach(([f,t,d])=>{tone({f:f*up,t,d,a:.02,g:.05,type:'sawtooth',lp:2200,wet:.35});tone({f:f*up*2,t,d:d*.8,a:.02,g:.025,type:'triangle',wet:.4})});
+    [523.25,659.25,783.99,1046.5].forEach(f=>tone({f:f*up,t:.39,d:1.8,a:.03,g:.035,type:'sawtooth',lp:1800,wet:.45}));tone({f:130.81*up,t:.39,d:1.4,g:.12,type:'sine',wet:.3});
+    for(let i=0;i<6+k*2;i++)bell([1568,2093,2637,3136][i%4]*up,.5+i*.09,.05);noise({type:'highpass',f:6000,t:.39,a:.3,d:1.2,g:.03,wet:.6})},
   solve(){if(!this.ok())return;
     [146.83,220,293.66,369.99,440,554.37].forEach((f,i)=>{tone({f,type:'sawtooth',a:.35,d:2.6,g:.045,lp:1300,wet:.5,det:(i%2?6:-6)})});
     [587.33,659.25,739.99,880,987.77,1174.66,1479.98].forEach((f,i)=>bell(f,.12+i*.11,.12));
@@ -13995,6 +14108,8 @@ const sfx={
     noise({t:.12,f:5000,q:1.5,d:.05,g:.04,wet:0});noise({t:.42,f:4200,q:1.5,d:.05,g:.05,wet:0});
     tone({f:85,f2:48,t:.66,g:.24,d:.2,wet:.2})},
 };
+/* the considerate piano: the sounds of winning, solving and receiving lower the music while they ring (Duck) */
+for(const [k,sec] of [['victory',4],['solve',4],['tada',2.4],['found',2.2],['ding',1.6],['stamp',2.2],['fitted',1.6],['tune',2.6]]){const f=sfx[k];sfx[k]=function(...a){if(S.sound)Duck.blip('sfx-'+k,sec);return f.apply(this,a)}}
 
 /* ================= vector icons & marks ================= */
 const PAL2=[
@@ -14210,7 +14325,7 @@ function conflicts(){
   return bad;
 }
 function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset.book!==tb)de.dataset.book=tb}
-  {const gp=S.pages?.[S.block],fo=gp?.src==='gacha'&&gp.rar&&gp.rar!=='N'?gp.rar:'';if((pageEl.dataset.foil||'')!==fo)pageFoil(fo)}   /* a card from the ticket machine keeps its foil on the page */
+  {const gp=playMode==='daily'?(cardKey(dailyKey)?S.pages?.[dailyKey.slice(5)]:null):playMode==='book'?S.pages?.[S.block]:null,fo=gp?.src==='gacha'&&gp.rar&&gp.rar!=='N'?gp.rar:'';if((pageEl.dataset.foil||'')!==fo)pageFoil(fo)}   /* a card from the ticket machine keeps its foil on the page */
   pageEl.classList.toggle('dead',!!G.failed);   /* a page that lost all its hearts to mistakes goes grey and lifeless */
   const bad=conflicts(),sel=G.sel,sv=sel>=0?G.vals[sel]:0,hv=sv||G.hl;
   const counts=new Array(10).fill(0);
@@ -14236,7 +14351,7 @@ function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset
   $('#notesBtn').setAttribute('aria-pressed',G.notesMode);
   $('#undoBtn').disabled=!G.hist.length||G.done;$('#redoBtn').disabled=!G.fut.length||G.done;
   $('#eraseBtn').disabled=G.done;$('#eraseBtn').setAttribute('aria-pressed',!!G.rub);$('#hintBtn').disabled=G.done;{const hc=hintCost(),hb=$('#hintBtn'),t=hb.querySelector('.hint-tag b');if(t&&t.textContent!==String(hc)){t.textContent=hc>=10000?Math.round(hc/1000)+'k':hc;hb.querySelector('.hint-tag').classList.toggle('dear',hc>S.coins);hb.setAttribute('aria-label',`Hint, costs ${hc} coin${hc>1?'s':''}`);hb.title=`Hint · ${hc} coin${hc>1?'s':''}`}else if(t)hb.querySelector('.hint-tag').classList.toggle('dear',hc>S.coins)}$('#hintBtn').classList.toggle('armed',!!G.bulb);gridEl.classList.toggle('hinting',!!G.bulb);
-  const lives=$('#lives');lives.hidden=playMode==='book'&&!!block().noLives;lives.classList.toggle('flown',!!G.blind);if(!HEARTS_UP)lives.innerHTML=G.blind?'':Array.from({length:MAX_LIVES},(_,i)=>`<i class="${i<G.lives?'':'lost'}">♥</i>`).join('');lives.setAttribute('aria-label',G.blind?'A quiet page: the hearts have flown':`${G.lives} ${G.lives===1?'life':'lives'} left`);
+  const lives=$('#lives');lives.hidden=playMode==='book'&&!!block().noLives;lives.classList.toggle('flown',!!G.blind);if(!HEARTS_UP)lives.innerHTML=G.blind?'':Array.from({length:MAX_LIVES},(_,i)=>`<i class="${i<G.lives?(G.crk&&G.crk===G.puz&&i===G.lives-1?'cracked':''):'lost'}">♥</i>`).join('');lives.setAttribute('aria-label',G.blind?'A quiet page: the hearts have flown':`${G.lives} ${G.lives===1?'life':'lives'} left`);
   const mult=Math.max(1,G.combo),combo=$('#combo');{const off=true;if(combo.hidden!==off){combo.hidden=off;if(!off&&!reduced)combo.animate([{transform:'scale(.2) rotate(-20deg)',opacity:0},{transform:'scale(1.25) rotate(6deg)',opacity:1,offset:.6},{transform:'rotate(3deg)'}],{duration:380,easing:'ease-out'})}}   /* the combo shows from the first right number and goes at the first mistake */
   combo.textContent=`×${mult}`;combo.setAttribute('aria-label',`Combo ×${mult}`);combo.classList.toggle('hot',mult>1);
   setHint(S.hc);
@@ -14253,7 +14368,7 @@ function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset
 function fitHead(){const h=pageEl.querySelector('.head');if(!h)return;h.classList.remove('snug','snugger');const over=()=>[...h.querySelectorAll('#hChap,#hDiff')].some(e=>e.scrollWidth>e.clientWidth+1);if(over()){h.classList.add('snug');if(over())h.classList.add('snugger')}}
 function renderHead(){
   versoBadge();
-  if(playMode==='daily'&&dailyKey){const d=dailyInfo(dailyKey);$('#hChap').textContent=d.title;$('#hChap').title=d.title;$('#hDiff').textContent=CH[d.diff][0];$('#fPage').textContent=giftKey(dailyKey)?'A gift':TVGame.key(dailyKey)?TVGame.spellName:shortDate(dailyKey);fitHead();return}
+  if(playMode==='daily'&&dailyKey){const d=dailyInfo(dailyKey);$('#hChap').textContent=d.title;$('#hChap').title=d.title;$('#hDiff').textContent=d.card?'':CH[d.diff][0];$('#fPage').textContent=d.card?(S.pages?.[dailyKey.slice(5)]?.title||'A card'):giftKey(dailyKey)?'A gift':TVGame.key(dailyKey)?TVGame.spellName:shortDate(dailyKey);fitHead();return}
   if(playMode==='multi'){const z=multiPageInfo();$('#hChap').textContent=z.title;$('#hChap').title=z.title;$('#hDiff').textContent=CH[z.diff][0];$('#fPage').textContent=z.label;fitHead();return}
   const {c}=chapterOf(S.page),p=S.page,bk=block();
   if(bk.names){$('#hChap').textContent=bk.names[p-1]||bk.title;$('#hChap').title=$('#hChap').textContent;$('#hDiff').textContent=CH[bk.diffs[p-1]||2][0]}
@@ -14462,7 +14577,7 @@ function playCut(id,o={}){const dur=o.dur||Cutscenes.list.find(x=>x.id===id)?.du
 function solved(){PerfWatch.watch(2500);const lastCell=cells[G.sel]?.getBoundingClientRect();
   if(!G.failed)Drama.go('done');
   if(playMode==='daily'){if(TVGame.key(dailyKey)){G.done=true;G.sel=-1;stash();render();TVGame.sheetDone();return}   /* a magic sheet: the finishing blow, the next sheet */
-    if(giftKey(dailyKey))giftPuzzleSolved();else solveDaily();return}
+    if(cardKey(dailyKey))cardSolved();else if(giftKey(dailyKey))giftPuzzleSolved();else solveDaily();return}
   if(playMode==='multi'){solveMulti();return}
   G.done=true;G.sel=-1;
   const first=!S.solved[S.page],{c}=chapterOf(S.page);
@@ -14473,7 +14588,7 @@ function solved(){PerfWatch.watch(2500);const lastCell=cells[G.sel]?.getBounding
   S.maxPage=Math.max(S.maxPage,S.page+1);versoBadge();
   if(!zeroWas&&zeroOpen())setTimeout(()=>toast('All ninety-nine pages solved. Page 0 has opened at the front of the book.',6000),2600);
   boost=5;
-  const cut=G.failed?null:cutNext(),cutMs=cut?CUT_HOLD+(Cutscenes.list.find(x=>x.id===cut)?.dur||CUT_DUR)*1000+1300:0;
+  const cut=G.failed||S.pages?.[S.block]?.src==='gacha'?null:cutNext(),cutMs=cut?CUT_HOLD+(Cutscenes.list.find(x=>x.id===cut)?.dur||CUT_DUR)*1000+1300:0;
   const here=[playMode,S.block,S.page],still=()=>playMode===here[0]&&S.block===here[1]&&S.page===here[2]&&G.done;
   /* the wave over the whole page: all the squares are reset, the page laid out once, then all start (not 81 layouts, one for each) */
   const wave=()=>{for(let i=0;i<81;i++){const el=cells[i];el.style.setProperty('--d',((RW[i]+CL[i])*.04)+'s');el.classList.remove('wave')}void gridEl.offsetWidth;for(let i=0;i<81;i++)cells[i].classList.add('wave');
@@ -14488,7 +14603,8 @@ function solved(){PerfWatch.watch(2500);const lastCell=cells[G.sel]?.getBounding
   if(reward){const lucky=reward!==base*hm;setTimeout(()=>{if(lucky)coinsToWallet({x:innerWidth/2,y:innerHeight/2},start,reward);else payPage(base,start,{x4:hm===4&&((playMode==='book'&&block().noLives)||G.blind)})},1250+cutMs)}
 }
 /* the picture behind the numbers: the Book of Nines has one for each page; other books and the almanac show a flower */
-function artFor(){if(playMode==='book'&&isVol(S.block||'nines'))return PixArt.getV(volNo(),S.page??1);const F=PixArt.FLOWERS,key=playMode==='daily'?'d'+dailyKey:(S.block||'')+'/'+S.page;let h=7;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;return PixArt.get(F[h%F.length])}
+function artFor(){if((playMode==='book'&&S.pages?.[S.block]?.src==='gacha')||(playMode==='daily'&&cardKey(dailyKey)))return null;   /* a Toy Machine card has no picture, wherever it is played */
+  if(playMode==='book'&&isVol(S.block||'nines'))return PixArt.getV(volNo(),S.page??1);const F=PixArt.FLOWERS,key=playMode==='daily'?'d'+dailyKey:(S.block||'')+'/'+S.page;let h=7;for(const ch of key)h=(h*31+ch.charCodeAt(0))>>>0;return PixArt.get(F[h%F.length])}
 function clearArt(){cells.forEach(c=>{if(!c.classList.contains('pxl'))return;c.classList.remove('pxl','pxd','pxa');c.style.removeProperty('--px');c.style.removeProperty('--pd')});$('#gridwrap')?.querySelectorAll('.px-cap').forEach(n=>n.remove())}
 /* the pictures' style (Design): plain pixels, chalk on a board, or soft pastel */
 const pxStyle=()=>S.pxStyle==='chalk'||S.pxStyle==='pastel'?S.pxStyle:'plain';
@@ -14547,6 +14663,7 @@ function showSolved(anim,reward){nlog('page',`solved: ${S.block||'nines'} page $
   if(playMode==='daily'){
     pageEl.querySelectorAll('.stamp,.turn').forEach(n=>n.remove());
     if(lost){const st=document.createElement('div');st.className='stamp lost-stamp'+(anim?' land':'');st.innerHTML='<b>Lost</b><small>solved without reward</small>';$('#gridwrap').appendChild(st)}
+    if(cardKey(dailyKey))return;   /* a card: no picture over it, no buttons; it goes back to the Pages drawer by itself (cardSolved) */
     else if(!G.failed&&!giftKey(dailyKey))showArt(anim,anim&&reward?`+${reward} coins${G.blind?' · quiet page':heartMult()>1?' · hearts ×'+heartMult():''}`:'');
     if(giftKey(dailyKey)){const id=dailyKey.slice(5),open=!!gs().opened[id],g=document.createElement('button');g.className='turn gift-untie';g.textContent=open?'Unwrapped':'Untie the ribbon';g.disabled=open;g.setAttribute('aria-label',open?'This gift is unwrapped':'Untie the ribbon of the gift');g.addEventListener('click',e=>{e.stopPropagation();giftFromPage()});pageEl.appendChild(g);return}
     const b=document.createElement('button');b.className='turn';b.textContent='Back to calendar';b.setAttribute('aria-label','Back to the daily calendar');b.addEventListener('click',e=>{e.stopPropagation();openCalendar()});pageEl.appendChild(b);return;
@@ -14554,8 +14671,8 @@ function showSolved(anim,reward){nlog('page',`solved: ${S.block||'nines'} page $
   if(G.failed)$('#gridwrap').querySelectorAll('.lost-stamp').forEach(n=>n.remove());
   /* no stamp any more: a living page shows its picture; a dead one stays bare (a heart sticker brings it back) */
   if(lost){const st=document.createElement('div');st.className='stamp lost-stamp'+(anim?' land':'');st.innerHTML=`<b>Lost</b><small>page ${S.page} · solved without reward</small>`;$('#gridwrap').appendChild(st)}
-  else if(!G.failed)showArt(anim,anim&&reward?`+${reward} coins${G.blind?' · quiet page':heartMult()>1?' · hearts ×'+heartMult():''}`:'');
-  else if(anim){const cap=document.createElement('div');cap.className='px-cap dead';cap.innerHTML='<b>A dead page</b><i>no picture, no reward. A heart sticker brings it back to life.</i>';$('#gridwrap').appendChild(cap);setTimeout(()=>{cap.classList.add('out');setTimeout(()=>cap.remove(),700)},6000)}
+  else if(!G.failed&&S.pages?.[S.block]?.src!=='gacha')showArt(anim,anim&&reward?`+${reward} coins${G.blind?' · quiet page':heartMult()>1?' · hearts ×'+heartMult():''}`:'');   /* a Toy Machine card bound into the book (from before cards were played on their own) shows no picture either: its reward is the show */
+  else if(anim&&G.failed){const cap=document.createElement('div');cap.className='px-cap dead';cap.innerHTML='<b>A dead page</b><i>no picture, no reward. A heart sticker brings it back to life.</i>';$('#gridwrap').appendChild(cap);setTimeout(()=>{cap.classList.add('out');setTimeout(()=>cap.remove(),700)},6000)}
   const b=document.createElement('button');b.className='px turn';
   b.innerHTML='<svg class="tico pgf" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 2h12.25l3.3 3.3V20a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M17.45 2c-.5 2.1.6 3.3 3.3 3.3"/><path d="M6.2 6.2h11.6v11.6H6.2z"/><path stroke-width="1" d="M10.07 6.2v11.6M13.93 6.2v11.6M6.2 10.07h11.6M6.2 13.93h11.6"/></svg><svg class="tico rgt arr" viewBox="0 0 20 14" aria-hidden="true"><path d="M2 7h15M12 2l5 5-5 5"/></svg>';b.setAttribute('aria-label','Turn to page '+(S.page+1));b.className='turn ico';
   b.addEventListener('click',e=>{e.stopPropagation();flipTo(S.page+1)});
@@ -14631,7 +14748,7 @@ function pageTurn(fwd){
   else if(S.page>1){const previous=previousUnlocked(S.page);if(previous)flipBack(previous)}
   else closeBook()}
 /* after a solved page: on to whatever comes next */
-function nextAfterSolve(){if(playMode==='daily'){if(giftKey(dailyKey))giftFromPage();else openCalendar()}else if(playMode==='multi')openMultiplayer();else if(unlocked(S.page+1))flipTo(S.page+1)}
+function nextAfterSolve(){if(playMode==='daily'){if(cardKey(dailyKey))leaveDaily(false);else if(giftKey(dailyKey))giftFromPage();else openCalendar()}else if(playMode==='multi')openMultiplayer();else if(unlocked(S.page+1))flipTo(S.page+1)}
 function flipTo(p){
   if(flipping)return;
   if(reduced){sfx.flip();loadPage(p);return}
@@ -15687,6 +15804,7 @@ function renderStickers(){const k=stk(),cur=stickering?stkSurface():null,pk=open
   paint($('#stickers'),k.placed,cur?.key==='cover');paint($('#pstickers'),pk&&k.pages[pk]||[],!!pk&&cur?.key===pk);paint(vst(),qk&&k.pages[qk]||[],!!qk&&cur?.key===qk);renderHover();renderTray()}
 let stickering=false,placing=null,selSticker=-1;
 function switchBlock(id){
+  if(S.pages?.[id]?.src==='gacha'){startCard(id);return}   /* a Toy Machine card is never bound into the book: it is played on its own */
   if(!getBlock(id)||!libraryHas(id)||id===(S.block||'nines'))return;if(playMode==='multi'){toast('Leave the multiplayer match before changing the pages.');return}
   dropBack();if(playMode==='daily')leaveDaily(false);stash();
   S.shelf=S.shelf||{};S.shelf[S.block||'nines']={page:S.page,maxPage:S.maxPage,solved:S.solved,prog:S.prog};
@@ -16210,6 +16328,7 @@ function openCommode(back){
       if(bk.classList.contains('cm-book')){if(bk.classList.contains('pulled')){goBack();return}unpull();bk.classList.add('pulled');const bid=bk.dataset.block,from=open;
         if(from){const dr=cm.querySelector('.cm-dr.open');if(dr){dr.classList.remove('open');sfx.drawer(false)}open=null}   /* the book takes the room's middle: the drawer slides shut */
         showBook(bid,null);flyOut(bk)}
+      else if(S.pages?.[bk.dataset.block]?.src==='gacha')cardView(bk.dataset.block,{onPlay:()=>leave(true)});   /* a Toy Machine card: held up in 3D, and played on its own */
       else showBook(bk.dataset.block,open);return}
     if(t.closest('#libBind')&&detail?.bid){const b=detail.bid;leave();sfx.flip();switchBlock(b);return}
     if(t.closest('#libShare')&&detail?.bid){if(S.pages?.[detail.bid]){leave(true);sharePage(S.pages[detail.bid])}return}
@@ -20490,6 +20609,7 @@ function moonMark(key){const{age}=moonPhase(key),half=29.530589/2,q=29.530589/4;
 function moonSVG(id){const m={new:'<circle cx="12" cy="12" r="8" fill="none"/>',full:'<circle cx="12" cy="12" r="8"/>',first:'<path d="M12 4a8 8 0 0 1 0 16Z"/><circle cx="12" cy="12" r="8" fill="none"/>',last:'<path d="M12 4a8 8 0 0 0 0 16Z"/><circle cx="12" cy="12" r="8" fill="none"/>'};return`<svg viewBox="0 0 24 24" class="moon ${id}">${m[id]}</svg>`}
 function dailyInfo(key){
   if(TVGame.key(key))return TVGame.info(key);   /* a magic sheet of the game in the television (tvgame.js) */
+  if(cardKey(key)){const pg=S.pages?.[key.slice(5)],t=Gacha.tier(pg?.rar);return{key,title:`${t.id} · ${t.name}`,diff:2,season:'winter',motif:'',cls:'card rar-'+t.id,seed:parseInt(codeHash('card:'+key),16)>>>0,event:false,eventName:'',card:1}}   /* a Toy Machine card: its rarity at the top, as on the card */
   if(giftKey(key)){const b=giftWaitBox(key.slice(5));return{key,title:b?'A gift from '+b.from:'A gift',diff:b?b.diff:1,season:'winter',motif:'gift',cls:'gift gp-'+(b?gLook(b.look).p:2),seed:parseInt(gSum(key),36)>>>0,event:false,eventName:''}}   /* the puzzle round a gift box */
   const[y,m,d]=key.split('-').map(Number),season=seasonOf(m,d),seed=parseInt(codeHash('almanac:'+key),16),rnd=mulberry(seed);let event=null;
   const events={'01-01':['New Year · The First Light','star'],'02-14':["Valentine’s · The Heart’s Arithmetic",'heart'],'03-17':['St. Patrick’s · The Clover Proof','leaf'],'04-01':['April Fools · The Crooked Nine','star'],'04-22':['Earth Day · The Living Grid','leaf'],'05-01':['May Day · The Garland Page','leaf'],'06-21':['Midsummer · The Solstice Cipher','sun'],'07-04':['Independence Day · The Star Spangled Nine','star'],'10-31':['Halloween · The Pumpkin Cipher','pumpkin'],'12-24':['Christmas Eve · The Silent Grid','tree'],'12-25':['Christmas · Bells in the Snow','tree'],'12-31':['New Year’s Eve · The Last Bell','star']};
@@ -20508,7 +20628,8 @@ function generatedPuzzle(seed,diff,want){   /* want: an exact number of printed 
   for(const i of order){if(giv<=tgt)break;const j=80-i,x=puz[i],y=puz[j];puz[i]=0;puz[j]=0;if(solve(puz.slice(),2).count!==1){puz[i]=x;puz[j]=y}else giv-=(i===j?1:2)}
   return{puz,sol,giv};
 }
-function dailyPuzzle(key){if(TVGame.key(key)){if(!DAILY_PZ[key])DAILY_PZ[key]=TVGame.puzzle(key);return DAILY_PZ[key]}if(giftKey(key)){if(!DAILY_PZ[key]){const b=giftWaitBox(key.slice(5));DAILY_PZ[key]={puz:b.puz.slice(),sol:b.sol.slice(),giv:b.puz.filter(Boolean).length}}return DAILY_PZ[key]}if(!DAILY_PZ[key]){const d=dailyInfo(key);DAILY_PZ[key]=generatedPuzzle(parseInt(codeHash('grid:'+key),16),d.diff)}return DAILY_PZ[key]}
+function dailyPuzzle(key){if(cardKey(key)){if(!DAILY_PZ[key]){const pg=S.pages?.[key.slice(5)],puz=[...(pg?.grid||'.'.repeat(81))].map(c=>c==='.'?0:+c);DAILY_PZ[key]={puz,sol:solve(puz.slice(),1).sol||puz.slice(),giv:puz.filter(Boolean).length}}return DAILY_PZ[key]}
+  if(TVGame.key(key)){if(!DAILY_PZ[key])DAILY_PZ[key]=TVGame.puzzle(key);return DAILY_PZ[key]}if(giftKey(key)){if(!DAILY_PZ[key]){const b=giftWaitBox(key.slice(5));DAILY_PZ[key]={puz:b.puz.slice(),sol:b.sol.slice(),giv:b.puz.filter(Boolean).length}}return DAILY_PZ[key]}if(!DAILY_PZ[key]){const d=dailyInfo(key);DAILY_PZ[key]=generatedPuzzle(parseInt(codeHash('grid:'+key),16),d.diff)}return DAILY_PZ[key]}
 function motifSVG(id){const paths={gift:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M3 7h18v3H3zM12 7v14M12 7C10 3 6 3 7 6c.6 1.3 3 1 5 1zM12 7c2-4 6-4 5-1-.6 1.3-3 1-5 1z"/>',flag:'<path d="M5 22V3M5 4h13l-3 4 3 4H5"/>',egg:'<path d="M12 2c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11Z"/><path d="M6 12c2-1 4 1 6 0s4-1 6 0"/>',heart:'<path d="M12 21C4 16 2 11 4 7c2-4 7-3 8 1 1-4 6-5 8-1 2 4 0 9-8 14Z"/>',snow:'<path d="M12 2v20M4 7l16 10M20 7L4 17M8 4l4 3 4-3M8 20l4-3 4 3"/>',sun:'<circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M20 4l-2 2M6 18l-2 2"/>',leaf:'<path d="M20 3C10 3 4 7 4 14c0 4 3 7 7 7 7 0 9-9 9-18Z M3 22 16 9"/>',pumpkin:'<path d="M12 6V2M9 4h6M12 6c-7-3-10 3-9 9 1 7 6 7 9 4 3 3 8 3 9-4 1-6-2-12-9-9Z M12 7v12"/>',tree:'<path d="M12 2 6 10h4l-6 8h16l-6-8h4Z M12 18v4"/>',star:'<path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1Z"/>'};return`<svg viewBox="0 0 24 24">${paths[id]||paths.star}</svg>`}
 /* the record at the back of the book is put away at once (no animation) when something else needs the page */
 function dropBack(){dropFront();if(!atBack)return;toyHide();backCover.hidden=true;board.classList.remove('at-end');{const tc=$('.tcell');tc.classList.remove('folded');tc.getAnimations().forEach(a=>a.cancel())}atBack=false;saveFlipping=false}
@@ -20521,10 +20642,10 @@ function placeSpecial(loader,print=false){
 }
 function loadDailyNow(key){
   G.circ=null;$('#circStrip').hidden=true;
-  const z=dailyPuzzle(key),info=dailyInfo(key);if(!S.daily)S.daily={};const pr=S.daily[key];playMode='daily';dailyKey=key;currentTheme=info;
+  const z=dailyPuzzle(key),info=dailyInfo(key);if(!S.daily)S.daily={};const pr=cardKey(key)?S.cards?.[key.slice(5)]:S.daily[key];playMode='daily';dailyKey=key;currentTheme=info;
   G.puz=z.puz;G.sol=z.sol;G.giv=z.giv;G.vals=pr?pr.v.slice():z.puz.slice();G.notes=pr?pr.n.slice():new Array(81).fill(0);G.hint=pr&&pr.h?pr.h.slice():new Array(81).fill(0);G.hu=pr&&Number.isInteger(pr.u)?pr.u:G.hint.filter(Boolean).length;G.clean=pr?pr.c:true;G.lives=pr?pr.l:MAX_LIVES;G.boxes=pr?pr.b:0;G.combo=pr?pr.m||0:0;G.blind=!!pr?.z;G.bl=pr&&Array.isArray(pr.q)&&pr.q.length===81?pr.q.slice():new Array(81).fill(0);G.hist=[];G.fut=[];G.sel=-1;G.hl=0;G.arm=0;G.rub=false;G.notesMode=false;G.failed=G.lives<=0;G.done=!!pr?.d&&G.vals.every((v,k)=>v===G.sol[k]);
   pageEl.querySelectorAll('.stamp,.turn,.spark,.chip').forEach(n=>n.remove());clearArt();   /* a calendar day (or a gift's puzzle) opens on a clean page: never the picture of the page before */
-  $('#pstickers').innerHTML='';pageEl.className=`leaf puzzle paper daily-page daily-${info.cls}`;const motif=$('#dailyMotif');motif.innerHTML=motifSVG(info.motif);motif.hidden=false;drawLines(info.seed);renderHead();render();if(G.done)showSolved(false);else if(G.failed)showLost();save();
+  $('#pstickers').innerHTML='';pageEl.className=`leaf puzzle paper daily-page daily-${info.cls}`;const motif=$('#dailyMotif');motif.innerHTML=info.card?'':motifSVG(info.motif);motif.hidden=!!info.card;drawLines(info.seed);renderHead();render();if(G.done)showSolved(false);else if(G.failed)showLost();save();
 }
 function startDaily(key){
   if(dayLocked(key)||flipping)return;
@@ -20538,8 +20659,11 @@ function startDaily(key){
 }
 function leaveDaily(calendar=true){
   if(playMode!=='daily')return;const key=dailyKey,old=pageEl.cloneNode(true),r=pcell.getBoundingClientRect();old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));stash();loadPage((S.page??1),true);dailyKey=null;currentTheme=null;
-  if(!reduced){old.classList.add('tear-sheet');Object.assign(old.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(old);old.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translateY(-110vh) rotate(-7deg)',opacity:.7}],{duration:650,easing:'cubic-bezier(.45,0,.8,.3)',fill:'forwards'}).onfinish=()=>old.remove()}
-  if(calendar&&!giftKey(key))setTimeout(()=>openCalendar(key),reduced?0:180)
+  if(!reduced){old.classList.add('tear-sheet');Object.assign(old.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(old);
+    if(cardKey(key)){const to=($('#libBtn')||$('#shopBtn'))?.getBoundingClientRect(),dx=to?to.left+to.width/2-(r.left+r.width/2):0,dy=to?to.top+to.height/2-(r.top+r.height/2):-innerHeight;   /* a card goes back into the Pages drawer: small, into the drawer's button */
+      sfx.slide?.();old.animate([{transform:'none',opacity:1},{transform:'translateY(-4%) rotate(-3deg) scale(.92)',opacity:1,offset:.25},{transform:`translate(${dx}px,${dy}px) rotate(8deg) scale(.08)`,opacity:.85}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=()=>{old.remove();const b=$('#libBtn');b?.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:380})}}
+    else old.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translateY(-110vh) rotate(-7deg)',opacity:.7}],{duration:650,easing:'cubic-bezier(.45,0,.8,.3)',fill:'forwards'}).onfinish=()=>old.remove()}
+  if(calendar&&!giftKey(key)&&!cardKey(key))setTimeout(()=>openCalendar(key),reduced?0:180)
 }
 /* ================= the Advent calendar =================
    In December the almanac's first twenty-four days are little doors. A door opens only when that day's page is solved
@@ -21260,6 +21384,47 @@ function giftOpenBox(box){const g=gs();if(!box||g.opened[box.id]||g.sent[box.id]
   applyStyle();applyCommode();renderPlushIcon();save();res.msg=u.msg;res.pg=u.pg||null;return res}
 /* a wrapped box being solved: kept (its code) until it is unwrapped, so it can be gone on with from the Gift Box */
 const giftKey=k=>typeof k==='string'&&k.startsWith('gift:');
+/* ================= a Toy Machine card, played on its own (the owner, 15 Dec 2026) =================
+   A card from the machine is not bound into the book: it is laid over it as a sheet of its own (like an almanac day: 'card:<page id>'),
+   in the card's own colours whatever the hour or the ink, its rarity along the top and its number at the foot. Swiped away or put down it
+   goes back to the Pages drawer, its progress kept (S.cards). Solved: a fanfare, no picture and no wave over it (CARD_SCENE is the place
+   for a full-screen scene of its own, to come), what it holds is handed over (a stamp, a doll, coins), and the card flies back into the drawer. */
+function cardKey(k){return typeof k==='string'&&k.startsWith('card:')}
+const CARD_SCENE=null;   /* (t,pg)=>Promise: a full-screen scene for a solved card, played before its reward. None yet: kept free for one */
+function startCard(id){const pg=S.pages?.[id];if(!pg||pg.src!=='gacha'||flipping)return;if(playMode==='multi'){toast('Leave the multiplayer match before playing a card.');return}
+  if(!opened){openBook();setTimeout(()=>startCard(id),reduced?35:1140);return}
+  dropBack();closePops();document.querySelectorAll('.veil').forEach(v=>v.remove());MP.overlay=null;stash();loadDailyNow('card:'+id);sfx.flip();nlog('gacha','playing card '+id);
+  if(reduced)return;const to=pcell.getBoundingClientRect();flipping=true;pageEl.style.opacity='0';
+  const sheet=pageEl.cloneNode(true);sheet.removeAttribute('id');sheet.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));sheet.classList.add('tear-sheet');Object.assign(sheet.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});document.body.appendChild(sheet);
+  sheet.animate([{transform:'translateY(70vh) rotate(-6deg) scale(.55)',opacity:0},{transform:'translateY(-2%) rotate(1deg) scale(1.02)',opacity:1,offset:.72},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.2,.9,.3,1)'}).onfinish=()=>{sheet.remove();pageEl.style.opacity='';flipping=false}}
+/* a card from the Pages drawer, held up in 3D: drag to turn it round (its back is the machine's), let go and it swings back.
+   Not yet solved: Play lays it over the book (startCard); solved, it is only looked at */
+function cardView(id,o={}){const pg=S.pages?.[id];if(!pg)return;document.querySelector('.cv-veil')?.remove();const t=Gacha.tier(pg.rar),rec=S.cards?.[id],won=!!(rec?.d||pg.won||pg.paid),begun=!!rec&&!won;
+  const v=document.createElement('div');v.className='cv-veil';v.setAttribute('role','dialog');v.setAttribute('aria-label',`${pg.title}, a ${t.name} card`);
+  const W=Math.round(Math.min(innerWidth*.72,330,innerHeight*.56*512/680)),H=Math.round(W*680/512);
+  v.innerHTML=`<div class="cv-stage"><div class="cv-shadow"></div><div class="cv-card" style="width:${W}px;height:${H}px">${[3,2,1].map(i=>`<div class="cv-face cv-edge" style="transform:translateZ(${-i*.9}px)"></div>`).join('')}<div class="cv-face cv-back"></div><div class="cv-face cv-front"><i class="cv-glare"></i>${won?'<b class="cv-won">Solved</b>':''}</div></div></div>
+    <div class="cv-info"><p class="cv-name">${escH(pg.title)}</p><p class="cv-sub"><span class="rar-${t.id}">${t.name}</span>${won?' · solved':begun?' · begun':''}</p><div class="cv-acts">${won?'':`<button type="button" class="px" data-cv-play>${begun?'Go on with it':'Play this card'}</button>`}<button type="button" class="px close" data-cv-close>Close</button></div></div>`;
+  const put=(sel,cv)=>{cv.className='cv-art';v.querySelector(sel).prepend(cv)};put('.cv-front',Gacha.card(t,pg.grid,{title:pg.title,reward:gachaReward(t,pg)}));put('.cv-back',Gacha.card(t,null,{back:1}));
+  document.body.appendChild(v);requestAnimationFrame(()=>v.classList.add('on'));sfx.slide?.();
+  const card=v.querySelector('.cv-card'),sh=v.querySelector('.cv-shadow');let rx=0,ry=reduced?0:-160,hold=null,gone=false,raf=0,moved=false;const t0=performance.now();
+  const end=()=>{if(gone)return;gone=true;cancelAnimationFrame(raf);v.classList.remove('on');v.classList.add('out');setTimeout(()=>v.remove(),320)};
+  const loop=()=>{if(gone)return;raf=requestAnimationFrame(loop);const k=(performance.now()-t0)/1000;
+    if(!hold){const sway=reduced?0:Math.sin(k*.9)*9;ry+=(sway-ry)*.08;rx+=(0-rx)*.08}
+    card.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;card.style.setProperty('--gx',(50+ry*.6).toFixed(1)+'%');card.style.setProperty('--gy',(40-rx*.6).toFixed(1)+'%');sh.style.transform=`translateX(${(-ry*.3).toFixed(1)}px) scaleX(${(.55+.45*Math.abs(Math.cos(ry*Math.PI/180))).toFixed(3)})`};loop();
+  v.addEventListener('pointerdown',e=>{if(!e.target.closest('.cv-card'))return;hold={x:e.clientX,y:e.clientY,rx,ry};moved=false;try{v.setPointerCapture(e.pointerId)}catch(x){}});
+  v.addEventListener('pointermove',e=>{if(!hold)return;const dx=e.clientX-hold.x,dy=e.clientY-hold.y;if(Math.hypot(dx,dy)>5)moved=true;ry=hold.ry+dx*.6;rx=Math.max(-50,Math.min(50,hold.rx-dy*.4))});
+  const up=()=>{if(!hold)return;hold=null;const T2=360;ry=((ry%T2)+T2*1.5)%T2-180};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+  v.addEventListener('click',e=>{if(e.target.closest('[data-cv-play]')){e.stopPropagation();sfx.tick();end();o.onPlay?.();startCard(id);return}
+    if(e.target.closest('[data-cv-close]')||!e.target.closest('.cv-card,.cv-info')){e.stopPropagation();sfx.tick();end();return}if(moved){moved=false;return}});
+  v._close=end;return v}
+function cardSolved(){const key=dailyKey,id=key.slice(5),pg=S.pages?.[id];G.done=true;G.sel=-1;stash();if(S.cards?.[id])S.cards[id].d=1;if(pg&&!pg.won)pg.won=Date.now();save();render();showSolved(true,0);
+  nlog('gacha',`card ${id} solved${G.failed?' (after it was lost)':''}`);const t=Gacha.tier(pg?.rar),still=()=>playMode==='daily'&&dailyKey===key;
+  sfx.victory?.(t.id);
+  const pay=()=>{if(!pg||G.failed||pg.paid)return;const start=S.coins,c=gachaPay(pg,0);if(c){S.coins+=c;save();setTimeout(()=>coinsToWallet({x:innerWidth/2,y:innerHeight/2},start,c),1250)}};
+  (CARD_SCENE&&!reduced?CARD_SCENE(t,pg).catch(()=>{}):Promise.resolve()).then(()=>{pay();
+    /* once what it held is taken (the stamp, the doll, the coins put away), the card goes back to the drawer */
+    const t0=performance.now(),wait=()=>{if(!still())return;const busy=document.querySelector('.s3-veil,.dl-veil,.g-scratch,.gift3d,.veil');if(busy||performance.now()-t0<3000){setTimeout(wait,400);return}
+      setTimeout(()=>{if(!still())return;leaveDaily(false);setTimeout(()=>toast(`${pg?.title||'The card'} is back in the Pages drawer.`,3200),reduced?0:950)},500)};setTimeout(wait,2600)})}
 const giftWaitBox=id=>{const w=gs().wait[id];const b=w&&giftRead(w.code);return b&&!b.err&&b.wrapped?b:null};
 /* its look: a box with a ribbon; red and green in December */
 const giftXmas=()=>(window.__giftMonth??new Date().getMonth())===11;
@@ -22288,11 +22453,12 @@ const CHANNELS=[
   {n:'Pencil Hour',s:'Pencil Hour',c:'#4f8a6a',i:'<path d="m5 19 2-6L16 4l4 4-9 9-6 2Z"/><path d="m14 6 4 4"/>'},
   {n:'Nine o\u2019Clock News',s:'News',c:'#3f62a8',i:'<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 10h8M8 14h5"/>'},
   {n:'Stationery Show',s:'Stationery',c:'#b8402e',i:'<path d="M6 4h12v16l-3-2-3 2-3-2-3 2Z"/><path d="M9 9h6M9 13h4"/>'},
-  /* 5, in the middle: the concert, Nine Quiet Pages (concert.js): what the set shows, and plays, whenever it is on. Not a broadcast:
-     it pays nothing and counts for nothing. It took Walnut Theatre's place, which took Ink & Ivory's, which went (10 Dec 2026) */
-  {n:'Nine Quiet Pages',s:'Concert',c:'#1c1a3e',live:1,i:'<path d="M3 14.500h13.500c2.500 0 4.500-1.300 4.500-3.300 0-2.400-2.400-3.400-4.700-3.400-2 0-2.800-1.300-4.800-1.300H6.500c-2 0-3.500 1.500-3.500 3.500z"/><path d="M5 14.500V19M19 13.500V19M12 14.500v3.500M10 18h4"/><path d="M6.500 10.500h5"/>'},
+  {n:'Fax Report',s:'Fax Report',c:'#c06a8e',x:7,i:'<path d="M8 10V4h8v6M6 10h12a2 2 0 0 1 2 2v6H4v-6a2 2 0 0 1 2-2Z"/><path d="M8 14h8"/>'},
   {n:'Walnut Theatre',s:'Theatre',c:'#7a4f9a',x:5,i:'<path d="M4 6h16v10H4zM8 16v3M16 16v3M6 19h12"/>'},
-  {n:'Fax Report',s:'Fax Report',c:'#c06a8e',i:'<path d="M8 10V4h8v6M6 10h12a2 2 0 0 1 2 2v6H4v-6a2 2 0 0 1 2-2Z"/><path d="M8 14h8"/>'},
+  /* 7, bottom left: the concert, Nine Quiet Pages (concert.js): what the set shows, and plays, whenever it is on. Not a broadcast:
+     it pays nothing and counts for nothing. It took Walnut Theatre's place, which took Ink & Ivory's, which went (10 Dec 2026).
+     It was 5, in the middle, until 15 Dec 2026, when the set began to open on its menu (the owner); Fax Report took 5 and keeps its own Christmas programme (x:7) */
+  {n:'Nine Quiet Pages',s:'Concert',c:'#1c1a3e',live:1,i:'<path d="M3 14.500h13.500c2.500 0 4.500-1.300 4.500-3.300 0-2.400-2.400-3.400-4.700-3.400-2 0-2.800-1.300-4.800-1.300H6.500c-2 0-3.500 1.500-3.500 3.500z"/><path d="M5 14.500V19M19 13.500V19M12 14.500v3.500M10 18h4"/><path d="M6.500 10.500h5"/>'},
   {n:'The Late Page',s:'Late Page',c:'#a07850',i:'<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h8"/>'},
   {n:'Night Broadcast',s:'Night',c:'#2a3550',i:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>'},
 ];
@@ -22563,8 +22729,10 @@ function tvPet(v){const el=v.querySelector('.tv-pet'),ps=plushState(),id=ps.cur;
     if(S.p3){const n=Math.round(96*Math.min(2.5,devicePixelRatio||1));if(cv.width!==n)cv.width=cv.height=n;PlushCast.render3D(cv,id,pose)}else{const n=Math.round(80*Math.min(2.5,devicePixelRatio||1));if(cv.width!==n)cv.width=cv.height=n;g.clearRect(0,0,n,n);PlushCast.draw2D(g,id,pose,n,n)}};
   const tick=setInterval(()=>{if(!v.isConnected){clearInterval(tick);return}if(document.hidden)return;const M=tvModel();lifeAdd(id,LIFE_MINUTE/2*(M.id==='console'?2:1));if(M.id==='dream')plushGain(id,1.5)},30000);   /* the console is a family set; Dreamland is restful */
   requestAnimationFrame(frame)}
+/* the concert tile's notes: three little notes rise from the grand while the piano plays (the set on, the music not stepping aside) */
+const TV_NOTES=`<i class="tv-notes" aria-hidden="true"><svg class="tv-note" viewBox="0 0 10 14"><ellipse cx="3.2" cy="11" rx="2.6" ry="1.9" transform="rotate(-20 3.2 11)"/><path d="M5.5 10.4V1.5c1.2 1.6 3.6 2.2 3.4 4.8" fill="none"/></svg><svg class="tv-note" viewBox="0 0 14 14"><ellipse cx="2.8" cy="11.4" rx="2.4" ry="1.8" transform="rotate(-20 2.8 11.4)"/><ellipse cx="10.4" cy="9.8" rx="2.4" ry="1.8" transform="rotate(-20 10.4 9.8)"/><path d="M4.9 10.9V3.2l7.6-1.6v7.7M4.9 5.4l7.6-1.6" fill="none"/></svg><svg class="tv-note" viewBox="0 0 10 14"><ellipse cx="3.2" cy="11" rx="2.6" ry="1.9" transform="rotate(-20 3.2 11)"/><path d="M5.5 10.4V1.5c1.2 1.6 3.6 2.2 3.4 4.8" fill="none"/></svg></i>`;
 function openTV(){
-  closePops();const ch=5,M=tvModel();   /* the set is on the concert whenever it is on; S.tv is only where the dial last stood */
+  closePops();const ch=7,M=tvModel();   /* the concert tile is lit whenever the set is on (its notes move while it plays); S.tv is only where the dial last stood */
   const pw='<button type="button" class="tv-knob tv-power" id="tvOff" aria-label="Switch the television off" title="Switch off"></button>';
   const side={walnut:pw+'<i class="tv-knob" aria-hidden="true"></i><i class="tv-grill" aria-hidden="true"></i>',trinitron:'<button type="button" class="tv-dial" id="tvDial" aria-label="Turn the channel dial" title="Channel dial"></button>'+pw+'<i class="tv-grill" aria-hidden="true"></i>',
     portable:'<span class="tv-clock" id="tvClock" role="timer" aria-label="Clock"></span>'+pw+'<i class="tv-dots" aria-hidden="true"></i>',console:pw+'<i class="tv-knob" aria-hidden="true"></i>',
@@ -22572,7 +22740,7 @@ function openTV(){
     arcade:'<button type="button" class="tv-1p" id="tv1p" aria-label="High scores" title="High scores">1P</button>'+pw+'<i class="tv-dvd" aria-hidden="true"></i>',
     dream:pw+'<i class="tv-knob" aria-hidden="true"></i>'+'<i class="tv-dots" aria-hidden="true"></i>',deco:'<span class="tv-moon" id="tvMoon"></span>'+pw+'<i class="tv-sun" aria-hidden="true"></i>'}[M.id];
   const extra={teletext:'<div class="tv-ttx" id="tvTtx" hidden></div>',arcade:'<div class="tv-hs" id="tvHs" hidden></div>',dream:'<div class="tv-sky" aria-hidden="true"><i class="cl a"></i><i class="cl b"></i><i class="cl c"></i><i class="mn"></i></div>'}[M.id]||'';
-  const v=mpDialog(`<h2>Television</h2><div class="tv-set">${M.id==='walnut'||M.id==='trinitron'?`<svg class="tv-ant" id="tvAnt" viewBox="0 0 120 40" aria-label="Antenna: drag to adjust the picture" role="img"><path id="antL" d="M60 38 20 4"/><path id="antR" d="M60 38l40-34"/><circle cx="20" cy="4" r="3.5"/><circle cx="100" cy="4" r="3.5"/><circle cx="60" cy="38" r="4"/></svg>`:''}<div class="tv-body"><div class="tv-screen" id="tvScreen" aria-live="polite"><div class="tv-static" id="tvStatic"></div>${extra}<div class="tv-grid" role="group" aria-label="Channels">${CHANNELS.map((c,i)=>`<button type="button" class="tv-ch ${i+1===ch?'on':''}" data-ch="${i+1}" style="--c1:${c.c}" aria-label="Channel ${i+1}: ${c.n}" title="${c.n}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.i}</svg><span>${i+1} · ${c.s}</span></button>`).join('')}</div><div class="tv-show" id="tvShow" hidden></div><div class="tv-slot" id="tvSlot"></div></div><div class="tv-side">${side}</div></div><div class="tv-legs" aria-hidden="true"><i></i><i></i></div><div class="popcorn" aria-hidden="true"><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><span class="box"></span></div>${plushState().cur?`<div class="tv-pet" role="button" aria-label="${PlushCast.get(plushState().cur).name}, watching with you" title="${PlushCast.get(plushState().cur).name}"><canvas width="160" height="160"></canvas></div>`:''}</div><p class="mp-status mp-error" id="tvMsg" aria-live="polite"></p><p class="mp-status tv-left" id="tvLeft">${tvLeftText()}</p>`,'tv-card tvm-'+M.id+(plushState().cur?' with-pet':''));
+  const v=mpDialog(`<h2>Television</h2><div class="tv-set">${M.id==='walnut'||M.id==='trinitron'?`<svg class="tv-ant" id="tvAnt" viewBox="0 0 120 40" aria-label="Antenna: drag to adjust the picture" role="img"><path id="antL" d="M60 38 20 4"/><path id="antR" d="M60 38l40-34"/><circle cx="20" cy="4" r="3.5"/><circle cx="100" cy="4" r="3.5"/><circle cx="60" cy="38" r="4"/></svg>`:''}<div class="tv-body"><div class="tv-screen" id="tvScreen" aria-live="polite"><div class="tv-static" id="tvStatic"></div>${extra}<div class="tv-grid" role="group" aria-label="Channels">${CHANNELS.map((c,i)=>`<button type="button" class="tv-ch ${i+1===ch?'on':''}" data-ch="${i+1}" style="--c1:${c.c}" aria-label="Channel ${i+1}: ${c.n}" title="${c.n}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.i}</svg>${c.live?TV_NOTES:''}<span>${i+1} · ${c.s}</span></button>`).join('')}</div><div class="tv-show" id="tvShow" hidden></div><div class="tv-slot" id="tvSlot"></div></div><div class="tv-side">${side}</div></div><div class="tv-legs" aria-hidden="true"><i></i><i></i></div><div class="popcorn" aria-hidden="true"><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><i class="corn"></i><span class="box"></span></div>${plushState().cur?`<div class="tv-pet" role="button" aria-label="${PlushCast.get(plushState().cur).name}, watching with you" title="${PlushCast.get(plushState().cur).name}"><canvas width="160" height="160"></canvas></div>`:''}</div><p class="mp-status mp-error" id="tvMsg" aria-live="polite"></p><p class="mp-status tv-left" id="tvLeft">${tvLeftText()}</p>`,'tv-card tvm-'+M.id+(plushState().cur?' with-pet':''));
   v.querySelector('.tv-body')?.insertAdjacentHTML('beforeend','<i class="tv-disp" aria-hidden="true"></i>');   /* the ticket dispenser, front right under the screen */
   v.querySelector('.tv-body')?.insertAdjacentHTML('beforeend','<svg class="tv-ports" viewBox="0 0 64 12" aria-hidden="true"><rect x=".5" y=".5" width="63" height="11" rx="2.4" fill="#1a120c" stroke="#8a6a3a" stroke-width=".8"/><path class="hdmi" d="M4 3.4h12v3.4l-1.6 1.8H5.6L4 6.8z" fill="#050403" stroke="#b8b8c0" stroke-width=".7"/><rect x="20" y="3.6" width="9" height="4.8" rx=".5" fill="#050403" stroke="#b8b8c0" stroke-width=".7"/><rect x="21.4" y="4.6" width="6.2" height="1.6" fill="#3a5ad8"/>'+[['#f2d020',38],['#f4f4f0',47],['#d8302a',56]].map(([c,x])=>`<circle cx="${x}" cy="6" r="3" fill="${c}" stroke="#b8b8c0" stroke-width=".5"/><circle cx="${x}" cy="6" r="1.1" fill="#050403"/>`).join('')+'</svg>');   /* the sockets: HDMI, USB, and the three AV jacks; the retro console is plugged into the AV jacks */
   tvPet(v);TVGame.pad(v.querySelector('.tv-card'));   /* the wired controller in front of the set */
@@ -22582,10 +22750,11 @@ function openTV(){
   const scr0=v.querySelector('#tvScreen'),live=document.createElement('div');live.className='tv-live';live.id='tvLive';scr0.insertBefore(live,scr0.querySelector('.tv-grid'));
   const menuFirst=/[?&]test\b/.test(location.search)&&!window.__pagesOn;   /* the tests that know nothing of the concert find the menu, as before, and a set that forgets it was switched off */
   const watch=on=>{if(on&&menuFirst)return;scr0.classList.toggle('watching',!!on);const w=scr0.offsetWidth,h=scr0.offsetHeight;   /* the size of the glass itself, not its size on screen: measured while the set still zooms in, the title came out far too big */
-    if(w>20&&h>20&&(!live.firstChild||Math.abs(w-(live._w||0))>live._w*.08||Math.abs(h-(live._h||0))>live._h*.08)){live._w=w;live._h=h;live.innerHTML=Concert.html(w*.96,h*.96);if(reduced)Concert.still(live)}};
+    if(w>20&&h>20&&(!live.firstChild||Math.abs(w-(live._w||0))>live._w*.08||Math.abs(h-(live._h||0))>live._h*.08)){live._w=w;live._h=h;live.innerHTML=Concert.html(w*.96,h*.96);if(reduced||window.NINES_LITE)Concert.still(live)}};
   const refit=()=>{if(!v.isConnected){removeEventListener('resize',refit);return}if(scr0.classList.contains('watching'))watch(true)};addEventListener('resize',refit);   /* turned or unfolded: the picture is drawn again for the new glass */
-  v._watch=watch;live.addEventListener('click',()=>{if(v.dataset.busy||v.dataset.dead)return;sfx.tick();watch(false);if(PAD.active)padFocus(v.querySelector('[data-ch="5"]'),'dialog')});
-  if(S.tvOn===false&&!menuFirst){v.dataset.dead='1';v.classList.add('tv-dead')}else{sfx.tvOn();setTimeout(()=>{if(v.isConnected&&!v.dataset.dead)watch(true)},reduced?0:60)}
+  {const hear=()=>{if(!v.isConnected){clearInterval(ht);return}v.classList.toggle('tv-music',!v.dataset.dead&&!v.dataset.busy&&PageMusic.on)},ht=setInterval(hear,400);hear()}   /* the notes on tile 7 move while the piano plays */
+  v._watch=watch;live.addEventListener('click',()=>{if(v.dataset.busy||v.dataset.dead)return;sfx.tick();watch(false);if(PAD.active)padFocus(v.querySelector('[data-ch="7"]'),'dialog')});
+  if(S.tvOn===false&&!menuFirst){v.dataset.dead='1';v.classList.add('tv-dead')}else sfx.tvOn();   /* it opens on the menu of channels (the owner, 15 Dec 2026): the concert plays on behind it, and tile 7 shows it */
   if(M.id==='walnut'){const ant=v.querySelector('#tvAnt'),scr=v.querySelector('#tvScreen'),L=v.querySelector('#antL'),R=v.querySelector('#antR');let a={l:-40,r:40},drag=null;const home={l:-40,r:40};
    const draw=()=>{const rad=d=>d*Math.PI/180;L.setAttribute('d',`M60 38 L${60+38*Math.sin(rad(a.l))} ${38-34*Math.cos(rad(a.l))}`);R.setAttribute('d',`M60 38 L${60+38*Math.sin(rad(a.r))} ${38-34*Math.cos(rad(a.r))}`);
      const off=(Math.abs(a.l-home.l)+Math.abs(a.r-home.r))/120,fz=Math.min(1,off),sk=(a.l+a.r)/80;scr.style.setProperty('--fz',(.35+fz*.6).toFixed(2));scr.style.setProperty('--sk',sk.toFixed(2));scr.classList.toggle('fuzz',off>.08);scr.classList.toggle('roll',off>.75);
@@ -22634,11 +22803,11 @@ function openTV(){
   v.querySelector('#tvOff').onclick=()=>{if(v.dataset.off)return;const scr=v.querySelector('#tvScreen');
     if(v.dataset.busy)return;   /* not in the middle of a broadcast */
     if(!v.dataset.dead){v.dataset.dead='1';clearTimeout(tvTimer);sfx.tvOff();scr.classList.add('tube-off');setTimeout(()=>{v.classList.add('tv-dead');scr.classList.remove('tube-off')},reduced?0:420);if(!menuFirst)S.tvOn=false}
-    else{delete v.dataset.dead;v.classList.remove('tv-dead');scr.classList.add('tube-on');sfx.tvOn();setTimeout(()=>scr.classList.remove('tube-on'),700);delete S.tvOn;watch(true)}
+    else{delete v.dataset.dead;v.classList.remove('tv-dead');scr.classList.add('tube-on');sfx.tvOn();setTimeout(()=>scr.classList.remove('tube-on'),700);delete S.tvOn}
     save();tvLamp();PageMusic.check()};   /* switched off, the music goes with the picture; and the set remembers */
   v.querySelectorAll('[data-ch]').forEach(b=>b.addEventListener('click',async()=>{
     if(v.dataset.busy)return;const n=+b.dataset.ch,show=v.querySelector('#tvShow'),msg=v.querySelector('#tvMsg');
-    if(CHANNELS[n-1].live){sfx.tick();msg.textContent='';v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x===b));watch(true);return}   /* 5: back to the concert */
+    if(CHANNELS[n-1].live){sfx.tick();msg.textContent='';v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x===b));watch(true);return}   /* 7: the concert */
     S.tv=n;save();v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x===b));
     if(!tvLeft()){msg.textContent='';v.querySelector('#tvLeft').innerHTML=TV_ENOUGH;sfx.tick();return}   /* the day's broadcasts are watched */
     if(!NinesAds.ready()){nlog('tv',`channel ${n}: no ad loaded yet, waiting`);adsBegin();v.dataset.busy='1';msg.textContent='Tuning in…';v.querySelector('#tvScreen')?.classList.add('tv-tuning');   /* the next commercial is still on its way: the set keeps tuning in (up to ten seconds) and starts the moment it arrives */
@@ -22660,7 +22829,7 @@ function openTV(){
     if(thanks&&v.isConnected&&!v.dataset.off){show.classList.remove('xshow');show.innerHTML=`<small class="tv-thanks">Thanks for making<br>this <span class="tv-gold">Game</span> possible.</small>`;v.querySelector('#tvLeft').innerHTML=tvLeft()?tvLeftText():TV_ENOUGH}   /* said once the room is steady, so nothing shifts while it zooms out */
     tvUnzoom(v);   /* whatever the timing on the phone, the room is back at its own size before the coins come */
     if(paid)await tvTicket(v,n);
-    delete v.dataset.busy;TVB.busy=false;PageMusic.check();tvTimer=setTimeout(()=>{if(show.isConnected){show.hidden=true;v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.dataset.ch==='5'));if(!v.dataset.dead)watch(true)}},2200);   /* and after it, the concert again */
+    delete v.dataset.busy;TVB.busy=false;PageMusic.check();tvTimer=setTimeout(()=>{if(show.isConnected){show.hidden=true;v.querySelectorAll('[data-ch]').forEach(x=>x.classList.toggle('on',x.dataset.ch==='7'))}},2200);   /* and after it, the concert again */
   }));
 }
 $('#tvBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();if(!adsOff())adsBegin();openTV()});
@@ -23021,7 +23190,9 @@ const GachaFX=(()=>{const ok=()=>S.sound&&ac(),hz=n=>440*2**((n-69)/12);
     if(r==='SSS')tone({f:hz(36),t:T,a:.5,d:3.4,g:.05,wet:.5})};
   let bedT=0,bedOn=false;const bed=on=>{clearInterval(bedT);bedOn=!!on&&ok();if(!bedOn)return;const chords=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]];let k=0;
     const step=()=>{if(!bedOn||!S.sound){clearInterval(bedT);return}const c=chords[k++%4];c.forEach(n=>tone({f:hz(n),a:.6,d:2.6,g:.008,type:'triangle',wet:.85}));for(let i=0;i<3;i++)tone({f:hz(c[i%4]+24+(i?12:0)),t:.3+i*.6+Math.random()*.2,d:.6,g:.012,type:'sine',wet:.8})};step();bedT=setInterval(step,2400)};
-  return{reveal,stamp,doll,bed}})();
+  /* each of them lowers the music while it rings; the pad under a reveal holds it down till the card is put away */
+  const lower=(f,sec)=>(...a)=>{if(S.sound)Duck.blip('gfx',sec,.15);return f(...a)};
+  return{reveal:lower(reveal,4.5),stamp:lower(stamp,3.5),doll:lower(doll,6),bed:on=>{if(on)Duck.hold('bed',.15);else Duck.free('bed');return bed(on)}}})();
 /* for the tools: a sound drawn into a silent recording instead of the speakers (returns the samples) */
 async function fxRender(fn,sec=5){const was={AC,master,verb,nbuf,snd:S.sound};const O=new OfflineAudioContext(2,Math.round(44100*sec),44100);
   AC=O;master=O.createGain();master.gain.value=.75;const comp=O.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;master.connect(comp);comp.connect(O.destination);
@@ -23038,6 +23209,19 @@ function gachaSounds(){return{
   motor:(d=1)=>{if(!S.sound||!ac())return;tone({f:118,f2:132,d,g:.035,type:'sawtooth',lp:600,wet:.08});noise({d,g:.035,type:'bandpass',f:420,q:2,wet:.06})},   /* the rollers inside pulling the ticket in (or pushing it out) */
   click:()=>{if(!S.sound||!ac())return;noise({d:.03,g:.1,type:'bandpass',f:2200,q:3,wet:.05});noise({t:.25,d:.3,g:.05,type:'bandpass',f:1400,f2:2400,q:1.5,wet:.1})},   /* the return button, and the ticket sliding back out */
   pop:()=>{if(!S.sound||!ac())return;tone({f:300,f2:900,d:.12,g:.07,type:'sine',wet:.2});noise({d:.06,g:.06,type:'highpass',f:3000,wet:.1})},
+  /* the ticket is in: a latch, then a bright little two-note call: the knob is ready */
+  ready:()=>{if(!S.sound||!ac())return;tone({f:1318.5,t:.08,d:.18,g:.05,type:'triangle',wet:.3});tone({f:1975.5,t:.2,d:.42,g:.055,type:'triangle',wet:.4});tone({f:3951,t:.2,d:.25,g:.012,type:'sine',wet:.5})},
+  /* the knob turned home: a heavy click, the works catching, and nothing for a breath */
+  latch:()=>{if(!S.sound||!ac())return;noise({d:.025,g:.16,type:'bandpass',f:3200,q:4,wet:.05});noise({t:.03,d:.07,g:.14,type:'lowpass',f:600,wet:.08});tone({f:150,f2:70,t:.02,d:.16,g:.1,type:'triangle',wet:.1})},
+  /* the wheel spins up and runs down (d seconds): a rising whoosh, a shimmer of little bells over it, and at the end a bell as it stops */
+  spin:d=>{if(!S.sound||!ac())return;noise({d:d*.9,a:.35,g:.05,type:'bandpass',f:500,f2:1800,q:1.2,wet:.2});tone({f:220,f2:440,a:.4,d:d*.7,g:.03,type:'sawtooth',lp:900,wet:.3});
+    const sc=[1046.5,1318.5,1568,2093,2637,3136];for(let i=0;i<12;i++)tone({f:sc[i%6]*(i>5?1.5:1),t:.15+i*d*.055,d:.3,g:.022,type:'sine',wet:.6});
+    [1568,2093,2637].forEach((f,i)=>tone({f,t:d+.05+i*.06,d:1.1,g:.05,type:'triangle',wet:.5}))},
+  /* each card on the wheel going past the pawl: a tick, lower and softer as it slows (u: how far into the spin) */
+  whirr:(k,u)=>{if(!S.sound||!ac())return;noise({d:.02,g:.06+u*.05,type:'bandpass',f:3400-u*1400,q:5,wet:.05})},
+  /* the card printed: a dot-matrix chatter as the film goes through, line by line (d seconds) */
+  print:d=>{if(!S.sound||!ac())return;const n=Math.round(d*22);for(let i=0;i<n;i++){const row=i%6===5;noise({t:i/22,d:row?.05:.018,g:row?.04:.05,type:'bandpass',f:row?900:2600+((i*37)%5)*180,q:row?1.5:6,wet:.04})}
+    tone({f:880,t:d+.05,d:.2,g:.03,type:'triangle',wet:.3})},
   open:t=>{GachaFX.reveal(t.id);return;if(!S.sound||!ac())return;const k=Gacha.TIERS.indexOf(t),notes=[[523.25,659.25,783.99],[587.33,739.99,880],[659.25,830.61,987.77,1318.5],[783.99,987.77,1174.7,1568],[880,1108.7,1318.5,1760],[1046.5,1318.5,1568,2093]][k]||[523.25];
     notes.forEach((f,i)=>tone({f,t:i*.09,d:.8+k*.15,g:.05,type:'triangle',wet:.5}));if(k>=2)for(let i=0;i<8;i++)tone({f:2000+Math.random()*2400,t:.3+i*.07,d:.15,g:.02,type:'sine',wet:.6})}}}
 /* the foil of a ticket-machine card, laid over its page while it is played: Rare a silver stripe, Super Rare a gold one, S gold cosmos,
@@ -23106,7 +23290,7 @@ function openGacha(fromShop){closePops();
   v.querySelector('.gc-nextc').addEventListener('click',async e=>{e.stopPropagation();if(busy)return;busy=true;sfx.tick();tierEl.className='gc-tier';stage.className='gc-stage';await m.putAway();
     if((S.gtray||[]).length)await showNext();else endShow()});
   v.querySelector('.gc-play').addEventListener('click',e=>{e.stopPropagation();if(!shown)return;sfx.tick();const id=shown.id;m.destroy();document.querySelectorAll('.veil').forEach(x=>x.remove());MP.overlay=null;
-    if(!opened)openBook();setTimeout(()=>switchBlock(id),opened?0:2100)});
+    startCard(id)});   /* played on its own, over the book (not bound into it) */
   tkBtn.addEventListener('click',e=>{e.stopPropagation();if(!held)put('paid')});
   freeBtn.addEventListener('click',e=>{e.stopPropagation();if(!held)put('free')});
   v._m=m;v._tap=w=>{if(w==='slot'&&!held&&!busy)put(freeHere()?'free':'paid');else if(w==='dial'&&held&&!busy)turn();else if(w==='ret'&&held&&!busy)back();else if(w==='tray'&&!held&&!busy)collect()};   /* the machine's own parts (the tests use them too) */
@@ -23174,9 +23358,9 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 /* ================= boot ================= */
 function start(data){
   window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},Duck,get mdry(){return mdry},startCard,cardView,cardSolved,UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
-  load();try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
+  load();try{unbindCards()}catch(e){}try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
   if(!S.mig23){S.pal=2;S.ui='press';S.mig23=1}
   /* 1.0.43: the house style is the new look. What a player had set in the type case before is kept as a profile of their own. */
