@@ -4646,6 +4646,15 @@ body.immersed #drift,body.tvgame #drift{display:none}
 .wtv-gpic{width:200px;height:88px}.wtv-gpic.tk{width:180px;height:90px}.wtv-gpic svg{width:100%;height:100%}
 .shop-wtv .wtv-3d{position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px);background:none;border-radius:0}
 .wtv-cap[hidden]{display:none}
+
+/* 17 Dec: the countdown on the screen's bottom left; the badges half the size, top right */
+.wtv-frame .wtv-cap{position:absolute;left:11%;bottom:17%;padding:3px 8px 3px 6px;gap:5px;border-radius:7px;font:600 13px/1 var(--ui,system-ui);letter-spacing:.03em;pointer-events:none}
+.wtv-frame .wtv-cap svg{width:10px;height:13px}
+.wtv-on[hidden]{display:none}
+.shop-wtv .wtv-dot{left:auto;right:-2px;top:2px;width:3px;height:3px;box-shadow:0 0 0 1px #3a2016,0 0 4px #ffcf4a}
+.shop-wtv .wtv-hg{left:auto;right:-4px;top:-3px;width:11px;height:11px;padding:2px}
+/* 17 Dec: the screen itself, not the whole set with its mount, sits in the middle of the window (a little above it) */
+.wtv-big{translate:0 calc(min(86vw,440px) * -.14)}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -7344,8 +7353,8 @@ return{play,dollShape}})();
    WallTV.mount(canvas,o)         plays it on a canvas: {stop(), set fps}; o: {ads (the shop's posters), fps, sound (crowd), onProg(name)}
    WallTV.NAMES                   what each programme is called */
 const WallTV=(()=>{
-const PROGS=['ads','soccer','ads','gridiron','basket','ads','wrestle','lotto'],SLOT=4*60e3;
-const NAMES={ads:'The Bookstore’s own commercials',soccer:'Football · live',gridiron:'American football · live',basket:'Basketball · live',wrestle:'Wrestling · live',lotto:'The lottery draw'};
+const PROGS=['soccer','gridiron','basket','wrestle','lotto'],SLOT=4*60e3;
+const NAMES={ads:'The Bookstore’s own commercials',soccer:'Football · live',gridiron:'American football · live',basket:'Basketball · live',wrestle:'Wrestling · live',lotto:'Lotto Nines'};
 const prog=(now=Date.now())=>{const k=Math.floor(now/SLOT);return PROGS[((k*7919)%PROGS.length+PROGS.length)%PROGS.length]};
 const R=(a,b)=>a+Math.random()*(b-a),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
 const pics={};const pic=a=>{if(pics[a.id])return pics[a.id];const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60">${a.svg}</svg>`);pics[a.id]=im;return im};
@@ -7408,15 +7417,101 @@ const P={
       else{man(.4,.78,'#d8262c',0,1);man(.55,.86,'#2a62d6',Math.PI/2);if(ph===3){man(.62,.84,'#111',0,.8);txt(g,String(cnt),W*.5,H*.3,H*.18*(1+.15*Math.sin(e*12)),'#ffe04a')}}
       if(t-ko<2){txt(g,'THREE!',W*.5,H*.3,H*.15,'#ffe04a')}
       g.fillStyle='rgba(10,10,20,.8)';g.fillRect(0,H*.88,W,H*.08);txt(g,'MAIN EVENT · THE IRON BARON vs. BIG BLUE',W*.5,H*.92,H*.04,'#fff')}},
-  lotto(o){const balls=[...Array(24)].map((_,i)=>({n:i+1,a:R(0,6.28),r:R(.02,.16),s:R(1,3),c:`hsl(${(i*37)%360},75%,55%)`}));let drawn=[],t0=0;return(g,W,H,t)=>{
-      const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#0b1a4a');bg.addColorStop(1,'#2a0b4a');g.fillStyle=bg;g.fillRect(0,0,W,H);
-      for(let i=0;i<14;i++){g.fillStyle=`rgba(255,220,120,${.2+.2*Math.sin(t*3+i)})`;g.beginPath();g.arc(W*(i/13),H*.05,H*.012,0,7);g.fill()}
-      const cx=W*.32,cy=H*.48,r=H*.3;g.fillStyle='rgba(200,230,255,.12)';g.beginPath();g.arc(cx,cy,r,0,7);g.fill();g.strokeStyle='rgba(220,240,255,.7)';g.lineWidth=H*.008;g.stroke();
-      for(const b of balls){if(drawn.includes(b.n))continue;b.a+=b.s*.03;const x=cx+Math.cos(b.a*1.3)*r*(.2+b.r*4.5),y=cy+Math.sin(b.a)*r*(.2+b.r*4.5);g.fillStyle=b.c;g.beginPath();g.arc(x,y,H*.03,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x,y,H*.016,0,7);g.fill();txt(g,String(b.n),x,y+1,H*.02,'#222')}
-      if(t-t0>2.4){t0=t;if(drawn.length>=6)drawn=[];else{const left=balls.filter(b=>!drawn.includes(b.n));drawn.push(left[Math.floor(Math.random()*left.length)].n);o.kick&&o.kick()}}
-      txt(g,'THE LOTTERY DRAW',W*.74,H*.17,H*.06,'#ffe08a');drawn.forEach((n,i)=>{const x=W*(.58+(i%3)*.13),y=H*(.38+Math.floor(i/3)*.22),b=balls[n-1],k=i===drawn.length-1?ease(cl((t-t0)/.5,0,1)):1;
-        g.fillStyle=b.c;g.beginPath();g.arc(x,y,H*.07*k,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x,y,H*.04*k,0,7);g.fill();txt(g,String(n),x,y+1,H*.05*k,'#222')});
-      g.fillStyle='rgba(0,0,0,.55)';g.fillRect(0,H*.9,W,H*.1);txt(g,'Tonight’s jackpot · 9 999 999 coins',W*.5,H*.95,H*.045,'#fff',undefined,400)}}};
+  /* "Lotto Nines" (17 Dec): a studio game show. A host at a podium, a lady in a gown who draws the balls from a glass drum, an audience
+     behind, nine numbers lighting up along the bottom, spotlights, flashes, confetti and a jackpot at the end. Everything is a function of the
+     clock, so a stepped clock (tests) gives the same picture as a running one. */
+  lotto(o){const TB=3.8,JK=6.5,RD=9*TB+JK,hh=k=>{const v=Math.sin(k*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+    const hue=n=>(n*47)%360,col=n=>`hsl(${hue(n)},78%,52%)`;let rnd=-1,nums=[],last=-1;
+    const newRound=r=>{rnd=r;const s=new Set();while(s.size<9)s.add(1+Math.floor(Math.random()*99));nums=[...s]};
+    const ballAt=(g,x,y,r,n,glow)=>{if(r<=0)return;if(glow){g.fillStyle='rgba(255,236,150,.35)';g.beginPath();g.arc(x,y,r*1.5,0,7);g.fill()}
+      const gr=g.createRadialGradient(x-r*.35,y-r*.35,r*.1,x,y,r);gr.addColorStop(0,'#fff');gr.addColorStop(.25,col(n));gr.addColorStop(1,'#1a1030');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+      g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.arc(x,y,r*.56,0,7);g.fill();txt(g,String(n),x,y+r*.04,r*.62,'#241a30')};
+    const person=(g,x,y,s,tone,cloth,hair,up,t,k)=>{ /* an audience member: head, shoulders, arms up when cheering */
+      const sw=Math.sin(t*3+k)*s*.1;g.strokeStyle=tone;g.lineWidth=s*.22;g.lineCap='round';if(up>.05){g.beginPath();g.moveTo(x-s*.7,y+s*.6);g.lineTo(x-s*1.0,y-s*(.2+up*1.3)+sw);g.moveTo(x+s*.7,y+s*.6);g.lineTo(x+s*1.0,y-s*(.2+up*1.3)-sw);g.stroke()}
+      g.fillStyle=cloth;g.beginPath();g.ellipse(x,y+s*1.3,s*1.05,s*.9,0,Math.PI,0);g.fill();g.fillRect(x-s*1.05,y+s*1.3,s*2.1,s*.5);g.fillStyle=tone;g.beginPath();g.arc(x,y,s*.62,0,7);g.fill();g.fillStyle=hair;g.beginPath();g.arc(x,y-s*.08,s*.64,Math.PI*1.02,Math.PI*1.98);g.fill()};
+    const arm=(g,x0,y0,x1,y1,w,tone,sleeve,bend)=>{const mx=(x0+x1)/2+bend[0],my=(y0+y1)/2+bend[1];g.lineCap='round';g.lineJoin='round';
+      g.strokeStyle=tone;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(mx,my,x1,y1);g.stroke();g.strokeStyle=sleeve;g.lineWidth=w*1.18;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo((x0+mx)/2,(y0+my)/2,(x0+mx)/2,(y0+my)/2);g.stroke()};
+    return(g,W,H,t)=>{
+      const rr=Math.floor(t/RD);if(rr!==rnd)newRound(rr);const lt=t-rr*RD,idx=Math.min(8,Math.floor(lt/TB)),u=lt-idx*TB,jack=lt>=9*TB,ju=lt-9*TB;
+      const done=jack?9:idx;                       /* balls already in their slots */
+      const tum=jack?.5:(u<1.3?1:u<2?.35:.2);       /* how hard the drum turns */
+      const cheer=jack?1:(u>2&&u<3.6?1:.12);
+      const key=rr*100+(jack?90:idx*10+(u>=2?2:u>=1.3?1:0));if(key!==last){last=key;if(jack){o.cheer&&o.cheer(2)}else if(u>=2){o.cheer&&o.cheer(1)}else if(u>=1.3){o.kick&&o.kick()}}
+      /* the back wall */
+      let gr=g.createLinearGradient(0,0,0,H*.66);gr.addColorStop(0,'#150a38');gr.addColorStop(.6,'#3d1255');gr.addColorStop(1,'#6a1a60');g.fillStyle=gr;g.fillRect(0,0,W,H*.66);
+      for(let i=0;i<30;i++){const x=W*(i+.5)/30;g.fillStyle=`rgba(255,215,120,${.07+.06*Math.sin(t*2+i*.9)})`;g.fillRect(x-W*.004,H*.1,W*.008,H*.55)}
+      for(let i=0;i<60;i++){const x=hh(i)*W,y=hh(i+90)*H*.4;g.fillStyle=`rgba(255,240,200,${.25+.35*Math.sin(t*2.4+i)})`;g.fillRect(x,y,H*.006,H*.006)}
+      /* spotlights sweeping */
+      g.globalCompositeOperation='lighter';for(let k=0;k<4;k++){const sx=W*(.12+k*.25),a=Math.sin(t*(jack?2.2:.8)+k*1.7)*.5,ex=sx+Math.tan(a)*H*.7;const bm=g.createLinearGradient(sx,0,ex,H*.7);const c=['255,230,150','150,200,255','255,150,200','170,255,190'][k];bm.addColorStop(0,`rgba(${c},.32)`);bm.addColorStop(1,`rgba(${c},0)`);g.fillStyle=bm;g.beginPath();g.moveTo(sx-H*.012,0);g.lineTo(sx+H*.012,0);g.lineTo(ex+H*.11,H*.7);g.lineTo(ex-H*.11,H*.7);g.fill()}g.globalCompositeOperation='source-over';
+      /* the audience: two rows, a little in the dark, arms up when the number comes out */
+      const tones=['#f1c9a5','#d9a47a','#b57a52','#8a5636','#f4d6bd'],cloths=['#22304f','#4a2342','#2f4a3a','#5a3a1e','#3a2a5e','#14344a'],hairs=['#2a1a10','#50301a','#111','#6a4a2a','#8a8a90'];
+      for(let row=0;row<2;row++){const n=row?17:20,y0=H*(row?.585:.515),s=H*(row?.034:.028);for(let i=0;i<n;i++){const k=i+row*40,x=W*(i+.5+(row?.5:0)*.0)/n+(hh(k)-.5)*W*.01;
+        person(g,x,y0+Math.sin(t*2+k)*s*.06*(1+cheer*2),s,tones[k%5],cloths[(k*3)%6],hairs[(k*7)%5],hh(k+5)<.25+cheer*.65?cheer:0,t,k)}
+        g.fillStyle=`rgba(10,4,24,${row?.28:.45})`;g.fillRect(0,y0-s*1.2,W,s*4)}
+      /* camera flashes from the crowd */
+      for(let k=0;k<7;k++){const f=Math.floor(t*(jack?10:5)+k*3.1);if(hh(f*7+k)<.17){const x=hh(f+k*9)*W,y=H*(.46+hh(f*3+k)*.16);g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(x,y,H*.008,0,7);g.fill();g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1;g.beginPath();g.moveTo(x-H*.025,y);g.lineTo(x+H*.025,y);g.moveTo(x,y-H*.025);g.lineTo(x,y+H*.025);g.stroke()}}
+      /* the stage floor */
+      gr=g.createLinearGradient(0,H*.64,0,H*.84);gr.addColorStop(0,'#2a1238');gr.addColorStop(1,'#0e0618');g.fillStyle=gr;g.fillRect(0,H*.64,W,H*.2);
+      for(let i=-8;i<9;i++){g.strokeStyle='rgba(255,215,120,.10)';g.lineWidth=1;g.beginPath();g.moveTo(W*.5+i*W*.03,H*.64);g.lineTo(W*.5+i*W*.11,H*.84);g.stroke()}
+      g.fillStyle='#e9c46a';g.fillRect(0,H*.64,W,H*.008);
+      /* the title with its bulbs */
+      const tw=W*.4,tx=W*.5-tw/2,ty=H*.02,th=H*.11;g.fillStyle='rgba(20,6,40,.88)';g.fillRect(tx,ty,tw,th);g.strokeStyle='#e9c46a';g.lineWidth=H*.007;g.strokeRect(tx,ty,tw,th);
+      for(let i=0;i<22;i++){const on=(i+Math.floor(t*6))%2;g.fillStyle=on?'#fff3b0':'#7a5a20';const x=tx+tw*(i+.5)/22;g.beginPath();g.arc(x,ty,H*.007,0,7);g.arc(x,ty+th,H*.007,0,7);g.fill()}
+      txt(g,'LOTTO NINES',W*.5,ty+th*.55,H*.075,'#ffe08a');
+      /* the host behind his podium, on the left */
+      const hx=W*.2,talk=jack||u<3.2?Math.abs(Math.sin(t*13)):0;
+      arm(g,hx+H*.07,H*.49,hx+H*.13+Math.sin(t*5)*H*.012*cheer,H*.36-cheer*H*.05,H*.028,'#f0c9a0','#171a36',[H*.04,0]);
+      g.fillStyle='#171a36';g.beginPath();g.moveTo(hx-H*.09,H*.62);g.lineTo(hx-H*.075,H*.485);g.quadraticCurveTo(hx,H*.455,hx+H*.075,H*.485);g.lineTo(hx+H*.09,H*.62);g.fill();
+      g.fillStyle='#fff';g.beginPath();g.moveTo(hx-H*.022,H*.47);g.lineTo(hx+H*.022,H*.47);g.lineTo(hx,H*.56);g.fill();g.fillStyle='#c4202c';g.beginPath();g.moveTo(hx,H*.485);g.lineTo(hx-H*.03,H*.472);g.lineTo(hx-H*.03,H*.5);g.moveTo(hx,H*.485);g.lineTo(hx+H*.03,H*.472);g.lineTo(hx+H*.03,H*.5);g.fill();
+      g.fillStyle='#f0c9a0';g.beginPath();g.arc(hx,H*.395,H*.05,0,7);g.fill();g.fillStyle='#3a2616';g.beginPath();g.arc(hx,H*.385,H*.053,Math.PI*1.04,Math.PI*1.96);g.fill();
+      g.fillStyle='#fff';g.beginPath();g.arc(hx-H*.018,H*.392,H*.008,0,7);g.arc(hx+H*.018,H*.392,H*.008,0,7);g.fill();g.fillStyle='#222';g.beginPath();g.arc(hx-H*.018,H*.393,H*.004,0,7);g.arc(hx+H*.018,H*.393,H*.004,0,7);g.fill();
+      g.fillStyle='#7a2a1e';g.beginPath();g.ellipse(hx,H*.418,H*.014,H*(.004+.012*talk),0,0,7);g.fill();
+      gr=g.createLinearGradient(0,H*.56,0,H*.8);gr.addColorStop(0,'#6a3f1e');gr.addColorStop(1,'#3a210e');g.fillStyle=gr;g.beginPath();g.moveTo(hx-H*.11,H*.56);g.lineTo(hx+H*.11,H*.56);g.lineTo(hx+H*.13,H*.8);g.lineTo(hx-H*.13,H*.8);g.fill();g.fillStyle='#e9c46a';g.fillRect(hx-H*.115,H*.555,H*.23,H*.012);
+      txt(g,'9',hx,H*.68,H*.1,'#e9c46a');
+      /* the drum on its stand, in the middle */
+      const dx=W*.55,dy=H*.4,Rr=H*.165;g.fillStyle='#2a2438';g.beginPath();g.moveTo(dx-H*.025,dy+Rr);g.lineTo(dx+H*.025,dy+Rr);g.lineTo(dx+H*.05,H*.78);g.lineTo(dx-H*.05,H*.78);g.fill();g.fillStyle='#3a3248';g.beginPath();g.ellipse(dx,H*.79,H*.12,H*.025,0,0,7);g.fill();
+      g.fillStyle='rgba(190,225,255,.16)';g.beginPath();g.arc(dx,dy,Rr,0,7);g.fill();
+      const inside=[...Array(24)].map((_,i)=>i);for(const i of inside){const n=(i*4+7)%99+1;if(nums.slice(0,done).includes(n)||(!jack&&u>=1.3&&nums[idx]===n))continue;const a=t*tum*3.2*(1+hh(i)*.8)+i*2.4,rad=Rr*(.2+.62*hh(i+40)),x=dx+Math.cos(a)*rad,y=dy+Math.sin(a*1.1)*rad*.92;ballAt(g,x,y,H*.027,n,0)}
+      g.strokeStyle='rgba(235,245,255,.8)';g.lineWidth=H*.008;g.beginPath();g.arc(dx,dy,Rr,0,7);g.stroke();g.strokeStyle='#e9c46a';g.lineWidth=H*.012;g.beginPath();g.arc(dx,dy,Rr*1.02,-.5,.5);g.stroke();
+      g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=H*.006;g.beginPath();g.arc(dx,dy,Rr*.86,3.6,4.3);g.stroke();
+      g.save();g.translate(dx-Rr*1.05,dy);g.rotate(t*tum*3.2);g.strokeStyle='#e9c46a';g.lineWidth=H*.01;g.beginPath();g.moveTo(0,0);g.lineTo(H*.05,0);g.stroke();g.fillStyle='#c4202c';g.beginPath();g.arc(H*.05,0,H*.012,0,7);g.fill();g.restore();
+      /* the lady in the gown, on the right, drawing the balls */
+      const ax=W*.8,reach=jack?0:(u>1.3&&u<2?ease((u-1.3)/.7):u>=2&&u<3.4?1:u>=3.4?1-ease((u-3.4)/.4):0);
+      const sx=ax-H*.045,sy=H*.465,hxp=dx+Rr*.62,hyp=dy+Rr*.15;
+      const upx=ax-H*.1,upy=H*.25,held=u>=2&&u<3.4?ease(cl((u-2)/.35,0,1)):0;
+      let hx2=sx+(hxp-sx)*reach,hy2=sy+H*.12+(hyp-sy-H*.12)*reach;if(held>0){hx2=hxp+(upx-hxp)*held;hy2=hyp+(upy-hyp)*held}
+      g.fillStyle='#6a2412';g.beginPath();g.moveTo(ax-H*.052,H*.33);g.quadraticCurveTo(ax-H*.1,H*.5,ax-H*.07+Math.sin(t*1.5)*H*.006,H*.6);g.lineTo(ax+H*.07,H*.6);g.quadraticCurveTo(ax+H*.1,H*.46,ax+H*.052,H*.33);g.fill();
+      arm(g,ax+H*.045,sy,ax+H*.1+Math.sin(t*4)*H*.01*cheer,H*.6-cheer*H*.25,H*.024,'#f2cfae','#a50f2a',[H*.03,0]);
+      gr=g.createLinearGradient(0,H*.46,0,H*.8);gr.addColorStop(0,'#d1203f');gr.addColorStop(1,'#7a0a22');g.fillStyle=gr;g.beginPath();g.moveTo(ax-H*.05,H*.455);g.quadraticCurveTo(ax,H*.43,ax+H*.05,H*.455);g.lineTo(ax+H*.04,H*.57);g.lineTo(ax+H*.15,H*.8);g.lineTo(ax-H*.15,H*.8);g.lineTo(ax-H*.04,H*.57);g.fill();
+      g.fillStyle='#e9c46a';g.fillRect(ax-H*.042,H*.555,H*.084,H*.012);
+      for(let k=0;k<12;k++){const f=Math.sin(t*3+k*1.9);if(f>.5){const x=ax+(hh(k)-.5)*H*.24,y=H*(.5+hh(k+30)*.29);g.fillStyle='#fff6c8';g.fillRect(x-H*.005,y-H*.001,H*.01,H*.002);g.fillRect(x-H*.001,y-H*.005,H*.002,H*.01)}}
+      g.fillStyle='#f2cfae';g.beginPath();g.arc(ax,H*.345,H*.044,0,7);g.fill();g.fillStyle='#6a2412';g.beginPath();g.arc(ax,H*.335,H*.047,Math.PI*1.0,Math.PI*1.95);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(ax-H*.016,H*.345,H*.007,0,7);g.arc(ax+H*.016,H*.345,H*.007,0,7);g.fill();g.fillStyle='#2a1a1a';g.beginPath();g.arc(ax-H*.016,H*.346,H*.0035,0,7);g.arc(ax+H*.016,H*.346,H*.0035,0,7);g.fill();
+      g.fillStyle='#c4202c';g.beginPath();g.ellipse(ax,H*.366,H*.014,H*(.005+.004*Math.sin(t*3)),0,0,7);g.fill();g.fillStyle='#e9c46a';g.beginPath();g.arc(ax-H*.044,H*.36,H*.006,0,7);g.arc(ax+H*.044,H*.36,H*.006,0,7);g.fill();
+      arm(g,sx,sy,hx2,hy2,H*.024,'#f2cfae','#a50f2a',[-H*.02,H*.045]);g.fillStyle='#f2cfae';g.beginPath();g.arc(hx2,hy2,H*.016,0,7);g.fill();
+      /* the ball in her hand, and on its way to its place */
+      if(!jack&&u>=1.3){const b=nums[idx],ex=dx+Rr*.5,ey=dy+Rr*.1;let bx,by,br;
+        if(u<2){const k=ease((u-1.3)/.7);bx=ex+(hxp-ex)*k;by=ey+(hyp-ey)*k;br=H*.027}
+        else if(u<3.4){bx=hx2;by=hy2-H*.03;br=H*(.027+.05*held)}
+        else{const k=ease((u-3.4)/.4),tx=W*(.05+.9*(idx+.5)/9),ty=H*.92;bx=upx+(tx-upx)*k;by=upy+(ty-upy)*k;br=H*(.077-.022*k)}
+        ballAt(g,bx,by,br,b,u>=2&&u<3.4)}
+      /* the speech bubble */
+      const lines=jack?['A winner! Nine numbers!']:u<1.3?(idx?['Here comes the next ball…']:['Welcome to Lotto Nines!']):u<2?['Let me see…']:['Number '+nums[idx]+'!'];
+      {const s=lines[0],bw=W*.3,bh=H*.1,bx0=W*.03,by0=H*.145,bob=Math.sin(t*2)*H*.003;g.fillStyle='#fffdf2';g.strokeStyle='#e9c46a';g.lineWidth=H*.005;g.beginPath();g.roundRect(bx0,by0+bob,bw,bh,H*.025);g.fill();g.stroke();
+        g.fillStyle='#fffdf2';g.beginPath();g.moveTo(bx0+bw*.55,by0+bh+bob);g.lineTo(hx+H*.01,H*.34);g.lineTo(bx0+bw*.72,by0+bh+bob);g.fill();txt(g,s,bx0+bw/2,by0+bh/2+bob,H*.038,'#2a1a30',undefined,600)}
+      /* the nine places along the bottom */
+      g.fillStyle='#0a0414';g.fillRect(0,H*.845,W,H*.155);g.fillStyle='#e9c46a';g.fillRect(0,H*.845,W,H*.007);
+      for(let i=0;i<9;i++){const x=W*(.05+.9*(i+.5)/9),y=H*.92,flyingIn=!jack&&i===idx&&u>=3.4;
+        g.fillStyle='rgba(255,255,255,.07)';g.beginPath();g.arc(x,y,H*.058,0,7);g.fill();g.strokeStyle='rgba(233,196,106,.5)';g.lineWidth=H*.004;g.stroke();
+        if(i<done||(!jack&&i===idx&&u>=3.8)){const pulse=i===done-1&&!jack&&u<.6?1+.25*Math.sin(u*20):1;ballAt(g,x,y,H*.055*pulse,nums[i],jack||i===done-1&&!jack&&u<.8)}else if(!flyingIn)txt(g,'?',x,y,H*.05,'rgba(233,196,106,.35)')}
+      /* confetti: a little with every ball, a lot with the jackpot */
+      const burst=(t0,n,spread,life)=>{for(let k=0;k<n;k++){const a=t0+k*.013;if(a<0||a>life)continue;const x=(hh(k*3+t0*7)*spread+.5-spread/2)*W,y=(-.05+(a/life)*1.1)*H+(hh(k+11)-.5)*H*.1,rot=a*(4+hh(k)*6);g.save();g.translate(x+Math.sin(a*5+k)*W*.02,y);g.rotate(rot);g.fillStyle=`hsl(${(k*53)%360},85%,60%)`;g.fillRect(-H*.012,-H*.006,H*.024,H*.012);g.restore()}};
+      if(!jack&&u>=2&&u<3.6)burst(u-2,18,.5,1.6);
+      if(jack){const jt=ju;burst(jt,90,1,5);burst(jt-.6,60,1,5);
+        const f=cl(1-jt/.6,0,1);if(f>0){g.fillStyle=`rgba(255,255,255,${f*.8})`;g.fillRect(0,0,W,H)}
+        g.save();g.translate(W*.5,H*.4);const sc=1+.05*Math.sin(jt*8);g.scale(sc,sc);g.globalCompositeOperation='lighter';for(let k=0;k<14;k++){g.fillStyle='rgba(255,220,120,.16)';g.beginPath();g.moveTo(0,0);g.arc(0,0,H*.5,k*.449+jt*.6,k*.449+jt*.6+.2);g.fill()}g.globalCompositeOperation='source-over';
+        txt(g,'JACKPOT!',0,-H*.02,H*.12,Math.floor(jt*6)%2?'#fff3b0':'#ffd23a');txt(g,'9 999 999 coins',0,H*.1,H*.06,'#fff');g.restore()}
+    }}
+};
 /* ---------- the set itself as a little 3D model (17 Dec): a box with depth, the screen in its front, an arm to a plate on the wall.
    It hangs high and is pitched down and turned to the left; the camera is below and in front, so the set looks down at you and
    shows its underside and right side. The programme is painted onto its screen, following the angle ---------- */
@@ -7473,7 +7568,7 @@ function mount(cv,o={}){const sc=o.model?document.createElement('canvas'):cv,g=s
     g.fillStyle='rgba(0,0,0,.12)';for(let y=0;y<H;y+=3)g.fillRect(0,y,W,1);   /* a little scan line */
     if(o.model){const q=drawModel(cv,sc,o.cfg||{});if(o.onScreen)o.onScreen(q)}};
   raf=requestAnimationFrame(frame);return{stop(){alive=false;cancelAnimationFrame(raf)},set fps(v){fps=v},get name(){return name}}}
-return{prog,mount,NAMES,PROGS,drawModel}})();
+return{prog,mount,NAMES,PROGS,drawModel,P}})();
 </script>
 <script>
 /* brushes.js */
@@ -12606,7 +12701,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.91 · built 2026-12-17 14:57 UTC';
+const NINES_BUILD='1.0.91 · built 2026-12-17 15:53 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -15361,7 +15456,7 @@ function cgOpen(){const c=cg();closePops();disc('covergrid');const v=document.cr
   v.innerHTML=`<div class="cg-card" role="dialog" aria-label="The cover's grid"><div class="cg-board"></div><div class="cg-tray cg-wood"><div class="cg-felt"></div><p class="cg-empty" hidden></p></div><div class="cg-done"></div></div>`;
   const board=v.querySelector('.cg-board'),tray=v.querySelector('.cg-tray'),felt=v.querySelector('.cg-felt'),empty=v.querySelector('.cg-empty');
   const paint=()=>{board.innerHTML=cgSVG(true);v.querySelector('.cg-done').innerHTML=CG_UNL.map((k,i)=>`<i class="${i<cgDone()?'on':''}" title="${CG_NAME[k]}"></i>`).join('');
-    board.querySelectorAll('.cg-slot').forEach(r=>r.setAttribute('style','cursor:pointer'));empty.hidden=!!c.inv.length;empty.textContent=cgDone()>=9?'The grid is whole.':'Solve a page of the 99 sheets for the next piece.'};
+    board.querySelectorAll('.cg-slot').forEach(r=>r.setAttribute('style','cursor:pointer'));empty.hidden=!!c.inv.length;empty.textContent=cgDone()>=9?'The grid is whole.':'';if(!empty.textContent)empty.hidden=true};
   /* the wooden tray (17 Dec): the pieces lie loose in it and move like real ones: they fall in, bounce, knock into each other and settle;
      the tray slides up and they rattle as it lands. Drag one onto its square, or tap it and then its square */
   const B=[];let W=0,Hh=0,R=20,raf=0,last=0,sleepT=0;
@@ -24354,7 +24449,7 @@ const GACHA_ICON='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xm
 const WTV_REST_H=9,wtvRest=()=>Math.max(0,(+S.wtvT||0)-Date.now());
 const wtvLeft=()=>{const m=Math.ceil(wtvRest()/60000);return m>=60?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`:`${m} min`};
 function wallTvBtn(){return`<button type="button" class="shop-wtv" data-wtv aria-label="The bookstore’s television" title="The bookstore’s television"><canvas class="wtv-cv wtv-3d"></canvas>${wtvRest()?`<i class="wtv-hg" aria-hidden="true">${TV_HG}</i>`:'<i class="wtv-dot" aria-hidden="true"></i>'}</button>`}
-function wallTvMini(root){const b=root.querySelector('.shop-wtv'),cv=b?.querySelector('.wtv-cv');if(!cv||cv._m)return;cv._m=WallTV.mount(cv,{ads:ADS,fps:reduced?2:10,scale:1,model:[176,110],cfg:{P:.56,Y:-.42}});   /* the set as a little 3D model, the programme on its screen */
+function wallTvMini(root){const b=root.querySelector('.shop-wtv'),cv=b?.querySelector('.wtv-cv');if(!cv||cv._m)return;cv._m=WallTV.mount(cv,{ads:ADS,fps:reduced?2:10,scale:1,model:[176,110],cfg:{P:.56,Y:-.42,fill:.8}});   /* the set as a little 3D model, the programme on its screen */
   b.addEventListener('click',e=>{e.stopPropagation();sfx.tick();openWallTV(b)})}
 function wallTvSounds(){const ok=()=>S.sound&&ac();let T=0;const hum=()=>{if(!ok())return;noise({d:3.2,g:.016,type:'bandpass',f:520,q:.5,wet:.5});noise({d:3.2,g:.008,type:'bandpass',f:1500,q:.8,wet:.6})};
   return{start(){clearInterval(T);hum();T=setInterval(hum,2900)},stop(){clearInterval(T)},
@@ -24364,11 +24459,11 @@ function wallTvSounds(){const ok=()=>S.sound&&ac();let T=0;const hum=()=>{if(!ok
 const WTV_BIG={detail:1,P:.56,Y:-.42,cam:[0,-.9,4.6],tg:[0,.5,0],fill:.95};
 function wtvTurn(){const t0=performance.now(),D=reduced?1:700;WTV_BIG.P=.56;WTV_BIG.Y=-.42;const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);WTV_BIG.P=.56+(.29-.56)*e;WTV_BIG.Y=-.42*(1-e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function openWallTV(btn){wtvTurn();if(document.querySelector('.wtv-veil'))return;const snd=wallTvSounds(),from=btn.getBoundingClientRect();
-  const v=document.createElement('div');v.className='wtv-veil';v.innerHTML=`<div class="wtv-big"><div class="wtv-frame"><canvas class="wtv-bcv"></canvas><p class="wtv-on"></p></div>
-    <p class="wtv-cap"></p></div>`;document.body.appendChild(v);
+  const v=document.createElement('div');v.className='wtv-veil';v.innerHTML=`<div class="wtv-big"><div class="wtv-frame"><canvas class="wtv-bcv"></canvas><p class="wtv-on" hidden></p><p class="wtv-cap" hidden></p></div></div>`;document.body.appendChild(v);
   const big=v.querySelector('.wtv-big'),frame=v.querySelector('.wtv-frame'),cap=v.querySelector('.wtv-cap'),on=v.querySelector('.wtv-on');
-  const capText=()=>{cap.hidden=!wtvRest();cap.innerHTML=wtvRest()?`${TV_HG}<span>Something for you again in ${wtvLeft()}</span>`:''};   /* nothing says what a tap does: that is for the player to find out (17 Dec) */capText();const capT=setInterval(capText,20000);
-  const m=WallTV.mount(v.querySelector('.wtv-bcv'),{model:[480,300],cfg:WTV_BIG,ads:ADS,fps:reduced?6:30,kick:()=>snd.kick(),cheer:x=>snd.cheer(x),onProg:p=>{on.textContent=WallTV.NAMES[p]||''}});snd.start();
+  const say=t=>{on.textContent=t;on.hidden=!t};
+  const capText=()=>{cap.hidden=!wtvRest();cap.innerHTML=wtvRest()?`${TV_HG}<span>${wtvLeft()}</span>`:''};   /* the countdown sits at the screen's bottom left, an hourglass and the time (17 Dec) */   /* nothing says what a tap does: that is for the player to find out (17 Dec) */capText();const capT=setInterval(capText,20000);
+  const m=WallTV.mount(v.querySelector('.wtv-bcv'),{model:[480,300],cfg:WTV_BIG,ads:ADS,fps:reduced?6:30,kick:()=>snd.kick(),cheer:x=>snd.cheer(x)});snd.start();
   if(!reduced){const to=frame.getBoundingClientRect(),k=from.width/to.width;big.animate([{transform:`translate(${from.left+from.width/2-(to.left+to.width/2)}px,${from.top+from.height/2-(to.top+to.height/2)}px) scale(${k}) rotateX(14deg)`,opacity:.6},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.2,1.15,.4,1)'});
     v.animate([{backgroundColor:'rgba(8,5,12,0)'},{backgroundColor:'rgba(8,5,12,.84)'}],{duration:400,fill:'backwards'})}
   if(S.sound&&ac()){noise({d:.25,g:.05,type:'highpass',f:3500,wet:.3});tone({f:120,d:.3,g:.03,type:'sine',wet:.2})}
@@ -24378,14 +24473,14 @@ function openWallTV(btn){wtvTurn();if(document.querySelector('.wtv-veil'))return
     big.animate([{transform:'none',opacity:1},{transform:`translate(${to.left+to.width/2-(fr.left+fr.width/2)}px,${to.top+to.height/2-(fr.top+fr.height/2)}px) scale(${to.width/fr.width}) rotateX(14deg)`,opacity:.4}],{duration:380,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});
     v.animate([{opacity:1},{opacity:0}],{duration:380,fill:'forwards'}).onfinish=end};
   v.addEventListener('click',e=>{if(e.target.closest('.wtv-frame'))return;if(e.target.closest('.wtv-gift'))return;sfx.tick();close()});
-  /* a tap on the screen: a commercial, and something for it */
-  frame.addEventListener('click',async e=>{e.stopPropagation();if(busy)return;if(wtvRest()){frame.classList.remove('nope');void frame.offsetWidth;frame.classList.add('nope');sfx.tick();return}
+  /* zoomed in, the commercial plays by itself and something comes of it; then it zooms out (17 Dec) */
+  const watch=async()=>{if(busy||closing||wtvRest())return;
     busy=true;const noAd=adsOff();if(!adsOff())adsBegin();
-    if(!noAd&&!NinesAds.ready()){on.textContent='Tuning in…';const t0=performance.now();while(!NinesAds.ready()&&performance.now()-t0<10000&&v.isConnected)await new Promise(r=>setTimeout(r,300));
-      if(!NinesAds.ready()){on.textContent='Nothing on the air yet. Try again in a moment.';busy=false;return}}
+    if(!noAd&&!NinesAds.ready()){say('Tuning in…');const t0=performance.now();while(!NinesAds.ready()&&performance.now()-t0<10000&&v.isConnected)await new Promise(r=>setTimeout(r,300));
+      if(!NinesAds.ready()){say('Nothing on the air yet. Tap the screen to try again.');busy=false;return}}
     snd.stop();let paid=false;try{await NinesAds.play('shop',()=>{});paid=true}catch(err){nlog('ad','the bookstore’s commercial: '+err.message)}
-    if(!v.isConnected){busy=false;return}snd.start();
-    if(!paid){on.textContent='The commercial was interrupted.';busy=false;return}
+    if(!v.isConnected){busy=false;return}snd.start();say('');
+    if(!paid){say('The commercial was interrupted. Tap the screen to try again.');busy=false;return}
     tvCounted();S.wtvT=Date.now()+WTV_REST_H*3600e3;
     const ticket=cgUnlocked('toy')&&Math.random()<.5;let c=ticket?null:makeCoupon();if(!c&&!ticket&&cgUnlocked('toy'))c=null;
     const gift=document.createElement('div');gift.className='wtv-gift';
@@ -24393,7 +24488,9 @@ function openWallTV(btn){wtvTurn();if(document.querySelector('.wtv-veil'))return
     else{S.tickets=(S.tickets|0)+1;gift.innerHTML=`<div class="wtv-gpic tk">${ticketSVG('shop')}</div><b>A ticket for the toy machine</b><small>With the bookstore’s thanks</small>`}
     save();nlog('shop',`the bookstore's television: ${c?'a coupon for '+c.k:'a ticket'}`);big.append(gift);capText();
     if(S.sound&&ac())[784,988,1175,1568,1976].forEach((f,i)=>tone({f,t:i*.08,d:.6,g:.04,type:'triangle',wet:.5}));
-    gift.addEventListener('click',ev=>{ev.stopPropagation();gift.classList.add('out');setTimeout(()=>gift.remove(),400)});busy=false});
+    gift.addEventListener('click',ev=>{ev.stopPropagation();gift.classList.add('out');setTimeout(()=>{gift.remove();busy=false;close()},400)})};
+  frame.addEventListener('click',e=>{e.stopPropagation();if(busy)return;if(wtvRest()){frame.classList.remove('nope');void frame.offsetWidth;frame.classList.add('nope');sfx.tick();return}watch()});
+  if(!wtvRest())setTimeout(watch,reduced?50:560);
   return v}
 function gachaBtn(){const n=S.tickets|0;return`<button type="button" class="shop-gacha" data-gacha aria-label="The Toy Machine${n?`: ${n} ticket${n>1?'s':''}`:''}" title="The Toy Machine">
   <img src="${GACHA_ICON}" alt="" draggable="false">${n?`<b class="sg-n">${n>99?'99+':n}</b>`:''}</button>`}
