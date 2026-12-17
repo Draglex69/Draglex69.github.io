@@ -14,7 +14,7 @@
   var f=/[?&]lite=([01])\b/.exec(location.search),best=1e9;
   for(var r=0;r<3;r++){var t0=performance.now(),a=0;for(var i=0;i<100000;i++)a+=Math.sqrt(i*a%97+i);best=Math.min(best,performance.now()-t0)}
   window.NINES_BENCH=+best.toFixed(2);
-  if(f){lite=f[1]==='1';why='asked'}else if(/[?&]test\b/.test(location.search)){why='test'}else if(st&&Date.now()-st.t<6048e5){lite=!!st.on;why=st.why||'kept'}else if(best>6.5){lite=true;why='processor'}
+  if(f){lite=f[1]==='1';why='asked'}else if(/[?&]test\b/.test(location.search)){why='test'}else if(st&&Date.now()-st.t<6048e5){lite=!!st.on;why=st.why||'kept'}else if(best>6.5){lite=true;why='processor'}else if(navigator.deviceMemory&&navigator.deviceMemory<=4){lite=true;why='memory'}   /* 4 GB or less: an older tablet or a budget phone (the Galaxy Tab S4), light from the start, not only once its frames have been slow (17 Dec) */
   window.NINES_LITE=lite;window.NINES_LITE_WHY=why;if(lite)document.documentElement.classList.add('lite');
   window.liteDPR=function(max){var d=window.devicePixelRatio||1;return Math.min(max||2,window.NINES_LITE?Math.min(d,1.25):d)};
   window.setLite=function(on,why){on=!!on;window.NINES_LITE=on;window.NINES_LITE_WHY=why||'';document.documentElement.classList.toggle('lite',on);
@@ -44,9 +44,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Book of Nines">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1612177d">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1612177d">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=1612177d">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=9cfa1e9d">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=9cfa1e9d">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=9cfa1e9d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%236b4a2e'/%3E%3Ctext x='32' y='49' text-anchor='middle' font-size='48' fill='%23e9c46a'%3E9%3C/text%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style>
 </head>
@@ -3738,7 +3738,8 @@ body.tvg-diving .app{animation:tvggame 3s ease-in forwards}@keyframes tvggame{35
 .tvg-dig{position:fixed;inset:0;width:100%;height:100%;z-index:2147482995;pointer-events:none;image-rendering:pixelated;image-rendering:crisp-edges}
 .tvg-band.booting .tvg-top,.tvg-band.booting .tvg-low,.tvg-band.booting .tvg-tag{opacity:0}.tvg-top,.tvg-low,.tvg-tag{transition:opacity .5s}
 .tvg-band{animation:tvgbandon .55s cubic-bezier(.2,.8,.3,1) both}@keyframes tvgbandon{0%{transform:scaleY(.012);filter:brightness(4)}55%{transform:scaleY(.012);filter:brightness(4)}100%{transform:none;filter:none}}
-.tvg-crt.in{opacity:1;animation:tvgflick 5.5s steps(1) infinite}@keyframes tvgflick{0%,100%{filter:none}47%{filter:brightness(1.06)}48%{filter:none}81%{filter:brightness(.96)}82%{filter:none}}
+.tvg-crt.in{opacity:1;animation:tvgflick 5.5s steps(1) infinite}
+.lite .tvg-crt.in{animation:none}   /* a slow device: the screen's flicker is a filter over everything, redrawn whole at each step (17 Dec) */@keyframes tvgflick{0%,100%{filter:none}47%{filter:brightness(1.06)}48%{filter:none}81%{filter:brightness(.96)}82%{filter:none}}
 html.lite .tvg-crt.in{animation:none}
 .tvg-poweron{position:fixed;inset:0;z-index:2147483001;pointer-events:none;background:#e8f6ff;animation:tvgon 1s cubic-bezier(.2,.8,.3,1) forwards}@keyframes tvgon{0%{opacity:1;clip-path:inset(49.6% 0)}35%{opacity:1;clip-path:inset(0 0)}100%{opacity:0;clip-path:inset(0 0)}}
 .tvg-off{position:fixed;inset:0;z-index:2147483002;pointer-events:none;animation:tvgoffout 1.1s ease 1.4s forwards}
@@ -3818,8 +3819,11 @@ body.tvgame .mediabar,body.tvgame .appbar,body.tvgame .ratebtn{display:none!impo
 #grid .cell.tvg-scrawl,.tvg-snap .cell.tvg-scrawl{background-image:var(--scr);background-size:100% 100%;background-repeat:no-repeat}
 #grid .cell.tvg-scrawl>*,.tvg-snap .cell.tvg-scrawl>*{visibility:hidden}
 #grid .cell.tvg-scrno{animation:tvgscrno .4s steps(4)}@keyframes tvgscrno{25%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
-.tvg-scrw{position:absolute;pointer-events:none}.tvg-scrw svg{display:block;width:100%;height:100%;overflow:visible}
-.tvg-scrw path{fill:none;stroke:#4c485c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.92;stroke-dasharray:1;stroke-dashoffset:1;animation:tvgscrw var(--w,2.4s) linear forwards}@keyframes tvgscrw{to{stroke-dashoffset:0}}
+.tvg-scrw{position:absolute;pointer-events:none}
+/* Tinsel's best hand (17 Dec): the book's own number in your ink, a little crooked, off-centre and pencil-grained */
+#grid .cell.tvg-scrawl3>*,.tvg-snap .cell.tvg-scrawl3>*{color:var(--pen);transform:translate(.05em,.04em) rotate(-6deg) skewX(-4deg);opacity:.88;text-shadow:.02em .02em 0 color-mix(in srgb,var(--pen) 35%,transparent)}
+.tvg-scrw3{position:absolute;inset:0;display:grid;place-items:center;color:var(--pen);transform:translate(.05em,.04em) rotate(-6deg) skewX(-4deg);opacity:.88;clip-path:inset(0 100% 0 0);animation:tvgscrw3 var(--w,2.4s) steps(12) forwards}@keyframes tvgscrw3{to{clip-path:inset(0 0 0 0)}}.tvg-scrw svg{display:block;width:100%;height:100%;overflow:visible}
+.tvg-scrw path{fill:none;stroke:var(--pen,#4c485c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.92;stroke-dasharray:1;stroke-dashoffset:1;animation:tvgscrw var(--w,2.4s) linear forwards}@keyframes tvgscrw{to{stroke-dashoffset:0}}
 .tvg-breath{position:absolute;width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff;box-shadow:2px 2px 0 #bfe6ff;pointer-events:none;animation:tvgbreath .55s steps(5) forwards}@keyframes tvgbreath{0%{opacity:.9;transform:scale(.5)}100%{transform:translate(var(--dx,0),var(--dy,0)) scale(1.5);opacity:0}}
 .tvg-shard{position:absolute;width:7px;height:5px;margin:-2px 0 0 -3px;background:#dff2ff;box-shadow:1px 1px 0 #5c8cc4;pointer-events:none;animation:tvgshard .65s steps(7,end) forwards}@keyframes tvgshard{to{transform:translate(var(--dx),calc(var(--dy) + 46px)) rotate(var(--r));opacity:0}}
 .tvg-snowbit{position:absolute;width:6px;height:6px;background:#f4f8ff;box-shadow:1px 1px 0 #8fb0d6;pointer-events:none;animation:tvgbone .75s ease-out forwards}
@@ -3844,7 +3848,13 @@ body.tvgame .head .tag{display:none}   /* a magic sheet does not say how hard it
 .tvg-orb{position:absolute;left:-11px;top:-11px;width:22px;height:22px;pointer-events:none;background:#fff3b0;box-shadow:0 0 0 3px #ffd23a,0 0 0 7px rgba(255,210,58,.45)}.tvg-orb.big{background:#fff;box-shadow:0 0 0 4px #fff3b0,0 0 0 9px rgba(255,255,255,.45)}
 /* the foe's wind-up: a thin bar filling under its health; broken, it flashes away */
 .tvg-hp u{position:absolute;left:-2px;top:calc(100% + 4px);height:3px;width:0;background:#ffe36a;box-shadow:0 0 6px #ffb02e;opacity:0}.tvg-hp u.on{opacity:1}.tvg-dragon .tvg-hp u{background:#ff8a2a}.tvg-necro .tvg-hp u{background:#7dff9a;box-shadow:0 0 6px #7dff9a}
-.tvg-hp u.broke{animation:tvgbroke .5s steps(3) both}@keyframes tvgbroke{0%{opacity:1;width:100%;background:#fff}100%{opacity:0;width:100%;background:#fff}}
+.tvg-hp u.broke{animation:tvgbroke .5s steps(3) both}
+/* 17 Dec: the meter is always there, under the foe's bar on every screen: a track; it fills slowly while he waits (dim), blinks when he
+   is about to move, and runs bright through his wind-up */
+.tvg-hp::after{content:"";position:absolute;left:-2px;right:-2px;top:calc(100% + 3px);height:6px;background:#1a0a10;box-shadow:0 0 0 1px rgba(232,246,255,.55)}
+.tvg-hp u{top:calc(100% + 4px);height:4px;left:-1px;max-width:calc(100% + 2px);z-index:1}
+.tvg-hp u.wait{opacity:.7;box-shadow:none}.tvg-hp u.soon{animation:tvgsoon .5s steps(2) infinite}@keyframes tvgsoon{50%{opacity:1}}
+.tvg-hp u.on{opacity:1;animation:none}@keyframes tvgbroke{0%{opacity:1;width:100%;background:#fff}100%{opacity:0;width:100%;background:#fff}}
 body.tvgame #fPage.tvg-up{color:#d8431a}body.tvgame #fPage.tvg-flare{animation:tvgflare .7s steps(5) both}@keyframes tvgflare{0%{transform:scale(1.8);opacity:0;filter:brightness(2)}100%{transform:none;opacity:1}}
 /* the magic sheet: a pale blue vellum, its grid glowing a little */
 .daily-magic #grid{box-shadow:0 0 14px rgba(122,184,255,.45)}
@@ -4576,6 +4586,7 @@ body.immersed #drift,body.tvgame #drift{display:none}
 
 /* ---- returning readers (17 Dec): the welcome-back note, and pieces flying into the emblem ---- */
 .lk-credits .sv-by{visibility:hidden}
+.lk-credits .sv-reach{display:none}   /* the line to reach him (and his number) comes with the credits, with his name and the fish (17 Dec) */
 .price.free b{color:#2f8a4a;letter-spacing:.04em}
 .cg-wb{width:min(90vw,420px);padding:22px 22px 18px;border-radius:16px;background:linear-gradient(180deg,#3a2a22,#241913);border:2px solid #c9a24a;box-shadow:0 0 0 4px rgba(201,162,74,.18),0 22px 50px rgba(0,0,0,.6);color:#f3e6c4;text-align:center;animation:cgIn .45s cubic-bezier(.2,1.2,.4,1)}
 .cg-wb h3{margin:0 0 10px;font:600 24px/1.1 "Bodoni Moda",Georgia,serif;letter-spacing:.06em;color:#f0d68a}
@@ -4624,8 +4635,6 @@ body.immersed #drift,body.tvgame #drift{display:none}
 .wtv-glass{position:absolute;inset:6% 5% 9%;border-radius:2px;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%)}
 .shop-wtv .wtv-hg{position:absolute;left:-8px;top:-4px;width:15px;height:15px;padding:3px;box-sizing:border-box;border-radius:50%;background:#3a2016;color:#f0d68a;box-shadow:0 0 0 1.5px #e9c46a}
 .shop-wtv .wtv-hg svg{width:100%;height:100%}
-.shop-wtv .wtv-dot{position:absolute;left:-3px;top:6%;width:6px;height:6px;border-radius:50%;background:#ffcf4a;box-shadow:0 0 0 2px #3a2016,0 0 8px #ffcf4a;animation:wtvDot 1.6s ease-in-out infinite}
-@keyframes wtvDot{50%{transform:scale(.75);opacity:.7}}
 .shop-wtv:active .wtv-set{transform:rotateX(16deg) rotateY(-22deg) rotateZ(4deg) translateY(2px)}
 /* big: out over the bookstore */
 .wtv-veil{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:rgba(8,5,12,.84);perspective:900px}
@@ -4651,7 +4660,6 @@ body.immersed #drift,body.tvgame #drift{display:none}
 .wtv-frame .wtv-cap{position:absolute;left:11%;bottom:17%;padding:3px 8px 3px 6px;gap:5px;border-radius:7px;font:600 13px/1 var(--ui,system-ui);letter-spacing:.03em;pointer-events:none}
 .wtv-frame .wtv-cap svg{width:10px;height:13px}
 .wtv-on[hidden]{display:none}
-.shop-wtv .wtv-dot{left:auto;right:-2px;top:2px;width:3px;height:3px;box-shadow:0 0 0 1px #3a2016,0 0 4px #ffcf4a}
 .shop-wtv .wtv-hg{left:auto;right:-4px;top:-3px;width:11px;height:11px;padding:2px}
 /* 17 Dec: the screen itself, not the whole set with its mount, sits in the middle of the window (a little above it) */
 .wtv-big{translate:0 calc(min(86vw,440px) * -.14)}
@@ -4702,6 +4710,8 @@ body.immersed #drift,body.tvgame #drift{display:none}
 .cover.bk-face{position:absolute;inset:0!important;transform-origin:50% 50%!important;transform-style:flat;backface-visibility:hidden;-webkit-backface-visibility:hidden;container-type:size;z-index:auto}
 .cover.bk-face>.cf{visibility:visible}
 .bk-edge{position:absolute;display:block;backface-visibility:visible}
+.bk-shadow{position:absolute;inset:1% 2%;border-radius:10px;background:rgba(0,0,0,.8);pointer-events:none;z-index:4;opacity:0;transform-origin:50% 50%}
+.bk-dust{position:absolute;z-index:29;pointer-events:none;overflow:visible;filter:blur(2px)}.bk-dust i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(240,226,192,.85),rgba(214,194,150,.4) 45%,rgba(200,180,140,0) 70%)}   /* the book's shadow on the table while it is lifted to turn over (17 Dec) */
 .bk-spine{background:linear-gradient(90deg,var(--leatherLo),var(--leather) 45%,var(--leatherLo));box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
 .bk-spine::before,.bk-spine::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--goldLo,#a07a2a);top:16%}.bk-spine::after{top:auto;bottom:16%}
 .bk-fore{background:linear-gradient(90deg,var(--leatherLo) 0 14%,#efe3c4 14% 86%,var(--leatherLo) 86%),repeating-linear-gradient(90deg,rgba(120,90,50,.18) 0 1px,transparent 1px 3px);background-blend-mode:multiply;box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
@@ -6117,8 +6127,8 @@ const CarolSynth=(()=>{
     const control=(e,t)=>{const s=strip(e.ch);if(e.cc===7)s.g.gain.setValueAtTime(Math.pow(e.v/127,3),t);else if(e.cc===10&&s.pan)s.pan.pan.setValueAtTime(Math.max(-1,Math.min(1,(e.v-64)/63)),t);else if(e.cc===91&&s.rv)s.rv.gain.setValueAtTime(e.v/127,t)};
     const keep=(src,g)=>{const v={src,g};live.add(v);src.onended=()=>{live.delete(v);try{g.disconnect()}catch(e){}};return v};
     /* a slow device: at most 28 notes ringing at once; the oldest lets go (softly) for a new one */
-    const CAP=typeof window!=='undefined'&&window.NINES_LITE?28:0;
-    function note(n,t){if(CAP&&live.size>=CAP){for(const v of live){try{v.g.gain.setTargetAtTime(0,t,.04);v.src.stop(t+.25)}catch(e){}live.delete(v);break}}
+    const CAP=()=>typeof window!=='undefined'&&window.NINES_LITE?24:0;   /* read at each note: the book may turn light in the middle of a song (17 Dec) */
+    function note(n,t){if(CAP()&&live.size>=CAP()){for(const v of live){try{v.g.gain.setTargetAtTime(0,t,.04);v.src.stop(t+.25)}catch(e){}live.delete(v);break}}
       if(n.ch===9){const D=B.i.drums[n.key],b=D&&B.buf.get(D.s);if(!b)return;
         if(D.ex){for(const v of ex[D.ex]||[]){try{v.g.gain.setTargetAtTime(0,t,.012);v.src.stop(t+.12)}catch(e){}}ex[D.ex]=[]}   /* a closed hi-hat stops the open one */
         const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=b;g.gain.value=D.g*n.vel/100;src.connect(g);
@@ -6136,10 +6146,10 @@ const CarolSynth=(()=>{
   function play(ctx,out,B,song,{when,from=0,verb=null,gain=1,onended}={}){const S=stage(ctx,out,B,song,verb,gain),N=song.notes,t0=(when??ctx.currentTime+.06)-from;let i=0,c=0,done=false,timer=0;
     while(i<N.length&&N[i].t<from-.001)i++;                                     /* taken up in the middle: what was sounding before is let go */
     for(;c<song.cc.length&&song.cc[c].t<=from+.001;c++)S.control(song.cc[c],ctx.currentTime);
-    /* a slow device (window.NINES_LITE): notes laid down further ahead, and a note a busy moment made late is still played (a
+    /* a slow device (window.NINES_LITE): a note a busy moment made late is still played (a
        little late) instead of left out, so the music doesn't fall silent when the screen is busy (15 Dec) */
-    const lite=typeof window!=='undefined'&&!!window.NINES_LITE,AH=lite?4:2,LATE=lite?.6:.03;
-    const tick=()=>{if(done)return;const now=ctx.currentTime,lim=now+AH;
+    const isLite=()=>typeof window!=='undefined'&&!!window.NINES_LITE;
+    const tick=()=>{if(done)return;const lite=isLite(),AH=lite?1.5:2,LATE=lite?.6:.15,now=ctx.currentTime,lim=now+AH;   /* a busy moment never silences the music: a note it made late is still played, a little late. Laid down only 1.5 s ahead on a slow device: every note waiting in the sound graph is work for the sound itself, and four seconds of them (some 200 voices) choked an old tablet's sound until it fell silent (17 Dec) */
       for(;c<song.cc.length&&t0+song.cc[c].t<lim;c++)S.control(song.cc[c],Math.max(now,t0+song.cc[c].t));
       for(;i<N.length&&t0+N[i].t<lim;i++){const t=t0+N[i].t;if(t>=now-LATE)S.note(N[i],Math.max(now,t))}
       if(i>=N.length&&now>=t0+song.dur){done=true;clearInterval(timer);S.kill();onended&&onended()}};
@@ -12812,7 +12822,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.92 · built 2026-12-17 20:34 UTC';
+const NINES_BUILD='1.0.93 · built 2026-12-17 23:04 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -12855,6 +12865,8 @@ function quietJobs(jobs){const idle=window.requestIdleCallback||(f=>setTimeout((
     try{jobs.shift()()}catch(e){}if(jobs.length)setTimeout(()=>idle(next,{timeout:4000}),NINES_LITE?250:40)};idle(next,{timeout:4000})}
 /* the canvases that are drawn every frame size themselves again when the book turns light */
 addEventListener('nines-lite',()=>{try{sizeBG()}catch(e){}try{if(BRK.on)brkSize()}catch(e){}});
+/* turned light while playing (the Winter King's fight on an old tablet): the room's echo shortened too, less for the sound to work out (17 Dec) */
+addEventListener('nines-lite',e=>{try{if(!e.detail||!AC||!verb)return;const len=Math.round(AC.sampleRate*1.2),ib=AC.createBuffer(2,len,AC.sampleRate);for(let ch=0;ch<2;ch++){const d=ib.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}verb.buffer=ib}catch(x){}});
 
 /* ================= data ================= */
 const CH=[['Gentle',46,41],['Mild',39,36],['Moderate',35,32],['Tough',31,29],['Fiendish',28,26],['Diabolical',26,24]];
@@ -13680,16 +13692,27 @@ const TVGame=(()=>{
      on the roofs, icicles and warm lit windows, two chimneys whose smoke the wind tears sideways, and the great arched gate
      glowing behind him; a snowy yard in front with drifts, candy-cane lamps and heaps of presents. The snow driven across it
      all is drawn last, over everyone (blizzard) */
-  function hall(c,t){const L=Math.floor(-OX),Rt=Math.ceil(W+OX),FWd=Rt-L,GY=Math.round(H*.47)+4,cx0=Math.round(W/2),BR='#5a2a2e',BR2='#4a2226',MO='#2a1418',SN='#e8f2ff',SN2='#9fb8d8';
+  /* the King's ground, drawn in two parts (17 Dec, for slow tablets): what never moves (sky, halls, gate, snow, presents), drawn once
+     into a picture of its own and laid down each frame; then what moves (the smoke, the windows' flicker, the lamps) over it. It
+     was thousands of little rectangles a frame */
+  let hallPic=null,hallKey='';
+  function hall(c,t){const cv0=c.canvas,sc=cv0.width/FW,key=[cv0.width,cv0.height,W,H,OX,FW].join();
+    if(key!==hallKey||!hallPic){hallKey=key;hallPic=hallPic||document.createElement('canvas');hallPic.width=cv0.width;hallPic.height=cv0.height;const h=hallPic.getContext('2d');h.imageSmoothingEnabled=false;h.setTransform(sc,0,0,sc,OX*sc,0);hallDraw(h,t,true)}
+    c.drawImage(hallPic,-OX,0,hallPic.width/sc,hallPic.height/sc);hallDraw(c,t,false)}
+  function hallDraw(c,t,st){const L=Math.floor(-OX),Rt=Math.ceil(W+OX),FWd=Rt-L,GY=Math.round(H*.47)+4,cx0=Math.round(W/2),BR='#5a2a2e',BR2='#4a2226',MO='#2a1418',SN='#e8f2ff',SN2='#9fb8d8';
+    const hx0=Math.round(W*.06),hw=W-hx0*2,mid0=cx0-36;
+    if(!st){
+    for(const chx of [hx0+20,W-hx0-28]){   /* smoke, torn sideways by the wind */
+      for(let k=0;k<12;k++){const a=(t*.7+k/12)%1,x=chx+4+a*58+Math.sin(a*9+k)*3,y=GY-60-a*7+Math.sin(a*5+k)*2,r=1+Math.round(a*4),g=150-80*a|0;c.fillStyle=`rgba(${g},${g},${g+12},${(.8*(1-a)).toFixed(2)})`;c.fillRect(Math.round(x-r),Math.round(y-r),r*2,r*2)}}
+    for(let x=hx0+10;x<W-hx0-10;x+=15){if(x>mid0-12&&x<mid0+80)continue;for(const y of [GY-28,GY-15]){const f=.7+.3*Math.sin(t*3+x*.7+y);P(c,x,y,8,7,MO);P(c,x+1,y+1,6,5,`rgb(${255*f|0},${196*f|0},${90*f|0})`);P(c,x+4,y+1,1,5,MO);P(c,x+1,y+3,6,1,MO);P(c,x,y+7,8,1,SN)}}
+    for(const lx of [hx0+18,W-hx0-18]){const f=.8+.2*Math.sin(t*7+lx);P(c,lx-2,GY-26,6,4,'#1c1418');P(c,lx-1,GY-25,4,2,`rgb(255,${220*f|0},130)`)}
+    return}
     for(let y=0;y<GY;y++){const k=y/GY;P(c,L,y,FWd,1,`rgb(${10+18*k|0},${14+22*k|0},${34+30*k|0})`)}
     for(let x=L;x<Rt;x++){const h=Math.round(8+4*Math.sin(x*.05)+3*Math.sin(x*.13+1));P(c,x,GY-16-h,1,h+16,'#34405e')}
     const bricks=(x0,y0,w,h)=>{P(c,x0,y0,w,h,BR);for(let j=0,y=y0+1;y<y0+h;y+=3,j++){P(c,x0,y,w,1,BR2);for(let x=x0+(j%2)*3;x<x0+w;x+=6)P(c,x,y-2,1,2,BR2)}};
-    const hx0=Math.round(W*.06),hw=W-hx0*2,mid0=cx0-36;
     bricks(hx0,GY-34,hw,34);bricks(mid0,GY-48,72,48);
     for(const [x0,y0,w] of [[hx0-2,GY-36,hw+4],[mid0-2,GY-50,76]]){P(c,x0,y0,w,3,SN);P(c,x0,y0+3,w,1,SN2);for(let x=x0+2;x<x0+w-2;x+=4)P(c,x,y0+4,1,1+(x*7%3),'#cfe6fa')}
-    for(const chx of [hx0+20,W-hx0-28]){bricks(chx,GY-58,8,24);P(c,chx-1,GY-59,10,2,SN);   /* smoke, torn sideways by the wind */
-      for(let k=0;k<12;k++){const a=(t*.7+k/12)%1,x=chx+4+a*58+Math.sin(a*9+k)*3,y=GY-60-a*7+Math.sin(a*5+k)*2,r=1+Math.round(a*4),g=150-80*a|0;c.fillStyle=`rgba(${g},${g},${g+12},${(.8*(1-a)).toFixed(2)})`;c.fillRect(Math.round(x-r),Math.round(y-r),r*2,r*2)}}
-    for(let x=hx0+10;x<W-hx0-10;x+=15){if(x>mid0-12&&x<mid0+80)continue;for(const y of [GY-28,GY-15]){const f=.7+.3*Math.sin(t*3+x*.7+y);P(c,x,y,8,7,MO);P(c,x+1,y+1,6,5,`rgb(${255*f|0},${196*f|0},${90*f|0})`);P(c,x+4,y+1,1,5,MO);P(c,x+1,y+3,6,1,MO);P(c,x,y+7,8,1,SN)}}
+    for(const chx of [hx0+20,W-hx0-28]){bricks(chx,GY-58,8,24);P(c,chx-1,GY-59,10,2,SN)}
     {const gx=cx0-22,gw=44,gy=GY-46;P(c,gx-3,gy,gw+6,46,MO);   /* the gate: an arch glowing from within, a candy-cane frame, a wreath over it */
       for(let y=gy;y<GY;y++){const k=(y-gy)/46;for(let x=gx;x<gx+gw;x++){const dx=(x-(gx+gw/2))/(gw/2),top=gy+12*(1-Math.sqrt(Math.max(0,1-dx*dx)));if(y>=top)P(c,x,y,1,1,`rgb(${255-40*k|0},${186-30*k|0},${96-40*k|0})`)}}
       for(let y=gy+2;y<GY;y+=2){const cc=(y>>1)%2?'#f6f2ea':'#d8362c';P(c,gx-3,y,3,1,cc);P(c,gx+gw,y,3,1,cc)}
@@ -13697,7 +13720,7 @@ const TVGame=(()=>{
     for(let y=GY;y<H;y++){const k=(y-GY)/(H-GY);P(c,L,y,FWd,1,`rgb(${176+60*k|0},${194+50*k|0},${220+30*k|0})`)}
     c.fillStyle='rgba(255,200,120,.1)';c.beginPath();c.moveTo(cx0-22,GY);c.lineTo(cx0+22,GY);c.lineTo(cx0+56,H);c.lineTo(cx0-56,H);c.fill();
     for(let i=0;i<26;i++){const x=L+((i*53+17)%FWd),y=GY+4+((i*37)%(H-GY-6)),w=6+(i*7)%12;P(c,x,y,w,1,'#ffffff');P(c,x+1,y+1,w-2,1,'#9fb4d0')}
-    for(const lx of [hx0+18,W-hx0-18]){for(let j=0;j<22;j++)P(c,lx,GY-8+j-14,2,1,j%2?'#f6f2ea':'#d8362c');const f=.8+.2*Math.sin(t*7+lx);P(c,lx-2,GY-26,6,4,'#1c1418');P(c,lx-1,GY-25,4,2,`rgb(255,${220*f|0},130)`)}
+    for(const lx of [hx0+18,W-hx0-18])for(let j=0;j<22;j++)P(c,lx,GY-8+j-14,2,1,j%2?'#f6f2ea':'#d8362c');
     for(const [px,py,cols] of [[hx0-6,GY+4,[['#c8322c','#f2c230'],['#2e9a48','#f6f2ea'],['#3a5ab8','#f2c230']]],[W-hx0-16,GY+4,[['#2e9a48','#f2c230'],['#c8322c','#f6f2ea'],['#a83ab8','#f6f2ea']]]])
       cols.forEach(([c1,c2],k)=>{const x=px+[0,9,4][k],y=py-[0,0,7][k];P(c,x-1,y-8,10,9,'#0c1420');P(c,x,y-7,8,8,c1);P(c,x+3,y-7,2,8,c2);P(c,x,y-4,8,2,c2);P(c,x,y-8,8,1,'#f4f8ff')})}
   /* the blizzard: snow driven slantwise across the whole picture in three layers (far: small and slow; near: big and fast), and pale gusts */
@@ -13865,6 +13888,13 @@ const TVGame=(()=>{
     if(rage&&!pale){const ex=x+dx,ey=y+dy-46,p=.5+.5*Math.sin(T*(rage>1?17:9));   /* his eyes: a red glow round each; at the last they burn white and leave a streak */
       for(const sx of [-3,3]){disc(c,ex+sx,ey,(rage>1?2:1)+Math.round(p),`rgba(255,40,20,${(rage>1?.2:.15)+.1*p})`);if(rage>1){P(c,ex+sx-(sx<0?4:0),ey,5,1,`rgba(255,90,40,${(.35+.3*p).toFixed(2)})`);P(c,ex+sx,ey,1,1,'#ffffff')}}}
     if(wk==='punch'&&rage===2){const p=.5+.5*Math.sin(T*30);disc(c,x-12,y-24,Math.round(4+q*6+p*2),`rgba(255,60,30,${(.2+.25*q).toFixed(2)})`)}}   /* the last straw: his fist glows as he gathers himself to rush you all */
+  /* Jingle's magic shield (the owner, 17 Dec): a hexagon of soft orange light before the King, see-through, its edge glowing and
+     breathing, a faint honeycomb inside; it opens out as she ends her pirouette (k 0..1) */
+  function magicShield(c,cx0,cy0,k,T){if(k<=0)return;const r=30*(.6+.4*k),pulse=.5+.5*Math.sin(T*4),hex=(rr,ox=0,oy=0)=>{c.beginPath();for(let q=0;q<6;q++){const a=Math.PI/6+q*Math.PI/3;c[q?'lineTo':'moveTo'](cx0+ox+Math.cos(a)*rr,cy0+oy+Math.sin(a)*rr*1.12)}c.closePath()};
+    c.save();c.globalAlpha=k;hex(r);c.fillStyle=`rgba(255,150,60,${(.14+.06*pulse).toFixed(3)})`;c.fill();
+    c.lineWidth=2.2;c.strokeStyle=`rgba(255,170,80,${(.55+.25*pulse).toFixed(3)})`;c.shadowColor='rgba(255,140,40,.9)';c.shadowBlur=6;c.stroke();c.shadowBlur=0;
+    c.lineWidth=.8;c.strokeStyle=`rgba(255,215,150,${(.18+.1*pulse).toFixed(3)})`;for(const [ox,oy] of [[0,0],[-11,-11],[11,-11],[-11,11],[11,11],[-21,0],[21,0]])if(Math.hypot(ox,oy*1.1)<r-6){hex(6.2,ox*.95,oy*1.1);c.stroke()}
+    hex(r-3);c.strokeStyle=`rgba(255,235,190,${(.25+.2*pulse).toFixed(3)})`;c.lineWidth=.7;c.stroke();c.restore()}
   function elves(c,fx,fy,T,t,front){const end=ending?T-endAt:-1,flee=ending==='won'?Math.max(0,end-.35):0,ha=(x,y)=>{const f=Math.floor(T*10)%2;P(c,x-7-f,y-f,2,1,'#ffffff');P(c,x+6+f,y-f,2,1,'#ffffff');P(c,x-4,y-3-f,1,2,'#ffffff');P(c,x+4,y-3-f,1,2,'#ffffff')};
     const afraid=!ending&&(scare>0||rage===2),sweat=(x,y)=>{P(c,x+6,y-16+Math.floor(T*5)%4,1,2,'#9fd8ff')};
     if(((jin.mode==='guard'||jin.mode==='back')&&!flee)===!!front){let x=fx-44,y=fy+1,id='jingle',hop=Math.floor(t*2.2)%2,spin=1;const m=jin.mode,e=T-jin.t0,gx=fx-3,gy=kingFeet.y+6;
@@ -13873,9 +13903,11 @@ const TVGame=(()=>{
         const k0=Math.min(1,e/GLIDE),k=m==='guard'?k0:1-k0,ease=k*k*(3-2*k),an=m==='guard'?(k0<1?e*19:GLIDE*19+(e-GLIDE)*5.5):e*19;
         x=Math.round(x+(gx-x)*ease);y=Math.round(y+(gy-y)*ease-Math.sin(k*Math.PI)*5);id='jingleUp';hop=1;spin=Math.cos(an);if(Math.abs(spin)<.22)spin=spin<0?-.22:.22;
         if(Math.random()<(k0<1||m==='back'?.9:.25))sparks.push({x:x+R(-6,6),y:y-R(1,4),vx:R(-10,10),vy:R(-16,-2),l:.45,c:Math.random()<.5?'#ffffff':'#ffb6d0'});
-        if(m==='guard'&&k0>=1){c.strokeStyle=`rgba(190,235,255,${(.55+.3*Math.sin(T*12)).toFixed(2)})`;c.lineWidth=1;c.beginPath();c.arc(x,y-7,11,Math.PI*.12,Math.PI*.88);c.stroke()}}
+        if(m==='guard')magicShield(c,fx,kingFeet.y-30,Math.min(1,Math.max(0,(e-GLIDE*.5)/(GLIDE*.6))),T)}
       else if(afraid&&m!=='dizzy'){x-=4;x+=Math.round(Math.sin(T*42));hop=scare>0&&T-scareAt<.35?3:0;sweat(x,y)}
-      else if(m==='dizzy'){x+=Math.round(Math.sin(T*8)*1.5);hop=0;for(let k=0;k<2;k++)P(c,x+Math.cos(T*8+k*3.14)*5,y-19+Math.sin(T*8+k*3.14)*1.5,1,1,'#ffe36a')}
+      else if(m==='out'){   /* she gave herself for him: down on the snow for the rest of the fight, a star or two round her head */
+        if(x>-OX-12){shade(c,x,y+1,7);c.save();c.translate(x,y-2);c.rotate(-Math.PI/2);c.globalAlpha=.85;put(c,wpic('jingle'),0,0);c.restore();if(Math.floor(T*1.5)%3===0)P(c,x-9+Math.cos(T*3)*3,y-6+Math.sin(T*3),1,1,'#ffe36a')}x=-999}   /* drawn here: the usual drawing below is skipped */
+      else if(m==='dizzy'){x+=Math.round(Math.sin(T*8)*1.5);hop=T-jinHop<.45?Math.round(Math.sin((T-jinHop)/.45*Math.PI)*9):0;for(let k=0;k<2;k++)P(c,x+Math.cos(T*8+k*3.14)*5,y-19+Math.sin(T*8+k*3.14)*1.5,1,1,'#ffe36a')}
       else if(ending==='lost'||laughJ>0){id='jingleLaugh';hop=Math.floor(T*13)%2*2;ha(x,y-19)}
       else if(wind||kact){id='jingleUp';hop=Math.floor(T*7)%2}
       if(x>-OX-12){shade(c,x,y+1,5);if(spin===1)put(c,wpic(id),x,y-hop);else{c.save();c.translate(x,0);c.scale(spin,1);put(c,wpic(id),0,y-hop);c.restore()}}}
@@ -13961,7 +13993,9 @@ const TVGame=(()=>{
     if(!ending&&!busy&&!wind&&T>spawnAt){if((foe==='king'?!kact:!minions.length)&&pending<=0&&!spent&&booted)startWind(T);else nextAttack(T)}
     if(wind){const q=(T-wind.t0)/wind.dur;cast=Math.max(cast,.15);if(ending){wind=null}else if(q>=1){const wk=wind.kind;lastFlip=wind.flip;wind=null;if(foe==='king')kingDo(wk,T);else spawn(true);nextAttack(T)}}
     }
-  function hud(){if(!band)return;const b=band.querySelector('.tvg-hp i'),g=band.querySelector('.tvg-hp b'),w=band.querySelector('.tvg-hp u');if(w){w.style.width=wind?(100*Math.min(1,(now()-wind.t0)/wind.dur)).toFixed(1)+'%':'0';w.classList.toggle('on',!!wind)}if(b){const M=hpMax();b.style.width=(100*Math.min(1,hp/M)).toFixed(1)+'%';g.style.width=(100*Math.min(1,shown/M)).toFixed(1)+'%'}
+  let cdFrom=0,cdTo=0;
+  function hud(){if(!band)return;const b=band.querySelector('.tvg-hp i'),g=band.querySelector('.tvg-hp b'),w=band.querySelector('.tvg-hp u');if(w){const T=now();if(spawnAt!==cdTo){cdTo=spawnAt;cdFrom=T}   /* the meter under his bar (17 Dec): it fills while he waits, so you can see his next move coming; then his wind-up runs in it, bright */
+      const fr=wind?Math.min(1,(T-wind.t0)/wind.dur):kact||!booted||ending?0:Math.max(0,Math.min(1,(T-cdFrom)/Math.max(.1,cdTo-cdFrom)));w.style.width=(100*fr).toFixed(1)+'%';w.classList.toggle('on',!!wind);w.classList.toggle('wait',!wind&&fr>0);w.classList.toggle('soon',!wind&&fr>.85)}if(b){const M=hpMax();b.style.width=(100*Math.min(1,hp/M)).toFixed(1)+'%';g.style.width=(100*Math.min(1,shown/M)).toFixed(1)+'%'}
     band.querySelectorAll('.tvg-sheets i').forEach((e,k)=>{const p=pages[k+1];e.classList.toggle('used',!!p&&p.st==='gone');e.classList.toggle('now',k===sheet-1);e.classList.toggle('open',!!p&&p.st==='open'&&k!==sheet-1)})}
   /* ---------- strikes ---------- */
   /* ---------- the nine magic sheets' spells: each sheet strikes with its own (rows, columns, boxes); its grid, revived,
@@ -14140,7 +14174,7 @@ const TVGame=(()=>{
   function throwBox(b){if(!charged.has(b)||!on||ending)return false;const cs=boxCells(b),r=span(cs[0],cs[8]);dropCharge(b);S8.fling(false);if(sheetFin&&!charged.size)setTimeout(revive,reduced?0:1100);
     const sp0=spellNo();gather(cs,cs[4],'#ffd23a',false,()=>{if(!on||ending)return;fling(cells[cs[4]].getBoundingClientRect(),false,()=>{if(!on||ending)return;pcast=.7;shots.push({k:0,d:.33,big:true,c:'#ffd23a',sp:sp0,go:()=>damage(DMG.Box,true)});S8.spell(sp0,false)})});return true}
   function throwGrid(){if(!gridCharged||!on||ending)return false;const r=span(0,80),d=FINISH;clearCharges();S8.fling(true);
-    const sp=spellNo(),all=[];for(let i=0;i<81;i++)all.push(i);gather(all,40,'#ff7a3a',true,()=>{if(!on||ending)return;fling(midBox(),true,()=>{if(!on||ending)return;pcast=1.6;finale(sp,()=>{damage(d,true);flash=Math.max(flash,.35)})})});
+    const sp=spellNo(),all=[];for(let i=0;i<81;i++)all.push(i);gather(all,40,'#ff7a3a',true,()=>{if(!on||ending)return;fling(midBox(),true,()=>{if(!on||ending)return;pcast=1.6;finale(sp,()=>{damage(d,true,false,true);flash=Math.max(flash,.35)})})});
     const sh=sheet;setTimeout(()=>{if(on&&!ending)next(sh)},reduced?2600:3000);return true}
   /* the gesture: taken before the book sees it, only where something is charged */
   function gridDown(e){if(!on||ending||!e.isPrimary)return;const c=e.target.closest?.('.cell');if(!c)return;const b=BX[+c.dataset.i];if(foe==='king'&&ice[+c.dataset.i]>0&&!gridCharged){e.stopPropagation();e.preventDefault();tapIce(+c.dataset.i);return}   /* ice: a tap cracks it, another breaks it */
@@ -14167,11 +14201,20 @@ const TVGame=(()=>{
       const d=DMG[u.t]||1,col=u.t==='Row'?'#7ab8ff':'#9aff9a',sp0=spellNo(),mid=u.c[4];lines++;
       gather(u.c,mid,col,false,()=>{if(!on||ending)return;fling(cells[mid].getBoundingClientRect(),false,()=>{if(!on||ending)return;pcast=.7;shots.push({k:0,d:.39,big:false,c:col,sp:sp0,go:()=>damage(d,false)})},col)})}
     if(lines){S8.line(lines);S8.spell(spellNo(),false)}}
-  function damage(d,big,force){if(ending)return;
-    if(foe==='king'&&kingHurt&&!force&&!wind&&!kact&&!kWalk&&!kTumble&&!kDrop&&!kStun){kSwat=.3;S8.swat();for(let k=0;k<6;k++)sparks.push({x:kingFeet.x+R(-30,30),y:kingFeet.y-30,vx:R(-90,90),vy:R(-40,20),l:.3,c:k%2?'#ffffff':'#ffe36a'});
+  /* the shield bursts: orange shards of the hexagon fly off it, Jingle jumps with the blow */
+  function shieldBreak(T){const cx0=kingFeet.x,cy0=kingFeet.y-30;jinHop=T;for(let k=0;k<22;k++){const a=k/22*6.283+R(-.2,.2),r=R(14,30);sparks.push({x:cx0+Math.cos(a)*r,y:cy0+Math.sin(a)*r*1.1,vx:Math.cos(a)*R(30,80),vy:Math.sin(a)*R(30,80)-20,g:60,l:R(.35,.7),c:k%3?'#ffb060':'#fff0c8'})}flash=Math.max(flash,.12)}
+  let jinHop=-9;
+  function damage(d,big,force,special){if(ending)return;
+    /* Jingle's shield (the owner, 17 Dec): standing guard she takes every blow on her orange magic shield, the King takes nothing,
+       and she is knocked dizzy (the shield is down: the next blow gets through). A special attack (the whole grid thrown) she may
+       take half of (the King gets the other half), or all of it, sacrificing herself: then she is out for the rest of the fight */
+    if(foe==='king'&&!force&&jin.mode==='guard'&&now()-jin.t0>GLIDE*.7){const T=now();shieldBreak(T);
+      if(special&&Math.random()<.5){jin={mode:'out',t0:T};S8.punch();floatText('SACRIFICE!','#ffb070',-16);shake=Math.max(shake,.3);return}
+      jin={mode:'dizzy',t0:T};S8.ting();if(!special){floatText('BLOCK','#ffb070');shake=Math.max(shake,.12);return}
+      d=Math.max(1,Math.ceil(d/2));floatText('HALF','#ffb070',-16)}
+    else if(foe==='king'&&!force&&!special&&!wind&&!kact&&!kWalk&&!kTumble&&!kDrop&&!kStun){kSwat=.3;   /* idle, from the very start (17 Dec): he is only open while he does something */
+      S8.swat();for(let k=0;k<6;k++)sparks.push({x:kingFeet.x+R(-30,30),y:kingFeet.y-30,vx:R(-90,90),vy:R(-40,20),l:.3,c:k%2?'#ffffff':'#ffe36a'});
       if(!big){floatText('DEFLECT','#ffe36a');shake=Math.max(shake,.08);return}d=Math.max(1,Math.ceil(d/2));floatText('GUARD','#ffe36a',-16)}   /* on guard: a line's strike he swats away, a box's he takes at half */
-    if(foe==='king'&&jin.mode==='guard'&&now()-jin.t0>GLIDE*.7){jin={mode:'dizzy',t0:now()};S8.ting();for(let k=0;k<8;k++)sparks.push({x:W/2-3+R(-4,4),y:kingFeet.y+3,vx:R(-40,40),vy:R(-40,-5),l:.4,c:k%2?'#ffffff':'#ff8a8a'});
-      if(!big){floatText('BLOCK','#9fe8ff');shake=Math.max(shake,.12);return}}   /* Jingle takes a line's strike on her candy cane (and is knocked silly); a box's goes through */
     if(foe==='king'){kingHurt=true;if(kWalk){kd=Math.max(0,kWalk.from-d*.035-(d>=4?1/NSTEP:0));kWalk=null;if(d>=4){kTumble=.6;kStepAt=now()+1.1;floatText('STAGGER','#9fe8ff',-30)}else kStepAt=now()+.6}else kd=Math.max(0,kd-d*.012);kPush=.35}const crit=!!wind;if(crit){d=Math.min(12,d*2);breakWind()}if(coop){coop.mine+=d;hp=hpOf(coop.room);for(let left=d;left>0;left-=12)Net.event('hit',{d:Math.min(12,left)}).then(r=>r&&coop&&sync(r.room)).catch(()=>{})}   /* the room takes at most 12 a blow: a big throw goes as several */else hp=Math.max(0,hp-d);hurt=crit?.9:.35;shake=crit?.55:big?.3:.12;if(big||crit)flash=crit?.4:.25;S8.hit();
     if(crit)floatText('BREAK!','#ff6a4a',-16);floatText('-'+d,crit?'#ff6a4a':big?'#ffd23a':'#fff');if(hp<=0)win()}
   function floatText(s,col,up){if(!band)return;const e=document.createElement('b');e.className='tvg-dmg';e.textContent=s;e.style.color=col;e.style.left=(up?38:46)+R(-4,4)+'%';if(up)e.style.marginTop=up+'px';band.appendChild(e);setTimeout(()=>e.remove(),1100)}
@@ -14194,7 +14237,9 @@ const TVGame=(()=>{
     const g=Tune.grid(),T=now(),bar=g.beat*4;let t1=g.at0+Math.ceil((T-g.at0+.15)/bar)*bar;if(t1-T>bar*.6)t1=g.at0+Math.ceil((T-g.at0+.15)/g.beat)*g.beat;if(go)t1=T+.03;   /* after its wind-up the attack is already on the beat */
     setTimeout(()=>{if(on&&!ending&&!small)S8.horde()},Math.max(0,(t1-T)*1000-40));
     const dig=foe==='necro'&&pick.length>=3?ri(0,pick.length-1):-1;pending+=pick.length;const sp=splatAt;pick.forEach((to,k)=>setTimeout(()=>{pending--;if(on&&!ending){cast=Math.max(cast,.5);const keep=splatAt;splatAt=sp;minion(to,k===dig);splatAt=keep}},sp?k*90:Math.max(0,(t1+k*g.beat*(small?1:.5)-T)*1000)));return n}
-  function nextAttack(T){small=Math.random()<.2;spawnAt=T+(foe==='king'?R(16,24)*[1,.75,.5][rage]:small?R(14,19):R(26,34))-Math.min(4,(SHEETS-left())*.5)}   /* sooner, the fewer sheets are left */
+  /* the King is calm three times as long between his doings as at first (the owner, 17 Dec: he did so much that the Sudoku was
+     forgotten): while he stands idle, a line's strike is swatted away (see damage) */
+  function nextAttack(T){small=Math.random()<.2;spawnAt=T+(foe==='king'?R(48,72)*[1,.75,.5][rage]:small?R(14,19):R(26,34))-Math.min(4,(SHEETS-left())*.5)}   /* sooner, the fewer sheets are left */
   const MOUTH={x:0,y:0};
   /* a point of the picture on the screen */
   const onScreen=(x,y)=>{const b=cv.getBoundingClientRect();return{x:b.left+(x+OX)*b.width/FW,y:b.top+y*b.height/H}};
@@ -14347,7 +14392,7 @@ const TVGame=(()=>{
   /* he walks: kd is how far he has come from the gate towards you (0..1); in punching range at 1. Every blow of yours pushes him back */
   let lastFlip=false,splatAt=null,kd=0,kdShown=0,kStep=0,kPush=0,kBeat=-1,kingFeet={x:0,y:0},heroXs=[80],heroY=80;const KY0=()=>Math.round(H*.5)+4,KY1=()=>Math.round(H*.77)+4,NSTEP=4,STEPD=1.3,STEPP=.3,WALK=[['kingWalk6','kingWalk1','kingWalk2'],['kingWalk3','kingWalk4','kingWalk5']];let prints=[];let kWalk=null,kStepAt=0,kFoot=0,kTumble=0;
   let kingHurt=false,rage=0,scare=0,scareAt=0,tinDizzy=0,steamAt=0;const GLIDE=.55,ELF_DMG=4;
-  let ice=new Array(81).fill(0),scr=new Array(81).fill(0),FREEZE=7,kact=null,ko=0,jin={mode:'home',t0:0},laughJ=0,laughT=0,elf=null,elfAt=0,guardAt=0,gigAt=0,gigNext=0,lastKing='',iceTap=[-1,0];
+  let ice=new Array(81).fill(0),scr=new Array(81).fill(0),FREEZE=14,kact=null,ko=0,jin={mode:'home',t0:0},laughJ=0,laughT=0,elf=null,elfAt=0,guardAt=0,gigAt=0,gigNext=0,lastKing='',iceTap=[-1,0];
   const frost=new Array(81).fill(0),iceShown=new Array(81).fill(-1),WRITE=2.4;
   const NB4=i=>{const o=[];if(i>8)o.push(i-9);if(i<72)o.push(i+9);if(i%9)o.push(i-1);if(i%9<8)o.push(i+1);return o};
   const freezable=i=>!G.vals[i]&&!ice[i];
@@ -14360,7 +14405,7 @@ const TVGame=(()=>{
       for(let i=0;i<81;i++){if(i===not||taken.has(i)||out.includes(i)||ice[i])continue;const nb=NB4(i).filter(freezable);if(!nb.length)continue;
         const sc=(G.vals[i]?1.2:0)+(pair&&nb.some(j=>near.has(j))?3:0)+Math.random()*2.5;if(sc>bs){bs=sc;best=i}}
       if(best<0)break;out.push(best)}return out}
-  function winterReset(){kHat=null;kSlide=null;kRun=0;kSwat=0;kDrop=null;kStun=0;splatAt=null;kd=kdShown=0;kPush=0;kWalk=null;kStepAt=0;kTumble=0;kingHurt=false;rage=0;scare=0;tinDizzy=0;ice.fill(0);scr.fill(0);frost.fill(0);kact=null;ko=0;prints=[];jin={mode:'home',t0:0};laughJ=laughT=0;elf=null;lastKing='';const T=now();elfAt=T+26;guardAt=T+40;gigNext=T+12}
+  function winterReset(){scrN=0;kHat=null;kSlide=null;kRun=0;kSwat=0;kDrop=null;kStun=0;splatAt=null;kd=kdShown=0;kPush=0;kWalk=null;kStepAt=0;kTumble=0;kingHurt=false;rage=0;scare=0;tinDizzy=0;ice.fill(0);scr.fill(0);frost.fill(0);kact=null;ko=0;prints=[];jin={mode:'home',t0:0};laughJ=laughT=0;elf=null;lastKing='';const T=now();elfAt=T+70;guardAt=T+40;gigNext=T+12}
   /* cold breath: little squares of white that drift from the snowman's mouth to the square it blows on */
   function breath(x,y,dx,dy){const e=document.createElement('i');e.className='tvg-breath';e.style.left=(x+R(-3,3)).toFixed(1)+'px';e.style.top=(y+R(-3,3)).toFixed(1)+'px';e.style.setProperty('--dx',(dx+R(-5,5)).toFixed(1)+'px');e.style.setProperty('--dy',(dy+R(-5,5)).toFixed(1)+'px');layer.appendChild(e);setTimeout(()=>e.remove(),560)}
   function snowBits(m){for(let k=0;k<8;k++){const b=document.createElement('i');b.className='tvg-snowbit';b.style.left=m.x+R(6,26)+'px';b.style.top=m.y+R(6,26)+'px';b.style.setProperty('--dx',R(-34,34)+'px');b.style.setProperty('--dy',R(-30,8)+'px');layer.appendChild(b);setTimeout(()=>b.remove(),800)}}
@@ -14387,16 +14432,27 @@ const TVGame=(()=>{
     for(let k=0;k<9;k++){const b=document.createElement('i');b.className='tvg-shard';b.style.left=(r.left+R(.15,.85)*r.width).toFixed(1)+'px';b.style.top=(r.top+R(.15,.85)*r.height).toFixed(1)+'px';b.style.setProperty('--dx',R(-34,34).toFixed(0)+'px');b.style.setProperty('--dy',R(-40,6).toFixed(0)+'px');b.style.setProperty('--r',R(-260,260).toFixed(0)+'deg');layer.appendChild(b);setTimeout(()=>b.remove(),700)}
     return true}
   /* what shows on the squares: frost creeping in (--frost, 0..1), a block of ice whole or cracked, an elf's scrawl in place of the number */
-  const SCU={};const scrUrl=v=>SCU[v]||(SCU[v]=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 44 44"><path d="${WINTER.scr[v]}" fill="none" stroke="#4c485c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/></svg>`)}")`);
-  function paintWinter(){if(!gridEl.style.getPropertyValue('--ice')){gridEl.style.setProperty('--ice',`url(${WINTER.ice})`);gridEl.style.setProperty('--ice1',`url(${WINTER.ice1})`)}
-    for(let i=0;i<81;i++){const c=cells[i];if(!c)continue;if(scr[i]&&G.vals[i]!==scr[i])scr[i]=0;if(ice[i]&&G.vals[i])ice[i]=0;
-      const fr=ice[i]?0:Math.round(frost[i]*30)/30,key=ice[i]*1000+scr[i]*100+fr;if(key===iceShown[i])continue;const fresh=ice[i]===2&&iceShown[i]>=0&&iceShown[i]<1000;iceShown[i]=key;
-      c.classList.toggle('tvg-ice',ice[i]>0);c.classList.toggle('tvg-ice1',ice[i]===1);c.classList.toggle('tvg-frost',fr>0);c.classList.toggle('tvg-scrawl',!!scr[i]);
+  /* Tinsel's pencilled numbers (tools/elf-scrawls.mjs, 17 Dec): a little nearer the real numbers than his first scribbles, and in the
+     ink your own numbers are written in (--pen: the palette's, by day or by night) */
+  const SCRAWL={"1":"M14.4 10.6 L15.9 9.3 L19.7 5.3 L21.9 4.4 L21.4 7.5 L21.1 13.3 L19.2 20.2 L19.4 25.3 L17.2 30.5 L18.1 35.2 M15.4 10.9 L17.1 7.1 L21.5 5.0 L22.4 3.5 L24.0 7.4 L21.0 13.5 L21.5 18.9 L20.5 23.8 L19.2 31.0 L19.2 33.8","2":"M10.8 12.9 L11.1 11.7 L12.0 8.5 L12.0 7.2 L13.2 6.7 L17.0 4.5 L19.0 3.2 L20.5 5.1 L22.2 4.9 L23.7 5.9 L24.9 7.2 L27.1 7.7 L27.3 9.5 L26.1 10.3 L25.3 13.8 L24.6 14.7 L24.0 16.7 L21.9 18.1 L19.7 20.3 L17.9 23.4 L16.4 24.8 L14.4 29.0 L11.6 30.6 L8.6 33.6 L8.6 34.5 L10.0 34.9 L13.6 35.2 L18.0 34.7 L20.8 32.9 L26.3 34.0 L27.5 34.2 M11.0 11.6 L10.7 11.5 L13.2 8.4 L14.1 6.9 L16.1 5.8 L16.4 4.0 L18.5 4.5 L20.9 5.0 L22.8 5.0 L25.8 5.4 L26.6 5.9 L27.4 8.1 L27.1 9.2 L27.6 11.7 L27.0 12.9 L26.1 15.2 L23.8 17.4 L23.3 19.1 L20.6 20.6 L18.8 23.2 L15.0 26.0 L13.4 27.6 L11.2 31.6 L8.7 32.4 L9.1 35.4 L10.9 34.5 L13.7 33.9 L17.5 34.9 L22.0 34.0 L25.2 33.8 L27.9 34.2","3":"M10.8 9.1 L10.5 7.9 L13.4 5.9 L14.4 5.2 L18.6 4.8 L19.4 3.2 L21.7 4.2 L24.7 5.7 L25.1 5.9 L26.2 8.2 L27.3 9.2 L25.0 11.3 L26.0 13.7 L22.4 14.8 L21.5 16.9 L19.2 17.0 L17.1 18.7 L17.1 17.1 L16.7 17.7 L18.2 18.9 L19.0 18.6 L22.8 19.6 L24.5 19.3 L25.0 21.9 L27.4 22.2 L27.7 25.6 L26.9 26.7 L26.5 28.4 L24.2 30.9 L23.8 33.6 L21.2 34.8 L19.7 34.2 L17.3 34.5 L14.5 34.7 L12.6 32.6 L10.6 31.0 L8.0 32.0 M11.6 7.8 L14.1 6.6 L16.1 6.2 L18.3 4.8 L19.9 3.7 L23.4 3.5 L23.8 5.5 L26.2 6.4 L27.4 6.6 L29.3 7.9 L28.5 9.8 L27.6 12.7 L27.3 12.6 L25.3 15.2 L23.1 15.7 L20.0 16.9 L18.5 18.8 L18.7 17.2 L18.2 18.1 L19.6 19.5 L20.7 19.3 L24.3 20.0 L25.4 19.6 L26.7 22.8 L28.2 23.9 L28.5 24.8 L27.5 28.3 L27.2 29.5 L25.5 31.2 L23.8 32.5 L21.0 34.7 L18.1 34.7 L16.7 35.4 L14.3 35.2 L11.7 33.6 L11.0 31.6 L7.9 31.3","4":"M26.5 4.3 L23.4 7.4 L20.6 11.2 L15.8 13.6 L13.9 17.1 L9.0 20.5 L8.8 23.1 L10.7 24.5 L14.2 24.7 L17.5 24.9 L22.2 23.0 L26.0 23.8 L28.2 24.0 M25.3 4.8 L25.6 7.8 L23.9 12.5 L24.2 17.5 L21.5 22.7 L20.3 29.6 L19.5 34.7 M27.7 4.5 L24.7 7.7 L21.7 10.7 L19.4 14.3 L15.7 17.2 L10.9 22.0 L10.2 22.8 L11.5 25.3 L15.2 24.0 L21.2 24.3 L25.2 23.8 L27.6 24.1 L30.0 23.2 M27.7 4.1 L26.8 8.2 L25.7 12.4 L25.8 16.0 L24.4 22.4 L21.9 30.2 L19.8 34.6","5":"M28.5 3.3 L25.4 3.7 L21.1 3.8 L16.4 3.9 L14.2 6.5 L13.8 13.3 L13.4 15.3 L13.6 16.8 L16.2 15.5 L19.1 15.1 L21.6 15.8 L21.9 15.0 L24.2 15.3 L25.6 17.1 L26.0 19.3 L28.1 21.3 L27.0 24.2 L26.1 27.0 L26.6 28.9 L24.2 29.7 L22.2 33.4 L19.4 34.3 L18.3 35.0 L15.5 35.4 L13.7 34.6 L10.6 33.6 L10.1 32.8 L7.5 30.5 M26.5 3.1 L24.3 2.4 L20.4 1.6 L15.2 1.9 L13.8 6.6 L12.8 12.0 L13.0 14.6 L13.9 15.7 L17.5 14.1 L18.8 13.0 L20.6 13.6 L22.5 13.7 L24.8 14.6 L25.4 15.5 L27.8 17.2 L27.8 20.3 L27.4 23.2 L27.3 25.5 L27.3 26.7 L25.5 29.2 L23.4 31.9 L20.6 31.9 L19.3 34.1 L16.7 33.4 L15.3 33.3 L12.4 32.4 L11.3 31.2 L8.5 30.0","6":"M26.1 3.0 L25.5 3.8 L21.4 6.6 L19.6 9.1 L16.3 11.7 L14.9 14.4 L11.8 16.5 L10.3 20.4 L10.5 23.9 L9.7 26.2 L10.0 28.0 L11.5 30.5 L11.9 33.1 L15.0 34.9 L14.9 34.4 L18.4 35.4 L20.6 32.8 L22.0 30.8 L24.1 30.2 L25.9 26.9 L25.5 25.0 L25.8 23.3 L23.2 21.7 L20.8 19.7 L20.2 18.8 L16.5 20.2 L14.8 20.7 L12.3 21.7 L11.8 23.6 L10.7 25.6 L10.5 26.4 M27.0 1.4 L26.9 3.5 L23.6 6.0 L20.2 7.0 L18.3 9.5 L16.1 13.1 L13.5 15.5 L12.3 19.7 L12.5 22.3 L11.8 25.4 L13.0 26.5 L12.6 29.7 L15.1 30.7 L16.1 33.1 L19.0 33.0 L20.8 32.8 L22.0 32.0 L23.8 30.4 L26.5 29.0 L27.7 25.7 L28.1 23.6 L26.5 21.2 L25.3 19.8 L24.4 17.2 L20.6 17.1 L19.3 18.9 L17.8 18.5 L15.5 19.9 L12.7 22.1 L12.6 24.0 L11.5 23.7","7":"M10.1 4.3 L16.7 5.0 L25.1 3.4 L31.1 4.5 L29.4 7.3 L27.3 11.8 L23.3 14.2 L20.8 17.6 L18.6 22.3 L16.3 25.2 L14.7 29.6 L14.1 32.7 L11.6 34.9 M10.3 4.7 L18.3 4.5 L25.5 4.3 L31.6 4.1 L29.8 7.8 L27.9 10.4 L23.5 13.5 L22.7 17.5 L20.2 20.6 L18.5 25.2 L17.4 28.4 L14.7 31.9 L14.9 35.5","8":"M26.1 9.9 L24.9 7.4 L23.5 6.2 L23.4 4.2 L20.7 4.4 L17.8 3.5 L16.2 4.8 L13.8 5.6 L13.4 8.7 L11.1 10.1 L11.4 12.1 L13.9 13.1 L14.8 15.3 L16.7 16.9 L18.1 18.0 L20.1 20.1 L23.1 21.2 L25.5 23.3 L25.0 23.6 L25.4 25.7 L25.2 28.1 L24.1 31.2 L21.9 32.8 L20.2 34.6 L16.5 34.4 L13.9 35.2 L12.9 33.1 L10.1 32.8 L10.0 30.7 L9.2 27.8 L9.5 25.5 L11.6 24.2 L12.7 21.6 L15.6 21.4 L17.9 19.2 L20.5 16.2 L22.0 15.5 L24.6 13.0 L24.8 10.7 L26.6 10.5 M28.5 8.7 L27.5 6.1 L27.6 4.9 L25.4 2.0 L23.4 2.4 L20.2 3.5 L19.0 2.8 L16.8 4.2 L14.6 6.7 L14.8 7.3 L13.8 10.8 L15.7 12.5 L17.3 13.9 L19.4 16.1 L21.3 16.6 L22.0 17.7 L24.1 20.4 L26.7 21.0 L28.4 23.6 L27.7 24.7 L26.1 26.6 L24.8 29.5 L23.1 31.7 L21.0 31.8 L18.9 33.2 L15.4 33.3 L14.3 31.9 L12.8 31.7 L10.9 29.3 L11.5 27.2 L11.5 24.0 L13.7 22.6 L13.8 20.4 L16.2 19.4 L18.7 18.1 L22.6 15.3 L24.9 13.6 L25.7 10.6 L27.6 8.6 L29.1 7.5","9":"M27.3 14.5 L25.1 14.7 L24.2 17.5 L22.1 18.0 L20.5 19.1 L17.1 18.3 L14.3 18.5 L12.9 15.9 L12.0 14.0 L11.1 12.1 L13.0 9.9 L14.4 7.6 L15.4 6.3 L17.2 4.1 L19.0 3.8 L21.5 4.1 L24.1 3.5 L25.1 4.9 L27.8 7.6 L28.8 8.3 L27.2 11.0 L28.5 14.1 L25.9 16.4 L26.4 20.3 L24.3 23.2 L23.3 26.3 L19.8 29.9 L18.1 32.3 L16.1 33.1 L12.3 34.0 L9.2 35.6 M27.9 13.0 L26.8 13.3 L26.4 16.6 L22.8 16.9 L20.2 16.5 L19.7 17.0 L16.7 16.8 L16.0 15.5 L13.2 13.6 L12.9 10.9 L12.9 8.6 L14.1 6.2 L16.3 4.0 L16.8 2.6 L20.1 3.2 L21.1 3.4 L24.3 2.4 L25.8 3.6 L27.1 4.7 L29.5 8.4 L28.5 10.1 L28.8 13.4 L27.5 14.9 L27.6 18.9 L26.8 22.0 L25.1 26.0 L23.5 29.2 L21.6 30.1 L17.4 32.6 L14.6 33.5 L12.6 34.6"};
+  const penInk=()=>{try{return getComputedStyle(gridEl).getPropertyValue('--pen').trim()||'#4c485c'}catch(e){return'#4c485c'}};let scrInk='';
+  /* he learns as he goes (the owner, 17 Dec): scr[i] keeps the number and how well he wrote it, d+10*(stage-1). Stage 1, his first
+     scrawls; 2, the pencilled digits, a size smaller; 3, the book's own numbers in his pencil, only a little crooked (drawn by the
+     square itself, .tvg-scrawl3: a picture cannot use the page's typeface). His 1st and 2nd numbers in a fight are stage 1, the 3rd
+     and 4th stage 2, the rest stage 3 */
+  const scrD=v=>v%10||v,scrSt=v=>1+Math.floor((v-1)/10);let scrN=0;const scrPath=(d,st)=>st===1?WINTER.scr[d]:SCRAWL[d],scrTf=st=>st===2?' transform="translate(3.4 3.4) scale(.82)"':'';
+  const SCU={};const scrUrl=v=>SCU[scrInk+v]||(SCU[scrInk+v]=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 44 44"><path${scrTf(scrSt(v))} d="${scrPath(scrD(v),scrSt(v))}" fill="none" stroke="${scrInk||'#4c485c'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/></svg>`)}")`);
+  let inkAt=0;
+  function paintWinter(){{const t=performance.now();if(t>inkAt){inkAt=t+1000;const ink=penInk();if(ink!==scrInk){scrInk=ink;iceShown.fill(-1)}}}   /* day turned to night (or the palette changed): the scrawls drawn again in the new ink */
+    if(!gridEl.style.getPropertyValue('--ice')){gridEl.style.setProperty('--ice',`url(${WINTER.ice})`);gridEl.style.setProperty('--ice1',`url(${WINTER.ice1})`)}
+    for(let i=0;i<81;i++){const c=cells[i];if(!c)continue;if(scr[i]&&G.vals[i]!==scrD(scr[i]))scr[i]=0;if(ice[i]&&G.vals[i])ice[i]=0;
+      const fr=ice[i]?0:Math.round(frost[i]*30)/30,key=ice[i]*10000+scr[i]*100+fr;if(key===iceShown[i])continue;const fresh=ice[i]===2&&iceShown[i]>=0&&iceShown[i]<10000;iceShown[i]=key;
+      c.classList.toggle('tvg-ice',ice[i]>0);c.classList.toggle('tvg-ice1',ice[i]===1);c.classList.toggle('tvg-frost',fr>0);c.classList.toggle('tvg-scrawl',!!scr[i]&&scrSt(scr[i])<3);c.classList.toggle('tvg-scrawl3',!!scr[i]&&scrSt(scr[i])===3);
       if(fresh){c.classList.remove('tvg-iced');void c.offsetWidth;c.classList.add('tvg-iced');setTimeout(()=>c.classList.remove('tvg-iced'),460)}
       if(fr>0)c.style.setProperty('--frost',fr.toFixed(3));else c.style.removeProperty('--frost');
-      if(scr[i])c.style.setProperty('--scr',scrUrl(scr[i]));else c.style.removeProperty('--scr')}}
+      if(scr[i]&&scrSt(scr[i])<3)c.style.setProperty('--scr',scrUrl(scr[i]));else c.style.removeProperty('--scr')}}
   function unpaintWinter(){if(typeof gridEl==='undefined'||!gridEl)return;gridEl.style.removeProperty('--ice');gridEl.style.removeProperty('--ice1');
-    for(let i=0;i<81;i++){const c=cells[i];iceShown[i]=-1;if(!c)continue;c.classList.remove('tvg-ice','tvg-ice1','tvg-frost','tvg-scrawl','tvg-iced','tvg-icehit','tvg-scrno');c.style.removeProperty('--frost');c.style.removeProperty('--scr')}}
+    for(let i=0;i<81;i++){const c=cells[i];iceShown[i]=-1;if(!c)continue;c.classList.remove('tvg-ice','tvg-ice1','tvg-frost','tvg-scrawl','tvg-scrawl3','tvg-iced','tvg-icehit','tvg-scrno');c.style.removeProperty('--frost');c.style.removeProperty('--scr')}}
   /* a number tried on a scrawl: it will not take: the scrawl has to be rubbed out first. The scrawl wobbles, the elves laugh */
   function scrawlNo(i){const c=cells[i];if(!c)return;S8.no();c.classList.remove('tvg-scrno');void c.offsetWidth;c.classList.add('tvg-scrno');setTimeout(()=>c.classList.remove('tvg-scrno'),420);laugh(1)}
   /* what he does next: snowmen if there are few (and somewhere for them to stand), a punch, the sack if there is a number of yours to shake out; not the same thing twice running */
@@ -14405,7 +14461,7 @@ const TVGame=(()=>{
      health he punches much more, below a tenth more still. Not the same thing twice running, except punches once he is angry */
   function kingPlan(){const sm=snowmen().length,can=[];if(sm<3&&stands(1).length){can.push('summon','summon');if(!sm)can.push('summon','summon')}
     if(kingHurt&&kd>=1)for(let k=[1,4,9][rage];k>0;k--)can.push('punch');   /* he has to walk up to you first */
-    if(G.vals.some((v,i)=>v&&!G.puz[i]&&!isSealed(i)&&scr[i]!==v))can.push('quake','quake');if(!can.length)return'';
+    if(G.vals.some((v,i)=>v&&!G.puz[i]&&!isSealed(i)&&scrD(scr[i])!==v))can.push('quake','quake');if(!can.length)return'';
     const L=can.filter(k=>k!==lastKing||rage&&k==='punch'),P2=L.length?L:can;return lastKing=P2[ri(0,P2.length-1)]}
   /* he loses his temper: at half his health, and again, worse, at a tenth. Whatever he was winding up is dropped; he stamps,
      shakes his fist and roars; the hall shakes, icicles come down, his elves jump with fright; and he is quicker from then on */
@@ -14426,7 +14482,7 @@ const TVGame=(()=>{
     for(let j=0;j<10;j++)sparks.push({x:x+R(-6,6),y,vx:R(-40,40),vy:R(-30,-6),g:120,l:R(.3,.6),c:j%2?'#f4f8ff':'#bcd9f4'});
     if(!reduced&&!drag&&!over&&!busy)pageEl.animate([{transform:'none'},{transform:'translate(-5px,4px) rotate(-.7deg)'},{transform:'translate(5px,-3px) rotate(.6deg)'},{transform:'translate(-2px,2px)'},{transform:'none'}],{duration:340,easing:'ease-out'});
     shakeOut(k===3?2:1)}
-  function shakeOut(n){if(!G.puz||G.done||busy||drag)return 0;const L=[];for(let i=0;i<81;i++)if(G.vals[i]&&!G.puz[i]&&!isSealed(i)&&scr[i]!==G.vals[i])L.push(i);let out=0;   /* your own numbers: an elf's scrawl sits tight */
+  function shakeOut(n){if(!G.puz||G.done||busy||drag)return 0;const L=[];for(let i=0;i<81;i++)if(G.vals[i]&&!G.puz[i]&&!isSealed(i)&&scrD(scr[i])!==G.vals[i])L.push(i);let out=0;   /* your own numbers: an elf's scrawl sits tight */
     for(let k=0;k<n&&L.length;k++){const i=L.splice(ri(0,L.length-1),1)[0],v=G.vals[i],r=cells[i].getBoundingClientRect();
       if(!reduced){const fl=document.createElement('b');fl.className='tvg-num fly';fl.textContent=v;layer.appendChild(fl);const x=r.left+r.width/2,y=r.top+r.height/2,dx=R(-40,40);
         fl.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x+dx*.4}px,${y-34}px) rotate(${dx}deg)`,opacity:1,offset:.3},{transform:`translate(${x+dx}px,${y+170}px) rotate(${dx*8}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.3,0,.7,.4)',fill:'forwards'}).onfinish=()=>fl.remove()}
@@ -14451,21 +14507,21 @@ const TVGame=(()=>{
   function elfRelease(ev){const f=elf;if(!f||f.phase!=='held')return;f.e.classList.remove('held');try{f.e.releasePointerCapture(f.pid)}catch(x){}
     const t1=performance.now(),a=f.tr.find(p=>t1-p.t<130)||f.tr[f.tr.length-1],dt=Math.max(16,t1-a.t),vx=(ev.clientX-a.x)/dt,vy=(ev.clientY-a.y)/dt,br=band.getBoundingClientRect();
     f.k=0;f.sx=f.x;f.sy=f.y;if(ev.type!=='pointercancel'&&(vy<-.35&&Math.hypot(vx,vy)>.45||ev.clientY<br.bottom)){f.phase='thrown';S8.whoosh()}else f.phase='flee'}
-  function elfThrown(T){const f=elf;f.e.remove();elf=null;elfAt=T+R(30,42);tinDizzy=T+7;laughT=0;S8.punch();const fx=kingFeet.x,fy=kingFeet.y-20;
+  function elfThrown(T){const f=elf;f.e.remove();elf=null;elfAt=T+R(90,126);tinDizzy=T+7;laughT=0;S8.punch();const fx=kingFeet.x,fy=kingFeet.y-20;
     for(let k=0;k<12;k++)sparks.push({x:fx+R(-5,5),y:fy-14,vx:R(-50,50),vy:R(-50,-5),g:90,l:R(.3,.6),c:k%3?'#ffe36a':'#ffffff'});floatText('BONK!','#ffe36a',-16);damage(ELF_DMG,true,true)}
-  function elfAbort(){if(!elf)return;elf.svg?.remove();elf.e.remove();elf=null;elfAt=now()+R(12,18)}
+  function elfAbort(){if(!elf)return;elf.svg?.remove();elf.e.remove();elf=null;elfAt=now()+R(36,54)}
   function elfStep(T,dt){const f=elf,cs=gridEl.getBoundingClientRect().width/9,r=cells[f.to].getBoundingClientRect(),tx=r.left+r.width*.72-cs*.475,ty=r.top+r.height/2-cs*.52;let id='tinsel',rot=0,sc=1;
     if(f.phase==='held'){f.x=f.px-cs*.475;f.y=f.py-cs*.2;rot=Math.sin(T*16)*16;id=Math.floor(T*10)%2?'tinsel':'tinselW1'}
     else if(f.phase==='thrown'){f.k+=dt/.3;const k=Math.min(1,f.k),o=onScreen(kingFeet.x,kingFeet.y-34),hx=o.x-cs*.475,hy=o.y-cs*.5;f.x=f.sx+(hx-f.sx)*k;f.y=f.sy+(hy-f.sy)*k-Math.sin(k*Math.PI)*cs*.3;rot=k*1080;sc=1-.3*k;if(k>=1){elfThrown(T);return}}
     else if(f.phase==='go'){f.k+=dt/1.05;const k=Math.min(1,f.k);f.x=f.sx+(tx-f.sx)*k;f.y=f.sy+(ty-f.sy)*k-Math.abs(Math.sin(k*Math.PI*2))*cs*.6;
       if(k>=1){f.x=tx;f.y=ty;if(G.vals[f.to]||ice[f.to]){f.phase='back';f.k=0;f.sx=f.x;f.sy=f.y}
-        else{f.phase='write';f.at=T;const sv=document.createElement('div');sv.className='tvg-scrw';Object.assign(sv.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});sv.style.setProperty('--w',WRITE+'s');sv.innerHTML=`<svg viewBox="-3 -3 44 44"><path pathLength="1" d="${WINTER.scr[f.v]}"/></svg>`;layer.appendChild(sv);f.svg=sv}}}
+        else{f.phase='write';f.at=T;f.st=scrN<2?1:scrN<4?2:3;const sv=document.createElement('div');sv.className='tvg-scrw';Object.assign(sv.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});sv.style.setProperty('--w',WRITE+'s');const ref=[...cells].find(c=>c.classList.contains('user')&&c.firstElementChild&&/\d/.test(c.textContent))||[...cells].find(c=>c.firstElementChild&&/\d/.test(c.textContent)),cs0=getComputedStyle((k=>{while(k.firstElementChild)k=k.firstElementChild;return k})(ref||cells[f.to]));   /* in the hand of the numbers you write */sv.innerHTML=f.st<3?`<svg viewBox="-3 -3 44 44"><path pathLength="1"${scrTf(f.st)} d="${scrPath(f.v,f.st)}"/></svg>`:`<b class="tvg-scrw3">${f.v}</b>`;{const b3=sv.querySelector('.tvg-scrw3');if(b3)Object.assign(b3.style,{fontStyle:cs0.fontStyle,fontWeight:cs0.fontWeight,fontSize:cs0.fontSize,fontFamily:cs0.fontFamily})}layer.appendChild(sv);f.svg=sv}}}
     else if(f.phase==='write'){id=Math.floor(T*9)%2?'tinselW0':'tinselW1';f.x=tx+Math.sin(T*22)*.8;f.y=ty;if(T-(f.sn||0)>.22){f.sn=T;S8.scribble()}
       if(G.vals[f.to]||ice[f.to]){f.svg?.remove();f.svg=null;f.phase='back';f.k=0;f.sx=f.x;f.sy=f.y}   /* you were quicker: the square is taken */
-      else if(T-f.at>=WRITE){const i=f.to;scr[i]=f.v;apply([{i,v:f.v,n:0}],false);if(G.sel===i)G.sel=-1;render();save();popCell(i);f.svg?.remove();f.svg=null;f.phase='giggle';f.at=T;laugh(1.5)}}
+      else if(T-f.at>=WRITE){const i=f.to;scr[i]=f.v+10*((f.st||1)-1);scrN++;apply([{i,v:f.v,n:0}],false);if(G.sel===i)G.sel=-1;render();save();popCell(i);f.svg?.remove();f.svg=null;f.phase='giggle';f.at=T;laugh(1.5)}}
     else if(f.phase==='giggle'){id='tinselLaugh';f.x=tx;f.y=ty-(Math.floor(T*14)%2)*2;if(T-f.at>.8){f.phase='back';f.k=0;f.sx=f.x;f.sy=f.y}}
     else{const fl=f.phase==='flee',h=tinHome(),o=onScreen(h.x,h.y),hx=o.x-cs*.475,hy=o.y-cs*.5;f.k+=dt/(fl?.5:.9);const k=Math.min(1,f.k);f.x=f.sx+(hx-f.sx)*k;f.y=f.sy+(hy-f.sy)*k-Math.abs(Math.sin(k*Math.PI*2))*cs*.5;
-      if(k>=1){f.e.remove();elf=null;elfAt=T+(fl?R(26,38):R(20,32));return}}
+      if(k>=1){f.e.remove();elf=null;elfAt=T+(fl?R(78,114):R(60,96));return}}
     const src=wurl(id);if(f.src!==src){f.src=src;f.e.style.backgroundImage=`url(${src})`}f.e.style.transform=`translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px)`+(rot?` rotate(${Math.round(rot/90)*90}deg)`:'')+(sc!==1?` scale(${sc.toFixed(2)})`:'');f.e.style.width=f.e.style.height=(cs*.95).toFixed(1)+'px'}
   /* his turn, every frame: the elves' moods, the frost, the blow that is under way, Tinsel's errands */
   function kingStep(T,dt){laughJ=Math.max(0,laughJ-dt);laughT=Math.max(0,laughT-dt);ko=Math.max(0,ko-dt);
@@ -14474,17 +14530,17 @@ const TVGame=(()=>{
     {const fr=hp/hpMax(),l=fr<=.1?2:fr<=.5?1:0;if(l>rage&&hp>0&&!(kact&&kact.kind==='rage'))rageGo(T,l)}
     scare=Math.max(0,scare-dt);kPush=Math.max(0,kPush-dt);kStep=0;
     kTumble=Math.max(0,kTumble-dt);kSwat=Math.max(0,kSwat-dt);kStun=Math.max(0,kStun-dt);
-    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD),k2=Math.max(0,(k-.35)/.65),e=k2*k2*(3-2*k2);kd=kWalk.from+(kWalk.to-kWalk.from)*e;   /* the leg lifts, then the weight goes over it */if(k>=1){const fx2=kingFeet.x+(kWalk.foot?-12:8);kWalk=null;kRun++;kStepAt=T+(kRun>=3?R(4.5,7)/(1+rage*.3):STEPP/(1+rage*.5));if(kRun>=3)kRun=0;   /* three strides at most, then he stands a while */S8.kstep();shake=Math.max(shake,.34);   /* a giant comes down: the picture jumps, snow bursts from under his boot */
+    if(kWalk){const k=Math.min(1,(T-kWalk.t0)/STEPD),k2=Math.max(0,(k-.35)/.65),e=k2*k2*(3-2*k2);kd=kWalk.from+(kWalk.to-kWalk.from)*e;   /* the leg lifts, then the weight goes over it */if(k>=1){const fx2=kingFeet.x+(kWalk.foot?-12:8);kWalk=null;kRun++;kStepAt=T+(kRun>=3?R(13.5,21)/(1+rage*.3):STEPP/(1+rage*.5));if(kRun>=3)kRun=0;   /* three strides at most, then he stands a while */S8.kstep();shake=Math.max(shake,.34);   /* a giant comes down: the picture jumps, snow bursts from under his boot */
       for(let j=0;j<18;j++)sparks.push({x:fx2+R(-9,9),y:kingFeet.y-R(0,2),vx:R(-55,55),vy:R(-60,-12),g:110,l:R(.35,.7),c:j%3?'#ffffff':'#cfe0f4'});
       prints.push({x:fx2,y:kingFeet.y,t:T,flip:fx2<kingFeet.x});if(prints.length>16)prints.shift()}}
     if(kSlide){const k=Math.min(1,(T-kSlide.t0)/.55),e=1-(1-k)*(1-k);kd=kSlide.from+(kSlide.to-kSlide.from)*e;if(Math.random()<.5)sparks.push({x:kingFeet.x+R(-10,10),y:kingFeet.y,vx:R(-30,30),vy:R(-25,-5),g:90,l:R(.25,.45),c:'#ffffff'});if(k>=1){prints.push({x:kingFeet.x,y0:kSlide.y0,y1:kingFeet.y,t:T,drag:1});kSlide=null}}
     else if(!kWalk&&kingHurt&&!kact&&!wind&&!kDrop&&!kStun&&kd<.999&&!kTumble&&T>kStepAt){kWalk={t0:T,from:kd,to:Math.min(1,(Math.round(kd*NSTEP)+1)/NSTEP),foot:kFoot=1-kFoot}}   /* he walks up to you, one stride at a time */
-    if(kingHurt&&!kWalk&&kd>=.999&&!wind&&!kact&&spawnAt-T>2.5)spawnAt=T+R(.8,2);   /* in front of you he soon strikes */
+    if(kingHurt&&!kWalk&&kd>=.999&&!wind&&!kact&&spawnAt-T>7.5)spawnAt=T+R(2.4,6);   /* in front of you he soon strikes */
     kStep=kWalk?1:0;
     kdShown+=(kd-kdShown)*Math.min(1,dt*(kPush?9:3));
     if(rage&&T>steamAt){steamAt=T+(rage>1?.16:.55);const fx=kingFeet.x,fy=kingFeet.y-28;   /* he snorts steam; at the last it comes out of his ears too */
       for(const sd of [-1,1]){sparks.push({x:fx+sd*2,y:fy-17,vx:sd*R(7,15),vy:R(-9,-3),l:R(.45,.8),c:'#e8f2ff'});if(rage>1&&Math.random()<.6)sparks.push({x:fx+sd*6,y:fy-21,vx:sd*R(4,10),vy:R(-22,-12),l:R(.4,.7),c:'#ffffff'})}}
-    if(!laughJ&&!laughT&&T>gigNext){gigNext=T+R(9,16);if(rage<2&&!scare)laugh(1)}   /* they laugh for the fun of it too (not once he frightens them) */
+    if(!laughJ&&!laughT&&T>gigNext){gigNext=T+R(18,32);if(rage<2&&!scare)laugh(1)}   /* they laugh for the fun of it too (not once he frightens them) */
     const blow=new Map();for(const m of minions)if(m.kind==='snowman'&&m.phase==='blow'&&m.aim>=0)blow.set(m.aim,(blow.get(m.aim)||0)+1);
     for(let i=0;i<81;i++){const n=blow.get(i)||0;
       if(n&&freezable(i)){frost[i]+=dt/FREEZE*(n>1?2.6+(n-2):1);if(frost[i]>=1){frost[i]=0;ice[i]=2;if(G.sel===i){G.sel=-1;render()}S8.freeze();laugh(1.1)}}
@@ -14525,7 +14581,7 @@ const TVGame=(()=>{
     const miss=fin.filter(u=>{const id=u.t+UNITS.indexOf(u);return!struck.has(id)&&!base.has(id)});if(miss.length)hit(miss[0].c[0],miss)}
   function load(n,first){keepPage();sheet=n;const p=pages[n],isNew=p.st==='new';clearMinions();struck.clear();for(const x of p.struck)struck.add(x);charged.clear();for(const x of p.charged)charged.add(x);sealed.clear();for(const x of p.sealed)sealed.add(x);sheetFin=p.fin;gridCharged=p.grid;burn=(p.burn||new Array(81).fill(0)).slice();ice=(p.ice||new Array(81).fill(0)).slice();scr=(p.scr||new Array(81).fill(0)).slice();frost.fill(0);elfAbort();if(p.st==='new')p.st='open';const k=sheetKey(n);
     if(first){const go=()=>{stash();loadDailyNow(k);setImmersed(true)};placeSpecial(go);if(opened&&dailyKey!==k)go()}   /* a page still turning makes placeSpecial give up: the sheet is put in directly then */else{stash();loadDailyNow(k)}
-    paintCharges();if(first)spawnAt=now()+9;hud();setTimeout(()=>nameSheet(false),first?60:0);if(isNew)setTimeout(()=>prime(n),first?120:0)}
+    paintCharges();if(first)spawnAt=now()+(foe==='king'?18:9);hud();setTimeout(()=>nameSheet(false),first?60:0);if(isNew)setTimeout(()=>prime(n),first?120:0)}
   /* the page that is leaving, as a picture of itself, sent off: 'l' / 'r' turned away, 'down' torn out, 'up' used up */
   function sendOff(how){if(how==='burn'||how==='bloom'||how==='scatter')return;const old=pageEl.cloneNode(true),r=pcell.getBoundingClientRect();old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
     old.classList.add('tear-sheet','tvg-gone');Object.assign(old.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(old);if(reduced){old.remove();return}
@@ -15176,8 +15232,8 @@ const TVGame=(()=>{
     if(n==='A'||n==='Start')a._ok();else if(n==='B')a._pick(false);else if(['Left','Right'].includes(n))a._move();return true};
   /* a game left half-way by a reload: its sheets are swept out of the record */
   function sweep(){if(S.daily)for(const k of Object.keys(S.daily))if(key(k))delete S.daily[k];if(playMode==='daily'&&key(dailyKey))leaveDaily(false)}
-  return{get pace(){return warpK},pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:i=>isSealed(i)||i>=0&&foe==='king'&&ice[i]>0,scrawled:i=>on&&foe==='king'&&scr[i]>0&&G.vals[i]===scr[i],scrawlNo,tapIce,get ice(){return ice},get frost(){return frost},get scr(){return scr},get elf(){return elf},get jingle(){return jin.mode},get kact(){return kact},get ko(){return ko},
-    _king:k=>{spawnAt=now()+60;startWind(now(),k)},get kd(){return kd},set kd(v){kd=kdShown=v},_kingDo:k=>kingDo(k,now()),_dmg:(d,big)=>damage(d,big),get guard(){return kingHurt&&!wind&&!kact&&!kWalk&&!kTumble&&!kDrop&&!kStun},_elf:()=>{if(!elf)elfGo(now())},_guard:d=>{jin={mode:'guard',t0:now()-1,dur:d||5}},_freeze:v=>{FREEZE=v},_snow:to=>minion(to),get rage(){return rage},get kingHurt(){return kingHurt},get scare(){return scare},_plan:()=>{lastKing='';return kingPlan()},_flick:()=>{const f=elf;if(!f)return false;f.svg?.remove();f.svg=null;f.phase='thrown';f.k=0;f.sx=f.x;f.sy=f.y;return true},_prime:()=>{sealed.clear();charged.clear();struck.clear();prime(sheet)},_quiet:()=>{spawnAt=elfAt=guardAt=gigNext=now()+600},get hero(){return heroId},mendable,turnOver,turnBack,get over(){return!!over},verso,turnStart,turnMove,turnEnd,get turning(){return!!drag},_burnAway:()=>burnAway(),_bloom:()=>bloomAway(),_scatter:()=>scatterAway(),_shot:(sp,big)=>{shots.push({k:0,d:big?.33:.39,big:!!big,c:'#fff',sp,go:()=>{hurt=.35;shake=big?.3:.12;S8.hit()}})},_charge:()=>{sheetFin=true;charged.clear();revive()},mend,get burn(){return burn},set _hero(v){if(HEROES[v])heroId=v},heroes:HERO_IDS,heroAt,get pages(){return pages.slice(1).map(p=>p.st)},get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
+  return{get pace(){return warpK},pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:i=>isSealed(i)||i>=0&&foe==='king'&&ice[i]>0,scrawled:i=>on&&foe==='king'&&scr[i]>0&&G.vals[i]===scrD(scr[i]),scrawlNo,tapIce,get ice(){return ice},get frost(){return frost},get scr(){return scr},get elf(){return elf},get jingle(){return jin.mode},get kact(){return kact},get ko(){return ko},
+    _king:k=>{spawnAt=now()+60;startWind(now(),k)},get kd(){return kd},set kd(v){kd=kdShown=v},_kingDo:k=>kingDo(k,now()),_dmg:(d,big)=>damage(d,big),_dmgS:(d,sac)=>{const r0=Math.random;Math.random=()=>sac?0:.9;try{damage(d,true,false,true)}finally{Math.random=r0}},get jin(){return jin.mode},get guard(){return !wind&&!kact&&!kWalk&&!kTumble&&!kDrop&&!kStun},_elf:()=>{if(!elf)elfGo(now())},_scrN:v=>{scrN=v},_guard:d=>{jin={mode:'guard',t0:now()-1,dur:d||5}},_freeze:v=>{FREEZE=v},_snow:to=>minion(to),get rage(){return rage},get kingHurt(){return kingHurt},get scare(){return scare},_plan:()=>{lastKing='';return kingPlan()},_flick:()=>{const f=elf;if(!f)return false;f.svg?.remove();f.svg=null;f.phase='thrown';f.k=0;f.sx=f.x;f.sy=f.y;return true},_prime:()=>{sealed.clear();charged.clear();struck.clear();prime(sheet)},_quiet:()=>{spawnAt=elfAt=guardAt=gigNext=now()+600},get hero(){return heroId},mendable,turnOver,turnBack,get over(){return!!over},verso,turnStart,turnMove,turnEnd,get turning(){return!!drag},_burnAway:()=>burnAway(),_bloom:()=>bloomAway(),_scatter:()=>scatterAway(),_shot:(sp,big)=>{shots.push({k:0,d:big?.33:.39,big:!!big,c:'#fff',sp,go:()=>{hurt=.35;shake=big?.3:.12;S8.hit()}})},_charge:()=>{sheetFin=true;charged.clear();revive()},mend,get burn(){return burn},set _hero(v){if(HEROES[v])heroId=v},heroes:HERO_IDS,heroAt,get pages(){return pages.slice(1).map(p=>p.st)},get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
     _spawn:()=>spawn(true),_jingle:n=>Tune.jingle(n),_bravePre:()=>Brave.load(),_burnTime:v=>{BURN=v},_blow:()=>puff(),_hp:v=>{hp=v;shown=v},_calm:()=>{rage=0},get charged(){return[...charged]},set catchOff(v){catchOff=v;baseFor=-1},get sealedBoxes(){return[...sealed]},get windBus(){return windBus},_break:()=>{if(wind)damage(1,false)},SPELLS,get spellName(){return spellName()},_finale:sp=>finale(sp,()=>{}),_wind:()=>{spawnAt=now()+60;startWind(now())},throwBox,throwGrid,get charged(){return[...charged]},get gridCharged(){return !!gridCharged},get wind(){return wind},_shake:()=>shakeOff(),_small:v=>{small=!!v;spawnAt=now()+60},join,invite,get coop(){return coop},get two(){return two()},get players(){return nP()},previewPic,get hpMax(){return hpMax()},heroAt,Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
 /* tvgame.js: end */
 /* Nine Quiet Pages (written and played by Alexander Tea): the music of the book, everywhere but the bookshop, whose own tunes and carols
@@ -15544,7 +15600,9 @@ function discTopShow(){let b=$('#discTop');const want=!cgTest()&&!cgUnlocked('sh
   lib.after(b);b.addEventListener('click',e=>{e.stopPropagation();sfx.tick();gzOpen('disc')});b.classList.add('cg-new');setTimeout(()=>b.classList.remove('cg-new'),6000)}
 /* the piece that comes with a solved page: a gem held up; the first time, a tap on it closes the book and the cover's grid glows */
 /* the room's gold dust (17 Dec): the nine symbols of the cover drifting slowly upward through a soft beam of light behind the book */
-const Drift=(()=>{const cv=$('#drift');if(!cv)return{};const g=cv.getContext('2d');let W=0,H=0,dpr=1,P=[],raf=0,last=0,t0=performance.now();
+/* switched off for now (17 Dec): kept for another background later. DRIFT_ON=true brings it back */
+const DRIFT_ON=false;
+const Drift=(()=>{const cv=$('#drift');if(!cv)return{};if(!DRIFT_ON){cv.remove();return{size(){}}}const g=cv.getContext('2d');let W=0,H=0,dpr=1,P=[],raf=0,last=0,t0=performance.now();
   const paths=[1,2,3,4,5,6,7,8,9].map(v=>{if(v===1){const p=new Path2D();p.arc(12,12,8.6,0,Math.PI*2);return p}return new Path2D((CSHP[v].match(/d="([^"]+)"/)||[])[1])});
   const size=()=>{dpr=Math.min(window.NINES_LITE?1:2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
     const n=window.NINES_LITE?14:Math.round(Math.min(34,W*H/24000));P=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,s:9+Math.random()*16,v:6+Math.random()*12,r:Math.random()*6.3,vr:(Math.random()-.5)*.4,ph:Math.random()*6.3,o:.14+Math.random()*.3,k:i%9}))};
@@ -16005,7 +16063,7 @@ const quietPay=bonus=>3*quietCount()+bonus;   /* three coins for every square fi
 function goQuiet(){if(G.blind||G.done||G.failed||playMode==='multi'||!G.puz)return false;G.blind=true;G.bl=new Array(81).fill(0);G.combo=0;disc('quiet');render();save();
   toast('The hearts have flown: this page keeps quiet now. Nothing is marked right or wrong until it is finished, and the coins come at the end.',6200);return true}
 function afterPlace(i,v,hinted){
-  popCell(i);
+  G.lastPut=i;popCell(i);   /* the square written last: the finishing drop falls on it, wherever the selection is (17 Dec) */
   if(G.blind){if(!hinted)G.bl[i]=1;hinted?sfx.coin():sfx.ink();render();save();
     if(isSolved())solved();else if(G.vals.every(x=>x))toast('Every square is full, but the page is not finished: something is not right yet.');return}
   if(v!==G.sol[i]){
@@ -16023,7 +16081,8 @@ function afterPlace(i,v,hinted){
   if(done.length&&!isSolved()){
     if(!TVGame.on)setTimeout(()=>sfx.unit(done.length),90);PerfWatch.watch(1300);   /* the television's game has its own sounds for a finished line or box */
     {const fl=[];done.forEach(u=>u.c.forEach((j,k)=>{const c=cells[j];c.style.setProperty('--d',(k*.035)+'s');c.classList.remove('flash');fl.push(c)}));void gridEl.offsetWidth;fl.forEach(c=>{c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1100)})}   /* one layout for the line, not one for each square */
-    chip(i,attack?'Box! · 1 damage transmitted':reward?`Box! +${reward} coin${reward===1?'':'s'} · ×${mult}`:done.map(u=>u.t).join(' + ')+'!');steam(4+done.length*3);if(done.some(u=>u.t==='Box'))Drama.go('box');
+    /* the little word for a finished row or box is switched off for now (17 Dec): the squares' own flash and the sounds say it */
+    steam(4+done.length*3);if(done.some(u=>u.t==='Box'))Drama.go('box');
   }
   render();save();if(reward)animateBoxCoins(BX[i],reward);
   if(isSolved())solved();
@@ -16106,7 +16165,7 @@ function playCut(id,o={}){const dur=o.dur||Cutscenes.list.find(x=>x.id===id)?.du
   const words=Cutscenes.WORDS,page=S.page??1;
   return Cutscenes.play(id,{word:o.word||words[(page+(S.cutAt|0))%words.length],sub:o.sub||(playMode==='book'?`Page ${page} · solved`:'Solved'),dur,from:o.from,skippable:o.preview||seen>0,lite:!!window.NINES_LITE,mode:o.mode||(S.dark?'night':'day'),
     snd:{ok:()=>sfx.ok(),tone,noise}})}
-function solved(){PerfWatch.watch(2500);const lastCell=cells[G.sel]?.getBoundingClientRect();
+function solved(){PerfWatch.watch(2500);const lastCell=cells[G.lastPut>=0?G.lastPut:G.sel]?.getBoundingClientRect();
   if(!G.failed)Drama.go('done');
   if(playMode==='daily'){if(TVGame.key(dailyKey)){G.done=true;G.sel=-1;stash();render();TVGame.sheetDone();return}   /* a magic sheet: the finishing blow, the next sheet */
     if(cardKey(dailyKey))cardSolved();else if(giftKey(dailyKey))giftPuzzleSolved();else solveDaily();return}
@@ -20214,19 +20273,19 @@ const toyHum=(()=>{let on=null;
   function stop(){if(!on)return;const C=AC,o=on;on=null;clearInterval(o.iv);try{const t=C.currentTime;o.out.gain.cancelScheduledValues(t);o.out.gain.setValueAtTime(o.out.gain.value,t);o.out.gain.linearRampToValueAtTime(0,t+.4);o.nodes.forEach(n=>n.stop(t+.45))}catch(e){}}
   return{start,stop}})();
 addEventListener('resize',()=>{if(atBack&&!toybox.hidden)setTimeout(toyShow,120)});
-function openSave(){
+function openSave(instant){   /* instant: laid out at once, under the back cover as it swings open (17 Dec) */
   if(playMode==='multi'){toast('Leave the multiplayer match before using Save.');return}
   if(atBack||saveFlipping||flipping||!opened||atFront||versoMoving)return;closePops();copyArea.value=makeSaveCode();loadArea.value='';saveStatus.textContent='';saveStatus.classList.remove('err');
-  ownerPlate();atBack=true;saveFlipping=true;sfx.flip();const dur=reduced?10:680;toyShow();
+  ownerPlate();atBack=true;saveFlipping=true;if(!instant)sfx.flip();const dur=reduced||instant?10:680;toyShow();
   if(!cgTest()&&cgUnlocked('credits')&&!cg().credRev){cg().credRev=1;save();const cp=$('#creditsPage');cp.classList.add('cg-reveal');setTimeout(()=>cp.classList.remove('cg-reveal'),4200)}   /* the credits come in gold, the first time */
-  const leaves=reduced?0:6,gap=90;                        // the rest of the book follows the first page over
+  const leaves=reduced||instant?0:6,gap=90;                        // the rest of the book follows the first page over
   for(let k=0;k<leaves;k++){
     const fl=k?document.createElement('div'):pageEl.cloneNode(true);if(!k){fl.removeAttribute('id');fl.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'))}
     fl.className=(k?'leaf paper ':'')+fl.className.replace('save-leaf','')+' save-leaf';fl.style.zIndex=35+leaves-k;
     if(k)fl.innerHTML=`<span class="save-leaf-no">- ${S.page+k} -</span>`;pcell.appendChild(fl);
     fl.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],{duration:dur,delay:k*gap,easing:'cubic-bezier(.55,.05,.3,1)',fill:'both'}).onfinish=()=>fl.remove();
   }
-  const tc=$('.tcell');if(!reduced){setTimeout(()=>sfx.slide(),leaves*gap);tc.animate([{transform:'translateX(0) rotate(0deg)'},{transform:'translateX(-118%) rotate(-3deg)'}],{duration:440,delay:leaves*gap,easing:'cubic-bezier(.5,0,.8,.4)',fill:'both'}).onfinish=()=>{tc.getAnimations().forEach(a=>a.cancel());tc.classList.add('folded')}}else tc.classList.add('folded');
+  const tc=$('.tcell');if(!reduced&&!instant){setTimeout(()=>sfx.slide(),leaves*gap);tc.animate([{transform:'translateX(0) rotate(0deg)'},{transform:'translateX(-118%) rotate(-3deg)'}],{duration:440,delay:leaves*gap,easing:'cubic-bezier(.5,0,.8,.4)',fill:'both'}).onfinish=()=>{tc.getAnimations().forEach(a=>a.cancel());tc.classList.add('folded')}}else tc.classList.add('folded');
   backCover.hidden=false;fitCredits();requestAnimationFrame(fitCredits);   // already there, under the pages
   setTimeout(()=>{board.classList.add('at-end');requestAnimationFrame(fitCredits)},dur*.45);
   setTimeout(()=>{saveFlipping=false;fitCredits()},leaves*gap+460);
@@ -20234,23 +20293,51 @@ function openSave(){
 /* the back of the book: its outside back cover, with room for more stickers. Turned over from the front cover by a swipe to the right,
    or from the save page by a swipe to the left (the book shuts, then turns over); a swipe to the left on it shows the front again */
 /* from the back of the book, on to the save page: the book opens and turns to its last page */
-function backToSave(){if(opened)return;coverEl.classList.remove('turned');renderStickers();openBook();const t0=performance.now(),w=()=>{if(opened&&!flipping&&!atFront){openSave();return}if(performance.now()-t0<6000)setTimeout(w,120)};setTimeout(w,400)}
+function backToSave(){if(opened)return;
+  if(reduced){coverEl.classList.remove('turned');renderStickers();openBook();const t0=performance.now(),w=()=>{if(opened&&!flipping&&!atFront){openSave();return}if(performance.now()-t0<6000)setTimeout(w,120)};setTimeout(w,400);return}
+  /* 17 Dec: no detour by the front. The save page is laid out under the back cover at once; the book eases to the left, and the back
+     cover swings open on its spine (on the right, seen from the back) and is gone, and the book settles back */
+  const gen=openPrep();openSave(true);const W=coverEl.clientWidth,dx=-Math.round(W*.1),D=1500;coverEl.style.transformOrigin='100% 50%';
+  board.animate([{translate:'0 0'},{translate:`${dx}px 0`,offset:.2},{translate:`${dx}px 0`,offset:.72},{translate:'0 0'}],{duration:D,easing:'cubic-bezier(.45,.05,.35,1)'});
+  const a=coverEl.animate([{transform:'rotateY(0deg)',opacity:1},{transform:'rotateY(0deg)',opacity:1,offset:.18},{transform:'rotateY(120deg)',opacity:1,offset:.66},{transform:'rotateY(180deg)',opacity:0}],{duration:D,easing:'cubic-bezier(.42,0,.3,1)',fill:'forwards'});
+  a.onfinish=()=>{if(gen!==bookGen)return;coverEl.hidden=true;a.cancel();coverEl.style.transformOrigin='';coverEl.classList.remove('turned');coverEl.setAttribute('aria-label','Open the book');renderStickers();
+    board.classList.remove('opening');board.style.transitionDuration='';if(S.sound){bell(587.33,0,.09);tone({f:1174.66,type:'square',g:.03,d:.12,t:.05})}}}
+/* the dust that puffs out from under the book when it is set down (17 Dec): soft motes behind it, pushed out past its edges, rising a
+   little and settling as they fade */
+function bookDust(el){if(reduced||!el?.parentNode)return;const W=el.clientWidth,H=el.clientHeight,box=document.createElement('div');box.className='bk-dust';
+  box.style.cssText=`left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${W}px;height:${H}px`;el.parentNode.insertBefore(box,el);
+  const n=window.NINES_LITE?22:50;for(let k=0;k<n;k++){const m=document.createElement('i');const side=Math.random(),u=Math.random();
+    /* most of it from the bottom edge, the rest from the sides, a little from the top */
+    let x,y,dx,dy;if(side<.45){x=u*W;y=H;dx=(u-.5)*90;dy=14+Math.random()*24}else if(side<.85){const r=side<.65;x=r?W:0;y=H*(.25+.75*u);dx=(r?1:-1)*(26+Math.random()*56);dy=-6+Math.random()*10}else{x=u*W;y=0;dx=(u-.5)*40;dy=-(8+Math.random()*14)}
+    const s=12+Math.random()*24,d=800+Math.random()*800;m.style.cssText=`left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px`;box.append(m);
+    m.animate([{transform:'translate(0,0) scale(.4)',opacity:0},{transform:`translate(${dx*.55}px,${dy*.55}px) scale(1.3)`,opacity:.95,offset:.22},{transform:`translate(${dx}px,${dy-14}px) scale(2.2)`,opacity:0}],{duration:d,delay:Math.random()*90,easing:'cubic-bezier(.2,.7,.3,1)',fill:'both'})}
+  if(S.sound&&ac())noise({f:300,f2:900,q:.6,d:.25,g:.05,wet:.15});setTimeout(()=>box.remove(),1700)}
 function bookBack(show){if(!!show===coverEl.classList.contains('turned'))return;const cf=coverEl.querySelector('.cf');if(S.sound&&ac())noise({f:500,f2:1400,q:.8,d:.35,g:.06,wet:.2});
   const swap=()=>{coverEl.classList.toggle('turned',!!show);coverEl.setAttribute('aria-label',show?'The back of the book':'Open the book');renderStickers()};
   if(reduced){swap();return}
   /* the whole book turns over in 3D (17 Dec): a board with its thickness, the leather spine on one side and the gilt page block on the other;
      the board behind is hidden while it turns, so no second back shows through */
-  coverEl.querySelector('.bk3d')?.remove();const bd=$('#board'),W=coverEl.clientWidth,H=coverEl.clientHeight,T=Math.max(10,Math.round(W*.075));
+  coverEl.querySelector('.bk3d')?.remove();const bd=$('#board'),W=coverEl.clientWidth,H=coverEl.clientHeight,T=Math.max(20,Math.round(W*.15));   /* twice as thick as before (17 Dec) */
   const face=(turned,back)=>{const f=document.createElement('div');f.className='cover bk-face'+(turned?' turned':'');const c=cf.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.transform='none';f.append(c);
     f.style.transform=`${back?'rotateY(180deg) ':''}translateZ(${T/2}px)`;return f};
   const was=coverEl.classList.contains('turned'),card=document.createElement('div');card.className='bk3d';card.append(face(was,false));
   coverEl.classList.toggle('turned',!!show);renderStickers();card.append(face(!!show,true));coverEl.classList.toggle('turned',was);renderStickers();   /* the far side as it will look, then the cover as it is until the turn is done */
   const edge=(cls,css)=>{const e=document.createElement('i');e.className='bk-edge '+cls;e.style.cssText=css;card.append(e)};
-  edge('bk-fore',`left:${W-T/2}px;top:0;width:${T}px;height:${H}px;transform:rotateY(90deg)`);edge('bk-spine',`left:${-T/2}px;top:0;width:${T}px;height:${H}px;transform:rotateY(-90deg)`);
+  /* seen from the front the spine is on the left; seen from the back (turning to the front again) it is on the right */
+  const [lc,rc]=was?['bk-fore','bk-spine']:['bk-spine','bk-fore'];
+  edge(rc,`left:${W-T/2}px;top:0;width:${T}px;height:${H}px;transform:rotateY(90deg)`);edge(lc,`left:${-T/2}px;top:0;width:${T}px;height:${H}px;transform:rotateY(-90deg)`);
   edge('bk-head',`left:0;top:${-T/2}px;width:${W}px;height:${T}px;transform:rotateX(90deg)`);edge('bk-tail',`left:0;top:${H-T/2}px;width:${W}px;height:${T}px;transform:rotateX(-90deg)`);
-  coverEl.append(card);coverEl.classList.add('bk-flip');bd?.classList.add('bk-flip');
-  const d=show?1:-1,an=card.animate([{transform:'translateZ(0) rotateY(0deg)'},{transform:`translateZ(${Math.round(W*.16)}px) rotateY(${d*90}deg)`,offset:.5},{transform:`translateZ(0) rotateY(${d*180}deg)`}],{duration:640,easing:'cubic-bezier(.45,.05,.35,1)'});
-  const end=()=>{if(!card.isConnected)return;swap();card.remove();coverEl.classList.remove('bk-flip');bd?.classList.remove('bk-flip')};an.onfinish=end;an.oncancel=end}
+  coverEl.append(card);coverEl.classList.add('bk-flip');bd?.classList.add('bk-flip');coverEl.classList.remove('turned');   /* the faces carry their own side: a turned cover round them would show the back on both (17 Dec) */
+  /* lifted off the table, turned over in the air, and set down again (17 Dec), its shadow spreading and fading beneath it while it is up */
+  const sh=document.createElement('i');sh.className='bk-shadow';coverEl.insertBefore(sh,card);
+  const d=show?1:-1,L=Math.round(W*.22),U=-Math.round(H*.035),D=1050,k=(z,y,r)=>({transform:`translateZ(${z}px) translateY(${y}px) rotateY(${r}deg)`});
+  const an=card.animate([{...k(0,0,0),easing:'cubic-bezier(.3,.1,.4,1)'},{...k(L,U,0),offset:.24,easing:'cubic-bezier(.45,.05,.4,1)'},{...k(L,U,d*90),offset:.5,easing:'cubic-bezier(.3,0,.55,1)'},{...k(L,U,d*180),offset:.76,easing:'cubic-bezier(.5,0,.6,1)'},k(0,0,d*180)],{duration:D});
+  /* the shadow lies on the table right under the book: as wide as the book shows itself (a narrow band when it stands on its edge),
+     softer and paler the higher it is lifted; the light falls from the top left */
+  const tw=Math.max(.14,T/W),shk=(o,c,lift,off)=>({opacity:o,transform:`translateZ(${-T/2-2}px) translate(${(2+lift*4)}%,${(2+lift*5)}%) scaleX(${c})`,filter:`blur(${3+lift*14}px)`,...(off!=null?{offset:off}:{})});
+  sh.animate([shk(.5,1,0),shk(.38,1,1,.24),shk(.34,.72,1,.37),shk(.3,tw,1,.5),shk(.34,.72,1,.63),shk(.38,1,1,.76),shk(.5,1,0)],{duration:D});
+  {const tick=()=>{if(!card.isConnected)return;if((an.currentTime||0)>=D*.93){bookDust(coverEl);return}requestAnimationFrame(tick)};requestAnimationFrame(tick)}   /* set down: a puff of dust from under it, on the animation's own clock */
+  const end=()=>{if(!card.isConnected)return;swap();card.remove();sh.remove();coverEl.classList.remove('bk-flip');bd?.classList.remove('bk-flip')};an.onfinish=end;an.oncancel=end}
 {const bc=$('#backCover');let sx=0,sy=0,on=false;bc.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY},true);
   bc.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=sx-e.clientX,dy=e.clientY-sy;if(dx>70&&Math.abs(dy)<dx*.6&&atBack&&!e.target.closest('textarea,input,button,.cr-in a')){closeSave();setTimeout(()=>{closeBook();setTimeout(()=>bookBack(true),1300)},700)}},true)}
 function closeSave(){
@@ -20307,7 +20394,7 @@ const versoArt=p=>isVol(S.block||'nines')?PixArt.getV(volNo(),p):null;
 function pxMini(a){let d='';PixArt.cells(a).forEach((c,i)=>{if(c)d+=`<rect x="${i%9}" y="${i/9|0}" width="1.02" height="1.02" fill="${pxTint(c)}"/>`});return`<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">${d}</svg>`}
 function versoPx(p){const a=versoArt(p);if(!a||!(isVol(S.block||'nines')?S.solved:ninesSolved())[p])return'';return`<button type="button" class="vpx" data-vpx="${p}" aria-label="The picture of page ${p}: ${escH(a.n)}. Show it">${pxMini(a)}</button>`}
 function pageSticker(p,st,a){const v=document.createElement('div');v.className='gift3d again';v.setAttribute('role','dialog');v.setAttribute('aria-label',`The sticker of page ${p}: ${st.name}.`);v.tabIndex=0;
-  v.innerHTML=`<div class="g-rays" aria-hidden="true"></div><div class="g-stage"><div class="g-face">${stickSVG(st)}</div></div><div class="g-cap"><b>${escH(st.name)}</b>${a?.d?`<p class="g-desc">${escH(a.d)}</p>`:''}<span class="g-tap"><button type="button" class="g-btn g-take">Take it</button><button type="button" class="g-btn g-now">Stick it now</button></span></div>`;
+  v.innerHTML=`<div class="g-rays" aria-hidden="true"></div><div class="g-stage"><div class="g-face">${stickSVG(st)}</div></div><div class="g-cap"><b>${escH(st.name)}</b>${a?.d?`<p class="g-desc">${escH(a.d)}</p>`:''}<span class="g-tap">${cgUnlocked('shelf')?'<button type="button" class="g-btn g-take">Take it</button>':'<button type="button" class="g-btn g-leave">Leave it</button>'}<button type="button" class="g-btn g-now">Stick it now</button></span></div>`;   /* no drawer before the commode shelf: then the sticker is left on the page, to be fetched later (17 Dec) */
   let gone=false;const close=e=>{if(gone)return;gone=true;e?.stopPropagation?.();v.classList.add('out');setTimeout(()=>v.remove(),reduced?0:450)};
   const take=()=>{S.rw=S.rw||{};S.rw[p]=1;const k=stk();k.owned[st.id]=(k.owned[st.id]||0)+1;save();sfx.purchase?.()};
   v.addEventListener('click',e=>{if(e.target.closest('.g-take')){take();close(e);toast(`${st.name}: yours now, in your sticker drawer.`,3000);return}
@@ -24656,7 +24743,7 @@ const GACHA_ICON='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xm
    is there) sometimes a ticket. Then it rests for nine hours */
 const WTV_REST_H=9,wtvRest=()=>Math.max(0,(+S.wtvT||0)-Date.now());
 const wtvLeft=()=>{const m=Math.ceil(wtvRest()/60000);return m>=60?`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`:`${m} min`};
-function wallTvBtn(){return`<button type="button" class="shop-wtv" data-wtv aria-label="The bookstore’s television" title="The bookstore’s television"><canvas class="wtv-cv wtv-3d"></canvas>${wtvRest()?`<i class="wtv-hg" aria-hidden="true">${TV_HG}</i>`:'<i class="wtv-dot" aria-hidden="true"></i>'}</button>`}
+function wallTvBtn(){return`<button type="button" class="shop-wtv" data-wtv aria-label="The bookstore’s television" title="The bookstore’s television"><canvas class="wtv-cv wtv-3d"></canvas>${wtvRest()?`<i class="wtv-hg" aria-hidden="true">${TV_HG}</i>`:''}</button>`}
 function wallTvMini(root){const b=root.querySelector('.shop-wtv'),cv=b?.querySelector('.wtv-cv');if(!cv||cv._m)return;cv._m=WallTV.mount(cv,{ads:ADS,fps:reduced?2:10,scale:1,mini:1});   /* the set as a little 3D model, the programme on its screen */
   b.addEventListener('click',e=>{e.stopPropagation();sfx.tick();openWallTV(b)})}
 function wallTvSounds(){const ok=()=>S.sound&&ac();let T=0;const hum=()=>{if(!ok())return;noise({d:3.2,g:.016,type:'bandpass',f:520,q:.5,wet:.5});noise({d:3.2,g:.008,type:'bandpass',f:1500,q:.8,wet:.6})};
@@ -25166,7 +25253,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 /* ================= boot ================= */
 function start(data){
   window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},Duck,closeBook,enterStickering,endEdit,cgOpen,cgGive,cgApply,cgDone,cgHoles,cgSol,cgFly,giftSticker,get mdry(){return mdry},startCard,cardView,cardSolved,UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,gachaBoost,starShow,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,tvOpen,tvUnlock,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},render:()=>render(),pageSticker,backToSave,bookBack,get STK(){return STK},Duck,closeBook,enterStickering,endEdit,cgOpen,cgGive,cgApply,cgDone,cgHoles,cgSol,cgFly,giftSticker,get mdry(){return mdry},startCard,cardView,cardSolved,UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,gachaBoost,starShow,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,tvOpen,tvUnlock,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{unbindCards()}catch(e){}try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
