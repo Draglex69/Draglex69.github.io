@@ -4476,7 +4476,7 @@ html .puzzle.daily-page.daily-card .head .ch{color:#e9c46a;font:600 12px/1 Georg
 .tvs-derby span{font:10px "Nines Pixel",ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
 /* ===== the cover's grid and what it unlocks (17 Dec) ===== */
 .lk-shop #shopBtn,.lk-tv #tvBtn,.lk-shelf #libBtn,.lk-daynight #dayBtn,.lk-gift #giftBtn,.lk-fax #faxBtn,.lk-cal #dateBtn,.lk-console .tvg-rig,.lk-toy .shop-gacha{display:none!important}
-.lk-credits #creditsPage .cr-in{visibility:hidden}.lk-credits #toybox{display:none!important}
+.lk-credits #creditsPage .cr-in{visibility:hidden}
 /* new: glitter and a glow until first tapped */
 .cg-new{animation:cgNewGlow 2s ease-in-out infinite}   /* no position of its own: these buttons are already placed (fixed) where they belong */
 .cg-new::after{content:"";position:absolute;inset:-6px;pointer-events:none;border-radius:12px;background:
@@ -4796,6 +4796,108 @@ body.immersed #drift,body.tvgame #drift{display:none}
 .alb-toc button i{flex:1;border-bottom:1.5px dotted rgba(90,60,30,.4)}.alb-toc button em{font:700 11px var(--deco);font-style:normal;color:#7a5a2a}
 .alb-x{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;z-index:2;width:36px;height:36px;padding:7px;border:0;border-radius:50%;background:#b8323a;box-shadow:0 2px 0 #6e1a20,0 3px 8px rgba(0,0,0,.45);cursor:pointer}.alb-x svg{width:100%;height:100%;fill:none;stroke:#fff6e0;stroke-width:2.6;stroke-linecap:round}
 .alb-hint{min-height:18px;margin:6px 0 14px;font:italic 13px var(--fell);color:#e8d8b4;opacity:.85;text-align:center}
+
+/* 18 Dec: the cover's piece rising out of the page, wordless */
+.cg-piece.cg-rise{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);display:grid;place-items:center;width:84px;height:84px;padding:0;gap:0;border-radius:50%;background:none;box-shadow:none;animation:cgRise .9s cubic-bezier(.2,1.1,.4,1) both,cgBob 2.6s ease-in-out .9s infinite}
+.cg-piece.cg-rise>svg{position:relative;width:52px;height:52px}
+.cg-piece.cg-rise .cg-halo{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,236,180,.55),rgba(255,214,120,.18) 45%,rgba(255,214,120,0) 70%);animation:cgHalo 2.6s ease-in-out infinite}
+.cg-piece.cg-rise.out{opacity:0;transition:opacity .5s}
+@keyframes cgRise{0%{transform:translate(-50%,-30%) scale(.15);opacity:0;filter:blur(4px) brightness(2)}60%{transform:translate(-50%,-62%) scale(1.15);opacity:1;filter:blur(0) brightness(1.3)}100%{transform:translate(-50%,-50%) scale(1);filter:none}}
+@keyframes cgBob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 7px))}}
+@keyframes cgHalo{0%,100%{transform:scale(.9);opacity:.8}50%{transform:scale(1.1);opacity:1}}
+
+/* 18 Dec: the cover's pieces in 3D: layers of the picture, darker behind, make its thickness; in the tray they lie tipped toward you */
+.p3d{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--rx,22deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.p3l,.p3t{position:absolute;inset:0;display:block}.p3l{transform:translateZ(calc(var(--z) * -1.1px));filter:brightness(var(--b)) saturate(.9)}.p3t{transform:translateZ(0)}
+.p3l svg,.p3t svg{display:block;width:100%;height:100%}
+.cg-wood .cg-p{perspective:220px}.cg-wood .cg-p.lift .p3d{transition:none}
+.cg-wood .cg-p.on .p3d{transform:translateY(-3px) scale(1.1) rotateX(var(--rx,22deg)) rotateY(var(--ry,0deg))}
+.cg-wood .cg-p svg{transition:none}.cg-wood .cg-p.on svg{transform:none}
+.cg-piece.cg-rise{perspective:260px}.cg-piece.cg-rise .p3d{position:relative;width:56px;height:56px;animation:p3turn 3.6s ease-in-out infinite;transition:none}.cg-piece.cg-rise .p3t svg{filter:drop-shadow(0 0 5px rgba(255,226,150,.75))}
+.cg-piece.cg-rise .p3l{transform:translateZ(calc(var(--z) * -1.4px))}
+@keyframes p3turn{0%,100%{transform:rotateX(14deg) rotateY(-38deg)}50%{transform:rotateX(14deg) rotateY(38deg)}}
+
+/* 18 Dec: the summoning circle on a solved toy machine card, and its rank up */
+.sm-canvas{position:fixed;z-index:870;pointer-events:none}
+.sm-banner{position:fixed;z-index:872;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;animation:smBan .7s cubic-bezier(.2,1.5,.4,1) both}
+.sm-banner b{font:800 34px/1 var(--deco);letter-spacing:.12em;text-transform:uppercase;color:#fff6d8;text-shadow:0 0 6px #ffcf5a,0 0 22px #ffb020,0 2px 0 #7a4a08}
+.sm-banner span{font:600 18px/1.1 var(--deco);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 0 10px currentColor,0 1px 0 rgba(0,0,0,.6)}
+.sm-banner.out{animation:smBanOut .45s ease-in forwards}
+@keyframes smBan{0%{transform:scale(.2) translateY(30px);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}@keyframes smBanOut{to{transform:translateY(-14px) scale(1.05);opacity:0}}
+
+.tear-sheet.lifting{overflow:hidden;transform-style:preserve-3d}
+.lift-foil{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 30%,var(--lf,#ffe6a8) 47%,#fff 50%,var(--lf,#ffe6a8) 53%,transparent 70%);background-size:300% 100%;animation:lfSweep 1.3s .2s ease-in-out both;opacity:.8}
+.lf-N{--lf:#e9b479}.lf-R{--lf:#cfe0ff}.lf-SR{--lf:#ffd866}.lf-SS{--lf:#ff8a95}.lf-SSS{--lf:#b9a6ff}
+.lf-S{background:linear-gradient(115deg,transparent 28%,#ff7a7a 38%,#ffe27a 44%,#8affb0 50%,#7ac8ff 56%,#d18aff 62%,transparent 72%);background-size:300% 100%}
+@keyframes lfSweep{from{background-position:100% 0}to{background-position:0 0}}
+
+/* 18 Dec: the back cover opening onto the binder's record, and shutting again (bkSpread) */
+.bk-spread{position:fixed;z-index:60;perspective:1600px;transform-style:flat;pointer-events:none}   /* flat: the cover is always drawn over the inside it covers; each keeps its own depth */
+.bk-blk{position:absolute;inset:0;transform-style:preserve-3d}
+.bk-spread>.bk-blk{transform-style:flat;perspective:1600px}.bk-spread>.bk-blk>*{transform-style:preserve-3d}   /* the inside drawn as one picture with its own depth, under the cover: no browser can then sort the cover behind it */
+/* 18 Dec: the inside of the book from behind, as a model */
+.bk-fboard{position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#4a2214,#5a2a18 94%,#3a1a10);box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 0 2px rgba(233,196,106,.25)}
+.bk-cube{position:absolute;transform-style:preserve-3d;transform:translateZ(var(--bkz))}
+.bk-cube>i{position:absolute;display:block;box-sizing:border-box}
+.bk-cf{inset:0;border-radius:2px;overflow:hidden}
+.bk-cs{top:0;height:100%}.bk-ch{left:0;width:100%}
+.bk-leaves{background:repeating-linear-gradient(90deg,#f4ecd8 0 1.5px,#d8cba8 1.5px 2.5px)}.bk-ch.bk-leaves{background:repeating-linear-gradient(0deg,#f4ecd8 0 1.5px,#d8cba8 1.5px 2.5px)}
+.bk-pblock .bk-cf{background:linear-gradient(270deg,rgba(60,40,20,.18),rgba(60,40,20,0) 8%),#f2e9d3;box-shadow:inset 0 0 0 1px rgba(120,90,50,.3)}
+.bk-ghost{position:absolute;left:9%;right:9%;top:12%;aspect-ratio:1;opacity:.12;transform:scaleX(-1);
+  background:linear-gradient(#3a2614,#3a2614) 0 0/100% 2px no-repeat,linear-gradient(#3a2614,#3a2614) 0 100%/100% 2px no-repeat,linear-gradient(90deg,#3a2614,#3a2614) 0 0/2px 100% no-repeat,linear-gradient(90deg,#3a2614,#3a2614) 100% 0/2px 100% no-repeat,
+  repeating-linear-gradient(90deg,transparent 0 calc(33.33% - 1px),#3a2614 calc(33.33% - 1px) 33.33%),repeating-linear-gradient(0deg,transparent 0 calc(33.33% - 1px),#3a2614 calc(33.33% - 1px) 33.33%),
+  repeating-linear-gradient(90deg,transparent 0 calc(11.11% - .5px),rgba(58,38,20,.5) calc(11.11% - .5px) 11.11%),repeating-linear-gradient(0deg,transparent 0 calc(11.11% - .5px),rgba(58,38,20,.5) calc(11.11% - .5px) 11.11%)}
+.bk-pno{position:absolute;bottom:4%;left:0;right:0;text-align:center;font:italic 11px var(--fell,serif);color:#8a7356;opacity:.35;transform:scaleX(-1)}
+.bk-wood{background:linear-gradient(0deg,#4a2c16,#6a4022)}.bk-ch.bk-wood{background:linear-gradient(90deg,#4a2c16,#6a4022)}
+.bk-iblock .bk-cf{border-radius:8px;background:repeating-linear-gradient(176deg,rgba(0,0,0,.08) 0 3px,transparent 3px 9px),linear-gradient(160deg,#6e4524,#4b2c15 70%,#3d2310);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,220,170,.15)}
+.bk-screw{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2c0,#c9973f 45%,#7a5418);box-shadow:0 1px 1px rgba(0,0,0,.5)}
+.bk-screw::after{content:"";position:absolute;left:1px;right:1px;top:4px;height:1px;background:#5a3a10;transform:rotate(35deg)}
+.bk-screw.tl{left:7px;top:7px}.bk-screw.tr{right:7px;top:7px}.bk-screw.bl{left:7px;bottom:7px}.bk-screw.br{right:7px;bottom:7px}
+.bk-plate{position:absolute;left:50%;top:22%;translate:-50% 0;padding:3px 10px;border-radius:3px;background:linear-gradient(180deg,#f2d27a,#b8862a);box-shadow:inset 0 0 0 1px #7a5418,0 1px 2px rgba(0,0,0,.5);display:flex;flex-direction:column;align-items:center;color:#4a2e08;line-height:1}
+.bk-plate b{font:700 10px var(--deco,serif);letter-spacing:.12em}.bk-plate small{font:italic 8px var(--fell,serif)}
+.bk-vents{position:absolute;left:50%;bottom:20%;translate:-50% 0;display:flex;gap:5px}.bk-vents i{width:5px;height:22px;border-radius:3px;background:#1e1108;box-shadow:inset 0 1px 2px #000,0 1px 0 rgba(255,220,170,.15)}
+.bk-lid{position:absolute;inset:0;transform-origin:100% 50%;transform-style:preserve-3d}
+.bk-lid>.bk-face,.bk-lid>.bk-in{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.bk-lid>.bk-in{overflow:visible}
+/* 18 Dec (the owner): the hearts in the exact middle of the page, and a little lower, halfway between the page's top edge and the grid */
+html .puzzle:not(.daily-card) .head{position:relative}
+html .puzzle:not(.daily-card) .head:not(.lv-flow)>#lives{position:absolute;left:50%;top:0;translate:-50% 3.5px}
+
+.cg-veil .cg-card,.cg-veil .cg-board,.cg-veil .cg-tray{touch-action:none}   /* 18 Dec: a drag is never taken for a scroll */
+
+/* 18 Dec: a coupon (or ticket) from the television, held up close and turned about; then into the wallet */
+.cp-rv{position:fixed;inset:0;z-index:960;display:grid;place-items:center;background:radial-gradient(circle,rgba(20,12,6,.55),rgba(8,4,2,.8));touch-action:none;cursor:grab;outline:none;transition:background .4s}
+.cp-rv.going{background:transparent;pointer-events:none}
+.cp-st{perspective:1100px}
+.cp-c{position:relative;transform-style:preserve-3d;will-change:transform}
+.cp-f,.cp-b,.cp-e,.cp-gl{position:absolute;inset:0;border-radius:6px}
+.cp-f{backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 0 0 transparent)}.cp-f svg{width:100%;height:100%;display:block}
+.cp-e{background:#e9dcc0;border-radius:6px}.cp-c:not(.is-cpn) .cp-e{background:#8a1c16}
+.cp-b{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:repeating-linear-gradient(45deg,rgba(176,132,58,.22) 0 2px,transparent 2px 9px),repeating-linear-gradient(-45deg,rgba(176,132,58,.22) 0 2px,transparent 2px 9px),#f3e8cf;box-shadow:inset 0 0 0 4px #f3e8cf,inset 0 0 0 6px #b0843a,inset 0 0 0 9px #f3e8cf,inset 0 0 0 10px rgba(176,132,58,.6)}
+.cp-c:not(.is-cpn) .cp-b{background:repeating-linear-gradient(45deg,rgba(255,220,170,.16) 0 2px,transparent 2px 9px),#b52a22;box-shadow:inset 0 0 0 4px #b52a22,inset 0 0 0 6px #f2c86a}
+.cp-gl{pointer-events:none;mix-blend-mode:screen;background:linear-gradient(110deg,transparent calc(var(--gp,50%) - 22%),rgba(255,255,255,.55) var(--gp,50%),transparent calc(var(--gp,50%) + 22%));transition:opacity .2s;backface-visibility:hidden}
+.cp-c .cp-e:last-of-type{box-shadow:0 26px 40px rgba(0,0,0,.45)}
+.shop .purse.take{animation:purseOut .8s cubic-bezier(.3,1.4,.5,1) both}@keyframes purseOut{0%{transform:none}40%{transform:translateY(-10px) scale(1.35)}100%{transform:translateY(-4px) scale(1.15)}}
+.cp-c.flip .cp-e{visibility:hidden}.cp-c.flip .cp-b{outline:1px solid rgba(120,90,40,.25)}
+
+/* 18 Dec: the stamp album open in spreads on a screen on its side: the book moves right so its spine is in the middle, the left-hand page
+   beside it on the same board */
+.alb-lp{display:none}
+.alb-veil.two .alb-book{--w:min(340px,calc((100vw - 90px) / 2),calc((100vh - 130px) / 1.36));transition:translate .6s cubic-bezier(.45,.05,.3,1)}
+.alb-veil.two .alb-book.open{translate:calc(var(--w) / 2) 0}
+.alb-veil.two .alb-book.open .alb-lp{display:block;left:-100%;right:100%;border-radius:6px 2px 2px 6px;padding:16px 22px 22px 14px;box-shadow:inset -10px 0 14px -8px rgba(60,40,20,.35)}
+.alb-veil.two .alb-book.open .alb-board{inset:-8px -14px -10px calc(-100% - 14px);border-radius:12px}
+.alb-veil.two .alb-leaf .alb-back{border-radius:6px 2px 2px 6px;padding:16px 22px 22px 14px}
+.alb-veil.two .alb-lp:not(.alb-marble){background:linear-gradient(270deg,rgba(60,40,20,.22),rgba(60,40,20,0) 7%),#f6eedb}
+
+.bk-blk>.bk-spn,.bk-blk>.bk-fore{position:absolute;top:0;height:100%;display:block}
+.bk-spn{border-radius:0 0 0 0;background:linear-gradient(90deg,#2a140a,#4a2414 30%,#5a2c18 55%,#3a1c0e),var(--leatherLo,#3a1c0e);
+  box-shadow:inset 0 22% 0 -21.4% transparent}
+.bk-spn::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,transparent calc(25% - 1.5px),#e9c46a calc(25% - 1.5px) calc(25% + 1.5px),transparent calc(25% + 1.5px) calc(50% - 1.5px),#e9c46a calc(50% - 1.5px) calc(50% + 1.5px),transparent calc(50% + 1.5px) calc(75% - 1.5px),#e9c46a calc(75% - 1.5px) calc(75% + 1.5px),transparent calc(75% + 1.5px));opacity:.8}
+.bk-fore{background:repeating-linear-gradient(90deg,#f4ecd8 0 1.5px,#d8cba8 1.5px 2.5px);box-shadow:inset 3px 0 0 #3a1c0e}
+.bk-lid>.bk-le{position:absolute;display:block;background:#3a1c0e}
+.bk-lid>.bk-ow{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.bk-ow>.bk-face{position:absolute;inset:0}
+.g-tap:empty{display:none}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -11866,6 +11968,12 @@ const Toys=(()=>{
     /* its shadow on the book, under where it is */
     P(shadowDisc(0,0,1,1),t=>{const c=ap(fishM(t),[0,0,0]);return chain(T(c[0]+.16*c[1],0,c[2]+.2*c[1]),RY(spin(t)),S3(.36,1,.1+.05*rise(t)))},{alpha:.26});
     return{parts,target:[.08,0,-.14],halfW:1.72,halfH:.98}}
+  /* 18 Dec (the owner): with no toy yet, the compartment still has its 9-volt battery, waiting to power the instrument; nothing else */
+  function sceneBattery(){const parts=[];const P=(tris,m=()=>I4(),o={})=>parts.push({tris,m,...o});
+    P([...shadowRect(-1.36,-.62,-.74,.66)],undefined,{alpha:.3});P(xf(batteryFlat(),T(-1.08,0,.6)),undefined,{spec:.6});
+    P(tube(bez([-1.2,.3,-.67],[-1.22,.42,-.85],[-1.1,.3,-.98],[-.98,.06,-1.0]),.022,6,'#c0392b'),undefined,{spec:.3});   /* the snap clip's leads, loose */
+    P(tube(bez([-.96,.3,-.67],[-.94,.4,-.82],[-.86,.28,-.9],[-.8,.06,-.9]),.022,6,'#1a1a1a'),undefined,{spec:.3});
+    return{parts,target:[.08,0,-.14],halfW:1.72,halfH:.98}}
   function sceneSeahorse(){const parts=[];const P=(tris,m=()=>I4(),o={})=>parts.push({tris,m,...o});
     drive(P);
     /* a crank disc on the small gear, its pin */
@@ -11950,7 +12058,7 @@ const Toys=(()=>{
     if(st.still){st.raf=0;return}
     st.raf=requestAnimationFrame(frame)}
   function start(cv,kind,{still=false}={}){stop();const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return false;
-    seed=7;const sc=build(gl,kind==='seahorse'?sceneSeahorse():scenePerch());
+    seed=7;const sc=build(gl,kind==='seahorse'?sceneSeahorse():kind==='battery'?sceneBattery():scenePerch());
     st={gl,cv,sc,kind,t0:performance.now(),raf:0,still};
     st.raf=requestAnimationFrame(frame);return true}
   function stop(){if(st)cancelAnimationFrame(st.raf);st=null}
@@ -12900,7 +13008,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.94 · built 2026-12-18 09:52 UTC';
+const NINES_BUILD='1.0.96 · built 2026-12-18 17:57 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -15662,13 +15770,19 @@ function cgGem(v,box,id){const d=(CSHP[v].match(/d="([^"]+)"/)||[])[1],circle=v=
     <ellipse cx="7.4" cy="8.2" rx="2.2" ry="1.1" fill="#fff" opacity=".85" transform="rotate(-35 7.4 8.2)"/><circle cx="16.6" cy="9" r=".6" fill="#fff" opacity=".7"/>
     <path class="cg-twk" style="animation-delay:${dl}s" d="M16 14.6l.5 1.6 1.6.5-1.6.5-.5 1.6-.5-1.6-1.6-.5 1.6-.5z" fill="#fff"/></g>`};
 /* the grid as a picture: given symbols in gold, holes as faint slots, placed pieces as gems */
+/* 3D pieces (18 Dec, the owner: they already have the shading; give them depth): in the grid each piece stands a little proud of the board,
+   seen slightly from above: its edge, in two darker steps, shows below it */
+const cgDepth=(paths,X,Y,sc,op,heart)=>`<g transform="translate(${(X+.14).toFixed(2)} ${(Y+.7).toFixed(2)}) scale(${sc})" fill="${heart?'#4a1420':'#3e2a0c'}" opacity="${op}">${paths}</g><g transform="translate(${(X+.07).toFixed(2)} ${(Y+.36).toFixed(2)}) scale(${sc})" fill="${heart?'#8a2a3a':'#7a5416'}" opacity="${op}">${paths}</g>`;
+const cgPaths=sh=>`<path d="${(sh.match(/d="([^"]+)"/)||[])[1]||''}"/>${sh.includes('<circle')?sh.replace(/<path[^>]*>/g,''):''}`;
+/* the same piece as a little 3D object for the tray and the reward: its picture laid over darker copies of itself, one behind the other */
+function cgPiece3D(inner,n){n=n??(window.NINES_LITE?3:6);let h='<span class="p3d">';for(let k=n;k>=1;k--)h+=`<span class="p3l" style="--z:${k};--b:${(.28+.3*(1-k/n)).toFixed(2)}"><svg viewBox="-2 -2 28 28">${inner}</svg></span>`;return h+`<span class="p3t"><svg viewBox="-2 -2 28 28">${inner}</svg></span></span>`}
 function cgSVG(big){const gid=big?'cglB':'cglS',sol=cgSol(),c=cg(),H=new Set(cgHoles()),test=cgTest();let gld='',gems='',slots='',lit='';
   /* a sealed box (17 Dec): whole and right, its pieces glow softly, as if lit from within, over a warm glow in the box */
   const sb=new Set();if(!test)for(let b=0;b<9;b++){const hb=cgHoles().filter(k=>cgBox(k)===b);if(hb.length&&hb.every(k=>c.p[k]))sb.add(b)}   /* 18 Dec: a sealed box no longer glows (the owner found it restless); the loose pieces are the ones marked */
   for(let k=0;k<81;k++){const r=k/9|0,col=k%9,box=cgBox(k),v=sol[k],X=col*10+1.4,Y=r*10+1.4;
-    if(test||!H.has(k)){const sh=CSHP[v];gld+=`<g transform="translate(${X} ${Y}) scale(.3)" opacity="${box%2?.95:.6}"${sb.has(box)?' class="cg-on"':''}><path d="${(sh.match(/d="([^"]+)"/)||[])[1]||''}"/>${sh.includes('<circle')?sh.replace(/<path[^>]*>/g,''):''}</g>`}
-    else if(c.p[k]&&v!==8){const sh=CSHP[v];gld+=`<g transform="translate(${X} ${Y}) scale(.3)" opacity="${box%2?.95:.6}" class="cg-set${sb.has(box)?' cg-on':''}" data-k="${k}"><path d="${(sh.match(/d="([^"]+)"/)||[])[1]||''}"/>${sh.includes('<circle')?sh.replace(/<path[^>]*>/g,''):''}</g>`}   /* set, it is as if it had always been printed there */
-    else if(c.p[k])gems+=`<g transform="translate(${X-.92} ${Y-.72}) scale(.36)" class="cg-gem${sb.has(box)?' cg-on':''}" data-k="${k}">${cgGem(v,box,'cgg'+k+(big?'b':''))}</g>`;
+    if(test||!H.has(k)){const sh=CSHP[v];gld+=cgDepth(cgPaths(sh),X,Y,.3,box%2?.95:.6)+`<g transform="translate(${X} ${Y}) scale(.3)" opacity="${box%2?.95:.6}"${sb.has(box)?' class="cg-on"':''}><path d="${(sh.match(/d="([^"]+)"/)||[])[1]||''}"/>${sh.includes('<circle')?sh.replace(/<path[^>]*>/g,''):''}</g>`}
+    else if(c.p[k]&&v!==8){const sh=CSHP[v];gld+=cgDepth(cgPaths(sh),X,Y,.3,box%2?.95:.6)+`<g transform="translate(${X} ${Y}) scale(.3)" opacity="${box%2?.95:.6}" class="cg-set${sb.has(box)?' cg-on':''}" data-k="${k}"><path d="${(sh.match(/d="([^"]+)"/)||[])[1]||''}"/>${sh.includes('<circle')?sh.replace(/<path[^>]*>/g,''):''}</g>`}   /* set, it is as if it had always been printed there */
+    else if(c.p[k])gems+=cgDepth(cgPaths(CSHP[8]),X-.92+.55,Y-.72+.6,.3,1,true)+`<g transform="translate(${X-.92} ${Y-.72}) scale(.36)" class="cg-gem${sb.has(box)?' cg-on':''}" data-k="${k}">${cgGem(v,box,'cgg'+k+(big?'b':''))}</g>`;
     else if(c.q[k]){const w=c.q[k],x0=col*10+1,y0=r*10+1,e=8,l=2.3,ring=`<rect x="${x0}" y="${y0}" width="${e}" height="${e}" rx="1.4" class="cg-ring" fill="rgba(255,240,200,.07)" stroke="rgba(255,231,160,.35)" stroke-width=".35"/><path class="cg-corn" d="M${x0} ${y0+l}V${y0}H${x0+l}M${x0+e-l} ${y0}H${x0+e}V${y0+l}M${x0+e} ${y0+e-l}V${y0+e}H${x0+e-l}M${x0+l} ${y0+e}H${x0}V${y0+e-l}" fill="none" stroke="#ffe7a0" stroke-width=".75" stroke-linecap="round"/>`;   /* set loose (18 Dec): a faint frame with glowing corners: a piece that can still be moved */
       if(w===8)gems+=`<g class="cg-loose" data-k="${k}">${ring}<g transform="translate(${X-.92} ${Y-.72}) scale(.36)">${cgGem(8,box,'cgq'+k+(big?'b':''))}</g></g>`;
       else{const sh=CSHP[w];gems+=`<g class="cg-loose" data-k="${k}">${ring}<g transform="translate(${X} ${Y}) scale(.3)" fill="url(#${gid})"><path d="${(sh.match(/d="([^"]+)"/)||[])[1]||''}"/>${sh.includes('<circle')?sh.replace(/<path[^>]*>/g,''):''}</g></g>`}}
@@ -15708,12 +15822,20 @@ const Drift=(()=>{const cv=$('#drift');if(!cv)return{};if(!DRIFT_ON){cv.remove()
     g.globalAlpha=1;g.shadowBlur=0};
   size();addEventListener('resize',size);if(!reduced)raf=requestAnimationFrame(frame);else{last=-1e9;frame(performance.now());cancelAnimationFrame(raf)}
   return{size}})();
-function cgPieceShow(sym){const c=cg(),first=!c.first;const el=document.createElement('button');el.type='button';el.className='cg-piece'+(first?' first':'');
-  el.innerHTML=`<svg viewBox="-2 -2 28 28" aria-hidden="true">${cgGem(sym,sym===8?CG_ORDER[Math.min(8,cgDone())]:0,'cgp'+Date.now())}</svg><span>${first?'A piece of the cover! Tap it':'A piece for the cover'}</span>`;
-  el.setAttribute('aria-label','A piece for the cover\u2019s grid'+(first?': tap it to take it to the cover':''));document.body.appendChild(el);
-  if(S.sound&&ac())[1568,2093,2637].forEach((f,i)=>tone({f,t:i*.09,d:.6,g:.04,type:'triangle',wet:.5}));
-  const go=()=>{const r=el.getBoundingClientRect(),from=[r.left+r.width/2,r.top+r.height/2];el.remove();c.first=1;save();if(atFront){cgFly([sym],from);return}closeBook();setTimeout(()=>cgFly([sym]),1500)};   /* tapped, it flies into the cover's emblem */
-  el.addEventListener('click',e=>{e.stopPropagation();go()});if(!first)setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),600)},4500)}
+/* a piece for the cover's grid, won with a page (18 Dec, the owner: no words): it rises out of the middle of the page in a soft glow and
+   hovers there, bobbing; a tap and it goes off to be kept (a sparkle, a chime), into the cover's emblem if the cover is in sight */
+function cgPieceShow(sym){const c=cg();const el=document.createElement('button');el.type='button';el.className='cg-piece cg-rise';
+  el.innerHTML=`<i class="cg-halo" aria-hidden="true"></i>${cgPiece3D(cgGem(sym,sym===8?CG_ORDER[Math.min(8,cgDone())]:0,'cgp'+Date.now()),8)}`;
+  el.setAttribute('aria-label','A piece for the cover\u2019s grid');const gw=($('#gridwrap')||pageEl)?.getBoundingClientRect();if(gw?.width){el.style.left=(gw.left+gw.width/2)+'px';el.style.top=(gw.top+gw.height/2)+'px'}document.body.appendChild(el);
+  if(S.sound&&ac()){tone({f:587.33,d:1.4,g:.03,a:.15,type:'sine',wet:.8});tone({f:880,t:.25,d:1.2,g:.02,a:.2,type:'sine',wet:.85});noise({d:1,g:.01,type:'highpass',f:6000,a:.3,wet:.9})}
+  let gone=false;const go=()=>{if(gone)return;gone=true;const r=el.getBoundingClientRect(),from=[r.left+r.width/2,r.top+r.height/2];c.first=1;save();
+    if(atFront){el.remove();cgFly([sym],from);return}
+    if(S.sound&&ac())tone({f:1568,d:.4,g:.03,type:'triangle',wet:.5});
+    if(reduced){el.remove();return}el.classList.add('kept');el.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,-50%) scale(1.35)',opacity:1,offset:.25},{transform:'translate(-50%,calc(-50% - 120px)) scale(.2)',opacity:0}],{duration:650,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).onfinish=()=>el.remove();
+    for(let k=0;k<10;k++){const sp=document.createElement('i');sp.className='pay-spark';sp.style.left=from[0]+'px';sp.style.top=from[1]+'px';document.body.appendChild(sp);const a=k/10*6.283,d=26+Math.random()*24;sp.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(.3)`,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>sp.remove()}};
+  el.addEventListener('click',e=>{e.stopPropagation();go()});
+  /* it waits for the tap; if the page is left, it is kept all the same */
+  const watch=setInterval(()=>{if(!el.isConnected){clearInterval(watch);return}if(!opened||!G.done){clearInterval(watch);gone=true;c.first=1;save();el.classList.add('out');setTimeout(()=>el.remove(),500)}},500)}
 /* pieces flying into the cover's emblem (17 Dec): one after another from the middle of the screen (or from), each with a chime a step
    higher, sparkles where it lands, and a count (+12) growing beside the emblem; then the emblem glows */
 function cgFly(syms,from,done){const e=$('#emblem'),r=e&&e.offsetParent?e.getBoundingClientRect():null,to=r&&r.width?[r.left+r.width/2,r.top+r.height/2]:[innerWidth/2,innerHeight*.3];
@@ -15750,7 +15872,7 @@ function cgOpen(){const c=cg();closePops();disc('covergrid');const v=document.cr
      each in its own place, in rows centred in the tray. They slide and knock into each other, and glide back to their place */
   const B=[];let W=0,Hh=0,R=20,raf=0,last=0,sleepT=0;
   const mk=(sym,i)=>{const el=document.createElement('button');el.type='button';el.className='cg-p';el.dataset.i=i;el.setAttribute('aria-label','A piece');
-    el.innerHTML=`<svg viewBox="-2 -2 28 28">${cgGem(sym,CG_ORDER[Math.min(8,cgDone())],'cgt'+i+'_'+Date.now()%1e5)}</svg>`;felt.append(el);return el};
+    el.innerHTML=cgPiece3D(cgGem(sym,CG_ORDER[Math.min(8,cgDone())],'cgt'+i+'_'+Date.now()%1e5));felt.append(el);return el};
   const size=()=>{W=felt.clientWidth;Hh=felt.clientHeight;const n=Math.max(1,c.inv.length);let r=23;
     for(;r>12;r-=.5){const per=Math.max(1,Math.floor((W-8)/(r*2.3))),rows=Math.ceil(n/per);if(rows*r*2.3<=Hh-6)break}R=r};
   const homes=()=>{const n=B.length,per=Math.max(1,Math.floor((W-8)/(R*2.3))),rows=Math.ceil(n/per),gy=R*2.3,y0=Hh/2-(rows-1)*gy/2;
@@ -15802,14 +15924,21 @@ function cgOpen(){const c=cg();closePops();disc('covergrid');const v=document.cr
   const move=e=>{if(!dg||e.pointerId!==dg.id)return;if(!dg.moved&&Math.hypot(e.clientX-dg.sx,e.clientY-dg.sy)<7)return;
     if(!dg.moved){dg.moved=true;dg.b.drag=true;sel=B.indexOf(dg.b);restIndex();dg.el.classList.add('lift');cgTock()}
     const L=lifted(e),fr=felt.getBoundingClientRect();dg.b.x=L.x;dg.b.y=L.y;dg.el.style.transform=`translate(${(L.x-R).toFixed(1)}px,${(L.y-R).toFixed(1)}px) scale(1.25)`;
+    /* in the hand it tips with the motion, its edge showing (18 Dec) */
+    {const now=performance.now(),dt=Math.max(8,now-(dg.tt||now-16)),vx=(e.clientX-(dg.lx??e.clientX))/dt*16,vy=(e.clientY-(dg.ly??e.clientY))/dt*16;dg.lx=e.clientX;dg.ly=e.clientY;dg.tt=now;
+      dg.ry=(dg.ry||0)*.7+Math.max(-40,Math.min(40,vx*5))*.3;dg.rx=(dg.rx||0)*.7+Math.max(-30,Math.min(30,-vy*4))*.3;dg.el.style.setProperty('--ry',dg.ry.toFixed(1)+'deg');dg.el.style.setProperty('--rx',(22+dg.rx).toFixed(1)+'deg')}
     const sl=slotFor(fr.left+L.x,fr.top+L.y,dg.b.sym);board.querySelectorAll('.cg-slot.hov').forEach(x=>{if(x!==sl)x.classList.remove('hov')});sl?.classList.add('hov')};
   felt.addEventListener('pointermove',move);v.addEventListener('pointermove',e=>{if(dg&&!felt.contains(e.target))move(e)});
-  const drop=e=>{if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;if(!d.moved)return;d.el.classList.remove('lift');board.querySelectorAll('.cg-slot.hov').forEach(x=>x.classList.remove('hov'));d.el.dataset.nc=String(performance.now()+400);
+  const drop0=el=>{el?.style.removeProperty('--ry');el?.style.removeProperty('--rx')};
+  const drop=e=>{if(dg)drop0(dg.el);if(!dg||e.pointerId!==dg.id)return;const d=dg;dg=null;if(!d.moved)return;d.el.classList.remove('lift');board.querySelectorAll('.cg-slot.hov').forEach(x=>x.classList.remove('hov'));d.el.dataset.nc=String(performance.now()+400);
     const L=lifted(e),fr=felt.getBoundingClientRect(),sl=slotFor(fr.left+L.x,fr.top+L.y,d.b.sym);const from=d.el.getBoundingClientRect();d.b.drag=false;
     if(sl&&place(+sl.dataset.k,B.indexOf(d.b),from))return;
     d.b.x=Math.max(R,Math.min(W-R,L.x));d.b.y=Math.min(Hh-R,L.y);d.b.vx=d.b.vy=0;put(d.b);wake()};   /* not here: back it glides to its place in the tray */
   felt.addEventListener('pointerup',drop);felt.addEventListener('pointercancel',drop);v.addEventListener('pointerup',e=>{if(dg&&!felt.contains(e.target))drop(e)});
-  v.addEventListener('click',e=>{const p=e.target.closest('.cg-p');if(p){if(+(p.dataset.nc||0)>performance.now())return;sel=+p.dataset.i;cgTock();restIndex();B[sel]?.el.querySelector('svg')?.animate([{transform:'translateY(0) scale(1)'},{transform:'translateY(-5px) scale(1.2)',offset:.4},{transform:'translateY(-3px) scale(1.1)'}],{duration:240,easing:'cubic-bezier(.3,1.4,.5,1)'});return}   /* 18 Dec: it lifts where it is (it used to slide off down-right, the scale pulling it from its corner) */
+  /* 18 Dec (the owner, on a phone): a touch the browser takes back (a cancel, or the capture lost) left a piece dragged out of the grid
+     hanging in the air. Now it is let go as if dropped: set if it is over its square, else back into the tray */
+  const lost=e=>{if(dgL&&e.pointerId===dgL.id)dgL=null;if(dg&&e.pointerId===dg.id)drop(e)};v.addEventListener('pointercancel',lost);v.addEventListener('lostpointercapture',lost);
+  v.addEventListener('click',e=>{const p=e.target.closest('.cg-p');if(p){if(+(p.dataset.nc||0)>performance.now())return;sel=+p.dataset.i;cgTock();restIndex();B[sel]?.el.querySelector('.p3d')?.animate([{scale:'1'},{scale:'1.25'},{scale:'1'}],{duration:240,easing:'cubic-bezier(.3,1.4,.5,1)'});return}   /* 18 Dec: it lifts where it is (it used to slide off down-right, the scale pulling it from its corner) */
     if(+(v.dataset.nc||0)>performance.now())return;const lo=e.target.closest('.cg-loose');if(lo&&board.contains(lo)){unplace(+lo.dataset.k);return}
     const slot=e.target.closest('.cg-slot');if(slot&&sel>=0){place(+slot.dataset.k,sel);return}
     if(e.target===v||e.target.closest('.cg-x')){cancelAnimationFrame(raf);v.remove();cgApply()}})}
@@ -16020,7 +16149,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('pointerdown',e=>{
   const ant=e.target.closest?.('#tvAnt');if(ant){const r=ant.getBoundingClientRect();if((e.clientX-r.left)/r.width<.5&&hcSpot('tv:antenna-left',e,{dy:-10})){e.stopImmediatePropagation();e.preventDefault()}return}   /* the television's left antenna */
   const pc=e.target.closest?.('.popcorn');if(pc&&!e.target.closest('.fly')){if(hcSpot('tv:popcorn',pc,{dy:-30})){e.stopImmediatePropagation();e.preventDefault()}return}
-  if(typeof atBack!=='undefined'&&atBack&&S.toy){const tb=$('#toybox');if(tb&&!tb.hidden){const r=tb.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&(S.toy!=='perch'||Toys.onFish(e.clientX,e.clientY))&&hcSpot('back:'+S.toy,e)){e.stopImmediatePropagation();e.preventDefault()}}}},true);   /* the perch (or the star) behind the instrument */
+  if(typeof atBack!=='undefined'&&atBack&&S.toy&&!$('#toybox')?.classList.contains('tb-batt')){const tb=$('#toybox');if(tb&&!tb.hidden){const r=tb.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&(S.toy!=='perch'||Toys.onFish(e.clientX,e.clientY))&&hcSpot('back:'+S.toy,e)){e.stopImmediatePropagation();e.preventDefault()}}}},true);   /* the perch (or the star) behind the instrument */
 function steam(n=10){if(reduced)return;if(NINES_LITE)n=Math.ceil(n/2);const b=board.getBoundingClientRect(),st=$('#stage').getBoundingClientRect();
   for(let k=0;k<n;k++){const e=document.createElement('i');e.className='steam';const x=b.left-st.left+b.width*(.15+Math.random()*.7),y=b.top-st.top+4;
     e.style.left=x+'px';e.style.top=y+'px';const sz=5+Math.random()*7;e.style.width=e.style.height=sz+'px';$('#stage').appendChild(e);
@@ -16073,7 +16202,9 @@ function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset
   const sb=$('#sndBtn'),si=S.sound?'snd':'mute';if(sb._i!==si){sb.innerHTML=spr(si);sb._i=si}
   sb.setAttribute('aria-label',S.sound?'Sound on':'Sound off');
 }
-function fitHead(){const h=pageEl.querySelector('.head');if(!h)return;h.classList.remove('snug','snugger');const over=()=>[...h.querySelectorAll('#hChap,#hDiff')].some(e=>e.scrollWidth>e.clientWidth+1);if(over()){h.classList.add('snug');if(over())h.classList.add('snugger')}}
+function fitHead(){const h=pageEl.querySelector('.head');if(!h)return;h.classList.remove('snug','snugger','lv-flow');const over=()=>[...h.querySelectorAll('#hChap,#hDiff')].some(e=>e.scrollWidth>e.clientWidth+1);if(over()){h.classList.add('snug');if(over())h.classList.add('snugger')}
+  /* the hearts sit in the very middle (18 Dec); on a page too narrow for that, they go back in line between the two words */
+  const lv=h.querySelector('#lives'),ch=h.querySelector('#hChap'),df=h.querySelector('#hDiff');if(lv&&ch&&df&&lv.offsetWidth){const a=lv.getBoundingClientRect(),c=ch.getBoundingClientRect(),d=df.getBoundingClientRect();if(c.right+4>a.left||d.left-4<a.right)h.classList.add('lv-flow')}}
 function renderHead(){
   versoBadge();
   if(playMode==='daily'&&dailyKey){const d=dailyInfo(dailyKey);$('#hChap').textContent=d.title;$('#hChap').title=d.title;$('#hDiff').textContent=d.card?'':CH[d.diff][0];$('#fPage').textContent=d.card?(S.pages?.[dailyKey.slice(5)]?.title||'A card'):giftKey(dailyKey)?'A gift':TVGame.key(dailyKey)?TVGame.spellName:shortDate(dailyKey);fitHead();return}
@@ -16332,7 +16463,8 @@ function showArt(anim,note){clearArt();const a=artFor();if(!a)return;const col=P
   col.forEach((c,i)=>{if(!c)return;const el=cells[i];el.style.setProperty('--px',c);el.style.setProperty('--pd',grow?(Math.hypot(RW[i]-4,CL[i]-4)*.12+Math.random()*.14).toFixed(2)+'s':'0s');el.classList.add('pxl');if(PixArt.dark(c))el.classList.add('pxd');if(grow){el.classList.remove('pxa');void el.offsetWidth;el.classList.add('pxa');pops.push({t:parseFloat(el.style.getPropertyValue('--pd'))+.2,v:G.vals[i]||G.sol?.[i],light:!PixArt.dark(c)})}});
   if(grow)sfx.fill?.(pops);   /* each square's own little pluck as it takes its colour */
   gridEl.setAttribute('aria-description','Picture: '+a.n+(a.m?', '+a.m:''));
-  if(!anim&&playMode==='book'&&(S.block||'nines')==='nines'&&!S.rw?.[S.page??1]&&cgUnlocked('shelf'))setTimeout(()=>{if(G.done&&!G.failed&&playMode==='book')giftSticker(S.page??1)},700);   /* on a fresh solve the sticker is the first of the rewards (rewardsInTurn) */
+  /* 18 Dec (the owner): passing a solved page whose sticker is still unclaimed does nothing by itself: the sticker is fetched from the
+     picture on the page's quotes page (pageSticker), by the player */
   if(!anim)return;const gift=playMode==='book'&&(S.block||'nines')==='nines'&&!S.rw?.[S.page??1];if(gift&&!note)return;   /* with a sticker to come, the picture is told about on the sticker's card */
   const cap=document.createElement('div');cap.className='px-cap';cap.innerHTML=gift?`<span>${note}</span>`:`<b>${a.n}</b>${a.m?`<i>${a.m}</i>`:''}${note?`<span>${note}</span>`:''}`;$('#gridwrap').appendChild(cap);setTimeout(()=>{cap.classList.add('out');setTimeout(()=>cap.remove(),700)},5600)}
 /* the page's sticker, handed over: shards of a low-poly gem fly together, the gem turns and opens on the sticker; a tap takes it to the drawer */
@@ -16359,7 +16491,7 @@ function giftSticker(p,tries=0,done){const fin=()=>{const f=done;done=null;f?.()
   const N=12,shards=Array.from({length:N},(_,i)=>{const a0=i/N*360,a1=(i+1)/N*360,r=a=>[50+48*Math.sin(a*Math.PI/180),50-48*Math.cos(a*Math.PI/180)];const[p0,p1]=[r(a0),r(a1)];
     return`<i class="sh" style="--c:${i%3?i%3===1?'#f6dc8a':'#e9c46a':'#fff3c8'};clip-path:polygon(50% 50%,${p0[0].toFixed(1)}% ${p0[1].toFixed(1)}%,${p1[0].toFixed(1)}% ${p1[1].toFixed(1)}%)"></i>`}).join('');
   const inner=Array.from({length:6},(_,i)=>{const r=a=>[50+30*Math.sin(a*Math.PI/180),50-30*Math.cos(a*Math.PI/180)],p0=r(i*60+15),p1=r(i*60+75);return`<i class="sh in" style="--c:${i%2?'#fff1b8':'#f3d27a'};clip-path:polygon(50% 50%,${p0[0].toFixed(1)}% ${p0[1].toFixed(1)}%,${p1[0].toFixed(1)}% ${p1[1].toFixed(1)}%)"></i>`}).join('');
-  v.innerHTML=`<div class="g-rays" aria-hidden="true"></div><div class="g-stage"><div class="g-gem">${shards}${inner}<div class="g-face">${stickSVG(st)}</div><div class="g-back" aria-hidden="true"></div></div></div><div class="g-cap"><b>${st.name}</b>${art?.d?`<p class="g-desc">${art.d}</p>`:''}<span class="g-tap">a sticker for page ${p} · tap to take it</span></div>`;tightShards(v);
+  v.innerHTML=`<div class="g-rays" aria-hidden="true"></div><div class="g-stage"><div class="g-gem">${shards}${inner}<div class="g-face">${stickSVG(st)}</div><div class="g-back" aria-hidden="true"></div></div></div><div class="g-cap"><b>${st.name}</b>${art?.d?`<p class="g-desc">${art.d}</p>`:''}<span class="g-tap"></span></div>`;tightShards(v);   /* 18 Dec: no 'tap to take it' line; the span stays for the Later / Stick it buttons */
   document.body.appendChild(v);sfx.coin?.();
   if(!reduced){v.querySelectorAll('.sh').forEach((sh,i)=>{const a=Math.random()*Math.PI*2,d=160+Math.random()*160;sh.animate([{transform:`translate3d(${Math.cos(a)*d}px,${Math.sin(a)*d}px,${-200+Math.random()*400}px) rotate3d(${Math.random()},${Math.random()},${Math.random()},${200+Math.random()*400}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:900+i*35,easing:'cubic-bezier(.2,.9,.25,1)',fill:'both'})});
     v.querySelector('.g-gem').animate([{transform:'rotateY(0deg) rotateX(14deg)'},{transform:'rotateY(720deg) rotateX(0deg)'}],{duration:2200,easing:'cubic-bezier(.3,.1,.2,1)',fill:'both'});
@@ -16746,10 +16878,10 @@ coverEl.addEventListener('click',e=>{if(introOn()){e.preventDefault();return}
 function claspHint(){{const st=coverEl.querySelector('.strap');if(st&&!st.querySelector('.clasp-star'))st.insertAdjacentHTML('beforeend','<i class="clasp-star" aria-hidden="true"></i>')}let seen=0;try{seen=+localStorage.getItem('bookOfNines.clasp')||0}catch(e){}if(seen||opened)return;const st=coverEl.querySelector('.strap');if(!st)return;
   try{localStorage.setItem('bookOfNines.clasp','1')}catch(e){}st.classList.add('glow');setTimeout(()=>st.classList.remove('glow'),4200)}
 {const t0=performance.now(),iv=setInterval(()=>{if(opened||performance.now()-t0>40000){clearInterval(iv);return}if(!introOn()&&!coverEl.hidden&&!document.querySelector('.veil')){clearInterval(iv);setTimeout(claspHint,500)}},300)}
-function closeBook(){setTimeout(mediaPlace,1900);
+function closeBook(instant){setTimeout(mediaPlace,1900);
   if(!opened||flipping)return;dropFront();if(immersed)setImmersed(false);if(playMode==='daily'){stash();loadPage((S.page??1),true)}else if(playMode==='multi'){leaveMatch();loadPage((S.page??1),true)}opened=false;closePops();const gen=++bookGen;if(stickering)renderStickers();
-  if(S.sound){ac();sfx.creak()}
-  const dur=reduced?10:1000;
+  if(S.sound&&!instant){ac();sfx.creak()}
+  const dur=reduced||instant?10:1000;
   coverEl.getAnimations().forEach(a=>a.cancel());coverEl.hidden=false;
   board.classList.add('opening');board.classList.add('shut');
   coverEl.animate([{transform:'rotateY(-180deg)',opacity:isRow()?1:0},{transform:'rotateY(-110deg)',opacity:1,offset:.45},{transform:'rotateY(0deg)',opacity:1}],{duration:dur,easing:'cubic-bezier(.55,.05,.3,1)',fill:'forwards'});
@@ -20373,14 +20505,14 @@ addEventListener('resize',()=>requestAnimationFrame(fitCredits));
 /* inside the instrument: when the save page is open and the instrument has slid away, its compartment shows what really
    does the sums (toys.js). A prototype, chosen in the Design panel. */
 const toybox=$('#toybox');
-function toyShow(){if(!S.toy||typeof Toys==='undefined'||!cgUnlocked('credits')){toyHide();return}const tc=$('.tcell');
+function toyShow(){if(typeof Toys==='undefined'){toyHide();return}const tc=$('.tcell');const kind=S.toy&&cgUnlocked('credits')?S.toy:'battery';   /* 18 Dec: never missing; with no toy, the battery alone */
   const tl=$('#tools');   /* exactly where the instrument sits, so its back panel is under it */
   Object.assign(toybox.style,{left:tc.offsetLeft+tl.offsetLeft+'px',top:tc.offsetTop+tl.offsetTop+'px',width:tl.offsetWidth+'px',height:tl.offsetHeight+'px'});
-  toybox.dataset.name=S.toy==='seahorse'?'the thinking star':'the reckoning fish';
+  toybox.dataset.name=kind==='battery'?'the battery':kind==='seahorse'?'the thinking star':'the reckoning fish';toybox.classList.toggle('tb-batt',kind==='battery');
   /* the record keeps to the page's half of the book; the compartment has the instrument's */
   const pc=$('.pcell');  backCover.style.setProperty('--svx',pc.offsetLeft+'px');backCover.style.setProperty('--svy',pc.offsetTop+'px');backCover.style.setProperty('--svw',pc.offsetWidth+'px');backCover.style.setProperty('--svh',pc.offsetHeight+'px');
   backCover.classList.add('with-toy');requestAnimationFrame(fitCredits);
-  toybox.hidden=false;Toys.start(toybox.querySelector('canvas'),S.toy,{still:reduced});if(S.toy==='perch')setTimeout(()=>{if(atBack&&!toybox.hidden)disc('fish')},900);setTimeout(()=>{if(atBack&&!toybox.hidden)toyHum.start()},700);nlog('toy','shown: '+S.toy)}
+  toybox.hidden=false;Toys.start(toybox.querySelector('canvas'),kind,{still:reduced||kind==='battery'});if(kind==='perch')setTimeout(()=>{if(atBack&&!toybox.hidden)disc('fish')},900);if(kind!=='battery')setTimeout(()=>{if(atBack&&!toybox.hidden)toyHum.start()},700);nlog('toy','shown: '+kind)}
 function toyHide(){toyHum.stop();backCover.classList.remove('with-toy');if(toybox.hidden)return;toybox.hidden=true;if(typeof Toys!=='undefined')Toys.stop()}
 /* the reckoning fish's gearbox, heard: soft ticks of little brass teeth meshing, a faint 9-volt motor purr under them; it winds up
    with the fish and settles to a quiet, even, pleasant clockwork (17 Dec) */
@@ -20420,13 +20552,70 @@ function openSave(instant){   /* instant: laid out at once, under the back cover
 /* from the back of the book, on to the save page: the book opens and turns to its last page */
 function backToSave(){if(opened)return;
   if(reduced){coverEl.classList.remove('turned');renderStickers();openBook();const t0=performance.now(),w=()=>{if(opened&&!flipping&&!atFront){openSave();return}if(performance.now()-t0<6000)setTimeout(w,120)};setTimeout(w,400);return}
-  /* 17 Dec: no detour by the front. The save page is laid out under the back cover at once; the book eases to the left, and the back
-     cover swings open on its spine (on the right, seen from the back) and is gone, and the book settles back */
-  const gen=openPrep();openSave(true);const W=coverEl.clientWidth,dx=-Math.round(W*.1),D=1500;coverEl.style.transformOrigin='100% 50%';
-  board.animate([{translate:'0 0'},{translate:`${dx}px 0`,offset:.2},{translate:`${dx}px 0`,offset:.72},{translate:'0 0'}],{duration:D,easing:'cubic-bezier(.45,.05,.35,1)'});
-  const a=coverEl.animate([{transform:'rotateY(0deg)',opacity:1},{transform:'rotateY(0deg)',opacity:1,offset:.18},{transform:'rotateY(120deg)',opacity:1,offset:.66},{transform:'rotateY(180deg)',opacity:0}],{duration:D,easing:'cubic-bezier(.42,0,.3,1)',fill:'forwards'});
-  a.onfinish=()=>{if(gen!==bookGen)return;coverEl.hidden=true;a.cancel();coverEl.style.transformOrigin='';coverEl.classList.remove('turned');coverEl.setAttribute('aria-label','Open the book');renderStickers();
-    board.classList.remove('opening');board.style.transitionDuration='';if(S.sound){bell(587.33,0,.09);tone({f:1174.66,type:'square',g:.03,d:.12,t:.05})}}}
+  /* 18 Dec (the owner): the book first moves to the left, so its spine (on the right, seen from the back) comes to the middle; then
+     the back cover swings open on it to the right, and the binder's record is on its inside; then the record comes to the middle, the
+     rest of the book going off to the left. Played by a stand-in (bkSpread); the real book is set to the save page under it at once */
+  const gen=openPrep();openSave(true);fitCredits();const sp=bkSpread(true);coverEl.hidden=true;coverEl.classList.remove('turned');coverEl.setAttribute('aria-label','Open the book');renderStickers();
+  board.classList.remove('opening');board.style.transitionDuration='';sp.run(()=>{if(gen!==bookGen)return;if(S.sound){bell(587.33,0,.09);tone({f:1174.66,type:'square',g:.03,d:.12,t:.05})}})}
+/* the stand-in for the back cover opening onto the binder's record (open) or shutting again (!open): the book block with its last page,
+   and the back cover as a board with two faces, the outside of the back and the record. Sized to the cover; the real book is hidden
+   while it plays. Opening: slide half a book left, swing the cover open on the spine, slide on so the record is in the middle.
+   Shutting: the cover swings shut where it is (the book off to the left), then the closed book slides to the middle */
+function bkSpread(open){const B=backCover.getBoundingClientRect(),C0=coverEl.getBoundingClientRect(),C=C0.width?C0:{left:B.left-4,top:B.top-4,width:B.width+8,height:B.height+8},W=C.width,H=C.height;   /* the cover is hidden on the save page: it is the board's size and a little more */
+  const box=document.createElement('div');box.className='bk-spread';Object.assign(box.style,{left:C.left+'px',top:C.top+'px',width:W+'px',height:H+'px'});
+  /* the inside of the book seen from behind, as a model (18 Dec, the owner): the front board at the bottom; on it, where they sit when the book
+     is open but mirrored (it is seen from the back), the back of the page block (its last leaf, the grid faintly through it, the leaves'
+     edges for its thickness) and the back of the instrument (a walnut panel, brass screws, a maker's plate, vent slots), each a box with
+     its sides; the back cover carries the record and closes over them */
+  const blk=bkInside(W,H,B,C);
+  const lid=document.createElement('div');lid.className='bk-lid';const cf=coverEl.querySelector('.cf');
+  const out=document.createElement('div');out.className='cover bk-face turned';const was=coverEl.classList.contains('turned');coverEl.classList.add('turned');renderStickers();const c=cf.cloneNode(true);if(!was){coverEl.classList.remove('turned');renderStickers()}
+  c.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));c.style.transform='none';c.style.boxShadow=getComputedStyle(cf).boxShadow;out.append(c);   /* the board's own edge, not the paper edges a cover outside the book would draw (they showed at the spine) */
+  const inn=document.createElement('div');inn.className='bk-in';   /* the record as it is: the whole board copied, ids and all, so its own styles hold (it is gone in two seconds) */
+  const was2=backCover.hidden,wasEnd=board.classList.contains('at-end');backCover.hidden=false;board.classList.add('at-end');const bc=board.cloneNode(true);backCover.hidden=was2;board.classList.toggle('at-end',wasEnd);
+  bc.querySelector('#cover')?.remove();bc.querySelectorAll('.bk3d,.bk-spread').forEach(e=>e.remove());
+  bc.querySelectorAll('textarea').forEach(t=>{const o=document.getElementById(t.id);if(o)t.value=o.value});bc.style.visibility='visible';
+  {const src=[...board.querySelectorAll('canvas')],dst=[...bc.querySelectorAll('canvas')],cp=()=>{if(!bc.isConnected)return;dst.forEach((cv,k)=>{try{const o=src[k];if(cv.width!==o.width||cv.height!==o.height){cv.width=o.width;cv.height=o.height}cv.getContext('2d').clearRect(0,0,cv.width,cv.height);cv.getContext('2d').drawImage(o,0,0)}catch(e){}});requestAnimationFrame(cp)};requestAnimationFrame(cp)}   /* the toy as it plays */
+  Object.assign(bc.style,{position:'absolute',left:(B.left-C.left)+'px',top:(B.top-C.top)+'px',width:B.width+'px',height:B.height+'px',margin:0,transform:'none',translate:'none'});inn.append(bc);
+  /* the back cover is a board, with its thickness: the outside a little above the hinge line, the record a little below, its three free edges */
+  const ow=document.createElement('div');ow.className='bk-ow';ow.style.transform='translateZ(2px)';ow.append(out);inn.style.transform='rotateY(180deg) translateZ(1px)';   /* the cover's own styles keep its transform; the wrapper lifts it */
+  const lidE=`<i class="bk-le" style="left:0;top:0;width:3px;height:100%;transform-origin:0 50%;transform:translateZ(-1px) rotateY(-90deg)"></i><i class="bk-le" style="left:0;top:0;width:100%;height:3px;transform-origin:50% 0;transform:translateZ(-1px) rotateX(90deg)"></i><i class="bk-le" style="left:0;top:100%;width:100%;height:3px;transform-origin:50% 0;transform:translateZ(-1px) rotateX(90deg)"></i>`;
+  lid.append(ow,inn);lid.insertAdjacentHTML('beforeend',lidE);box.append(blk,lid);document.body.append(box);
+  const hide=[board,coverEl];hide.forEach(e=>e.style.visibility='hidden');
+  const run=fin=>{const D=open?2300:2100,E='cubic-bezier(.45,.05,.35,1)';let an;
+    if(open){box.animate([{translate:'0 0'},{translate:`${-W/2}px 0`,offset:.26},{translate:`${-W/2}px 0`,offset:.7},{translate:`${-W}px 0`}],{duration:D,easing:E,fill:'forwards'});
+      an=lid.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(0deg)',offset:.26},{transform:'translateZ(30px) rotateY(95deg)',offset:.5},{transform:'rotateY(180deg)',offset:.74},{transform:'rotateY(180deg)'}],{duration:D,easing:'ease-in-out',fill:'forwards'});
+      if(S.sound&&ac()){setTimeout(()=>sfx.slide?.(),40);setTimeout(()=>sfx.creak?.(),D*.3);setTimeout(()=>tone({f:70,f2:46,g:.22,d:.22,wet:.25}),D*.72);setTimeout(()=>sfx.slide?.(),D*.74)}}
+    else{   /* 18 Dec (the owner): the open book first moves to the right, the inside of the book coming to the middle, the record going off to
+         the right; then the back cover swings shut over to the left, onto it, and the closed book is where it belongs */
+      const D2=2400;box.style.translate=`${-W}px 0`;lid.style.transform='rotateY(180deg)';
+      box.animate([{translate:`${-W}px 0`},{translate:'0 0',offset:.4},{translate:'0 0'}],{duration:D2,easing:E,fill:'forwards'});
+      an=lid.animate([{transform:'rotateY(180deg)'},{transform:'rotateY(180deg)',offset:.44},{transform:'translateZ(30px) rotateY(95deg)',offset:.66},{transform:'rotateY(0deg)',offset:.9},{transform:'rotateY(0deg)'}],{duration:D2,easing:'ease-in-out',fill:'forwards'});
+      if(S.sound&&ac()){setTimeout(()=>sfx.slide?.(),40);setTimeout(()=>sfx.creak?.(),D2*.46);setTimeout(()=>tone({f:72,f2:44,g:.3,d:.26,wet:.25}),D2*.9)}}
+    an.onfinish=()=>{hide.forEach(e=>e.style.visibility='');box.remove();if(!open)bookDust(coverEl);fin&&fin()}};
+  return{run}}
+function bkInside(W,H,B,C){const blk=document.createElement('div');blk.className='bk-blk';
+  const T=Math.max(16,Math.round(W*.15)),bx=B.left-C.left,by=B.top-C.top;   /* the closed book's thickness, as when it turns over (bookBack) */
+  const pc=$('.pcell'),tc=$('.tcell'),tl=$('#tools');
+  const r=(x,y,w,h)=>({x:W-(bx+x+w),y:by+y,w,h});   /* where it lies on the board, mirrored left to right */
+  const P=pc?r(pc.offsetLeft,pc.offsetTop,pc.offsetWidth,pc.offsetHeight):r(W*.08,H*.06,W*.84,H*.58),I=tc&&tl?r(tc.offsetLeft+tl.offsetLeft,tc.offsetTop+tl.offsetTop,tl.offsetWidth,tl.offsetHeight):r(W*.08,H*.68,W*.84,H*.26);
+  const cube=(cls,q,d,face,side,top)=>`<div class="bk-cube ${cls}" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px">
+    <i class="bk-cf" style="transform:translateZ(${d}px)">${face}</i>
+    <i class="bk-cs ${side}" style="width:${d}px;left:0;transform-origin:0 50%;transform:rotateY(-90deg)"></i><i class="bk-cs ${side}" style="width:${d}px;left:${q.w}px;transform-origin:0 50%;transform:rotateY(-90deg)"></i>
+    <i class="bk-cs bk-ch ${top}" style="height:${d}px;top:0;transform-origin:50% 0;transform:rotateX(90deg)"></i><i class="bk-cs bk-ch ${top}" style="height:${d}px;top:${q.h}px;transform-origin:50% 0;transform:rotateX(90deg)"></i></div>`;
+  const dp=Math.round(T*.5),di=Math.round(T*.42);
+  const plate=`<span class="bk-plate"><b>No. 9</b><small>Tea Story</small></span>`,vents=`<span class="bk-vents">${'<i></i>'.repeat(7)}</span>`,screws=['tl','tr','bl','br'].map(k=>`<i class="bk-screw ${k}"></i>`).join('');
+  /* seen from the back the spine is on the right: leather the whole depth of the book, from the front board to the back cover's hinge, so the
+     leaves never show there; the fore-edge, the leaves' cut edges between the boards, is on the left */
+  const sideZ=`transform-origin:0 50%;transform:translateZ(${-T+3}px) rotateY(-90deg)`;
+  blk.innerHTML=`<i class="bk-fboard" style="transform:translateZ(${-T+3}px)"></i><i class="bk-spn" style="left:${W}px;width:${T-4}px;${sideZ}"></i><i class="bk-fore" style="left:0;width:${T-4}px;${sideZ}"></i>`
+    +cube('bk-pblock',P,dp,`<span class="bk-ghost"></span><span class="bk-pno">- ${S.page} -</span>`,'bk-leaves','bk-leaves')
+    +cube('bk-iblock',I,di,`${screws}${plate}${vents}`,'bk-wood','bk-wood');
+  blk.style.setProperty('--bkz',(-T+3)+'px');return blk}
+/* from the save page back to the back of the book: the back cover shuts first (the book is off to the left), then the closed book comes
+   to the middle, its back up (18 Dec, the owner) */
+function saveToBack(){if(!atBack||saveFlipping)return;if(reduced){closeSave();setTimeout(()=>{closeBook();setTimeout(()=>bookBack(true),400)},200);return}
+  const sp=bkSpread(false);closeSave(true);closeBook(true);coverEl.classList.add('turned');coverEl.setAttribute('aria-label','The back of the book');renderStickers();sp.run()}
 /* the dust that puffs out from under the book when it is set down (17 Dec): soft motes behind it, pushed out past its edges, rising a
    little and settling as they fade */
 function bookDust(el){if(reduced||!el?.parentNode)return;const W=el.clientWidth,H=el.clientHeight,box=document.createElement('div');box.className='bk-dust';
@@ -20464,9 +20653,9 @@ function bookBack(show){if(!!show===coverEl.classList.contains('turned'))return;
   {const tick=()=>{if(!card.isConnected)return;if((an.currentTime||0)>=D*.93){bookDust(coverEl);return}requestAnimationFrame(tick)};requestAnimationFrame(tick)}   /* set down: a puff of dust from under it, on the animation's own clock */
   const end=()=>{if(!card.isConnected)return;swap();card.remove();sh.remove();coverEl.classList.remove('bk-flip');bd?.classList.remove('bk-flip')};an.onfinish=end;an.oncancel=end}
 {const bc=$('#backCover');let sx=0,sy=0,on=false;bc.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY},true);
-  bc.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=sx-e.clientX,dy=e.clientY-sy;if(dx>70&&Math.abs(dy)<dx*.6&&atBack&&!e.target.closest('textarea,input,button,.cr-in a')){closeSave();setTimeout(()=>{closeBook();setTimeout(()=>bookBack(true),1300)},700)}},true)}
-function closeSave(){
-  if(!atBack||saveFlipping)return;saveFlipping=true;const dur=reduced?10:520,leaves=reduced?0:6,gap=80;sfx.flip();
+  bc.addEventListener('pointerup',e=>{if(!on)return;on=false;const dx=sx-e.clientX,dy=e.clientY-sy;if(dx>70&&Math.abs(dy)<dx*.6&&atBack&&!e.target.closest('textarea,input,button,.cr-in a')){saveToBack()}},true)}
+function closeSave(instant){
+  if(!atBack||saveFlipping)return;saveFlipping=true;const q=reduced||instant,dur=q?10:520,leaves=q?0:6,gap=80;if(!instant)sfx.flip();
   // the pages come back from the left, last one first, and land on the instrument
   for(let k=0;k<leaves;k++){
     const fl=k===leaves-1?pageEl.cloneNode(true):document.createElement('div');if(k===leaves-1){fl.removeAttribute('id');fl.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'))}
@@ -20476,8 +20665,8 @@ function closeSave(){
     an.onfinish=()=>{if(k===leaves-1)board.classList.remove('at-end');fl.remove()};   // the page itself shows the moment its leaf lands
   }
   const tc=$('.tcell');tc.classList.remove('folded');
-  if(!reduced){tc.animate([{transform:'translateX(-118%) rotate(-3deg)'},{transform:'translateX(1.5%) rotate(.4deg)',offset:.82},{transform:'translateX(0) rotate(0deg)'}],{duration:560,easing:'cubic-bezier(.2,.9,.3,1)',fill:'forwards'}).onfinish=()=>tc.getAnimations().forEach(a=>a.cancel());setTimeout(()=>sfx.fitted(),430)}
-  if(reduced||!leaves)board.classList.remove('at-end');
+  if(!q){tc.animate([{transform:'translateX(-118%) rotate(-3deg)'},{transform:'translateX(1.5%) rotate(.4deg)',offset:.82},{transform:'translateX(0) rotate(0deg)'}],{duration:560,easing:'cubic-bezier(.2,.9,.3,1)',fill:'forwards'}).onfinish=()=>tc.getAnimations().forEach(a=>a.cancel());setTimeout(()=>sfx.fitted(),430)}
+  if(q||!leaves)board.classList.remove('at-end');
   setTimeout(()=>{backCover.hidden=true;atBack=false;saveFlipping=false;toyHide()},dur+leaves*gap+20);
 }
 /* swipe to the right on the back cover closes it */
@@ -20519,10 +20708,10 @@ const versoArt=p=>isVol(S.block||'nines')?PixArt.getV(volNo(),p):null;
 function pxMini(a){let d='';PixArt.cells(a).forEach((c,i)=>{if(c)d+=`<rect x="${i%9}" y="${i/9|0}" width="1.02" height="1.02" fill="${pxTint(c)}"/>`});return`<svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">${d}</svg>`}
 function versoPx(p){const a=versoArt(p);if(!a||!(isVol(S.block||'nines')?S.solved:ninesSolved())[p])return'';return`<button type="button" class="vpx" data-vpx="${p}" aria-label="The picture of page ${p}: ${escH(a.n)}. Show it">${pxMini(a)}</button>`}
 function pageSticker(p,st,a){const v=document.createElement('div');v.className='gift3d again';v.setAttribute('role','dialog');v.setAttribute('aria-label',`The sticker of page ${p}: ${st.name}.`);v.tabIndex=0;
-  v.innerHTML=`<div class="g-rays" aria-hidden="true"></div><div class="g-stage"><div class="g-face">${stickSVG(st)}</div></div><div class="g-cap"><b>${escH(st.name)}</b>${a?.d?`<p class="g-desc">${escH(a.d)}</p>`:''}<span class="g-tap">${cgUnlocked('shelf')?'<button type="button" class="g-btn g-take">Take it</button>':'<button type="button" class="g-btn g-leave">Leave it</button>'}<button type="button" class="g-btn g-now">Stick it now</button></span></div>`;   /* no drawer before the commode shelf: then the sticker is left on the page, to be fetched later (17 Dec) */
+  v.innerHTML=`<div class="g-rays" aria-hidden="true"></div><div class="g-stage"><div class="g-face">${stickSVG(st)}</div></div><div class="g-cap"><b>${escH(st.name)}</b>${a?.d?`<p class="g-desc">${escH(a.d)}</p>`:''}<span class="g-tap">${cgUnlocked('shelf')?'<button type="button" class="g-btn g-take">Store it</button>':'<button type="button" class="g-btn g-leave">Leave it</button>'}<button type="button" class="g-btn g-now">Stick it now</button></span></div>`;   /* no drawer before the commode shelf: then the sticker is left on the page, to be fetched later (17 Dec) */
   let gone=false;const close=e=>{if(gone)return;gone=true;e?.stopPropagation?.();v.classList.add('out');setTimeout(()=>v.remove(),reduced?0:450)};
   const take=()=>{S.rw=S.rw||{};S.rw[p]=1;const k=stk();k.owned[st.id]=(k.owned[st.id]||0)+1;save();sfx.purchase?.()};
-  v.addEventListener('click',e=>{if(e.target.closest('.g-take')){take();close(e);toast(`${st.name}: yours now, in your sticker drawer.`,3000);return}
+  v.addEventListener('click',e=>{if(e.target.closest('.g-take')){take();close(e);if(!S.toldDrawer){S.toldDrawer=1;save();toast(`${st.name}: yours now, in your sticker drawer.`,3000)}return}   /* told the first time only (18 Dec) */
     if(e.target.closest('.g-now')){take();close(e);try{closeVerso()}catch(_){}setTimeout(()=>startPlacing(st.id),reduced?50:1100);return}
     close(e)});
   v.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close(e)}});v._close=close;
@@ -21181,27 +21370,30 @@ function fit(){if(root.classList.contains('ov-fly'))return;   /* the book is fly
   const phone=st.width<=600,spill=immersed?0:(phone?36:58)-(S.wide||S.flowers?0:4);   /* 4: the upright book's page block and bookmarks sit that much left of the board's middle; with the vase out, its corner keeps the old room */
   // a wide screen with room beside the book lets it reach down into the band the corner buttons use
   {const roomy=document.body.classList.contains('roomy'),Hfull=st.height+(roomy?0:48),bw=.63*(Hfull-16+40);const want=!immersed&&!phone&&(st.width-bw)/2>=100;if(want!==roomy){document.body.classList.toggle('roomy',want);st=stageFit()}}   /* the stage is measured again right away rather than waiting for another pass that may never come */   // the ribbons' reach beyond the book, kept on both sides so the book stays centred
-  const tvg=document.body.classList.contains('tvgame'),W=st.width-(immersed?(tvg?6:14):2*(spill+4)),H=st.height-(immersed?(tvg?4:10):16),ex=2*(12+2),PX=immersed?(tvg?14:28)+6:12+6,PY=immersed?(tvg?74:88)+6:80+6,TWMIN=270,THMIN=tvg?126:160;   /* tvg: the television's game wants the biggest grid it can have */
+  const tvg=document.body.classList.contains('tvgame'),W=st.width-(immersed?(tvg?6:14):2*(spill+4)),H=st.height-(immersed?(tvg?4:10):16),ex=2*(12+2),PX=immersed?(tvg?14:28)+6:12+6,PY=immersed?(tvg?74:88)+6:80+6,TWMIN=270,THMIN=tvg?126:H<470?112:160,GMIN=H<470?117:162;   /* 18 Dec: a phone on its side: a smaller grid and instrument rather than a book running off the screen */   /* tvg: the television's game wants the biggest grid it can have */
   // one portrait arrangement on every screen: puzzle above, instrument below.
   // The closed book's outer shape stays between RMIN (tall, phone) and RMAX (squarer, tablet):
   // the instrument grows or shrinks first, and the puzzle gives way only when the screen demands it.
   // The book's outer shape follows the screen's own shape, held between RMIN (tall) and RMAX (wide);
   // the Book shape setting pins it to one end. RIM is the rim all round, RIMB the extra cover below the instrument.
   const RMIN=.55,RMAX=.63,RIM=28,RIMB=12;
-  const rT=S.shape==='phone'?RMIN:S.shape==='tablet'?RMAX:Math.max(RMIN,Math.min(RMAX,(W-ex)/(H-ex)));
+  /* 18 Dec (the owner): one fixed shape for the book for now, the one it has on the Fold's inner screen (RMAX), upright and the same
+     in landscape, where it simply stands in the middle; the Book shape setting can still make it the tall phone shape */
+  const rT=S.shape==='phone'?RMIN:RMAX;
   // The grid is as large as the screen allows. A wide shape is then reached by widening the page around the
   // grid (and the instrument with it); a tall shape by making the instrument taller. The grid shrinks only
   // when the screen is too short for it.
-  const size=(W,H)=>{let gs=Math.min(W-ex-PX,H-ex-PY-THMIN-6-RIMB,603);gs=Math.max(162,Math.floor(gs/9)*9);
+  const size=(W,H)=>{let gs=Math.min(W-ex-PX,H-ex-PY-THMIN-6-RIMB,603);gs=Math.max(GMIN,Math.floor(gs/9)*9);
     let pw,ph,tw,th;
     for(;;){
       ph=gs+PY;const pwMin=gs+PX;
       let th0=Math.max(THMIN,Math.min(240,Math.round(pwMin*.6),H-ex-ph-6-RIMB));
       const outerH0=ph+th0+6+RIM+RIMB,pwT=Math.round(rT*outerH0-RIM);
-      if(pwT>=pwMin){pw=Math.min(pwT,W-ex);th=th0}                                   // room to the sides: widen the page
+      if(pwT>=pwMin){pw=Math.min(pwT,W-ex);th=th0;
+        if(pw<pwT){const t=Math.round((pw+RIM)/rT-ph-6-RIM-RIMB);th=Math.max(THMIN,Math.min(th0,t))}}   // 18 Dec: held to the width, the instrument shortens too, so the book keeps its one shape (as near as the instrument's least height allows: the grid is never made smaller for it)
       else{pw=pwMin;th=Math.max(THMIN,Math.round((pwMin+RIM)/rT-ph-6-RIM-RIMB))}     // a tall shape: a taller instrument
       tw=pw;
-      if(ph+th+6+RIMB<=H-ex||gs<=162)break;
+      if(ph+th+6+RIMB<=H-ex||gs<=GMIN)break;
       gs-=9;
     }
     return{gs,pw,ph,tw,th}};
@@ -22501,7 +22693,9 @@ function leaveDaily(calendar=true){
   if(playMode!=='daily')return;const key=dailyKey,old=pageEl.cloneNode(true),r=pcell.getBoundingClientRect();old.removeAttribute('id');old.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));stash();loadPage((S.page??1),true);dailyKey=null;currentTheme=null;
   if(!reduced){old.classList.add('tear-sheet');Object.assign(old.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.appendChild(old);
     if(cardKey(key)){const to=($('#libBtn')||$('#shopBtn'))?.getBoundingClientRect(),dx=to?to.left+to.width/2-(r.left+r.width/2):0,dy=to?to.top+to.height/2-(r.top+r.height/2):-innerHeight;   /* a card goes back into the Pages drawer: small, into the drawer's button */
-      sfx.slide?.();old.animate([{transform:'none',opacity:1},{transform:'translateY(-4%) rotate(-3deg) scale(.92)',opacity:1,offset:.25},{transform:`translate(${dx}px,${dy}px) rotate(8deg) scale(.08)`,opacity:.85}],{duration:900,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'}).onfinish=()=>{old.remove();const b=$('#libBtn');b?.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:380})}}
+      /* it lifts off the page first, as a card (18 Dec): tilted up in 3D, its rarity's foil sweeping over it, then flies */
+      const rr=Gacha.tier(S.pages?.[key.slice(5)]?.rar).id,foil=document.createElement('i');foil.className=`lift-foil lf-${rr}`;old.append(foil);old.classList.add('lifting');
+      sfx.slide?.();old.animate([{transform:'perspective(1100px) none',boxShadow:'0 2px 6px rgba(0,0,0,.3)',opacity:1},{transform:'perspective(1100px) translateY(-3%) translateZ(60px) rotateX(16deg) rotateZ(-2deg)',boxShadow:'0 40px 50px rgba(0,0,0,.45)',opacity:1,offset:.4},{transform:'perspective(1100px) translateY(-5%) translateZ(80px) rotateX(-8deg) rotateY(10deg) rotateZ(-3deg)',boxShadow:'0 50px 60px rgba(0,0,0,.4)',opacity:1,offset:.62},{transform:`perspective(1100px) translate(${dx}px,${dy}px) rotate(8deg) scale(.08)`,boxShadow:'0 4px 8px rgba(0,0,0,.2)',opacity:.85}],{duration:1900,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'}).onfinish=()=>{old.remove();const b=$('#libBtn');b?.animate([{transform:'scale(1)'},{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:380})}}
     else old.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translateY(-110vh) rotate(-7deg)',opacity:.7}],{duration:650,easing:'cubic-bezier(.45,0,.8,.3)',fill:'forwards'}).onfinish=()=>old.remove()}
   if(calendar&&!giftKey(key)&&!cardKey(key))setTimeout(()=>openCalendar(key),reduced?0:180)
 }
@@ -22553,7 +22747,7 @@ function adventGift(key,tries=0){const d=adventDay(key);if(!d||S.advent?.[key]||
   const v=document.createElement('div');v.className='gift3d adv-gift';v.setAttribute('role','dialog');v.setAttribute('aria-label',`Advent door ${d}: ${I.name}. Tap to take it.`);
   const N=12,shards=Array.from({length:N},(_,i)=>{const a0=i/N*360,a1=(i+1)/N*360,r=a=>[50+48*Math.sin(a*Math.PI/180),50-48*Math.cos(a*Math.PI/180)];const[p0,p1]=[r(a0),r(a1)];
     return`<i class="sh" style="--c:${i%3?i%3===1?'#cfe3ff':'#e9c46a':'#ffffff'};clip-path:polygon(50% 50%,${p0[0].toFixed(1)}% ${p0[1].toFixed(1)}%,${p1[0].toFixed(1)}% ${p1[1].toFixed(1)}%)"></i>`}).join('');
-  v.innerHTML=`<div class="g-rays" aria-hidden="true"></div><div class="g-stage"><div class="g-gem">${shards}<div class="g-face">${I.art}</div><div class="g-back" aria-hidden="true"></div></div></div><div class="g-cap"><b>${escH(I.name)}</b><p class="g-desc">behind door ${d}</p><span class="g-tap">tap to take it</span></div>`;tightShards(v);
+  v.innerHTML=`<div class="g-rays" aria-hidden="true"></div><div class="g-stage"><div class="g-gem">${shards}<div class="g-face">${I.art}</div><div class="g-back" aria-hidden="true"></div></div></div><div class="g-cap"><b>${escH(I.name)}</b><p class="g-desc">behind door ${d}</p></div>`;tightShards(v);
   document.body.appendChild(v);if(S.sound&&ac()){sfx.coin();[1046.5,1318.5,1568,2093].forEach((f,i)=>tone({f,type:'sine',t:.5+i*.12,g:.045,d:.6,wet:.5}))}   /* a little sleigh-bell run */
   if(!reduced){v.querySelectorAll('.sh').forEach((sh,i)=>{const a=Math.random()*Math.PI*2,dd=160+Math.random()*160;sh.animate([{transform:`translate3d(${Math.cos(a)*dd}px,${Math.sin(a)*dd}px,${-200+Math.random()*400}px) rotate3d(${Math.random()},${Math.random()},${Math.random()},${200+Math.random()*400}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:900+i*35,easing:'cubic-bezier(.2,.9,.25,1)',fill:'both'})});
     v.querySelector('.g-gem').animate([{transform:'rotateY(0deg) rotateX(14deg)'},{transform:'rotateY(720deg) rotateX(0deg)'}],{duration:2200,easing:'cubic-bezier(.3,.1,.2,1)',fill:'both'});
@@ -23263,8 +23457,8 @@ function cardSolved(){const key=dailyKey,id=key.slice(5),pg=S.pages?.[id];G.done
   const pay=()=>{if(!pg||G.failed||pg.paid)return;const start=S.coins,c=gachaPay(pg,0);if(c){S.coins+=c;save();setTimeout(()=>coinsToWallet({x:innerWidth/2,y:innerHeight/2},start,c),1250)}};
   (CARD_SCENE&&!reduced?CARD_SCENE(t,pg).catch(()=>{}):Promise.resolve()).then(()=>{pay();
     /* once what it held is taken (the stamp, the doll, the coins put away), the card goes back to the drawer */
-    const t0=performance.now(),wait=()=>{if(!still())return;const busy=document.querySelector('.s3-veil,.dl-veil,.g-scratch,.gift3d,.veil');if(busy||performance.now()-t0<3000){setTimeout(wait,400);return}
-      setTimeout(()=>{if(!still())return;leaveDaily(false);setTimeout(()=>toast(`${pg?.title||'The card'} is back in the Pages drawer.`,3200),reduced?0:950)},500)};setTimeout(wait,2600)})}
+    const t0=performance.now(),wait=()=>{if(!still())return;const busy=document.querySelector('.s3-veil,.dl-veil,.g-scratch,.gift3d,.veil,.sm-canvas');if(busy||performance.now()-t0<3000){setTimeout(wait,200);return}
+      setTimeout(()=>{if(!still())return;leaveDaily(false);if(!S.toldCardBack){S.toldCardBack=1;save();setTimeout(()=>toast(`${pg?.title||'The card'} is back in the Pages drawer.`,3200),reduced?0:1900)}   /* told the first time only (18 Dec) */},350)};setTimeout(wait,2600)})}
 const giftWaitBox=id=>{const w=gs().wait[id];const b=w&&giftRead(w.code);return b&&!b.err&&b.wrapped?b:null};
 /* its look: a box with a ribbon; red and green in December */
 const giftXmas=()=>(window.__giftMonth??new Date().getMonth())===11;
@@ -24832,7 +25026,7 @@ function tvTicket(tv,ch){nlog('tv',`a ticket for channel ${ch} (now ${S.tickets|
   let disp=set.querySelector('.tv-disp');if(!disp){set.insertAdjacentHTML('beforeend','<i class="tv-disp" aria-hidden="true"></i>');disp=set.querySelector('.tv-disp')}
   const d=disp.getBoundingClientRect(),Wp=Math.round(Math.max(36,d.width-8)),Hp=Math.round(Wp*120/56),id='tv'+Date.now().toString(36);
   const slot=document.createElement('div');slot.className='tk3-slot';slot.style.cssText=`left:${Math.round(d.left+d.width/2-Wp/2-14)}px;top:${Math.round(d.bottom-3)}px;width:${Wp+28}px`;
-  slot.innerHTML=`<div class="tk3-win" style="height:${Hp+30}px"><div class="tk3" role="button" tabindex="0" aria-label="A ticket for watching ${escH(CHANNELS[ch-1].n)}. Tap to take it." style="width:${Wp}px;height:${Hp}px">${[6,5,4,3,2,1].map(k=>`<i class="tk3-e" style="transform:translateZ(${-k*.75}px)"></i>`).join('')}<i class="tk3-b" style="transform:translateZ(-5px) rotateY(180deg)"></i><div class="tk3-f"><div class="tk3-r" style="width:${Hp}px;height:${Wp}px;left:${(Wp-Hp)/2}px;top:${(Hp-Wp)/2}px">${tvCoupon?couponSVG(tvCoupon):ticketSVG(id,(S.tickets|0)*37+1009)}</div><i class="tk3-gl"></i></div></div></div><span class="tk-cap">${tvCoupon?'A coupon':'A ticket'} · tap to take it</span>`;
+  slot.innerHTML=`<div class="tk3-win" style="height:${Hp+30}px"><div class="tk3" role="button" tabindex="0" aria-label="A ticket for watching ${escH(CHANNELS[ch-1].n)}. Tap to take it." style="width:${Wp}px;height:${Hp}px">${[6,5,4,3,2,1].map(k=>`<i class="tk3-e" style="transform:translateZ(${-k*.75}px)"></i>`).join('')}<i class="tk3-b" style="transform:translateZ(-5px) rotateY(180deg)"></i><div class="tk3-f"><div class="tk3-r" style="width:${Hp}px;height:${Wp}px;left:${(Wp-Hp)/2}px;top:${(Hp-Wp)/2}px">${tvCoupon?couponSVG(tvCoupon):ticketSVG(id,(S.tickets|0)*37+1009)}</div><i class="tk3-gl"></i></div></div></div>`;   /* 18 Dec: no caption under it (the owner) */
   document.body.appendChild(slot);const tk=slot.querySelector('.tk3');
   if(S.sound&&ac()){for(let i=0;i<12;i++)noise({t:.12+i*.1,d:.05,g:.05,type:'bandpass',f:1300+(i%3)*300,q:1.4,wet:.05});tone({f:110,t:.1,d:1.25,g:.018,type:'sawtooth',lp:600,wet:.05});tone({f:880,t:1.45,d:.25,g:.03,type:'triangle',wet:.3})}   /* the feed whirrs, then a little bell */
   const t0=performance.now(),out=Hp*.72,TILT=-62;   /* it comes straight out of the slot towards you, along one line, stiff as card */let raf=0,taken=false,y=-Hp,rx=0,ry=0,rz=0;
@@ -24844,13 +25038,49 @@ function tvTicket(tv,ch){nlog('tv',`a ticket for channel ${ch} (now ${S.tickets|
     if(S.sound&&ac()){noise({d:.12,g:.09,type:'highpass',f:3000,f2:1400,wet:.1});noise({t:.25,d:.35,g:.04,type:'bandpass',f:900,f2:2600,q:.8,wet:.2})}   /* pulled free, then the swish into the book */
     await tk.animate([{transform:tk.style.transform},{transform:`rotateX(${TILT}deg) translateY(${(y+16).toFixed(1)}px)`}],{duration:160,easing:'ease-out',fill:'forwards'}).finished.catch(()=>{});
     slot.classList.add('torn');const a=tk.getBoundingClientRect();
+    /* 18 Dec (the owner): first it is shown, big, as the thing itself, no words: turn it about with a finger; a tap sends it on.
+       A coupon goes into the wallet, out of the bookstore's purse; a ticket to the bookstore as before */
+    const cpn=tvCoupon;tk.style.visibility='hidden';await tkReveal(cpn?couponSVG(cpn):ticketSVG(id,(S.tickets|0)*37+1009),cpn?160/70:120/56,a,!!cpn);
+    if(cpn&&document.querySelector('.shop .purse')){slot.classList.add('out');setTimeout(()=>{slot.remove();done()},300);return}
     const fly=document.createElement('div');fly.className='tk-fly';fly.innerHTML=slot.querySelector('.tk3-r').innerHTML;fly.style.cssText=`left:${a.left+a.width/2-Hp/2}px;top:${a.top+a.height/2-Wp/2}px;width:${Hp}px;height:${Wp}px;transform:rotate(90deg)`;document.body.appendChild(fly);tk.style.visibility='hidden';
     /* it goes to the bookstore, where tickets are spent, and the bookstore's sign lights up to say so (17 Dec); without a shop button, into the book */
     const sb=$('#shopBtn'),sr=sb&&!sb.hidden&&sb.getBoundingClientRect(),toShop=!!(sr&&sr.width),g=toShop?sr:($('#gridwrap')||document.body).getBoundingClientRect(),tx=g.left+g.width/2,ty=toShop?g.top+g.height*.45:g.top+8,dx=tx-a.left-a.width/2,dy=ty-a.top-a.height/2;
     await fly.animate([{transform:'rotate(90deg)'},{transform:'translateY(-10px) rotate(70deg)',offset:.18},{transform:`translate(${dx*.5}px,${dy*.5-70}px) rotate(230deg) scale(.8)`,offset:.6},{transform:`translate(${dx}px,${dy}px) rotate(450deg) scale(.32)`,opacity:.85,offset:.92},{transform:`translate(${dx}px,${dy+14}px) rotate(450deg) scale(.28)`,opacity:0}],{duration:1300,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'}).finished.catch(()=>{});
     fly.remove();if(toShop)shopGlow();slot.classList.add('out');setTimeout(()=>{slot.remove();done()},300)};
-  tk.addEventListener('click',take);slot.querySelector('.tk-cap').addEventListener('click',take);tk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();take(e)}});setTimeout(()=>tk.focus({preventScroll:true}),1600);
-  setTimeout(()=>take(),8000)})}   /* taken on its own if left alone */
+  tk.addEventListener('click',take);tk.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();take(e)}});setTimeout(()=>tk.focus({preventScroll:true}),1600);
+  setTimeout(()=>take(),8000)})}   /* taken (shown) on its own if left alone */
+/* the coupon or ticket held up close (18 Dec): a card with its thickness, its painted face and a plain patterned back; it comes from
+   where it hung, turning once, and waits. Drag to turn it any way (it keeps a little spin when let go); a tap without a drag sends it:
+   a coupon flies into the bookstore's purse (the wallet), a ticket resolves and the caller sends it on. Resolves on that tap */
+function tkReveal(art,ratio,from,coupon,tkLook){return new Promise(res=>{
+  const W=Math.round(Math.min(innerWidth*.82,innerHeight*.5*ratio,440)),H=Math.round(W/ratio),T=Math.max(3,Math.round(W/70)),v=document.createElement('div');v.className='cp-rv';
+  const edges=Array.from({length:T},(_,k)=>`<i class="cp-e" style="transform:translateZ(${(-k-.5).toFixed(1)}px)"></i>`).join('');
+  v.innerHTML=`<div class="cp-st"><div class="cp-c${coupon&&!tkLook?' is-cpn':''}" style="width:${W}px;height:${H}px">${edges}<div class="cp-f">${art}</div><div class="cp-b" style="transform:translateZ(${-T}px) rotateY(180deg)"></div><i class="cp-gl"></i></div></div>`;
+  document.body.append(v);const c=v.querySelector('.cp-c'),gl=v.querySelector('.cp-gl');
+  const cx=innerWidth/2,cy=innerHeight/2,fx=from?from.left+from.width/2-cx:0,fy=from?from.top+from.height/2-cy:0,s0=from?Math.max(.15,from.height/W):.3;
+  let rx=0,ry=0,vx=0,vy=0,drag=null,ready=false,raf=0,last=performance.now(),idle=0,gone=false;
+  const show=()=>{c.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;c.classList.toggle('flip',Math.cos(rx*Math.PI/180)*Math.cos(ry*Math.PI/180)<0);   /* its back towards you: the edge layers would paint over the back on some browsers */const k=((ry%360)+360)%360;gl.style.setProperty('--gp',(50+Math.sin(ry*Math.PI/180)*45+Math.sin(rx*Math.PI/180)*20).toFixed(1)+'%');gl.style.opacity=(k>90&&k<270)?0:.9};
+  const tick=now=>{if(gone)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(!drag&&ready){ry+=vy*dt;rx+=vx*dt;vy*=Math.pow(.25,dt);vx*=Math.pow(.25,dt);idle+=dt;
+      if(Math.abs(vy)+Math.abs(vx)<8){const n=Math.round(ry/360)*360;ry+=(n+Math.sin(idle*.9)*9-ry)*Math.min(1,dt*1.8);rx+=(Math.sin(idle*.7+1)*5-rx)*Math.min(1,dt*1.8)}}   /* it settles face up and sways a little */
+    show();raf=requestAnimationFrame(tick)};
+  /* in: from the slot, turning once round, to the middle */
+  if(reduced){ready=true;show()}else{v.animate([{opacity:0},{opacity:1}],{duration:300,fill:'both'});
+    c.parentElement.animate([{transform:`translate(${fx}px,${fy}px) scale(${s0}) rotateY(-360deg) rotateZ(-90deg)`},{transform:`translate(${fx*.3}px,${fy*.3-40}px) scale(.8) rotateY(-120deg) rotateZ(-20deg)`,offset:.55},{transform:'none'}],{duration:900,easing:'cubic-bezier(.3,.6,.3,1)'}).onfinish=()=>{ready=true};
+    if(S.sound&&ac()){noise({d:.4,g:.04,type:'bandpass',f:900,f2:2600,q:.8,wet:.3});tone({f:1318.5,t:.75,d:.5,g:.03,type:'triangle',wet:.6});tone({f:1975.5,t:.85,d:.6,g:.02,type:'sine',wet:.7})}}
+  raf=requestAnimationFrame(tick);
+  v.addEventListener('pointerdown',e=>{if(!ready)return;drag={x:e.clientX,y:e.clientY,t:performance.now(),lx:e.clientX,ly:e.clientY,lt:performance.now(),moved:0};vx=vy=0;try{v.setPointerCapture(e.pointerId)}catch(x){}});
+  v.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),dx=e.clientX-drag.lx,dy=e.clientY-drag.ly,dt=Math.max(8,now-drag.lt)/1000;drag.moved+=Math.abs(dx)+Math.abs(dy);
+    ry+=dx*.55;rx-=dy*.45;rx=Math.max(-80,Math.min(80,rx));vy=dx*.55/dt;vx=-dy*.45/dt;drag.lx=e.clientX;drag.ly=e.clientY;drag.lt=now;idle=0});
+  const up=e=>{if(!drag)return;const d=drag;drag=null;if(performance.now()-d.lt>90){vx=vy=0}vx=Math.max(-900,Math.min(900,vx));vy=Math.max(-1400,Math.min(1400,vy));if(d.moved<8&&e.type==='pointerup')send()};
+  v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+  v.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();send()}});v.tabIndex=0;setTimeout(()=>v.focus({preventScroll:true}),50);
+  function send(){if(gone)return;gone=true;cancelAnimationFrame(raf);const pu=coupon&&document.querySelector('.shop .purse'),r=c.getBoundingClientRect();
+    if(!pu||reduced){v.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'}).onfinish=()=>{v.remove();if(pu){pu.classList.remove('gain');void pu.offsetWidth;pu.classList.add('gain')}res()};return}
+    /* into the wallet: the bookstore's purse lifts out to take it, the coupon spins down into it */
+    const to=pu.getBoundingClientRect(),dx=to.left+to.width/2-cx,dy=to.top+to.height/2-cy,sc=Math.max(.06,to.width/W*.9);pu.classList.add('take');
+    if(S.sound&&ac())noise({d:.35,g:.04,type:'bandpass',f:1200,f2:2800,q:.8,wet:.2});
+    v.classList.add('going');c.parentElement.animate([{transform:'none'},{transform:`translate(${dx*.35}px,${dy*.35-60}px) scale(.6) rotateZ(-12deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotateZ(20deg)`,opacity:.7}],{duration:820,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'}).onfinish=()=>{
+      v.remove();pu.classList.remove('take','gain');void pu.offsetWidth;pu.classList.add('gain');if(S.sound&&ac()){noise({d:.06,g:.05,type:'bandpass',f:1800,q:1.5,wet:.1});tone({f:1568,t:.03,d:.25,g:.03,type:'triangle',wet:.4})}res()}}})}
 /* the bookstore's button glows and sparkles a moment: something just arrived that belongs to the shop (17 Dec) */
 function shopGlow(){const b=$('#shopBtn');if(!b)return;b.classList.remove('arrived');void b.offsetWidth;b.classList.add('arrived');clearTimeout(shopGlow.t);shopGlow.t=setTimeout(()=>b.classList.remove('arrived'),2600);
   if(S.sound&&ac()){tone({f:1568,d:.25,g:.04,type:'triangle',wet:.4});tone({f:2093,t:.09,d:.4,g:.04,type:'triangle',wet:.5})}
@@ -24915,13 +25145,16 @@ function openWallTV(btn){wtvTurn();if(document.querySelector('.wtv-veil'))return
     tvCounted();S.wtvT=Date.now()+WTV_REST_H*3600e3;
     const ticket=cgUnlocked('toy')&&Math.random()<.5;let c=ticket?null:makeCoupon();if(!c&&!ticket&&cgUnlocked('toy'))c=null;
     const lay=document.createElement('div');lay.className='wtv-giftlay';const gift=document.createElement('div');gift.className='wtv-gift wtv-g3d';lay.append(gift);
-    if(c){gift.innerHTML=`<div class="wtv-gpic">${couponSVG(c)}</div><b>A coupon from the bookstore</b><small>${c.off>=1?'Free':'Half price'}: ${escH(c.n)}</small>`}
-    else{S.tickets=(S.tickets|0)+1;gift.innerHTML=`<div class="wtv-gpic tk">${ticketSVG('shop')}</div><b>A ticket for the toy machine</b><small>With the bookstore’s thanks</small>`}
+    /* 18 Dec (the owner): no words under it; a tap holds it up close (tkReveal), to be turned about; another tap puts it in the wallet */
+    const art=c?couponSVG(c):ticketSVG('shop');gift.setAttribute('role','button');gift.setAttribute('aria-label',c?`A coupon: ${c.off>=1?'free':'half price'}, ${c.n}`:'A ticket for the toy machine');
+    if(c){gift.innerHTML=`<div class="wtv-gpic">${art}</div>`}
+    else{S.tickets=(S.tickets|0)+1;gift.innerHTML=`<div class="wtv-gpic tk">${art}</div>`}
     save();nlog('shop',`the bookstore's television: ${c?'a coupon for '+c.k:'a ticket'}`);document.body.append(lay);capText();
     if(S.sound&&ac())[784,988,1175,1568,1976].forEach((f,i)=>tone({f,t:i*.08,d:.6,g:.04,type:'triangle',wet:.5}));
     /* a tap anywhere takes away only the gift, the frontmost thing; the set stays */
     /* 18 Dec: the coupon or ticket goes into the wallet (the purse at the bookstore's bottom right) */
-    let off=false;lay.addEventListener('click',ev=>{ev.stopPropagation();if(off)return;off=true;sfx.tick();toWallet(gift.querySelector('.wtv-gpic'));lay.classList.add('out');setTimeout(()=>{lay.remove();busy=false},420)})};
+    let off=false;lay.addEventListener('click',async ev=>{ev.stopPropagation();if(off)return;off=true;sfx.tick();const r=gift.querySelector('.wtv-gpic').getBoundingClientRect();lay.remove();
+      await tkReveal(art,c?160/70:120/56,r,true,!c);busy=false})};
   frame.addEventListener('click',e=>{e.stopPropagation();if(busy)return;if(wtvRest()){frame.classList.remove('nope');void frame.offsetWidth;frame.classList.add('nope');sfx.tick();return}watch()});
   return v}
 /* something put in the wallet: a copy of it flies down into the purse at the bookstore's bottom right, which gives a little jump */
@@ -24972,11 +25205,102 @@ function stampGive(fin,r=Math.random()){const fresh=STAMP_IDS.filter(id=>!stampN
 /* rarities left off the odds line (they stay in the machine at their own odds, nothing is re-weighted): S, SS and SSS until their special
    items exist (14 Dec 2026). Each shows once one has been drawn. To show them again, take them out of this list (SSS stays hidden on purpose). */
 const GACHA_HIDE=['SSS'];   /* S and SS are back on the odds line with the dolls (Dec 2026); SSS stays a secret */
-function gachaPay(pg,base=0){const t=Gacha.tier(pg.rar),old=pg.w==null;pg.paid=1;nlog('gacha',`paid for a ${t.id} page${t.coins&&!old?(pg.w?' (a lucky one)':' (a stamp)'):''}`);
+/* a rank up (the owner, 18 Dec): when a card from the toy machine is solved, 9 times in 100 the stamp or doll it gives comes one rarity
+   higher (N to R ... SS to SSS). It happens in the summoning circle (summon below), and the higher one is what is kept */
+const RANK_UP=.09,RANKS=['N','R','SR','S','SS','SSS'],rankNext=id=>{const i=RANKS.indexOf(id);return i>=0&&i<RANKS.length-1?RANKS[i+1]:null};
+/* the summoning (18 Dec, the owner's design): when a toy machine card is solved, what it holds is summoned on the page itself, in the book.
+   Two balls of energy appear and gather the page's light (drawn in from its solved numbers, mist and cloud behind them), then circle
+   each other, faster and faster, and their path draws a summoning circle in the card's rarity: its colours, rings, star and numbers.
+   9 times in 100 the circle ranks up right there (RANK_UP): it shakes, cracks with light, flashes, and comes back as the next rarity,
+   under a "RANK UP!" banner. Then the stamp or doll rises out of it as a shape of light and is handed over (the usual reveal, tapped
+   to take). Only light, no confetti. summon(t,up,kind) resolves when the item is out; up is the higher tier or null. */
+const SUM_PAL={N:['#d08a3e','#ffe0aa','#5e3210'],R:['#a8bde0','#f2f7ff','#34456a'],SR:['#f2c24a','#fff4c4','#80520a'],S:null,SS:['#ff4d5e','#ffd6d6','#6e0e1c'],SSS:['#8f72ff','#ebe2ff','#251866']};
+const SUM_STAR={N:[3,1],R:[4,1],SR:[6,2],S:[7,3],SS:[8,3],SSS:[9,4]},SUM_RINGS={N:1,R:2,SR:2,S:3,SS:3,SSS:4};
+function summon(t,up,kind){return new Promise(res=>{
+  const host=pcell.getBoundingClientRect();if(reduced||!host.width){res();return}
+  const lite=!!window.NINES_LITE,dpr=Math.min(lite?1.25:2,devicePixelRatio||1),W=host.width,H=host.height,cv=document.createElement('canvas');cv.className='sm-canvas';
+  Object.assign(cv.style,{left:host.left+'px',top:host.top+'px',width:W+'px',height:H+'px'});cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);document.body.append(cv);
+  const g=cv.getContext('2d');g.scale(dpr,dpr);const gr=gridEl.getBoundingClientRect(),cx=gr.left-host.left+gr.width/2,cy=gr.top-host.top+gr.height/2,R=Math.min(gr.width,gr.height)*.44;
+  const deco=(getComputedStyle(document.documentElement).getPropertyValue('--deco')||'serif').trim();
+  const cells=[...gridEl.children].map(c=>{const r=c.getBoundingClientRect();return[r.left-host.left+r.width/2,r.top-host.top+r.height/2]}).filter(p=>p[0]>0);
+  let tier=t.id,hue=0;const pal=id=>id==='S'?[`hsl(${hue},95%,62%)`,`hsl(${hue+40},100%,88%)`,`hsl(${hue+200},70%,25%)`]:SUM_PAL[id]||SUM_PAL.N;
+  const T={gather:1.5,orbit:3.4,form:4.5},UP=up?2.6:0,END=T.form+UP+1.9;   /* seconds: gather, orbit (the circle drawn), formed; the rank up; the rise */
+  const sparks=[],mist=[],trail=[[],[]],cracks=[];let banner=null,flash=0,shake=0,last=performance.now(),t0=last,raf=0,sndUp=false,sndOut=false,done=false;
+  try{GachaFX.summon(t.id,up?up.id:null)}catch(e){}
+  const orb=(k,s)=>{   /* where ball k is at second s */
+    if(s<T.gather){const a=Math.PI*k+.6,r=R*.62;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r*.8]}
+    const u=Math.min(1,(s-T.gather)/(T.orbit-T.gather)),spin=s<T.orbit?(s-T.gather)**2*1.25:(T.orbit-T.gather)**2*1.25+(s-T.orbit)*(s>T.form&&up?2.2+(s-T.form)*3.2:2.2);
+    const a=Math.PI*k+.6+spin*Math.PI,r=R*(.62+.38*(1-(1-u)**2)),sq=.8+.2*u;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r*sq]};
+  const glow=(x,y,r,col,a=1)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=a;g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2);g.globalAlpha=1};
+  function circle(id,p,rot,alpha){   /* the circle of a tier, p 0..1 how much of it is drawn */
+    const[A,B,C]=pal(id),[n,step]=SUM_STAR[id],rings=SUM_RINGS[id];g.save();g.translate(cx,cy);g.globalAlpha=alpha;g.lineCap='round';
+    g.shadowColor=A;g.shadowBlur=lite?6:14;
+    const ring=(r,w,col,pp,dash)=>{g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();g.arc(0,0,r,-Math.PI/2+rot,-Math.PI/2+rot+Math.PI*2*Math.max(0,Math.min(1,pp)));g.stroke();g.setLineDash([])};
+    ring(R,2.6,B,p*1.4);ring(R*.93,1.2,A,p*1.4-.15);
+    for(let i=1;i<rings;i++)ring(R*(.9-i*.17),1.1,i%2?A:B,p*1.6-.3-i*.12,i%2?[2,5]:null);
+    const ps=Math.max(0,Math.min(1,p*1.8-.6));if(ps>0){g.strokeStyle=B;g.lineWidth=1.6;g.beginPath();   /* the star {n/step}, drawn line by line */
+      const gcd=(x,y)=>y?gcd(y,x%y):x,d=gcd(n,step),m=n/d;   /* {6/2} is two triangles: d stars of m points each */
+      for(let j=0;j<d;j++){const pts=[];for(let i=0;i<=m;i++){const k=(j+i*step)%n,a=-Math.PI/2-rot*.6+k/n*Math.PI*2;pts.push([Math.cos(a)*R*.74,Math.sin(a)*R*.74])}
+        const segs=m*ps;g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<=Math.ceil(segs);i++){const f=Math.min(1,segs-(i-1)),a=pts[i-1],b=pts[i];g.lineTo(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f)}}g.stroke()}
+    const pd=Math.max(0,Math.min(1,p*2-1));if(pd>0){g.fillStyle=B;g.font=`700 ${Math.round(R*.15)}px ${deco}`;g.textAlign='center';g.textBaseline='middle';   /* the nine numbers round it */
+      for(let i=0;i<9;i++){if(i/9>pd)break;const a=-Math.PI/2+rot+i/9*Math.PI*2,r=R*.835;g.save();g.translate(Math.cos(a)*r,Math.sin(a)*r);g.rotate(a+Math.PI/2);g.fillText(String(i+1),0,0);g.restore()}
+      g.strokeStyle=A;g.lineWidth=1;for(let i=0;i<36;i++){if(i%4===0)continue;const a=rot+i/36*Math.PI*2;g.beginPath();g.moveTo(Math.cos(a)*R*.965,Math.sin(a)*R*.965);g.lineTo(Math.cos(a)*R*1.03,Math.sin(a)*R*1.03);g.stroke()}}
+    g.shadowBlur=0;const core=g.createRadialGradient(0,0,0,0,0,R*.7);core.addColorStop(0,B);core.addColorStop(.25,A);core.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=alpha*.22*p;g.fillStyle=core;g.beginPath();g.arc(0,0,R*.7,0,7);g.fill();
+    g.restore()}
+  function frame(now){if(done)return;raf=requestAnimationFrame(frame);const s=(now-t0)/1000,dt=Math.min(.05,(now-last)/1000);last=now;hue=(hue+dt*90)%360;
+    g.clearRect(0,0,W,H);const[A,B,C]=pal(tier);
+    const fadeIn=Math.min(1,s/.5),fadeOut=s>END-.45?Math.max(0,(END-s)/.45):1;g.globalAlpha=1;
+    /* the page dims under the summoning */
+    {const dm=g.createRadialGradient(cx,cy,R*.2,cx,cy,Math.max(W,H)*.75);dm.addColorStop(0,`rgba(14,8,26,${(.62*fadeIn*fadeOut).toFixed(3)})`);dm.addColorStop(1,`rgba(4,2,8,${(.85*fadeIn*fadeOut).toFixed(3)})`);g.fillStyle=dm;g.fillRect(0,0,W,H)}
+    let sx=0,sy=0;if(shake>0){sx=(Math.random()-.5)*shake;sy=(Math.random()-.5)*shake}g.save();g.translate(sx,sy);
+    /* gathering: light drawn in from the solved numbers to the two balls */
+    if(s<T.orbit&&cells.length){const n=lite?2:4;for(let i=0;i<n;i++){const c=cells[(Math.random()*cells.length)|0];sparks.push({x:c[0],y:c[1],k:Math.random()<.5?0:1,v:0,life:1})}}
+    for(const p of sparks){const[ox,oy]=orb(p.k,s);p.v=Math.min(1,p.v+dt*1.8);p.x+=(ox-p.x)*p.v*dt*6;p.y+=(oy-p.y)*p.v*dt*6;if(Math.hypot(ox-p.x,oy-p.y)<6)p.life=0;p.life-=dt*.35}
+    for(let i=sparks.length;i--;)if(sparks[i].life<=0)sparks.splice(i,1);
+    g.globalCompositeOperation='lighter';for(const p of sparks){g.fillStyle=B;g.globalAlpha=Math.min(1,p.life)*.9;g.beginPath();g.arc(p.x,p.y,1.4,0,7);g.fill()}g.globalAlpha=1;
+    /* the circle */
+    const form=s<T.gather+.5?0:Math.min(1,(s-T.gather-.5)/(T.form-T.gather-.5)),rot=s*.35;
+    if(form>0){g.globalCompositeOperation='source-over';circle(tier,form,rot,fadeOut)}
+    /* cracks of light while it ranks up */
+    if(cracks.length){g.globalCompositeOperation='lighter';g.strokeStyle='#fff';g.shadowColor=A;g.shadowBlur=12;for(const c of cracks){const k=Math.min(1,(s-c.at)/.25);g.lineWidth=c.w;g.globalAlpha=.9*fadeOut;g.beginPath();g.moveTo(cx,cy);for(let i=1;i<c.p.length*k;i++)g.lineTo(cx+c.p[i][0],cy+c.p[i][1]);g.stroke()}g.shadowBlur=0;g.globalAlpha=1}
+    /* mist and cloud behind the balls, then the balls and their trails */
+    g.globalCompositeOperation='source-over';
+    for(let k=0;k<2;k++){const[x,y]=orb(k,s),tr=trail[k];tr.length=0;for(let i=0;i<(lite?10:18);i++)tr.push(orb(k,Math.max(0,s-i*.014)));   /* the trail follows its path, however fast */
+      if(s<END-1.2&&Math.random()<(lite?.35:.7))mist.push({x,y,r:6+Math.random()*8,a:.34,c:k?A:C,vx:(Math.random()-.5)*14,vy:(Math.random()-.5)*14})}
+    for(const m of mist){m.r+=dt*22;m.a-=dt*.32;m.x+=m.vx*dt;m.y+=m.vy*dt}for(let i=mist.length;i--;)if(mist[i].a<=0)mist.splice(i,1);
+    g.globalCompositeOperation='lighter';for(const m of mist)glow(m.x,m.y,m.r,m.c,m.a*fadeOut*.55);
+    g.globalCompositeOperation='lighter';const orbA=Math.min(1,s/.6)*(s>END-1.6?Math.max(0,(END-1.1-s)/.5):1);
+    if(orbA>0)for(let k=0;k<2;k++){const tr=trail[k];g.lineCap='round';for(let i=1;i<tr.length;i++){g.strokeStyle=B;g.globalAlpha=orbA*(1-i/tr.length)*.7;g.lineWidth=5*(1-i/tr.length)+.5;g.beginPath();g.moveTo(tr[i-1][0],tr[i-1][1]);g.lineTo(tr[i][0],tr[i][1]);g.stroke()}
+      const[x,y]=tr[0],pulse=1+.15*Math.sin(s*14+k*3);glow(x,y,26*pulse,A,orbA*.9);glow(x,y,10*pulse,'#fff',orbA);}
+    g.globalAlpha=1;
+    /* the rank up: shaking, cracks, a flash, and the next rarity */
+    if(up){const a=T.form,b=T.form+UP*.62;
+      if(s>a&&s<b){shake=2+12*((s-a)/(b-a))**2;if(Math.random()<dt*9){const p=[[0,0]];let ang=Math.random()*Math.PI*2,r=0;while(r<R*1.15){r+=R*(.08+Math.random()*.1);ang+=(Math.random()-.5)*.7;p.push([Math.cos(ang)*r,Math.sin(ang)*r])}cracks.push({p,at:s,w:1+Math.random()*1.8})}}
+      if(s>=b&&tier!==up.id){tier=up.id;cracks.length=0;shake=0;flash=1;bannerOn(up)}
+      if(!sndUp&&s>a){sndUp=true}}
+    if(flash>0){flash=Math.max(0,flash-dt*1.4)}
+    /* the rise: a pillar of light and the item, a shape of light, coming up out of the circle */
+    const rs=END-1.9;if(s>rs){const k=Math.min(1,(s-rs)/1.5),beam=Math.sin(Math.min(1,k*1.2)*Math.PI)*fadeOut;
+      const bg2=g.createLinearGradient(0,cy,0,0);bg2.addColorStop(0,B);bg2.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=beam*.55;g.fillStyle=bg2;g.fillRect(cx-R*.32*beam,0,R*.64*beam,cy);g.globalAlpha=1;
+      const iy=cy-k*k*R*.9,sz=R*(.3+.25*k);g.save();g.translate(cx,iy);g.shadowColor=B;g.shadowBlur=30;g.fillStyle='#fff';g.globalAlpha=Math.min(1,k*3)*fadeOut;
+      if(kind==='doll'){g.beginPath();g.arc(0,-sz*.35,sz*.34,0,7);g.fill();g.beginPath();g.ellipse(0,sz*.25,sz*.42,sz*.45,0,0,7);g.fill();g.beginPath();g.arc(-sz*.26,-sz*.62,sz*.12,0,7);g.arc(sz*.26,-sz*.62,sz*.12,0,7);g.fill()}
+      else{const w=sz*.82,h=sz;g.beginPath();g.rect(-w/2,-h/2,w,h);g.fill();g.globalCompositeOperation='destination-out';g.shadowBlur=0;for(let i=0;i<=6;i++){for(const[x,y]of[[-w/2+i*w/6,-h/2],[-w/2+i*w/6,h/2]]){g.beginPath();g.arc(x,y,w/15,0,7);g.fill()}}for(let i=0;i<=7;i++){for(const[x,y]of[[-w/2,-h/2+i*h/7],[w/2,-h/2+i*h/7]]){g.beginPath();g.arc(x,y,w/15,0,7);g.fill()}}g.globalCompositeOperation='lighter'}
+      g.restore();glow(cx,iy,sz*1.3,B,.6*fadeOut);if(!sndOut){sndOut=true}}
+    g.restore();g.globalCompositeOperation='source-over';
+    if(flash>0){g.fillStyle=`rgba(255,250,235,${(flash*.95).toFixed(3)})`;g.fillRect(0,0,W,H)}
+    if(s>=END-.15&&!cv._res){cv._res=1;res()}   /* the reveal opens as the shape reaches the top */
+    if(s>=END){done=true;cancelAnimationFrame(raf);cv.remove();banner?.remove()}}
+  function bannerOn(u){banner=document.createElement('div');banner.className=`sm-banner rar-${u.id}`;banner.setAttribute('role','status');banner.innerHTML=`<b>Rank up!</b><span>${u.name}</span>`;
+    Object.assign(banner.style,{left:host.left+'px',top:(host.top+Math.max(8,cy-R-70))+'px',width:W+'px'});document.body.append(banner);
+    setTimeout(()=>{banner&&banner.classList.add('out')},1700)}
+  raf=requestAnimationFrame(frame)})}
+function gachaPay(pg,base=0){let t=Gacha.tier(pg.rar);const old=pg.w==null;pg.paid=1;nlog('gacha',`paid for a ${t.id} page${t.coins&&!old?(pg.w?' (a lucky one)':' (a stamp)'):''}`);
   if(old&&t.id==='N')return 99;if(old&&t.id==='R')return 999;   /* drawn before the 9% rule: it pays what its card promised */
-  if(pg.d){const p=dollGive(t.id);if(p){setTimeout(()=>dollReveal(t,p),2400);return 0}}   /* a doll: one of the lucky 9% of the coin cards, or any S, SS or SSS card */
-  if(t.coins&&!old){if(pg.w){setTimeout(()=>gachaReveal(t,true),2400);return t.coins}
-    const id=stampGive(t.id);if(!id)return base;setTimeout(()=>gachaReveal(t,false,id),2400);return 0}   /* the rest give a stamp (with every stamp 9 times over, the page's own coins) */
+  const t0=t,nx=rankNext(t.id),item=pg.d||(t.coins&&!old&&!pg.w);if(item&&nx&&(window.__rankUp??Math.random()<RANK_UP)){t=Gacha.tier(nx);pg.up=nx;save();nlog('gacha',`ranked up: ${t0.id} to ${t.id}`)}
+  const show=(f,kind)=>setTimeout(()=>summon(t0,t!==t0?t:null,kind).then(f),1100);   /* the summoning on the page, then the reveal */
+  if(pg.d){const p=dollGive(t.id);if(p){show(()=>dollReveal(t,p),'doll');return 0}}   /* a doll: one of the lucky 9% of the coin cards, or any S, SS or SSS card */
+  if(t0.coins&&!old){if(pg.w){setTimeout(()=>gachaReveal(t0,true),2400);return t0.coins}
+    const id=stampGive(t.id);if(!id)return base;show(()=>gachaReveal(t,false,id),'stamp');return 0}   /* the rest give a stamp (with every stamp 9 times over, the page's own coins) */
   S.gachaPrizes=[...(S.gachaPrizes||[]),{tier:t.id,page:pg.id,at:Date.now()}];save();
   setTimeout(()=>toast(`${t.name}! A one-of-a-kind prize is yours. It is still being made, and it will come to the book.`,6500),3200);return 0}
 /* the reveal, like a scratch card: the silver comes off and shows the coins, or the stamp won */
@@ -25028,10 +25352,14 @@ function stampAlbumIcon(){return`<svg viewBox="0 0 40 44" aria-hidden="true"><re
    away: what was under it (the commode shelf) is still there */
 function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;const v=document.createElement('div');v.className='stamp-veil alb-veil';v.setAttribute('role','dialog');v.setAttribute('aria-label','Stamp Album');
   v.innerHTML=`<button type="button" class="alb-x" aria-label="Close the album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
-    <div class="alb-stage"><div class="alb-book"><i class="alb-board"></i><i class="alb-edge"></i><div class="alb-page alb-cur"><p class="sa-wait">Fetching the stamps…</p></div>
+    <div class="alb-stage"><div class="alb-book"><i class="alb-board"></i><i class="alb-edge"></i><div class="alb-page alb-lp alb-marble" aria-hidden="true"></div><div class="alb-page alb-cur"><p class="sa-wait">Fetching the stamps…</p></div>
       <div class="alb-leaf alb-cover"><div class="alb-face alb-front"><div class="alb-cv"><i class="alb-cvframe"></i>${stampAlbumIcon()}<b>Stamp Album</b><small class="alb-cnt"></small></div></div><div class="alb-face alb-back alb-marble"></div></div></div></div>
     <p class="alb-hint" aria-hidden="true"></p>`;
-  document.body.appendChild(v);const book=v.querySelector('.alb-book'),cur=v.querySelector('.alb-cur'),hint=v.querySelector('.alb-hint');
+  document.body.appendChild(v);const book=v.querySelector('.alb-book'),cur=v.querySelector('.alb-cur'),lp=v.querySelector('.alb-lp'),hint=v.querySelector('.alb-hint');
+  /* 18 Dec (the owner): on a screen on its side the album lies open in spreads, two pages at once, as a book is read: the right-hand page is
+     pages[at], the left-hand one pages[at-1] (the marbled endpaper before the contents); a turn goes two pages on */
+  let two=false;const isTwo=()=>innerWidth>=innerHeight*1.15&&innerWidth>=600;
+  const toAt=p=>two?(p%2?p+1:p):p,fillL=()=>{if(!two)return;const m=at<1;lp.classList.toggle('alb-marble',m);lp.classList.toggle('alb-paper',!m);lp.innerHTML=m?'':pageHTML(at-1)};
   let closed=false;const close=()=>{if(closed)return;closed=true;if(reduced){v.remove();return}v.classList.add('out');setTimeout(()=>v.remove(),300)};
   v.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});v.tabIndex=-1;setTimeout(()=>v.focus(),30);
   if(!reduced){book.animate([{transform:'rotateX(24deg) translateY(40px) scale(.7)',opacity:0},{transform:'rotateX(10deg)',opacity:1}],{duration:520,easing:'cubic-bezier(.2,1.1,.4,1)'})}
@@ -25043,10 +25371,17 @@ function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;c
         :`<span class="sa-gap" style="${r}"><i>${i+1}</i></span>`}).join('')}</div>${foot}`};
   /* a leaf turned: forward, the current page lifts at its right edge and goes over the spine to the left (the next one is under it); back, the
      page before comes over from the left onto this one */
-  const turn=d=>{const to=at+d;if(busy||!pages.length||to<0||to>=pages.length)return;busy=true;if(S.sound&&ac())sfx.flip?.();
-    if(reduced){at=to;cur.innerHTML=pageHTML(at);busy=false;return}
+  const turn=d=>{if(two)d*=2;const to=at+d;if(busy||!pages.length||to<0||(two?to-1:to)>=pages.length)return;busy=true;if(S.sound&&ac())sfx.flip?.();
+    if(reduced){at=to;cur.innerHTML=pageHTML(at);fillL();busy=false;return}
     const leaf=document.createElement('div');leaf.className='alb-leaf';leaf.innerHTML=`<div class="alb-face alb-front alb-paper"></div><div class="alb-face alb-back alb-paper alb-rev"></div>`;
     const fr=leaf.querySelector('.alb-front');book.append(leaf);
+    const bk=leaf.querySelector('.alb-back');
+    if(two){   /* a spread: the leaf carries the right page over to become the left one, or the left one back over to the right */
+      if(d>0){fr.innerHTML=pageHTML(at);bk.innerHTML=pageHTML(to-1);at=to;cur.innerHTML=pageHTML(at);
+        leaf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-90deg) translateZ(8px)',offset:.5},{transform:'rotateY(-180deg)'}],{duration:700,easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish=()=>{fillL();leaf.remove();busy=false}}
+      else{fr.innerHTML=pageHTML(to);bk.innerHTML=pageHTML(at-1);const was=at;at=to;fillL();at=was;
+        leaf.animate([{transform:'rotateY(-180deg)'},{transform:'rotateY(-90deg) translateZ(8px)',offset:.5},{transform:'rotateY(0deg)'}],{duration:700,easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish=()=>{at=to;cur.innerHTML=pageHTML(at);leaf.remove();busy=false}}
+      hint.textContent='';return}
     if(d>0){fr.innerHTML=pageHTML(at);at=to;cur.innerHTML=pageHTML(at);
       leaf.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-95deg) translateZ(6px)',offset:.5},{transform:'rotateY(-180deg)',opacity:.0}],{duration:620,easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish=()=>{leaf.remove();busy=false}}
     else{fr.innerHTML=pageHTML(to);
@@ -25058,9 +25393,9 @@ function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;c
   book.addEventListener('pointerup',e=>{if(!px)return;const dx=e.clientX-px.x,dy=e.clientY-px.y;px=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){book._sw=performance.now();turn(dx<0?1:-1)}});
   book.addEventListener('click',e=>{e.stopPropagation();if(performance.now()-(book._sw||0)<300)return;
     if(!book.classList.contains('open')){openCover();return}
-    const g=e.target.closest('[data-go]');if(g){sfx.tick();const p=+g.dataset.go;if(p>at){at=p-1;turn(1)}return}
+    const g=e.target.closest('[data-go]');if(g){sfx.tick();const p=toAt(+g.dataset.go);if(p>at){at=p-(two?2:1);turn(1)}return}
     const b=e.target.closest('[data-st]');if(b){sfx.tick();b.classList.remove('new');if(S.stampNew?.includes(b.dataset.st)){S.stampNew=S.stampNew.filter(x=>x!==b.dataset.st);save()}stamp3d(b.dataset.st);return}
-    const r=book.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x>.78)turn(1);else if(x<.22)turn(-1)});
+    const r=cur.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(x>.78)turn(1);else if(x<.22)turn(-1)});   /* x is below 0 on the left-hand page of a spread */
   /* a tap that put away a stamp brought up close must not put the album away too */
   let s3At=0;const s3w=()=>{if(document.querySelector('.s3-veil'))s3At=performance.now()};addEventListener('pointerdown',s3w,true);
   v.addEventListener('click',e=>{if(performance.now()-s3At<700)return;if(e.target===v||e.target.closest('.alb-x')||e.target.classList.contains('alb-stage')){sfx.tick();removeEventListener('pointerdown',s3w,true);close()}});
@@ -25072,7 +25407,9 @@ function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;c
     for(const k of ser){const L=St.of(k).map((s,i)=>[s,i]),n=Math.ceil(L.length/12);toc.toc.push({n:St.SERIES[k],p:pages.length,h:L.filter(([s])=>stampN(s.id)).length,of:L.length});for(let q=0;q<n;q++)pages.push({ser:k,k:q,of:n,L:L.slice(q*12,q*12+12)})}
     v.querySelector('.alb-cnt').textContent=`${stampOwned()} of ${STAMP_IDS.length} stamps`;
     const fs=focus?St.get(focus)?.series:S.stampSer;at=0;if(fs){const p=pages.findIndex(P=>P.ser===fs&&P.L.some(([s])=>!focus||s.id===focus));if(p>0)at=p}
-    cur.innerHTML=pageHTML(at);if(focus)openCover()})
+    two=isTwo();v.classList.toggle('two',two);at=toAt(at);cur.innerHTML=pageHTML(at);fillL();if(focus)openCover();
+    /* turned on its side or back while open: spreads or single pages, keeping the page in view */
+    const re=()=>{if(!v.isConnected){removeEventListener('resize',re);return}const t=isTwo();if(t===two||busy)return;two=t;v.classList.toggle('two',two);at=toAt(at);cur.innerHTML=pageHTML(at);fillL()};addEventListener('resize',re)})
    .catch(()=>{if(v.isConnected)cur.innerHTML='<p class="sa-wait">The stamps could not be fetched. They come once you are online again.</p>'})}
 /* ================= dolls from the Toy Machine =================
    Each wheel of 9,999 cards holds 1,012 dolls: 9% of the Normal, Rare and Super Rare cards (630, 189 and 70, counted down on the wheel
@@ -25244,7 +25581,16 @@ const GachaFX=(()=>{const ok=()=>S.sound&&ac(),hz=n=>440*2**((n-69)/12);
     const step=()=>{if(!bedOn||!S.sound){clearInterval(bedT);return}const c=chords[k++%4];c.forEach(n=>tone({f:hz(n),a:.6,d:2.6,g:.008,type:'triangle',wet:.85}));for(let i=0;i<3;i++)tone({f:hz(c[i%4]+24+(i?12:0)),t:.3+i*.6+Math.random()*.2,d:.6,g:.012,type:'sine',wet:.8})};step();bedT=setInterval(step,2400)};
   /* each of them lowers the music while it rings; the pad under a reveal holds it down till the card is put away */
   const lower=(f,sec)=>(...a)=>{if(S.sound)Duck.blip('gfx',sec,.15);return f(...a)};
-  return{reveal:lower(reveal,4.5),stamp:lower(stamp,3.5),doll:lower(doll,6),bed:on=>{if(on)Duck.hold('bed',.15);else Duck.free('bed');return bed(on)}}})();
+  /* the summoning (18 Dec): light gathering, two balls whirling (a whoosh each half turn, faster and faster), the circle's chord in its
+     rarity; a rank up: a rising crackle, a boom and a climbing chime; the rise: a bell and sparkles. Timed to summon() */
+  const SUMK={N:[60,64,67],R:[62,66,69,74],SR:[64,68,71,76],S:[65,69,72,76,79],SS:[66,70,73,78,82],SSS:[61,65,68,73,77,80]};
+  const summonSnd=(id,up)=>{if(!ok())return;shimmer(0,1.4,.025);sparkle(.1,12,1.3,90,110);tone({f:hz(48),f2:hz(60),t:0,a:1.2,d:.6,g:.03,type:'triangle',wet:.6});
+    let t=1.5;for(let i=0;i<9;i++){noise({t,d:.22,g:.03+i*.004,type:'bandpass',f:500+i*160,f2:1500+i*300,q:1.4,wet:.5});t+=Math.max(.11,.38-i*.035)}
+    const form=(k,T)=>{const ns=SUMK[k]||SUMK.N;pad(ns.map(n=>n-12),T,2.2,.018);ns.forEach((n,i)=>bell(n+12,T+i*.05,.04,1.6));shimmer(T,1,.03)};form(id,3.4);
+    if(up){const T=4.5;riser(T,1.6,.07);for(let i=0;i<16;i++)noise({t:T+i*.1,d:.05,g:.02+i*.004,type:'highpass',f:3000+i*200,wet:.3});const B=6.11;boom(B,.22);
+      const ns=SUMK[up]||SUMK.SR;casc([...ns,ns[0]+12,ns[1]+12,ns[2]+12].map(n=>n+12),B+.05,.075,.05);form(up,B+.1)}
+    const R=up?7.1:4.5;riser(R,1,.03);casc([84,88,91,96],R+.9,.06,.035);sparkle(R+.8,16,1)};
+  return{summon:lower(summonSnd,9),reveal:lower(reveal,4.5),stamp:lower(stamp,3.5),doll:lower(doll,6),bed:on=>{if(on)Duck.hold('bed',.15);else Duck.free('bed');return bed(on)}}})();
 /* for the tools: a sound drawn into a silent recording instead of the speakers (returns the samples) */
 async function fxRender(fn,sec=5){const was={AC,master,verb,nbuf,snd:S.sound};const O=new OfflineAudioContext(2,Math.round(44100*sec),44100);
   AC=O;master=O.createGain();master.gain.value=.75;const comp=O.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=3;master.connect(comp);comp.connect(O.destination);
@@ -25434,7 +25780,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 /* ================= boot ================= */
 function start(data){
   window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{get S(){return S},render:()=>render(),pageSticker,backToSave,bookBack,get STK(){return STK},Duck,closeBook,enterStickering,endEdit,cgOpen,cgGive,cgApply,cgDone,cgHoles,cgSol,cgFly,giftSticker,get mdry(){return mdry},startCard,cardView,cardSolved,UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,gachaBoost,starShow,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,tvOpen,tvUnlock,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{bkInside:(...a)=>bkInside(...a),tkReveal:(...a)=>tkReveal(...a),couponSVG:(...a)=>couponSVG(...a),get S(){return S},render:()=>render(),pageSticker,get RANK_UP(){return RANK_UP},backToSave,bookBack,get STK(){return STK},Duck,closeBook,enterStickering,endEdit,cgOpen,cgGive,cgApply,cgDone,cgHoles,cgSol,cgFly,giftSticker,get mdry(){return mdry},startCard,cardView,cardSolved,UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,gachaBoost,starShow,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,tvOpen,tvUnlock,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{unbindCards()}catch(e){}try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
