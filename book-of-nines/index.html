@@ -13042,7 +13042,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.97 · built 2026-12-19 20:28 UTC';
+const NINES_BUILD='1.0.97 · built 2026-12-19 21:30 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -13919,7 +13919,7 @@ const TVGame=(()=>{
   function hall(c,t){const cv0=c.canvas,sc=cv0.width/FW,key=[cv0.width,cv0.height,W,H,OX,FW].join();
     if(key!==hallKey||!hallPic){hallKey=key;hallPic=hallPic||document.createElement('canvas');hallPic.width=cv0.width;hallPic.height=cv0.height;const h=hallPic.getContext('2d');h.imageSmoothingEnabled=false;h.setTransform(sc,0,0,sc,OX*sc,0);hallDraw(h,t,true)}
     c.drawImage(hallPic,-OX,0,hallPic.width/sc,hallPic.height/sc);hallDraw(c,t,false)}
-  function hallDraw(c,t,st){const L=Math.floor(-OX),Rt=Math.ceil(W+OX),FWd=Rt-L,GY=Math.round(H*.47)+4,cx0=Math.round(W/2),BR='#5a2a2e',BR2='#4a2226',MO='#2a1418',SN='#e8f2ff',SN2='#9fb8d8';
+  function hallDraw(c,t,st){const L=Math.floor(-OX),Rt=Math.ceil(W+OX),FWd=Rt-L,GY=Math.round(H*.47)+4+KDY(),cx0=Math.round(W/2),BR='#5a2a2e',BR2='#4a2226',MO='#2a1418',SN='#e8f2ff',SN2='#9fb8d8';
     const hx0=Math.round(W*.06),hw=W-hx0*2,mid0=cx0-36;
     if(!st){
     for(const chx of [hx0+20,W-hx0-28]){   /* smoke, torn sideways by the wind */
@@ -14618,7 +14618,7 @@ const TVGame=(()=>{
      candy cane (which knocks her silly for a while); a box's strike goes through. Both laugh at what goes wrong for you,
      and sometimes for no reason. The ice (ice[i]: 2 whole, 1 cracked) and the scrawls (scr[i]: the number) stay with their sheet ---------- */
   /* he walks: kd is how far he has come from the gate towards you (0..1); in punching range at 1. Every blow of yours pushes him back */
-  let lastFlip=false,splatAt=null,kd=0,kdShown=0,kStep=0,kPush=0,kBeat=-1,kingFeet={x:0,y:0},heroXs=[80],heroY=80;const KY0=()=>Math.round(H*.5)+4,KY1=()=>Math.round(H*.77)+4,NSTEP=4,STEPD=1.3,STEPP=.3,WALK=[['kingWalk6','kingWalk1','kingWalk2'],['kingWalk3','kingWalk4','kingWalk5']];let prints=[];let kWalk=null,kStepAt=0,kFoot=0,kTumble=0;
+  let lastFlip=false,splatAt=null,kd=0,kdShown=0,kStep=0,kPush=0,kBeat=-1,kingFeet={x:0,y:0},heroXs=[80],heroY=80;const KDY=()=>Math.round(H*.1),KY0=()=>Math.round(H*.5)+4+KDY(),KY1=()=>Math.round(H*.77)+4,NSTEP=4,STEPD=1.3,STEPP=.3,WALK=[['kingWalk6','kingWalk1','kingWalk2'],['kingWalk3','kingWalk4','kingWalk5']];let prints=[];let kWalk=null,kStepAt=0,kFoot=0,kTumble=0;
   let kingHurt=false,rage=0,scare=0,scareAt=0,tinDizzy=0,steamAt=0;const GLIDE=.55,ELF_DMG=4;
   let ice=new Array(81).fill(0),scr=new Array(81).fill(0),FREEZE=14,kact=null,ko=0,jin={mode:'home',t0:0},laughJ=0,laughT=0,elf=null,elfAt=0,guardAt=0,gigAt=0,gigNext=0,lastKing='',iceTap=[-1,0];
   const frost=new Array(81).fill(0),iceShown=new Array(81).fill(-1),WRITE=2.4;
@@ -21590,7 +21590,7 @@ function fit(){if(root.classList.contains('ov-fly'))return;   /* the book is fly
   /* the owner (18 Dec, night), from his own picture of the book on his Fold: one model of the book, scaled to every screen. Taking the book's
      outer width as 1: the grid 0.857, the page and the instrument the width less the rim, the instrument 0.415 tall, the whole book 1.576 tall;
      the page takes what is left of the height (the grid near its top, its line of links below). Only for the Fit-the-screen shape */
-  if(!immersed&&!tvg&&(S.shape||'auto')==='auto'){const MW=.857,MT=.415,MH=1.576;
+  if((!immersed||tvg)&&(S.shape||'auto')==='auto'){const MW=.857,MT=.415,MH=1.576;
     const fitM=(Wk,Hk)=>{const Bw=Math.floor(Math.min(Wk-ex+RIM,(Hk-ex+RIM)/MH,603/MW+RIM)),p=Bw-RIM,oh=Math.round(Bw*MH),t=Math.round(Bw*MT);let g=Math.max(81,Math.floor(Math.min(Bw*MW,p-PX)/9)*9);
       /* the page's head and foot are text of a fixed size, so on a small book they take more of it: there the instrument gives way first
          (down to 0.3), so the grid keeps its share of the width */
