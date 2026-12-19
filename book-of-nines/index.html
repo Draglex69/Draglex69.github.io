@@ -13042,7 +13042,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.97 · built 2026-12-19 15:12 UTC';
+const NINES_BUILD='1.0.97 · built 2026-12-19 20:28 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -14410,9 +14410,9 @@ const TVGame=(()=>{
   function gestures(onoff){const f=onoff?'addEventListener':'removeEventListener';gridEl[f]('pointerdown',gridDown,true);gridEl[f]('click',swallow,true);window[f]('pointermove',gridMove,true);document.getElementById('fPage')?.[f]('click',nameTap);window[f]('pointerup',gridUp,true);window[f]('pointercancel',gridUp,true)}
   /* the foe's wind-up: it ends on a bar's first beat, two seconds and more away */
   /* the bigger the crowd it calls, the longer it winds up: about 1.5 s for one, 4 s for eight (ending on a beat) */
-  function startWind(T,kind){if(foe==='king'){kind=kind||kingPlan();if(!kind){nextAttack(T);return}windN=kind==='summon'?Math.max(1,Math.min(4,5-snowmen().length,small?1:ri(1,4))):0;const want=kind==='summon'?1.2+windN*.6:2.5,g=Tune.grid();let t1=g.at0+Math.ceil((T+want-g.at0)/g.beat)*g.beat;wind={t0:T,dur:t1-T,kind};
+  function startWind(T,kind){if(foe==='king'){kind=kind||kingPlan();if(!kind){nextAttack(T);return}windN=kind==='summon'?Math.max(1,Math.min(4,5-snowmen().length,small?1:ri(1,4))):0;const lead=shared()?.6:0,want=(kind==='summon'?1.2+windN*.6:2.5)+lead,g=Tune.grid();   /* with friends, the host's book gives each wind-up 0.6 s more: by the time it is on their screens, it is as long as yours */let t1=g.at0+Math.ceil((T+want-g.at0)/g.beat)*g.beat;wind={t0:T,dur:t1-T,kind};
       if(kind==='summon'){wind.flip=Math.random()<.5;S8.conjure(wind.dur)}
-      if(kind==='punch'){const tb=g.at0+Math.ceil((T+.05-g.at0)/g.beat)*g.beat,nb=rage===2?7:6;wind={t0:T,b0:tb,beat:g.beat*1.5,dur:tb-T+nb*g.beat,kind,nb}}   /* 1, 2, 3 every beat and a half, then a held shine on his fist; the punch still lands on the beat */else if(kind!=='summon')S8.windup(wind.dur);
+      if(kind==='punch'){const tb=g.at0+Math.ceil((T+.05+lead-g.at0)/g.beat)*g.beat,nb=rage===2?7:6;wind={t0:T,b0:tb,beat:g.beat*1.5,dur:tb-T+nb*g.beat,kind,nb}}   /* 1, 2, 3 every beat and a half, then a held shine on his fist; the punch still lands on the beat */else if(kind!=='summon')S8.windup(wind.dur);
       wind.id=++kWindId;if(T>guardAt&&jin.mode==='home'&&Math.random()<.6){jin={mode:'guard',t0:T,dur:wind.dur+1.2};guardAt=T+R(30,45);S8.twirl()}return}   /* Jingle jumps in front of him */
     windN=small?ri(1,2):ri(5,8);const want=1.1+windN*.36,g=Tune.grid();let t1=g.at0+Math.ceil((T+want-g.at0)/g.beat)*g.beat;wind={t0:T,dur:t1-T};S8.windup(wind.dur);if(foe==='necro')raise(windN,T,wind.dur)}
   function breakWind(){if(foe==='king'&&wind&&wind.kind==='summon')ballDrop(windN||1,!!wind.flip);hushWind();for(const r of risers)for(let j=0;j<5;j++)sparks.push({x:r.x+R(-5,5),y:r.y-R(0,8),vx:R(-15,15),vy:R(-20,10),l:.5,c:'#cfc9b6'});risers=[];wind=null;stagger=1.1;cast=0;S8.crack();nextAttack(now());const w=band?.querySelector('.tvg-hp u');if(w){w.classList.remove('broke');void w.offsetWidth;w.classList.add('broke')}}
