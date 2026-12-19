@@ -4395,7 +4395,7 @@ html .puzzle.daily-page.daily-card .head .ch{color:#e9c46a;font:600 12px/1 Georg
 .cv-name{margin:0;font:400 22px/1.2 var(--deco,Georgia,serif);letter-spacing:.04em}.cv-sub{margin:4px 0 12px;font:italic 15px var(--deco,Georgia,serif);opacity:.9}
 .cv-acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 /* the room's code beside SP while a friend may join; and the fight slowed while one is sent for (TVGame warp) */
-.tvg-room{font:inherit;font-size:9px;letter-spacing:.08em;color:#ffe36a;padding:2px 5px;border:1px solid rgba(255,227,106,.5);border-radius:3px;margin-right:6px;white-space:nowrap;align-self:center}
+
 .tvg-slow canvas{filter:saturate(.75) brightness(.92);transition:filter .3s}
 /* the last heart cracked by the Winter King's fist (a dark zigzag across it), and the two halves of a heart he breaks */
 .lives i.cracked{position:relative;filter:brightness(.9)}
@@ -5264,6 +5264,13 @@ html .puzzle:not(.daily-card) .head:not(.lv-flow)>#lives{position:absolute;left:
     if(room.mode==='tv'){
       /* blows add up against the foe's one bar of health; out of sheets, a player is out; all out, the foe has won.
          Leaving: the guest simply goes, the host's leaving ends the game */
+      /* what each blow was (19 Dec): a line's strike, a box, the grid, a snowball, Tinsel thrown, and how it went (blocked, deflected,
+         a crit): the last few of each player's are kept, so that the others' screens show them as they happened. 'fx' is a blow
+         that did no harm (blocked, swatted); 'king' is the host's Winter King as he stands, so that every screen shows the same one */
+      const FXK=['line','box','grid','elf','push','oof','more','tin'];
+      if((ev.type==='hit'||ev.type==='fx')&&FXK.includes(ev.k)){me.fxn=(me.fxn||0)+1;const r=/^[a-z]{0,3}$/.test(String(ev.r||''))?String(ev.r||''):'',x=Math.max(0,Math.min(999,Math.round(+ev.x)||0));
+        me.fx=(me.fx||[]).concat({n:me.fxn,k:ev.k,d:ev.type==='hit'?Math.max(0,Math.min(12,Math.round(+ev.d)||0)):0,r,x}).slice(-12)}
+      if(ev.type==='king'){if(id===room.host&&ev.s&&typeof ev.s==='object'&&!Array.isArray(ev.s)){const j=JSON.stringify(ev.s);if(j.length<=2400){room.king=JSON.parse(j);room.king.at=now}}return null}
       if(ev.type==='hit'&&!me.out){const d=Math.max(0,Math.min(12,Math.round(+ev.d)||0));me.dealt=(me.dealt||0)+d;room.hp=Math.max(0,room.hp0-room.players.reduce((a,p)=>a+(p.dealt||0),0)-(room.gone||0));if(room.hp<=0)finish(room,'players',now)}
       else if(ev.type==='out'){me.out=true;if(room.players.every(p=>p.out))finish(room,'foe',now)}
       else if(ev.type==='forfeit'){if(id===room.host)finish(room,'left',now);else{room.gone=(room.gone||0)+(me.dealt||0);room.players=room.players.filter(p=>p.id!==id);delete room.acks[id];if(room.players.every(p=>p.out))finish(room,'foe',now)}}
@@ -13035,7 +13042,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.97 · built 2026-12-19 14:14 UTC';
+const NINES_BUILD='1.0.97 · built 2026-12-19 15:12 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -14124,7 +14131,7 @@ const TVGame=(()=>{
       else if(ending==='lost'||laughJ>0){id='jingleLaugh';hop=Math.floor(T*13)%2*2;ha(x,y-19)}
       else if(wind||kact){id='jingleUp';hop=Math.floor(T*7)%2}
       if(x>-OX-12){shade(c,x,y+1,5);if(spin===1)put(c,wpic(id),x,y-hop);else{c.save();c.translate(x,0);c.scale(spin,1);put(c,wpic(id),0,y-hop);c.restore()}}}
-    if(!elf&&!front){let x=fx+44,y=fy+1,id='tinsel',hop=Math.floor(t*2.2+.5)%2;
+    if(!elf&&!front&&tinWhere()<0&&T>tinFly){let x=fx+44,y=fy+1,id='tinsel',hop=Math.floor(t*2.2+.5)%2;
       if(flee){x+=Math.round(flee*52);hop=Math.round(Math.abs(Math.sin(flee*16+1))*3)}
       else if(T<tinDizzy){x+=Math.round(Math.sin(T*8)*1.5);hop=0;for(let k=0;k<2;k++)P(c,x+Math.cos(T*8+k*3.14)*5,y-18+Math.sin(T*8+k*3.14)*1.5,1,1,'#ffe36a')}   /* he has been thrown at his king: he sees stars */
       else if(afraid){x+=4;x+=Math.round(Math.sin(T*42+1));hop=scare>0&&T-scareAt<.35?3:0;sweat(x,y)}
@@ -14132,7 +14139,7 @@ const TVGame=(()=>{
       if(x<W+OX+12){shade(c,x,y+1,5);put(c,wpic(id),x,y-hop)}}}
   /* over everything: the light he gathers as he winds up, his fist on its way to your doll and back, the sack in the air, the stars round a doll that has been hit */
   function kingOver(c,fx,fy,hx,hy,T){const a=kact,e=a?T-a.t0:0,q=wind?Math.min(1,(T-wind.t0)/wind.dur):0,wk=wind&&!ending?wind.kind:'';
-    if(a&&a.kind==='throw'){const e=T-a.t0;if(e<.36){const k=e/.36,h0=handAt('kingPitchRel',fx,fy,a.flip),r=a.r*(1+k*2.2);snowballAt(c,h0.x+(W/2-h0.x)*k,h0.y+(H+r-h0.y)*k*k,r,T,false)}}   /* it comes at you, bigger and bigger, out of the picture */
+    if(a&&a.kind==='throw'){const e=T-a.t0;if(e<.36){const k=e/.36,h0=handAt('kingPitchRel',fx,fy,a.flip),oth=two()&&a.to!=null&&a.to>=0&&a.to!==meIdx()&&heroXs[a.to]!=null;if(oth){const r=a.r*(1-k*.35);snowballAt(c,h0.x+(heroXs[a.to]-h0.x)*k,h0.y+(heroY-14-h0.y)*k-Math.sin(k*Math.PI)*10,r,T,false)}else{const r=a.r*(1+k*2.2);snowballAt(c,h0.x+(W/2-h0.x)*k,h0.y+(H+r-h0.y)*k*k,r,T,false)}}}   /* it comes at you, bigger and bigger, out of the picture; at a friend, it flies to them */   /* it comes at you, bigger and bigger, out of the picture */
     if(kDrop&&T-kDrop.t0>=.35&&T-kDrop.t0<.8){const e2=T-kDrop.t0-.35;for(let k=0;k<5;k++){const an=T*7+k*1.26;P(c,Math.round(fx+Math.cos(an)*9),Math.round(fy-52+Math.sin(an)*3),1,1,k%2?'#ffe36a':'#ffffff')}}
     if(kStun>0)for(let k=0;k<4;k++){const an=T*6+k*1.57;P(c,Math.round(fx+Math.cos(an)*10),Math.round(fy-54+Math.sin(an)*3),1,1,k%2?'#ffe36a':'#ffffff')}
     if(a&&a.kind==='punch'){const cur=Math.min(a.tg.length-1,Math.floor(e/PUNCH1)),e1=e-cur*PUNCH1,px=(heroXs[a.tg[cur]]??hx)+4,py=heroY-9;
@@ -14203,8 +14210,10 @@ const TVGame=(()=>{
     hud();minionsStep(T,dt);paintBurn();if(foe==='king'){kingStep(T,dt);paintWinter()}
     if(G.failed&&!ending&&!busy&&!drag){if(!dying)dying=T;else if(T-dying>3.9){dying=0;burnAway()}}else if(!G.failed)dying=0;Blow.step(T);Tune.mood({hot:(hp<hpMax()*.5?.75:0)+(minions.length?.4:0),tense:wind?1:0,fast:hp<hpMax()*.25});
     stagger=Math.max(0,stagger-dt);
-    if(!ending&&!busy&&!wind&&T>spawnAt){if((foe==='king'?!kact:!minions.length)&&pending<=0&&!spent&&booted)startWind(T);else nextAttack(T)}
-    if(wind){const q=(T-wind.t0)/wind.dur;cast=Math.max(cast,.15);if(ending){wind=null}else if(q>=1){const wk=wind.kind;lastFlip=wind.flip;wind=null;if(foe==='king')kingDo(wk,T);else spawn(true);nextAttack(T)}}
+    if(foe==='king'&&shared()&&isHost())kingPub(T);
+    {const ts=tinWhere();if(ts>=0&&heroXs[ts]!=null&&!ending&&T>tinFly)put(c,wpic(Math.floor(T*9)%2?'tinselW0':'tinselW1'),heroXs[ts]+15,heroY+1)}   /* Tinsel at a friend's page: beside their doll, scribbling */
+    if(!ending&&!busy&&!wind&&T>spawnAt&&!follow()){if((foe==='king'?!kact:!minions.length)&&pending<=0&&!spent&&booted)startWind(T);else nextAttack(T)}
+    if(wind){const q=(T-wind.t0)/wind.dur;cast=Math.max(cast,.15);if(ending){wind=null}else if(q>=1&&foe==='king'&&follow()){if(q>1.8){hushWind();wind=null}}   /* the host's book says what he does next */else if(q>=1){const wk=wind.kind;lastFlip=wind.flip;wind=null;if(foe==='king')kingDo(wk,T);else spawn(true);nextAttack(T)}}
     }
   let cdFrom=0,cdTo=0;
   function hud(){if(!band)return;const b=band.querySelector('.tvg-hp i'),g=band.querySelector('.tvg-hp b'),w=band.querySelector('.tvg-hp u');if(w){const T=now();if(spawnAt!==cdTo){cdTo=spawnAt;cdFrom=T}   /* the meter under his bar (17 Dec): it fills while he waits, so you can see his next move coming; then his wind-up runs in it, bright */
@@ -14385,9 +14394,9 @@ const TVGame=(()=>{
     const w=onScreen(myX()+6,H*.8),x0=rect.left+rect.width/2,y0=rect.top+rect.height/2;
     o.animate([{transform:`translate(${x0}px,${y0}px) scale(${big?2.2:1.4})`,opacity:1},{transform:`translate(${(x0+w.x)/2+R(-30,30)}px,${(y0+w.y)/2}px) scale(1)`,opacity:1,offset:.6},{transform:`translate(${w.x}px,${w.y}px) scale(.5)`,opacity:.9}],{duration:reduced?1:210,easing:'steps(5,end)',fill:'forwards'}).onfinish=()=>{o.remove();then()}}
   function throwBox(b){if(!charged.has(b)||!on||ending)return false;const cs=boxCells(b),r=span(cs[0],cs[8]);dropCharge(b);S8.fling(false);if(sheetFin&&!charged.size)setTimeout(revive,reduced?0:1100);
-    const sp0=spellNo();gather(cs,cs[4],'#ffd23a',false,()=>{if(!on||ending)return;fling(cells[cs[4]].getBoundingClientRect(),false,()=>{if(!on||ending)return;pcast=.7;shots.push({k:0,d:.33,big:true,c:'#ffd23a',sp:sp0,go:()=>damage(DMG.Box,true)});S8.spell(sp0,false)})});return true}
+    const sp0=spellNo();gather(cs,cs[4],'#ffd23a',false,()=>{if(!on||ending)return;fling(cells[cs[4]].getBoundingClientRect(),false,()=>{if(!on||ending)return;pcast=.7;shots.push({k:0,d:.33,big:true,c:'#ffd23a',sp:sp0,go:()=>damage(DMG.Box,true,false,false,'box',sp0)});S8.spell(sp0,false)})});return true}
   function throwGrid(){if(!gridCharged||!on||ending)return false;const r=span(0,80),d=FINISH;clearCharges();S8.fling(true);
-    const sp=spellNo(),all=[];for(let i=0;i<81;i++)all.push(i);gather(all,40,'#ff7a3a',true,()=>{if(!on||ending)return;fling(midBox(),true,()=>{if(!on||ending)return;pcast=1.6;finale(sp,()=>{damage(d,true,false,true);flash=Math.max(flash,.35)})})});
+    const sp=spellNo(),all=[];for(let i=0;i<81;i++)all.push(i);gather(all,40,'#ff7a3a',true,()=>{if(!on||ending)return;fling(midBox(),true,()=>{if(!on||ending)return;pcast=1.6;finale(sp,()=>{damage(d,true,false,true,'grid',sp);flash=Math.max(flash,.35)})})});
     const sh=sheet;setTimeout(()=>{if(on&&!ending)next(sh)},reduced?2600:3000);return true}
   /* the gesture: taken before the book sees it, only where something is charged */
   function gridDown(e){if(!on||ending||!e.isPrimary)return;const c=e.target.closest?.('.cell');if(!c)return;const b=BX[+c.dataset.i];if(foe==='king'&&ice[+c.dataset.i]>0&&!gridCharged){e.stopPropagation();e.preventDefault();tapIce(+c.dataset.i);return}   /* ice: a tap cracks it, another breaks it */
@@ -14404,7 +14413,7 @@ const TVGame=(()=>{
   function startWind(T,kind){if(foe==='king'){kind=kind||kingPlan();if(!kind){nextAttack(T);return}windN=kind==='summon'?Math.max(1,Math.min(4,5-snowmen().length,small?1:ri(1,4))):0;const want=kind==='summon'?1.2+windN*.6:2.5,g=Tune.grid();let t1=g.at0+Math.ceil((T+want-g.at0)/g.beat)*g.beat;wind={t0:T,dur:t1-T,kind};
       if(kind==='summon'){wind.flip=Math.random()<.5;S8.conjure(wind.dur)}
       if(kind==='punch'){const tb=g.at0+Math.ceil((T+.05-g.at0)/g.beat)*g.beat,nb=rage===2?7:6;wind={t0:T,b0:tb,beat:g.beat*1.5,dur:tb-T+nb*g.beat,kind,nb}}   /* 1, 2, 3 every beat and a half, then a held shine on his fist; the punch still lands on the beat */else if(kind!=='summon')S8.windup(wind.dur);
-      if(T>guardAt&&jin.mode==='home'&&Math.random()<.6){jin={mode:'guard',t0:T,dur:wind.dur+1.2};guardAt=T+R(30,45);S8.twirl()}return}   /* Jingle jumps in front of him */
+      wind.id=++kWindId;if(T>guardAt&&jin.mode==='home'&&Math.random()<.6){jin={mode:'guard',t0:T,dur:wind.dur+1.2};guardAt=T+R(30,45);S8.twirl()}return}   /* Jingle jumps in front of him */
     windN=small?ri(1,2):ri(5,8);const want=1.1+windN*.36,g=Tune.grid();let t1=g.at0+Math.ceil((T+want-g.at0)/g.beat)*g.beat;wind={t0:T,dur:t1-T};S8.windup(wind.dur);if(foe==='necro')raise(windN,T,wind.dur)}
   function breakWind(){if(foe==='king'&&wind&&wind.kind==='summon')ballDrop(windN||1,!!wind.flip);hushWind();for(const r of risers)for(let j=0;j<5;j++)sparks.push({x:r.x+R(-5,5),y:r.y-R(0,8),vx:R(-15,15),vy:R(-20,10),l:.5,c:'#cfc9b6'});risers=[];wind=null;stagger=1.1;cast=0;S8.crack();nextAttack(now());const w=band?.querySelector('.tvg-hp u');if(w){w.classList.remove('broke');void w.offsetWidth;w.classList.add('broke')}}
 
@@ -14412,24 +14421,26 @@ const TVGame=(()=>{
     for(const u of done){const id=u.t+UNITS.indexOf(u);if(struck.has(id))continue;struck.add(id);
       if(u.t==='Box'){chargeBox(BX[u.c[0]]);continue}
       const d=DMG[u.t]||1,col=u.t==='Row'?'#7ab8ff':'#9aff9a',sp0=spellNo(),mid=u.c[4];lines++;
-      gather(u.c,mid,col,false,()=>{if(!on||ending)return;fling(cells[mid].getBoundingClientRect(),false,()=>{if(!on||ending)return;pcast=.7;shots.push({k:0,d:.39,big:false,c:col,sp:sp0,go:()=>damage(d,false)})},col)})}
+      gather(u.c,mid,col,false,()=>{if(!on||ending)return;fling(cells[mid].getBoundingClientRect(),false,()=>{if(!on||ending)return;pcast=.7;shots.push({k:0,d:.39,big:false,c:col,sp:sp0,go:()=>damage(d,false,false,false,'line',sp0*2+(u.t==='Row'?0:1))})},col)})}
     if(lines){S8.line(lines);S8.spell(spellNo(),false)}}
   /* the shield bursts: orange shards of the hexagon fly off it, Jingle jumps with the blow */
   function shieldBreak(T){const cx0=kingFeet.x,cy0=kingFeet.y-30;jinHop=T;for(let k=0;k<22;k++){const a=k/22*6.283+R(-.2,.2),r=R(14,30);sparks.push({x:cx0+Math.cos(a)*r,y:cy0+Math.sin(a)*r*1.1,vx:Math.cos(a)*R(30,80),vy:Math.sin(a)*R(30,80)-20,g:60,l:R(.35,.7),c:k%3?'#ffb060':'#fff0c8'})}flash=Math.max(flash,.12)}
   let jinHop=-9;
-  function damage(d,big,force,special){if(ending)return;
+  function damage(d,big,force,special,kind,kx){if(ending)return;kind=kind||(big?'box':'line');kx=kx|0;let rr='';const tell=()=>{if(coop){Net.event('fx',{k:kind,r:rr,x:kx}).catch(()=>{});fxSent++;fxSentAt=now()}};
     /* Jingle's shield (the owner, 17 Dec): standing guard she takes every blow on her orange magic shield, the King takes nothing,
        and she is knocked dizzy (the shield is down: the next blow gets through). A special attack (the whole grid thrown) she may
        take half of (the King gets the other half), or all of it, sacrificing herself: then she is out for the rest of the fight */
     if(foe==='king'&&!force&&jin.mode==='guard'&&now()-jin.t0>GLIDE*.7){const T=now();shieldBreak(T);
-      if(special&&Math.random()<.5){jin={mode:'out',t0:T};S8.punch();floatText('SACRIFICE!','#ffb070',-16);shake=Math.max(shake,.3);return}
-      jin={mode:'dizzy',t0:T};S8.ting();if(!special){floatText('BLOCK','#ffb070');shake=Math.max(shake,.12);return}
+      if(special&&Math.random()<.5){jin={mode:'out',t0:T};S8.punch();floatText('SACRIFICE!','#ffb070',-16);shake=Math.max(shake,.3);rr='s';tell();return}
+      jin={mode:'dizzy',t0:T};S8.ting();if(!special){floatText('BLOCK','#ffb070');shake=Math.max(shake,.12);rr='b';tell();return}rr='h';
       d=Math.max(1,Math.ceil(d/2));floatText('HALF','#ffb070',-16)}
     else if(foe==='king'&&!force&&!special&&!wind&&!kact&&!kWalk&&!kTumble&&!kDrop&&!kStun){kSwat=.3;   /* idle, from the very start (17 Dec): he is only open while he does something */
       S8.swat();for(let k=0;k<6;k++)sparks.push({x:kingFeet.x+R(-30,30),y:kingFeet.y-30,vx:R(-90,90),vy:R(-40,20),l:.3,c:k%2?'#ffffff':'#ffe36a'});
-      if(!big){floatText('DEFLECT','#ffe36a');shake=Math.max(shake,.08);return}d=Math.max(1,Math.ceil(d/2));floatText('GUARD','#ffe36a',-16)}   /* on guard: a line's strike he swats away, a box's he takes at half */
-    if(foe==='king'){kingHurt=true;if(kWalk){kd=Math.max(0,kWalk.from-d*.035-(d>=4?1/NSTEP:0));kWalk=null;if(d>=4){kTumble=.6;kStepAt=now()+1.1;floatText('STAGGER','#9fe8ff',-30)}else kStepAt=now()+.6}else kd=Math.max(0,kd-d*.012);kPush=.35}const crit=!!wind;if(crit){d=Math.min(12,d*2);breakWind()}if(coop){coop.mine+=d;hp=hpOf(coop.room);for(let left=d;left>0;left-=12)Net.event('hit',{d:Math.min(12,left)}).then(r=>r&&coop&&sync(r.room)).catch(()=>{})}   /* the room takes at most 12 a blow: a big throw goes as several */else hp=Math.max(0,hp-d);hurt=crit?.9:.35;shake=crit?.55:big?.3:.12;if(big||crit)flash=crit?.4:.25;S8.hit();
+      if(!big){floatText('DEFLECT','#ffe36a');shake=Math.max(shake,.08);rr='x';tell();return}d=Math.max(1,Math.ceil(d/2));floatText('GUARD','#ffe36a',-16);rr='g'}   /* on guard: a line's strike he swats away, a box's he takes at half */
+    if(foe==='king')kingPushBy(d);const crit=!!wind;if(crit){d=Math.min(12,d*2);rr+='c';breakWind()}if(coop){coop.mine+=d;hp=hpOf(coop.room);let first=true;for(let left=d;left>0;left-=12){Net.event('hit',first?{d:Math.min(12,left),k:kind,r:rr,x:kx}:{d:Math.min(12,left),k:'more'}).then(r=>r&&coop&&sync(r.room)).catch(()=>{});first=false;fxSent++;fxSentAt=now()}}   /* the room takes at most 12 a blow: a big throw goes as several */else hp=Math.max(0,hp-d);hurt=crit?.9:.35;shake=crit?.55:big?.3:.12;if(big||crit)flash=crit?.4:.25;S8.hit();
     if(crit)floatText('BREAK!','#ff6a4a',-16);floatText('-'+d,crit?'#ff6a4a':big?'#ffd23a':'#fff');if(hp<=0)win()}
+  /* a blow gets home: he is hurt, and pushed back (on the move, back the stride and more; a big blow staggers him) */
+  function kingPushBy(d){kingHurt=true;if(kWalk){kd=Math.max(0,kWalk.from-d*.035-(d>=4?1/NSTEP:0));kWalk=null;if(d>=4){kTumble=.6;kStepAt=now()+1.1;floatText('STAGGER','#9fe8ff',-30)}else kStepAt=now()+.6}else kd=Math.max(0,kd-d*.012);kPush=.35}
   function floatText(s,col,up){if(!band)return;const e=document.createElement('b');e.className='tvg-dmg';e.textContent=s;e.style.color=col;e.style.left=(up?38:46)+R(-4,4)+'%';if(up)e.style.marginTop=up+'px';band.appendChild(e);setTimeout(()=>e.remove(),1100)}
   /* a finished sheet: once every box's charge has been thrown, the used numbers come back to life, hotter: the grid charges */
   let sheetFin=false;
@@ -14500,16 +14511,20 @@ const TVGame=(()=>{
       for(let k=0;k<10+n*4;k++){const c2=document.createElement('i');c2.className='tvg-chunk';c2.style.left=cxs+'px';c2.style.top=cys+'px';document.body.appendChild(c2);const an=Math.random()*6.28,d=cs*(.6+Math.random()*1.8);c2.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(an)*d}px,${Math.sin(an)*d}px) scale(.4)`,opacity:0}],{duration:500+Math.random()*250,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'}).onfinish=()=>c2.remove()}
       splatAt={x:cxs,y:cys};windN=n;spawn(true);setTimeout(()=>{splatAt=null},n*120+200)},420)}   /* it bursts into snowmen: more, the bigger it was */
   /* broken off while he charges: the snowball comes down on his own head */
-  function ballDrop(n,flip){const T=now(),fx=kingFeet.x,fy=kingFeet.y,h=handAt('kingConj3',fx,fy,flip);kDrop={t0:T,x:h.x,y:h.y-BALLR[n]+2,r:BALLR[n],flip};windN=0;
-    setTimeout(()=>{if(!on||ending)return;S8.splat();shake=Math.max(shake,.25);for(let k=0;k<16;k++)sparks.push({x:fx+R(-12,12),y:fy-50,vx:R(-60,60),vy:R(-50,10),g:120,l:R(.3,.6),c:k%2?'#ffffff':'#bcd9f4'});floatText('OOF!','#e8f6ff',-34);damage(Math.max(1,n),true,true);kStun=.9},350);
+  function ballDrop(n,flip,look){const T=now(),fx=kingFeet.x,fy=kingFeet.y,h=handAt('kingConj3',fx,fy,flip);if(!look&&follow())look=true;kDrop={t0:T,x:h.x,y:h.y-BALLR[n]+2,r:BALLR[n],flip,n,id:++kDropId};windN=0;
+    setTimeout(()=>{if(!on||ending)return;S8.splat();shake=Math.max(shake,.25);for(let k=0;k<16;k++)sparks.push({x:fx+R(-12,12),y:fy-50,vx:R(-60,60),vy:R(-50,10),g:120,l:R(.3,.6),c:k%2?'#ffffff':'#bcd9f4'});floatText('OOF!','#e8f6ff',-34);if(!look)damage(Math.max(1,n),true,true,false,'oof');kStun=.9},350);
     setTimeout(()=>{kDrop=null},800)}
   function throwBall(m){m.phase='thrown';minions=minions.filter(x=>x!==m);S8.fling(false);const o=onScreen(kingFeet.x,kingFeet.y-30),cs=gridEl.getBoundingClientRect().width/9,x1=o.x-cs*.475,y1=o.y-cs*.5;
     m.e.style.pointerEvents='none';m.e.animate([{transform:m.e.style.transform},{transform:`translate(${((m.x+x1)/2).toFixed(0)}px,${(Math.min(m.y,y1)-60).toFixed(0)}px) rotate(360deg) scale(.8)`},{transform:`translate(${x1.toFixed(0)}px,${y1.toFixed(0)}px) rotate(720deg) scale(.55)`}],{duration:420,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
     setTimeout(()=>{if(!on||ending){m.e.remove();return}const open=!!wind||!!kWalk||!!(kact&&kact.kind!=='rage');
-      if(!open){kSwat=.45;S8.swat();floatText('SWAT','#ffe36a',-30);const sx=Math.random()<.5?-1:1;   /* idle, he just bats it away with his hand */
+      if(coop){Net.event('fx',{k:'push',r:open?'p':'w'}).catch(()=>{});fxSent++;fxSentAt=now()}if(!open){kSwat=.45;S8.swat();floatText('SWAT','#ffe36a',-30);const sx=Math.random()<.5?-1:1;   /* idle, he just bats it away with his hand */
         m.e.animate([{transform:m.e.style.transform||`translate(${x1}px,${y1}px)`},{transform:`translate(${(x1+sx*160).toFixed(0)}px,${(y1-120).toFixed(0)}px) rotate(${sx*900}deg) scale(.4)`,opacity:.2}],{duration:600,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'}).onfinish=()=>m.e.remove();return}
       m.e.remove();S8.splat();ballSplash(onScreen(kingFeet.x,kingFeet.y-30),cs);for(let k=0;k<14;k++)sparks.push({x:kingFeet.x+R(-6,6),y:kingFeet.y-30,vx:R(-60,60),vy:R(-60,10),g:120,l:R(.3,.6),c:k%2?'#ffffff':'#bcd9f4'});
-      floatText('PUSH!','#9fe8ff',-30);if(wind||(kact&&kact.kind!=='rage')){if(wind){hushWind();wind=null}kact=null;windN=0;nextAttack(now());floatText('STOPPED','#ffe36a',-14)}kWalk=null;   /* no harm to him, but it breaks off what he was about to do */kRun=0;kStepAt=Math.max(kStepAt,now()+2.5);kSlide={t0:now(),from:kd,to:Math.max(0,kd-1/NSTEP),y0:kingFeet.y};kPush=.6;shake=Math.max(shake,.15)},420)}   /* open (winding up, or on the move): it bursts on him and he slides back a stride. No harm to him */
+      pushKing()},420)}   /* open (winding up, or on the move): it bursts on him and he slides back a stride. No harm to him */
+  /* open (winding up, or on the move): the snowball bursts on him and he slides back a stride. No harm to him, but it breaks off
+     what he was about to do */
+  function pushKing(){floatText('PUSH!','#9fe8ff',-30);if(wind||(kact&&kact.kind!=='rage')){if(wind){hushWind();wind=null}if(kact)kStopId=kact.id||0;kact=null;windN=0;nextAttack(now());floatText('STOPPED','#ffe36a',-14)}kWalk=null;
+    kRun=0;kStepAt=Math.max(kStepAt,now()+2.5);kSlide={t0:now(),from:kd,to:Math.max(0,kd-1/NSTEP),y0:kingFeet.y};kPush=.6;shake=Math.max(shake,.15)}
   /* a snowball bursting: a white splat and chunks flying off */
   function ballSplash(o,cs){if(reduced)return;const sz=cs*1.1,s2=document.createElement('i');s2.className='tvg-splat';s2.style.left=(o.x-sz*.8)+'px';s2.style.top=(o.y-sz*.8)+'px';s2.style.width=s2.style.height=(sz*1.6)+'px';document.body.appendChild(s2);setTimeout(()=>s2.remove(),700);
     for(let k=0;k<12;k++){const c2=document.createElement('i');c2.className='tvg-chunk';c2.style.left=o.x+'px';c2.style.top=o.y+'px';document.body.appendChild(c2);const an=Math.random()*6.28,d=cs*(.5+Math.random()*1.3);c2.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(an)*d}px,${Math.sin(an)*d+20}px) scale(.4)`,opacity:0}],{duration:480+Math.random()*250,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'}).onfinish=()=>c2.remove()}}
@@ -14618,7 +14633,7 @@ const TVGame=(()=>{
       for(let i=0;i<81;i++){if(i===not||taken.has(i)||out.includes(i)||ice[i])continue;const nb=NB4(i).filter(freezable);if(!nb.length)continue;
         const sc=(G.vals[i]?1.2:0)+(pair&&nb.some(j=>near.has(j))?3:0)+Math.random()*2.5;if(sc>bs){bs=sc;best=i}}
       if(best<0)break;out.push(best)}return out}
-  function winterReset(){scrN=0;kHat=null;kSlide=null;kRun=0;kSwat=0;kDrop=null;kStun=0;splatAt=null;kd=kdShown=0;kPush=0;kWalk=null;kStepAt=0;kTumble=0;kingHurt=false;rage=0;scare=0;tinDizzy=0;ice.fill(0);scr.fill(0);frost.fill(0);kact=null;ko=0;prints=[];jin={mode:'home',t0:0};laughJ=laughT=0;elf=null;lastKing='';const T=now();elfAt=T+70;guardAt=T+40;gigNext=T+12}
+  function winterReset(){kInV=0;kActIn=0;kDropIn=0;tinAway=null;myTin=0;tinDone=0;fxSent=0;scrN=0;kHat=null;kSlide=null;kRun=0;kSwat=0;kDrop=null;kStun=0;splatAt=null;kd=kdShown=0;kPush=0;kWalk=null;kStepAt=0;kTumble=0;kingHurt=false;rage=0;scare=0;tinDizzy=0;ice.fill(0);scr.fill(0);frost.fill(0);kact=null;ko=0;prints=[];jin={mode:'home',t0:0};laughJ=laughT=0;elf=null;lastKing='';const T=now();elfAt=T+70;guardAt=T+40;gigNext=T+12}
   /* cold breath: little squares of white that drift from the snowman's mouth to the square it blows on */
   function breath(x,y,dx,dy){const e=document.createElement('i');e.className='tvg-breath';e.style.left=(x+R(-3,3)).toFixed(1)+'px';e.style.top=(y+R(-3,3)).toFixed(1)+'px';e.style.setProperty('--dx',(dx+R(-5,5)).toFixed(1)+'px');e.style.setProperty('--dy',(dy+R(-5,5)).toFixed(1)+'px');layer.appendChild(e);setTimeout(()=>e.remove(),560)}
   function snowBits(m){for(let k=0;k<8;k++){const b=document.createElement('i');b.className='tvg-snowbit';b.style.left=m.x+R(6,26)+'px';b.style.top=m.y+R(6,26)+'px';b.style.setProperty('--dx',R(-34,34)+'px');b.style.setProperty('--dy',R(-30,8)+'px');layer.appendChild(b);setTimeout(()=>b.remove(),800)}}
@@ -14672,15 +14687,15 @@ const TVGame=(()=>{
   /* what he does next: snowmen if there are few (and somewhere for them to stand); the sack if there is a number of yours to
      shake out; a punch, but not before a blow of yours has landed on him: until then he does not lift a hand. Below half his
      health he punches much more, below a tenth more still. Not the same thing twice running, except punches once he is angry */
-  function kingPlan(){const sm=snowmen().length,can=[];if(sm<3&&stands(1).length){can.push('summon','summon');if(!sm)can.push('summon','summon')}
+  function kingPlan(){const sm=snowmen().length,can=[];if(shared()||sm<3&&stands(1).length){can.push('summon','summon');if(!sm)can.push('summon','summon')}
     if(kingHurt&&kd>=1)for(let k=[1,4,9][rage];k>0;k--)can.push('punch');   /* he has to walk up to you first */
-    if(G.vals.some((v,i)=>v&&!G.puz[i]&&!isSealed(i)&&scrD(scr[i])!==v))can.push('quake','quake');if(!can.length)return'';
+    if(shared()||G.vals.some((v,i)=>v&&!G.puz[i]&&!isSealed(i)&&scrD(scr[i])!==v))can.push('quake','quake');if(!can.length)return'';
     const L=can.filter(k=>k!==lastKing||rage&&k==='punch'),P2=L.length?L:can;return lastKing=P2[ri(0,P2.length-1)]}
   /* he loses his temper: at half his health, and again, worse, at a tenth. Whatever he was winding up is dropped; he stamps,
      shakes his fist and roars; the hall shakes, icicles come down, his elves jump with fright; and he is quicker from then on */
-  function rageGo(T,l){rage=l;if(wind){hushWind();wind=null}kact={kind:'rage',t0:T,dur:l>1?2.6:1.7,lvl:l,n:0};S8.rage(l);shake=Math.max(shake,.6);flash=Math.max(flash,.2);scare=kact.dur+2.5;scareAt=T;laughJ=laughT=0;
+  function rageGo(T,l){rage=l;if(wind){hushWind();wind=null}kact={kind:'rage',t0:T,dur:l>1?2.6:1.7,lvl:l,n:0,id:++kActId};S8.rage(l);shake=Math.max(shake,.6);flash=Math.max(flash,.2);scare=kact.dur+2.5;scareAt=T;laughJ=laughT=0;
     if(jin.mode==='guard')jin={mode:'back',t0:T};spawnAt=T+kact.dur+(l>1?.6:1.6);try{buzz('heart')}catch(x){}}
-  function kingDo(kind,T){if(kind==='summon'){kact={kind:'throw',t0:T,n:windN,r:BALLR[windN||1],flip:!!lastFlip,hit:0};S8.lunge();return}kact={kind,t0:T,n:0,hit:0};if(kind==='punch'){kact.tg=punchTargets();S8.lunge()}}
+  function kingDo(kind,T){if(kind==='summon'){kact={kind:'throw',t0:T,n:windN,r:BALLR[windN||1],flip:!!lastFlip,hit:0,id:++kActId,to:throwTo()};S8.lunge();return}kact={kind,t0:T,n:0,hit:0,id:++kActId};if(kind==='punch'){kact.tg=punchTargets();S8.lunge()}}
   /* the last heart under his fist (the owner, 15 Dec 2026): the first blow cracks it (G.crk: the sheet whose heart is cracked), the second
      breaks it in two and the page dies, as it would of mistakes; the game then burns the dead sheet away as ever */
   function lastHeart(){const l=document.getElementById('lives'),h=l&&[...l.querySelectorAll('i')].filter(x=>!x.classList.contains('lost')).pop();
@@ -14721,8 +14736,8 @@ const TVGame=(()=>{
     const t1=performance.now(),a=f.tr.find(p=>t1-p.t<130)||f.tr[f.tr.length-1],dt=Math.max(16,t1-a.t),vx=(ev.clientX-a.x)/dt,vy=(ev.clientY-a.y)/dt,br=band.getBoundingClientRect();
     f.k=0;f.sx=f.x;f.sy=f.y;if(ev.type!=='pointercancel'&&(vy<-.35&&Math.hypot(vx,vy)>.45||ev.clientY<br.bottom)){f.phase='thrown';S8.whoosh()}else f.phase='flee'}
   function elfThrown(T){const f=elf;f.e.remove();elf=null;elfAt=T+R(90,126);tinDizzy=T+7;laughT=0;S8.punch();const fx=kingFeet.x,fy=kingFeet.y-20;
-    for(let k=0;k<12;k++)sparks.push({x:fx+R(-5,5),y:fy-14,vx:R(-50,50),vy:R(-50,-5),g:90,l:R(.3,.6),c:k%3?'#ffe36a':'#ffffff'});floatText('BONK!','#ffe36a',-16);damage(ELF_DMG,true,true)}
-  function elfAbort(){if(!elf)return;elf.svg?.remove();elf.e.remove();elf=null;elfAt=now()+R(36,54)}
+    for(let k=0;k<12;k++)sparks.push({x:fx+R(-5,5),y:fy-14,vx:R(-50,50),vy:R(-50,-5),g:90,l:R(.3,.6),c:k%3?'#ffe36a':'#ffffff'});floatText('BONK!','#ffe36a',-16);damage(ELF_DMG,true,true,false,'elf');tinEnd('t')}
+  function elfAbort(){if(!elf)return;elf.svg?.remove();elf.e.remove();elf=null;elfAt=now()+R(36,54);tinEnd('h')}
   function elfStep(T,dt){const f=elf,cs=gridEl.getBoundingClientRect().width/9,r=cells[f.to].getBoundingClientRect(),tx=r.left+r.width*.72-cs*.475,ty=r.top+r.height/2-cs*.52;let id='tinsel',rot=0,sc=1;
     if(f.phase==='held'){f.x=f.px-cs*.475;f.y=f.py-cs*.2;rot=Math.sin(T*16)*16;id=Math.floor(T*10)%2?'tinsel':'tinselW1'}
     else if(f.phase==='thrown'){f.k+=dt/.3;const k=Math.min(1,f.k),o=onScreen(kingFeet.x,kingFeet.y-34),hx=o.x-cs*.475,hy=o.y-cs*.5;f.x=f.sx+(hx-f.sx)*k;f.y=f.sy+(hy-f.sy)*k-Math.sin(k*Math.PI)*cs*.3;rot=k*1080;sc=1-.3*k;if(k>=1){elfThrown(T);return}}
@@ -14734,7 +14749,7 @@ const TVGame=(()=>{
       else if(T-f.at>=WRITE){const i=f.to;scr[i]=f.v+10*((f.st||1)-1);scrN++;apply([{i,v:f.v,n:0}],false);if(G.sel===i)G.sel=-1;render();save();popCell(i);f.svg?.remove();f.svg=null;f.phase='giggle';f.at=T;laugh(1.5)}}
     else if(f.phase==='giggle'){id='tinselLaugh';f.x=tx;f.y=ty-(Math.floor(T*14)%2)*2;if(T-f.at>.8){f.phase='back';f.k=0;f.sx=f.x;f.sy=f.y}}
     else{const fl=f.phase==='flee',h=tinHome(),o=onScreen(h.x,h.y),hx=o.x-cs*.475,hy=o.y-cs*.5;f.k+=dt/(fl?.5:.9);const k=Math.min(1,f.k);f.x=f.sx+(hx-f.sx)*k;f.y=f.sy+(hy-f.sy)*k-Math.abs(Math.sin(k*Math.PI*2))*cs*.5;
-      if(k>=1){f.e.remove();elf=null;elfAt=T+(fl?R(78,114):R(60,96));return}}
+      if(k>=1){f.e.remove();elf=null;elfAt=T+(fl?R(78,114):R(60,96));tinEnd('h');return}}
     const src=wurl(id);if(f.src!==src){f.src=src;f.e.style.backgroundImage=`url(${src})`}f.e.style.transform=`translate(${f.x.toFixed(1)}px,${f.y.toFixed(1)}px)`+(rot?` rotate(${Math.round(rot/90)*90}deg)`:'')+(sc!==1?` scale(${sc.toFixed(2)})`:'');f.e.style.width=f.e.style.height=(cs*.95).toFixed(1)+'px'}
   /* his turn, every frame: the elves' moods, the frost, the blow that is under way, Tinsel's errands */
   function kingStep(T,dt){laughJ=Math.max(0,laughJ-dt);laughT=Math.max(0,laughT-dt);ko=Math.max(0,ko-dt);
@@ -14747,8 +14762,8 @@ const TVGame=(()=>{
       for(let j=0;j<18;j++)sparks.push({x:fx2+R(-9,9),y:kingFeet.y-R(0,2),vx:R(-55,55),vy:R(-60,-12),g:110,l:R(.35,.7),c:j%3?'#ffffff':'#cfe0f4'});
       prints.push({x:fx2,y:kingFeet.y,t:T,flip:fx2<kingFeet.x});if(prints.length>16)prints.shift()}}
     if(kSlide){const k=Math.min(1,(T-kSlide.t0)/.55),e=1-(1-k)*(1-k);kd=kSlide.from+(kSlide.to-kSlide.from)*e;if(Math.random()<.5)sparks.push({x:kingFeet.x+R(-10,10),y:kingFeet.y,vx:R(-30,30),vy:R(-25,-5),g:90,l:R(.25,.45),c:'#ffffff'});if(k>=1){prints.push({x:kingFeet.x,y0:kSlide.y0,y1:kingFeet.y,t:T,drag:1});kSlide=null}}
-    else if(!kWalk&&kingHurt&&!kact&&!wind&&!kDrop&&!kStun&&kd<.999&&!kTumble&&T>kStepAt){kWalk={t0:T,from:kd,to:Math.min(1,(Math.round(kd*NSTEP)+1)/NSTEP),foot:kFoot=1-kFoot}}   /* he walks up to you, one stride at a time */
-    if(kingHurt&&!kWalk&&kd>=.999&&!wind&&!kact&&spawnAt-T>7.5)spawnAt=T+R(2.4,6);   /* in front of you he soon strikes */
+    else if(!follow()&&!kWalk&&kingHurt&&!kact&&!wind&&!kDrop&&!kStun&&kd<.999&&!kTumble&&T>kStepAt){kWalk={t0:T,from:kd,to:Math.min(1,(Math.round(kd*NSTEP)+1)/NSTEP),foot:kFoot=1-kFoot}}   /* he walks up to you, one stride at a time */
+    if(!follow()&&kingHurt&&!kWalk&&kd>=.999&&!wind&&!kact&&spawnAt-T>7.5)spawnAt=T+R(2.4,6);   /* in front of you he soon strikes */
     kStep=kWalk?1:0;
     kdShown+=(kd-kdShown)*Math.min(1,dt*(kPush?9:3));
     if(rage&&T>steamAt){steamAt=T+(rage>1?.16:.55);const fx=kingFeet.x,fy=kingFeet.y-28;   /* he snorts steam; at the last it comes out of his ears too */
@@ -14759,7 +14774,7 @@ const TVGame=(()=>{
       if(n&&freezable(i)){frost[i]+=dt/FREEZE*(n>1?2.6+(n-2):1);if(frost[i]>=1){frost[i]=0;ice[i]=2;if(G.sel===i){G.sel=-1;render()}S8.freeze();laugh(1.1)}}
       else if(frost[i]>0)frost[i]=G.vals[i]||ice[i]?0:Math.max(0,frost[i]-dt/(FREEZE*1.6))}
     const a=kact;if(a){const e=T-a.t0;
-      if(a.kind==='throw'){if(!a.hit&&e>=.36){a.hit=1;ballToPage(a.n,a.r)}if(e>=.7)kact=null}
+      if(a.kind==='throw'){if(!a.hit&&e>=.36){a.hit=1;if(!two()||a.to==null||a.to<0||a.to===meIdx())ballToPage(a.n,a.r)}if(e>=.7)kact=null}
       else if(a.kind==='punch'){const cur=Math.floor(e/PUNCH1),e1=e-cur*PUNCH1;
         if(cur<a.tg.length&&a.hit<=cur&&e1>=.14){a.hit=cur+1;const mine=a.tg[cur]===(two()?meIdx():0);shake=Math.max(shake,mine?.4:.15);flash=Math.max(flash,mine?.12:.04);S8.punch();
           if(mine){ko=1.3;try{buzz('heart')}catch(x){}
@@ -14771,7 +14786,8 @@ const TVGame=(()=>{
           for(let k=0;k<(a.lvl>1?5:3);k++)sparks.push({x:R(-OX+10,W+OX-10),y:TW,vx:R(-4,4),vy:R(10,30),g:160,l:R(.5,.9),c:k%2?'#cfe6fa':'#eaf5ff'})}   /* icicles come down */
         if(e>a.dur)kact=null}
       else{while(a.n<3&&e>=SKH+.14+a.n*SKP){a.n++;slam(a.n)}if(e>3*SKP+.25)kact=null}}
-    if(elf)elfStep(T,dt);else if(T>elfAt&&!busy&&!drag&&!over&&!spent&&!sheetFin&&!gridCharged)elfGo(T)}
+    if(tinAway&&(T-tinAway.t>40||!coop||!coop.room.players[tinAway.s]||coop.room.players[tinAway.s].out)){tinAway=null;elfAt=T+20}   /* his errand at a friend's went quiet: home again */
+    if(elf)elfStep(T,dt);else if(!follow()&&!tinAway&&T>elfAt&&!busy&&!drag&&!over&&!spent&&!sheetFin&&!gridCharged)tinGo(T)}
   /* ---------- the sheets: nine pages of one book of spells, all there from the start. A swipe to the left or right turns
      to the next or the one before (each keeps what was written on it, its lines struck and its boxes charged); a swipe
      down tears the sheet out, creatures and all: it is gone. A thrown grid uses its sheet up. No sheet left is defeat.
@@ -15159,21 +15175,104 @@ const TVGame=(()=>{
      each on their own sheets. Blows are counted per player in the room, so the bar is hp0 less everybody's blows.
      A player's seat (0 the host, then 1 to 3) names them, P1 to P4, and picks their doll; where they stand goes by how many are there. */
   let coop=null,arrive={},ocast={},spent=false;
+  /* ---------- one Winter King for everybody (the owner, 19 Dec). The host's book runs him: his walk, his wind-ups and doings,
+     Jingle, Tinsel; it sends him as he stands a few times a second (kingPub), and the other books show that one (kingIn) instead
+     of a king of their own. Your own blows land on him at once on your screen and go to the host's book, which does to him what
+     they did. Every blow also goes out as what it was (a line's strike, a box, the grid, a snowball, Tinsel thrown) and how it
+     went (blocked, deflected, half, a crit), so that each screen shows a friend's blows as they happened, from their doll.
+     Tinsel is at one player's page at a time ---------- */
+  let tinFly=-9,kSeq=0,kSent='',kSentAt=-9,kFlight=false,kInV=0,kActId=0,kWindId=0,kDropId=0,kStopId=0,kActIn=0,kDropIn=0,tinId=0,tinAway=null,myTin=0,tinDone=0,fxSent=0,fxSentAt=-9,thrTo=-1,rtt=.25,seenFx={},kAck={},lastShot={};
+  const isHost=()=>!!coop&&coop.room.host===coop.pid;
+  const shared=()=>foe==='king'&&!!coop&&two();
+  const follow=()=>shared()&&!isHost()&&!!coop.room.king&&coop.room.king.v>0;
+  /* where Tinsel is: -1 at home (or on your own page); else the friend whose page he is scrawling on */
+  function tinWhere(){if(!shared())return -1;if(isHost())return tinAway?tinAway.s:-1;const t=coop.room.king&&coop.room.king.tin;return t&&t.s>=0&&t.s!==meIdx()?t.s:-1}
+  /* the host's book sends him off: to one of you who is still fighting */
+  function tinGo(T){if(!shared()){elfGo(T);return}const L=coop.room.players.map((p,k)=>p.out?-1:k).filter(k=>k>=0);if(!L.length){elfAt=T+10;return}const s=L[ri(0,L.length-1)];tinId++;
+    if(s===meIdx())elfGo(T);else{tinAway={s,i:tinId,t:T};laughT=0;S8.giggle()}}
+  function tinEnd(r){if(!myTin)return;const i=myTin;myTin=0;tinDone=i;if(coop)Net.event('fx',{k:'tin',r,x:i}).catch(()=>{})}
+  /* whom his snowball is for: each of you in turn */
+  function throwTo(){if(!shared())return -1;const L=coop.room.players.map((p,k)=>p.out?-1:k).filter(k=>k>=0);if(!L.length)return meIdx();const j=L.indexOf(thrTo);thrTo=L[(j+1)%L.length];return thrTo}
+  function kingPub(T){if(kFlight||T-kSentAt<.2)return;const a=kact,w=wind,ag=t=>+(T-t).toFixed(2),f3=v=>+(+v).toFixed(3);
+    const st={v:0,kd:f3(kd),kh:kingHurt?1:0,rg:rage,sa:+Math.max(0,spawnAt-T).toFixed(1),sf:+Math.max(0,T-cdFrom).toFixed(1),sp:kStopId,
+      wd:w&&!ending?{i:w.id||0,k:w.kind,a:ag(w.t0),d:+w.dur.toFixed(2),b:w.b0!=null?f3(w.b0-w.t0):null,bt:f3(w.beat||0),nb:w.nb||0,f:w.flip?1:0,n:windN}:0,
+      ac:a&&a.kind!=='rage'?{i:a.id||0,k:a.kind,a:ag(a.t0),n:a.n||0,r:a.r||0,f:a.flip?1:0,tg:a.tg||0,to:a.to??-1}:0,
+      j:{m:jin.mode,a:ag(jin.t0),d:+(jin.dur||0).toFixed(2)},
+      wk:kWalk?{a:ag(kWalk.t0),fr:f3(kWalk.from),to:f3(kWalk.to),ft:kWalk.foot}:0,sl:kSlide?{a:ag(kSlide.t0),fr:f3(kSlide.from),to:f3(kSlide.to)}:0,
+      dr:kDrop?{i:kDrop.id||0,a:ag(kDrop.t0),n:kDrop.n||1,f:kDrop.flip?1:0}:0,tm:+kTumble.toFixed(2),sw:+kSwat.toFixed(2),st:+kStun.toFixed(2),pu:+kPush.toFixed(2),
+      tin:elf?{s:meIdx(),i:tinId}:tinAway?{s:tinAway.s,i:tinAway.i}:{s:-1,i:tinId},td:+Math.max(0,tinDizzy-T).toFixed(1),ak:kAck,hr:+rtt.toFixed(2)};
+    const key=JSON.stringify([st.kd,st.kh,st.rg,st.sp,st.wd&&st.wd.i,st.ac&&st.ac.i,st.j.m,!!st.wk,st.sl&&st.sl.to,st.dr&&st.dr.i,st.tin,st.ak,st.tm>0,st.sw>0,st.st>0,Math.round(st.sa)]);
+    if(key===kSent&&T-kSentAt<1)return;kSent=key;kSentAt=T;kFlight=true;st.v=++kSeq;const t0=performance.now();
+    Promise.resolve(Net.king(st)).then(()=>{rtt=rtt*.7+(performance.now()-t0)/1000*.3}).catch(()=>{}).finally(()=>{kFlight=false})}
+  /* the host's king, on another book. lag: how old it is by the time it is here */
+  function kingIn(K,lag){if(!K||K.v===kInV||ending)return;kInV=K.v;const T=now(),at=a=>T-(+a||0)-lag;
+    if(K.rg>rage&&hp>0&&!(kact&&kact.kind==='rage'))rageGo(T,K.rg);
+    kingHurt=!!K.kh;if(K.td>0)tinDizzy=Math.max(tinDizzy,T+K.td-lag);
+    {const ns=T+Math.max(0,(K.sa||0)-lag);if(Math.abs(ns-spawnAt)>.6){spawnAt=ns;cdTo=ns;cdFrom=T-(K.sf||0)-lag}}
+    if(K.tin&&K.tin.s===meIdx()&&K.tin.i&&K.tin.i!==tinDone&&K.tin.i!==myTin&&!elf){myTin=K.tin.i;if(!G.puz||G.done||G.failed||spent||!elfGo(T))tinEnd('n')}   /* he comes to your page */
+    if(fxSent>((K.ak&&K.ak[coop.pid])||0)&&T-fxSentAt<3)return;   /* a blow of yours is still on its way to the host: your king as you hit him stands till then */
+    if(K.j&&K.j.m!==jin.mode){const was=jin.mode;jin={mode:K.j.m,t0:at(K.j.a),dur:K.j.d};if(was==='guard'&&(K.j.m==='dizzy'||K.j.m==='out')&&T-jinHop>1.5)shieldBreak(T);if(K.j.m==='guard')S8.twirl()}
+    if(K.wd){if(!wind||wind.id!==K.wd.i){const t0=at(K.wd.a);wind={id:K.wd.i,t0,dur:K.wd.d,kind:K.wd.k,flip:!!K.wd.f};if(K.wd.b!=null){wind.b0=t0+K.wd.b;wind.beat=K.wd.bt;wind.nb=K.wd.nb}windN=K.wd.n;const left=Math.max(.1,t0+K.wd.d-T);
+        if(K.wd.k==='summon')S8.conjure(left);else if(K.wd.k!=='punch')S8.windup(left)}}
+    else if(wind){hushWind();wind=null}
+    if(K.sp&&kact&&kact.id===K.sp)kact=null;   /* a snowball stopped him */
+    if(K.ac&&K.ac.i!==kActIn){kActIn=K.ac.i;kact={id:K.ac.i,kind:K.ac.k,t0:at(K.ac.a),n:K.ac.n,r:K.ac.r,flip:!!K.ac.f,hit:0,tg:K.ac.tg||[],to:K.ac.to};lastFlip=!!K.ac.f;if(K.ac.k==='punch'||K.ac.k==='throw')S8.lunge()}
+    if(K.wk){if(!kWalk||Math.abs(kWalk.to-K.wk.to)>.001)kWalk={t0:at(K.wk.a),from:K.wk.fr,to:K.wk.to,foot:K.wk.ft}}
+    if(K.sl&&(!kSlide||Math.abs(kSlide.to-K.sl.to)>.001))kSlide={t0:at(K.sl.a),from:K.sl.fr,to:K.sl.to,y0:kingFeet.y};
+    if(!K.wk&&!kWalk&&!K.sl&&!kSlide)kd=K.kd;
+    kTumble=Math.max(kTumble,(K.tm||0)-lag);kSwat=Math.max(kSwat,(K.sw||0)-lag);kStun=Math.max(kStun,(K.st||0)-lag);kPush=Math.max(kPush,(K.pu||0)-lag);
+    if(K.dr&&K.dr.i!==kDropIn){kDropIn=K.dr.i;if(!kDrop&&T-at(K.dr.a)<.3)ballDrop(K.dr.n,!!K.dr.f,true)}}
+  /* a friend's blow, as it happened: from their doll */
+  const fxLog=[];
+  function remoteFx(k,p,e){const host=shared()&&isHost();fxLog.push({k:e.k,r:e.r||'',d:e.d,from:k});if(fxLog.length>40)fxLog.shift();
+    if(e.k==='more'){const s=lastShot[p.id];if(s&&!s.done)s.dd+=e.d;else{floatText('-'+e.d,'#ffd23a');if(host)kAck[p.id]=e.n}return}
+    if(e.k==='oof'||e.k==='tin'){if(e.k==='tin'&&host)setTimeout(()=>{if(tinAway&&tinAway.i===e.x){tinAway=null;elfAt=now()+(e.r==='t'?R(90,126):R(60,96))}},e.r==='t'?460:0);if(host)kAck[p.id]=e.n;return}   /* thrown: he is home once he has flown at the king */
+    ocast[p.id]=.7;const s={e,dd:e.d,p};const go=()=>{s.done=1;fxShow(s);if(host){kingReact(s);kAck[p.id]=Math.max(kAck[p.id]||0,e.n)}};lastShot[p.id]=s;
+    if(e.k==='line'||e.k==='box'){Object.assign(s,{k:0,d:e.k==='box'?.33:.39,big:e.k==='box',c:e.k==='line'?(e.x%2?'#9aff9a':'#7ab8ff'):'#ffd23a',sp:Math.min(8,e.k==='line'?e.x>>1:e.x),from:k,go});shots.push(s);S8.spell(s.sp,false)}
+    else if(e.k==='grid')finale(Math.min(8,e.x),()=>{go();flash=Math.max(flash,.35)});
+    else{if(e.k==='elf')tinFly=now()+.45;flyAt(k,e.k,go)}}
+  /* Tinsel or a snowball, flung from a friend's doll at the king */
+  function flyAt(k,kind,then){const cs=gridEl.getBoundingClientRect().width/9,o0=onScreen(heroXs[k]??W/2,heroY-12),o1=onScreen(kingFeet.x,kingFeet.y-30),e=document.createElement('i');
+    e.className='tvg-min tvg-fly '+(kind==='elf'?'tvg-elf':'tvg-snowman');e.style.backgroundImage=`url(${wurl(kind==='elf'?'tinsel':'snowBall')})`;e.style.width=e.style.height=(cs*.95).toFixed(1)+'px';e.style.pointerEvents='none';layer.appendChild(e);
+    const x0=o0.x-cs*.475,y0=o0.y-cs*.5,x1=o1.x-cs*.475,y1=o1.y-cs*.5;S8.whoosh?.();
+    e.animate([{transform:`translate(${x0}px,${y0}px) scale(.5)`},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-50}px) rotate(360deg) scale(.6)`},{transform:`translate(${x1}px,${y1}px) rotate(720deg) scale(.55)`}],{duration:reduced?1:420,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'});
+    setTimeout(()=>{e.remove();if(on&&!ending)then()},reduced?1:420)}
+  /* how a friend's blow went, on every screen */
+  function fxShow(s){const e=s.e,r=e.r||'',d=s.dd,T=now();
+    if(e.k==='push'){if(r==='w'){kSwat=Math.max(kSwat,.45);S8.swat();floatText('SWAT','#ffe36a',-30)}else{S8.splat();ballSplash(onScreen(kingFeet.x,kingFeet.y-30),gridEl.getBoundingClientRect().width/9);for(let k=0;k<14;k++)sparks.push({x:kingFeet.x+R(-6,6),y:kingFeet.y-30,vx:R(-60,60),vy:R(-60,10),g:120,l:R(.3,.6),c:k%2?'#ffffff':'#bcd9f4'});if(!isHost())floatText('PUSH!','#9fe8ff',-30)}return}
+    if(e.k==='elf'){S8.punch();for(let k=0;k<12;k++)sparks.push({x:kingFeet.x+R(-5,5),y:kingFeet.y-34,vx:R(-50,50),vy:R(-50,-5),g:90,l:R(.3,.6),c:k%3?'#ffe36a':'#ffffff'});floatText('BONK!','#ffe36a',-16);tinDizzy=Math.max(tinDizzy,T+7)}
+    if(/[bsh]/.test(r)&&T-jinHop>.6)shieldBreak(T);
+    if(r.includes('b')){S8.ting();floatText('BLOCK','#ffb070');shake=Math.max(shake,.12);return}
+    if(r.includes('s')){S8.punch();floatText('SACRIFICE!','#ffb070',-16);shake=Math.max(shake,.3);return}
+    if(r.includes('x')){kSwat=Math.max(kSwat,.3);S8.swat();floatText('DEFLECT','#ffe36a');shake=Math.max(shake,.08);return}
+    if(r.includes('h'))floatText('HALF','#ffb070',-16);if(r.includes('g')){kSwat=Math.max(kSwat,.3);S8.swat();floatText('GUARD','#ffe36a',-16)}
+    const crit=r.includes('c');if(crit)floatText('BREAK!','#ff6a4a',-16);hurt=crit?.9:.35;shake=Math.max(shake,crit?.55:d>1?.3:.12);if(crit||e.k!=='line')flash=Math.max(flash,crit?.4:.25);S8.hit();S8.zap(d>1);floatText('-'+d,crit?'#ff6a4a':e.k==='line'?'#fff':'#ffd23a')}
+  /* the host's book: what a friend's blow did to its king */
+  function kingReact(s){const e=s.e,r=e.r||'',T=now();
+    if(e.k==='push'){if(r==='p')pushKing();return}
+    if(r.includes('b')||r.includes('h')){if(jin.mode==='guard')jin={mode:'dizzy',t0:T}}
+    if(r.includes('s')){jin={mode:'out',t0:T}}
+    if(r.includes('b')||r.includes('s')||r.includes('x'))return;
+    if(e.k==='elf')tinDizzy=T+7;
+    if(r.includes('c')&&wind)breakWind();
+    if(s.dd>0)kingPushBy(s.dd)}
   const SPOTS=[[0],[-.15,.15],[-.2,0,.2],[-.27,-.09,.09,.27]],MAXP=4;
   const nP=()=>coop?Math.max(1,coop.room.players.length):1,two=()=>nP()>1,meIdx=()=>coop?Math.max(0,coop.room.players.findIndex(p=>p.id===coop.pid)):0;
   const seatOf=k=>{const p=coop&&coop.room.players[k];return p?(p.seat??k):k},myX=()=>W/2+Math.round(W*(SPOTS[Math.min(4,nP())-1][meIdx()]||0)),hpMax=()=>coop?Math.max(HP,coop.room.hp0||HP):HP;
   const hpOf=r=>Math.max(0,r.hp0-(r.gone||0)-r.players.reduce((a,p)=>a+(p.id===coop.pid?coop.mine:(p.dealt||0)),0));
-  function coopOn(data){coop={pid:data.playerId,room:data.room,mine:0,seen:{},n:data.room.players.length,poll:0,busy:false};for(const p of data.room.players)coop.seen[p.id]=p.dealt||0;
-    coop.mine=coop.seen[coop.pid]||0;coop.poll=setInterval(()=>{if(!coop||coop.busy)return;coop.busy=true;Net.get().then(d=>{if(coop){coop.busy=false;sync(d.room)}}).catch(e=>{if(!coop)return;coop.busy=false;if(e&&e.gone)hostGone()})},window.NINES_API?1300:800);tags()}
-  function coopOff(send){if(!coop)return;clearInterval(coop.poll);coop=null;spent=false;arrive={};ocast={};if(send){Promise.resolve().then(()=>Net.event('forfeit')).catch(()=>{}).finally(()=>setTimeout(()=>{try{Net.leave()}catch(e){}},700))}else{try{Net.leave()}catch(e){}}}
+  function coopOn(data){coop={pid:data.playerId,room:data.room,mine:0,seen:{},n:data.room.players.length,poll:0,busy:false};for(const p of data.room.players){coop.seen[p.id]=p.dealt||0;seenFx[p.id]=p.fx&&p.fx.length?p.fx[p.fx.length-1].n:0}
+    coop.mine=coop.seen[coop.pid]||0;coop.poll=setInterval(()=>{if(!coop||coop.busy)return;coop.busy=true;const t0=performance.now();Net.get().then(d=>{if(coop){coop.busy=false;rtt=rtt*.7+(performance.now()-t0)/1000*.3;sync(d.room,d.serverTime)}}).catch(e=>{if(!coop)return;coop.busy=false;if(e&&e.gone)hostGone()})},window.NINES_API?(foe==='king'?450:650):450);tags()}
+  function coopOff(send){if(!coop)return;clearInterval(coop.poll);coop=null;spent=false;arrive={};ocast={};seenFx={};kAck={};lastShot={};tinAway=null;if(myTin)myTin=0;kInV=0;if(send){Promise.resolve().then(()=>Net.event('forfeit')).catch(()=>{}).finally(()=>setTimeout(()=>{try{Net.leave()}catch(e){}},700))}else{try{Net.leave()}catch(e){}}}
   function hostGone(){if(!coop)return;coopOff(false);toast('Player 1 has left the game.');out('left')}
-  function sync(r){if(!coop||!on)return;const old=coop.room.players;coop.room=r;
-    for(const p of r.players)if(!old.some(o=>o.id===p.id)){arrive[p.id]=now();S8.warp();floatText('P'+((p.seat||0)+1)+'!',TAGC[p.seat||0]||'#ff9a8a')}
+  function sync(r,stime){if(!coop||!on)return;const old=coop.room.players;coop.room=r;
+    for(const p of r.players)if(!old.some(o=>o.id===p.id)){seenFx[p.id]=p.fx&&p.fx.length?p.fx[p.fx.length-1].n:0;arrive[p.id]=now();S8.warp();floatText('P'+((p.seat||0)+1)+'!',TAGC[p.seat||0]||'#ff9a8a')}
     for(const o of old)if(!r.players.some(p=>p.id===o.id)&&o.id!==coop.pid){S8.no();toast('Player '+((o.seat||0)+1)+' has left the game.')}
     r.players.forEach((p,k)=>{if(p.id===coop.pid)return;const d=(p.dealt||0)-(coop.seen[p.id]||0);coop.seen[p.id]=p.dealt||0;
+      if(Array.isArray(p.fx)){if(!ending)for(const e of p.fx)if(e.n>(seenFx[p.id]||0)){seenFx[p.id]=e.n;remoteFx(k,p,e)}return}   /* a book from before 19 Dec sends only the sum: a plain bolt then */
       if(d>0&&!ending){ocast[p.id]=.7;shots.push({k:0,d:.65,big:d>1,c:TAGC[p.seat||0]||'#ff9a8a',from:k,go:()=>{hurt=.35;shake=d>1?.3:.12;S8.hit();floatText('-'+d,'#ff9a8a')}});S8.zap(d>1)}});
     if(!r.players.some(p=>p.id===coop.pid)){coopOff(false);tags();return}
     hp=hpOf(r);tags();
+    if(follow()){const K=r.king,lag=Math.max(0,Math.min(1.5,(stime&&K.at?(stime-K.at)/1000:.15)+rtt/2+(K.hr||0)/2));kingIn(K,lag)}
     if(r.status==='finished'&&!ending){if(r.winner==='players'){hp=0;win()}else if(r.winner==='foe')lose();else hostGone()}
     else if(hp<=0&&!ending)win()}
   /* the name tags. One or two players: P1 just left of the first doll, P2 just right of the second, wherever the scene sits in
@@ -15216,7 +15315,6 @@ const TVGame=(()=>{
     try{const jpg=previewPic().toDataURL('image/jpeg',.8).split(',')[1];if(Net.pic&&jpg.length<280000)await Promise.race([Net.pic(jpg),new Promise(r=>setTimeout(r,1200))])}catch(e){}
     if(!on||ending||!coop){warp(1);return}
     const code=coop.room.code,url=inviteUrl(code),text=`Join my fight against the ${FOES[foe].name} in The Book of Nines (room ${code}). Tap the link and you drop right in beside me.`;
-    roomTag(code);
     if(window.claude){say(`ROOM ${code}`,'A FRIEND JOINS WITH THIS CODE AT THE FAX MACHINE');try{await navigator.clipboard.writeText(code)}catch(e){}warp(1);return}
     /* straight to the share screen (WhatsApp, copy link and the rest), the room's code in the message and on the set: no box in between
        (the owner, 15 Dec 2026). The app has its own; a browser opens its own if the tap is still fresh enough, else one tap more (shareBox) */
@@ -15224,7 +15322,6 @@ const TVGame=(()=>{
     if(navigator.share){try{await navigator.share({title:'The Book of Nines',text,url});warp(1);return}catch(x){if(x&&x.name==='AbortError'){warp(1);return}}}
     shareBox(code,url,text)}
   /* the room's code on the set, beside SP, while there is a seat for a friend */
-  function roomTag(code){if(!band)return;let t=band.querySelector('.tvg-room');if(!t){t=document.createElement('span');t.className='tvg-room';band.querySelector('.tvg-2p')?.before(t)}t.textContent='ROOM '+code;t.title='A friend joins with this code at the fax machine'}
   /* the invite, once the room is open: by now the tap on SEND PLAYER is seconds old, and a browser only opens its share screen straight
      from a tap. So the box asks for one more: SEND opens the share screen at once (the app's own in the Android app); COPY LINK copies it */
   function shareBox(code,url,text){document.querySelector('.tvg-ask')?.remove();const v=document.createElement('div');v.className='tvg-ask tvg-say tvg-share';
@@ -15445,7 +15542,7 @@ const TVGame=(()=>{
     if(n==='A'||n==='Start')a._ok();else if(n==='B')a._pick(false);else if(['Left','Right'].includes(n))a._move();return true};
   /* a game left half-way by a reload: its sheets are swept out of the record */
   function sweep(){if(S.daily)for(const k of Object.keys(S.daily))if(key(k))delete S.daily[k];if(playMode==='daily'&&key(dailyKey))leaveDaily(false)}
-  return{get pace(){return warpK},pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:i=>isSealed(i)||i>=0&&foe==='king'&&ice[i]>0,scrawled:i=>on&&foe==='king'&&scr[i]>0&&G.vals[i]===scrD(scr[i]),scrawlNo,tapIce,get ice(){return ice},get frost(){return frost},get scr(){return scr},get elf(){return elf},get jingle(){return jin.mode},get kact(){return kact},get ko(){return ko},
+  return{get follow(){return follow()},get tinWhere(){return tinWhere()},get fxLog(){return fxLog},_tinTo:k=>{tinAway=null;if(k===meIdx()){tinId++;elfGo(now())}else{tinAway={s:k,i:++tinId,t:now()}}},_throwSnow:()=>{const m=snowmen().find(x=>x.phase!=='gone');if(!m)return false;throwBall(m);return true},get kingK(){return coop&&coop.room.king||null},get pace(){return warpK},pad,key,info,puzzle,hit,sheetDone,leave,padMenu,sweep,rip,flip,sealed:i=>isSealed(i)||i>=0&&foe==='king'&&ice[i]>0,scrawled:i=>on&&foe==='king'&&scr[i]>0&&G.vals[i]===scrD(scr[i]),scrawlNo,tapIce,get ice(){return ice},get frost(){return frost},get scr(){return scr},get elf(){return elf},get jingle(){return jin.mode},get kact(){return kact},get ko(){return ko},
     _king:k=>{spawnAt=now()+60;startWind(now(),k)},get kd(){return kd},set kd(v){kd=kdShown=v},_kingDo:k=>kingDo(k,now()),_dmg:(d,big)=>damage(d,big),_dmgS:(d,sac)=>{const r0=Math.random;Math.random=()=>sac?0:.9;try{damage(d,true,false,true)}finally{Math.random=r0}},get jin(){return jin.mode},get guard(){return !wind&&!kact&&!kWalk&&!kTumble&&!kDrop&&!kStun},_elf:()=>{if(!elf)elfGo(now())},_scrN:v=>{scrN=v},_guard:d=>{jin={mode:'guard',t0:now()-1,dur:d||5}},_freeze:v=>{FREEZE=v},_snow:to=>minion(to),get rage(){return rage},get kingHurt(){return kingHurt},get scare(){return scare},_plan:()=>{lastKing='';return kingPlan()},_flick:()=>{const f=elf;if(!f)return false;f.svg?.remove();f.svg=null;f.phase='thrown';f.k=0;f.sx=f.x;f.sy=f.y;return true},_prime:()=>{sealed.clear();charged.clear();struck.clear();prime(sheet)},_quiet:()=>{spawnAt=elfAt=guardAt=gigNext=now()+600},get hero(){return heroId},mendable,turnOver,turnBack,get over(){return!!over},verso,turnStart,turnMove,turnEnd,get turning(){return!!drag},_burnAway:()=>burnAway(),_bloom:()=>bloomAway(),_scatter:()=>scatterAway(),_shot:(sp,big)=>{shots.push({k:0,d:big?.33:.39,big:!!big,c:'#fff',sp,go:()=>{hurt=.35;shake=big?.3:.12;S8.hit()}})},_charge:()=>{sheetFin=true;charged.clear();revive()},mend,get burn(){return burn},set _hero(v){if(HEROES[v])heroId=v},heroes:HERO_IDS,heroAt,get pages(){return pages.slice(1).map(p=>p.st)},get on(){return on},get hp(){return hp},get sheet(){return sheet},get foe(){return foe},get minions(){return minions},get ending(){return ending},
     _spawn:()=>spawn(true),_jingle:n=>Tune.jingle(n),_bravePre:()=>Brave.load(),_burnTime:v=>{BURN=v},_blow:()=>puff(),_hp:v=>{hp=v;shown=v},_calm:()=>{rage=0},get charged(){return[...charged]},set catchOff(v){catchOff=v;baseFor=-1},get sealedBoxes(){return[...sealed]},get windBus(){return windBus},_break:()=>{if(wind)damage(1,false)},SPELLS,get spellName(){return spellName()},_finale:sp=>finale(sp,()=>{}),_wind:()=>{spawnAt=now()+60;startWind(now())},throwBox,throwGrid,get charged(){return[...charged]},get gridCharged(){return !!gridCharged},get wind(){return wind},_shake:()=>shakeOff(),_small:v=>{small=!!v;spawnAt=now()+60},join,invite,get coop(){return coop},get two(){return two()},get players(){return nP()},previewPic,get hpMax(){return hpMax()},heroAt,Tune,Blow,_win:()=>{if(!coop){win();return}const k=setInterval(()=>{if(!coop||ending){clearInterval(k);return}damage(12,true)},150)},_lose:()=>lose(),HP,SHEETS,S8}})();
 /* tvgame.js: end */
@@ -22967,6 +23064,8 @@ const Net=(()=>{
     resume(st){Object.assign(H,{code:st.code,pid:st.pid,key:st.key,eid:st.eid|0,q:Array.isArray(st.q)?st.q.slice():[],sending:null})},
     /* a move is kept until the server has it, sent in order, and sent again on the next poll if the line drops;
        the server ignores a number it has already seen, so sending twice is safe */
+    /* the Winter King as the host's book has him (19 Dec): sent on its own, never queued; the next one replaces it anyway */
+    king(st){if(!H.code)return Promise.resolve(null);return http(`/rooms/${encodeURIComponent(H.code)}/event`,{playerId:H.pid,key:H.key,eid:0,type:'king',s:st}).then(seen)},
     async event(type,extra){H.q.push({eid:++H.eid,type,extra});try{return await httpFlush()}catch(e){if(e.gone)throw e;throw new Error('The line crackled. Your move will be sent again in a moment.')}},
     leave(keepalive){if(H.code&&H.pid){const body=JSON.stringify({playerId:H.pid,key:H.key});
         try{fetch(`${window.NINES_API||''}api/multiplayer/rooms/${H.code}/leave`,{method:'POST',headers:{'Content-Type':'application/json'},body,keepalive:!!keepalive}).catch(()=>{})}catch(e){}}
@@ -23000,7 +23099,7 @@ const Net=(()=>{
       if(!R.room.players.some(x=>x.id===cid)&&!R.rejected[cid]){const err=MatchCore.join(R.room,cid,MatchCore.clean(pr.name),now,pr.tag);if(err){R.rejected[cid]=err;const ks=Object.keys(R.rejected);if(ks.length>12)delete R.rejected[ks[0]]}}
       if(!R.room.players.some(x=>x.id===cid))continue;
       const evs=Array.isArray(pr.ev)?pr.ev.filter(e=>e&&Number.isInteger(e.i)).sort((a,b)=>a.i-b.i):[];
-      for(const e of evs){if(e.i<=(R.acks[cid]||0))continue;MatchCore.event(R.room,cid,{type:e.type,page:e.page,box:e.box,d:e.d},now);R.acks[cid]=e.i;if(!R.room.players.some(x=>x.id===cid)){R.rejected[cid]='You left that game.';break}}
+      for(const e of evs){if(e.i<=(R.acks[cid]||0))continue;MatchCore.event(R.room,cid,{type:e.type,page:e.page,box:e.box,d:e.d,k:e.k,r:e.r,x:e.x,s:e.s},now);R.acks[cid]=e.i;if(!R.room.players.some(x=>x.id===cid)){R.rejected[cid]='You left that game.';break}}
     }
     for(const p of ch.left){const cid=typeof p.presence?.cid==='string'?p.presence.cid.slice(0,16):null;if(cid&&cid!==R.cid){MatchCore.leave(R.room,cid,now);delete R.rejected[cid]}}
     publishHost();
@@ -23124,7 +23223,7 @@ const Net=(()=>{
     pick,kind:()=>kind,direct:directT,bots,useDirect(){kind='direct'},useNet(){if(kind==='direct'||kind==='local')kind=null},
     async create(o){await pick();return T().create(o)},
     async join(code,name){await pick();return T().join(code,name,S.pid||'')},
-    start:()=>T().start(),get:()=>T().get(),event:(type,extra={})=>T().event(type,extra),pic:p=>kind==='http'?httpT.pic(p):Promise.resolve(null),leave:keepalive=>{if(kind)T().leave(keepalive)},
+    start:()=>T().start(),get:()=>T().get(),event:(type,extra={})=>T().event(type,extra),king:st=>kind==='http'?httpT.king(st):T().event('king',{s:st}),pic:p=>kind==='http'?httpT.pic(p):Promise.resolve(null),leave:keepalive=>{if(kind)T().leave(keepalive)},
     save:()=>kind==='http'?httpT.save():kind==='room'?roomT.save():null,   // what the book writes down to take the match up again
     async resume(st){if(st.t==='http'){kind='http';httpT.resume(st)}else if(st.t==='room'){kind='room';if(!(await roomCap()))throw new Error('The wireless line is unavailable in this view.');await roomT.resume(st)}},
   };
