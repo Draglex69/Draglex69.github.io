@@ -4140,9 +4140,9 @@ body.tvgame #fPage{cursor:default}
 .wallet.gain .wl-win{animation:wlgain .3s ease-out}@keyframes wlgain{40%{transform:scale(1.1);box-shadow:inset 0 2px 4px #000,0 0 0 1.5px #f6dc8a,0 0 14px rgba(246,220,138,.7)}}
 .wl-fly{position:fixed;z-index:461;width:16px;height:16px;pointer-events:none}
 /* the tally of a solved page, over the hearts: the coins, then each heart doubles them */
-.pay-tally{position:fixed;z-index:455;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(23,17,11,.88);box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 0 1.5px #c9a14a;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
-.pay-tally .coin{width:18px;height:18px}
-.pay-tally b{display:inline-block;font:700 21px/1 var(--pix);color:#f2c84a;text-shadow:0 0 6px rgba(242,200,74,.5)}
+.pay-tally{position:fixed;z-index:455;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:rgba(23,17,11,.88);box-shadow:0 4px 12px rgba(0,0,0,.45),0 0 0 1.5px #c9a14a;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
+.pay-tally .coin{width:24px;height:24px}
+.pay-tally b{display:inline-block;min-width:1.6em;text-align:center;font:700 29px/1 var(--pix);color:#f2c84a;text-shadow:0 0 6px rgba(242,200,74,.5)}
 .pay-tally em{font:700 15px/1 var(--pix);font-style:normal;color:#ff8a8a}.pay-tally em:empty{display:none}
 /* 18 Dec: the hearts that hop into the coins, the golden places they leave, the golden burst of a page without hearts */
 .pay-heart{position:fixed;z-index:456;pointer-events:none;font-style:normal;transform:translate(-50%,-50%);text-shadow:0 2px 6px rgba(0,0,0,.35)}
@@ -4898,6 +4898,31 @@ html .puzzle:not(.daily-card) .head:not(.lv-flow)>#lives{position:absolute;left:
 .bk-lid>.bk-le{position:absolute;display:block;background:#3a1c0e}
 .bk-lid>.bk-ow{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.bk-ow>.bk-face{position:absolute;inset:0}
 .g-tap:empty{display:none}
+.s-ver{margin:10px 0 0;text-align:center;font:italic 12px var(--fell,serif);opacity:.6}
+#tools,#tools .key,#tools button.tool{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}   /* 19 Dec: a touch on the instrument is never a scroll */
+
+/* 19 Dec: a lost heart is felt (heartBreak), and a page brought back to life regains its colour from the heart sticker outwards */
+.lives i.breaking{color:var(--err)}
+.lives i.breaking{display:inline-block;animation:hAnt .52s cubic-bezier(.3,0,.7,1) both}
+@keyframes hAnt{0%{transform:scale(1)}20%{transform:scale(1.25) rotate(-6deg)}35%{transform:scale(1.3) rotate(6deg)}50%{transform:scale(1.4) rotate(-8deg)}65%{transform:scale(1.45) rotate(8deg)}80%{transform:scale(1.55) rotate(-10deg);filter:brightness(1.4)}100%{transform:scale(1.65) rotate(0);filter:brightness(2)}}
+.hb-fx{position:fixed;z-index:950;width:0;height:0;pointer-events:none}
+.hb-h{position:absolute;left:calc(var(--s) * -.5);top:calc(var(--s) * -.55);width:var(--s);font:700 var(--s)/1 var(--deco);font-style:normal;text-align:center;filter:drop-shadow(0 0 4px rgba(255,60,60,.8))}
+.hb-l{clip-path:polygon(0 0,52% 0,40% 30%,58% 52%,44% 100%,0 100%);animation:hbL .9s cubic-bezier(.3,.1,.6,1) forwards}
+.hb-r{clip-path:polygon(52% 0,100% 0,100% 100%,44% 100%,58% 52%,40% 30%);animation:hbR .9s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes hbL{0%{transform:scale(1.6)}100%{transform:translate(-14px,34px) rotate(-38deg) scale(1.1);opacity:0}}
+@keyframes hbR{0%{transform:scale(1.6)}100%{transform:translate(14px,38px) rotate(42deg) scale(1.1);opacity:0}}
+.hb-fx b{position:absolute;left:-3px;top:-3px;width:6px;height:6px;background:currentColor;clip-path:polygon(50% 0,100% 60%,30% 100%,0 40%);animation:hbS .8s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes hbS{to{transform:rotate(var(--a)) translateX(var(--d)) translateY(18px) rotate(var(--r));opacity:0}}
+.hb-flush{position:fixed;z-index:949;pointer-events:none;border-radius:6px;box-shadow:inset 0 0 40px 10px rgba(220,30,30,.55);animation:hbFl .7s ease-out forwards}@keyframes hbFl{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+@property --rr{syntax:'<number>';inherits:false;initial-value:-25}
+#page.reviving::before{opacity:1;--dr:110;-webkit-backdrop-filter:grayscale(.92) brightness(.94);backdrop-filter:grayscale(.92) brightness(.94);
+  -webkit-mask:radial-gradient(circle at var(--rx,50%) var(--ry,50%),transparent calc(var(--rr) * 1%),#000 calc(var(--rr) * 1% + 18%));mask:radial-gradient(circle at var(--rx,50%) var(--ry,50%),transparent calc(var(--rr) * 1%),#000 calc(var(--rr) * 1% + 18%));transition:--rr 2s cubic-bezier(.3,.1,.4,1)}
+#page.reviving.rv-go::before{--rr:150}
+#page.rv-done::before{opacity:0!important;transition:none!important}
+.cg-piece.cg-rise{z-index:900}.cg-dim{position:fixed;inset:0;z-index:899;background:radial-gradient(circle at 50% 45%,rgba(8,5,3,.35),rgba(8,5,3,.82));animation:cgDim .5s ease-out both;cursor:pointer}.cg-dim.off{opacity:0;transition:opacity .4s}@keyframes cgDim{from{opacity:0}}
+/* 19 Dec: the tally's burst of gold light as it rises */
+.pay-burst{position:fixed;z-index:454;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,236,170,.75),rgba(242,200,74,.3) 35%,rgba(242,200,74,0) 65%),repeating-conic-gradient(rgba(255,230,150,.35) 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:payBurst .9s ease-out forwards}
+@keyframes payBurst{0%{transform:scale(.2) rotate(0);opacity:0}25%{opacity:1}100%{transform:scale(1.3) rotate(40deg);opacity:0}}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -5066,6 +5091,7 @@ html .puzzle:not(.daily-card) .head:not(.lv-flow)>#lives{position:absolute;left:
    <div class="sgrp cur-grp"><b>Cursor</b><div class="mag-choice" id="curChoice"><button type="button" data-cur="usual">Usual</button><button type="button" data-cur="gilt">Gold and ink</button><button type="button" data-cur="frost" hidden>Hearth and Frost</button></div><p class="pid-note">On a computer with a mouse: the game’s own pointers, from the Book of Nines cursor packs.</p></div>
    <div class="sgrp hand-grp"><b>Pointing hand</b><div class="mag-choice" id="handChoice"><button type="button" data-hand="on">Shown</button><button type="button" data-hand="off">None</button></div><p class="pid-note">On a touch screen: a white glove points at where your finger last tapped.</p></div>
    <div class="sgrp"><b>Book shape</b><div class="mag-choice" id="shapeChoice"><button type="button" data-shape="auto">Fit the screen</button><button type="button" data-shape="phone">Tall</button><button type="button" data-shape="tablet">Wide</button></div></div>
+   <p class="s-ver" id="sVer"></p>
    <div class="sgrp"><b>Typography</b><div class="mag-choice type-profiles" id="typeProfiles"></div><button class="namebtn" id="typeBtn" type="button">Open the type case</button><p class="pid-note">Choose a type profile, or open the type case to change any lettering: it sits beside the game, and a tap on any lettering opens its setting. Save your own profiles there.</p></div>
    <div class="sgrp in-stash" hidden><b>Calendar button</b><div class="mag-choice" id="calIconChoice"><button type="button" data-calicon="pad">Tear-off pad</button><button type="button" data-calicon="wall">Wall calendar</button><button type="button" data-calicon="stand">Flip stand</button></div></div>
    <div class="sgrp in-stash" hidden><b>Nutcracker doll</b><p class="pid-note">Captain Krakatuk as she is now, or as the soldier first carved.</p><div class="mag-choice" id="nutChoice"><button type="button" data-nut="lady">The lady</button><button type="button" data-nut="soldier">The first soldier</button></div></div>
@@ -13008,7 +13034,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.96 · built 2026-12-18 17:57 UTC';
+const NINES_BUILD='1.0.97 · built 2026-12-19 09:41 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -15827,15 +15853,17 @@ const Drift=(()=>{const cv=$('#drift');if(!cv)return{};if(!DRIFT_ON){cv.remove()
 function cgPieceShow(sym){const c=cg();const el=document.createElement('button');el.type='button';el.className='cg-piece cg-rise';
   el.innerHTML=`<i class="cg-halo" aria-hidden="true"></i>${cgPiece3D(cgGem(sym,sym===8?CG_ORDER[Math.min(8,cgDone())]:0,'cgp'+Date.now()),8)}`;
   el.setAttribute('aria-label','A piece for the cover\u2019s grid');const gw=($('#gridwrap')||pageEl)?.getBoundingClientRect();if(gw?.width){el.style.left=(gw.left+gw.width/2)+'px';el.style.top=(gw.top+gw.height/2)+'px'}document.body.appendChild(el);
+  /* 19 Dec (the owner): the room darkens round the piece while it is held up, so the eye goes to it; the dark lifts when it is kept */
+  const dim=document.createElement('div');dim.className='cg-dim';document.body.insertBefore(dim,el);const undim=()=>{if(!dim.isConnected)return;dim.classList.add('off');setTimeout(()=>dim.remove(),450)};dim.addEventListener('click',e=>{e.stopPropagation();go()});
   if(S.sound&&ac()){tone({f:587.33,d:1.4,g:.03,a:.15,type:'sine',wet:.8});tone({f:880,t:.25,d:1.2,g:.02,a:.2,type:'sine',wet:.85});noise({d:1,g:.01,type:'highpass',f:6000,a:.3,wet:.9})}
-  let gone=false;const go=()=>{if(gone)return;gone=true;const r=el.getBoundingClientRect(),from=[r.left+r.width/2,r.top+r.height/2];c.first=1;save();
+  let gone=false;const go=()=>{if(gone)return;gone=true;undim();const r=el.getBoundingClientRect(),from=[r.left+r.width/2,r.top+r.height/2];c.first=1;save();
     if(atFront){el.remove();cgFly([sym],from);return}
     if(S.sound&&ac())tone({f:1568,d:.4,g:.03,type:'triangle',wet:.5});
     if(reduced){el.remove();return}el.classList.add('kept');el.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,-50%) scale(1.35)',opacity:1,offset:.25},{transform:'translate(-50%,calc(-50% - 120px)) scale(.2)',opacity:0}],{duration:650,easing:'cubic-bezier(.4,0,.6,1)',fill:'forwards'}).onfinish=()=>el.remove();
     for(let k=0;k<10;k++){const sp=document.createElement('i');sp.className='pay-spark';sp.style.left=from[0]+'px';sp.style.top=from[1]+'px';document.body.appendChild(sp);const a=k/10*6.283,d=26+Math.random()*24;sp.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(.3)`,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>sp.remove()}};
   el.addEventListener('click',e=>{e.stopPropagation();go()});
   /* it waits for the tap; if the page is left, it is kept all the same */
-  const watch=setInterval(()=>{if(!el.isConnected){clearInterval(watch);return}if(!opened||!G.done){clearInterval(watch);gone=true;c.first=1;save();el.classList.add('out');setTimeout(()=>el.remove(),500)}},500)}
+  const watch=setInterval(()=>{if(!el.isConnected){clearInterval(watch);return}if(!opened||!G.done){clearInterval(watch);gone=true;undim();c.first=1;save();el.classList.add('out');setTimeout(()=>el.remove(),500)}},500)}
 /* pieces flying into the cover's emblem (17 Dec): one after another from the middle of the screen (or from), each with a chime a step
    higher, sparkles where it lands, and a count (+12) growing beside the emblem; then the emblem glows */
 function cgFly(syms,from,done){const e=$('#emblem'),r=e&&e.offsetParent?e.getBoundingClientRect():null,to=r&&r.width?[r.left+r.width/2,r.top+r.height/2]:[innerWidth/2,innerHeight*.3];
@@ -16093,10 +16121,20 @@ function payPage(base,start,o={}){return new Promise(async res=>{
   const flown=o.x4,hearts=[...document.querySelectorAll('#lives i')].filter(h=>!h.classList.contains('lost')),H=flown?0:hearts.length||1;
   await new Promise(r=>setTimeout(r,wasImm?650:60));
   const gw=($('#gridwrap')||pageEl).getBoundingClientRect(),cx=gw.left+gw.width/2,cy=gw.top+gw.height*.46;
-  const tl=document.createElement('div');tl.className='pay-tally';tl.innerHTML=`<i class="coin"></i><b>${base}</b><em></em>`;tl.style.left=cx+'px';tl.style.top=cy+'px';document.body.appendChild(tl);
+  const tl=document.createElement('div');tl.className='pay-tally';tl.innerHTML=`<i class="coin"></i><b>${reduced?base:0}</b><em></em>`;tl.style.left=cx+'px';tl.style.top=cy+'px';document.body.appendChild(tl);
   const num=tl.querySelector('b'),tag=tl.querySelector('em');let v=base;
   if(!reduced)tl.animate([{transform:'translate(-50%,-10%) scale(.2)',opacity:0,filter:'blur(3px)'},{transform:'translate(-50%,-70%) scale(1.25)',opacity:1,filter:'blur(0)',offset:.55},{transform:'translate(-50%,-50%) scale(.95)',offset:.78},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:700,easing:'cubic-bezier(.2,.8,.3,1)',fill:'both'});
-  sfx.coin();const step=reduced?60:520,nap=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));await nap(760);
+  const step=reduced?60:520,nap=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+  /* 19 Dec (the owner): it rises with a burst of gold light, then counts up from 0 to the page's amount, a tick a step climbing in pitch,
+     a ding on the last; only then do the hearts multiply it */
+  if(!reduced){const gl=document.createElement('i');gl.className='pay-burst';gl.style.left=cx+'px';gl.style.top=cy+'px';document.body.appendChild(gl);setTimeout(()=>gl.remove(),900);
+    await nap(520);const steps=Math.min(base,24),dur=950;
+    for(let k=1;k<=steps;k++){const val=Math.round(base*k/steps),last=k===steps;tl.querySelector('b').textContent=val;
+      if(S.sound&&ac()){const f=660*Math.pow(2,k/steps*1.2);last?(tone({f:f*1.5,d:.5,g:.05,type:'triangle',wet:.5}),tone({f:f*2,t:.03,d:.6,g:.03,type:'sine',wet:.6})):tone({f,d:.05,g:.035,type:'square',wet:.1})}
+      tl.querySelector('b').animate([{transform:'scale(1.18)'},{transform:'scale(1)'}],{duration:last?360:90});
+      const w=dur*(1-Math.pow((k-1)/steps,.6))/steps*1.9;if(!last)await nap(Math.max(18,w))}
+    tl.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(1.2)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:380,easing:'cubic-bezier(.3,1.6,.5,1)'});
+    await nap(420)}else{sfx.coin();await nap(760)}
   const bumpNum=(big)=>{num.textContent=v;if(!reduced){num.animate([{transform:'scale(1)'},{transform:`scale(${big?1.7:1.45})`,color:'#fff3c8',offset:.3},{transform:'scale(.92)',offset:.6},{transform:'scale(1)'}],{duration:480});tl.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-50%) scale(1.12,.9)',offset:.25},{transform:'translate(-50%,-50%) scale(.94,1.08)',offset:.55},{transform:'translate(-50%,-50%) scale(1)'}],{duration:420})}};
   if(flown){v=base*4;tag.textContent='×4';heartbeat();tl.classList.add('x');bumpNum(true);
     if(!reduced)for(let k=0;k<14;k++){const sp=document.createElement('i');sp.className='pay-spark';sp.style.left=cx+'px';sp.style.top=cy+'px';document.body.appendChild(sp);const a=k/14*6.283,d=40+Math.random()*30;sp.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(.3)`,opacity:0}],{duration:700,easing:'ease-out'}).onfinish=()=>sp.remove()}
@@ -16163,7 +16201,7 @@ function conflicts(){
 }
 function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset.book!==tb)de.dataset.book=tb}
   {const gp=playMode==='daily'?(cardKey(dailyKey)?S.pages?.[dailyKey.slice(5)]:null):playMode==='book'?S.pages?.[S.block]:null,fo=gp?.src==='gacha'&&gp.rar&&gp.rar!=='N'?gp.rar:'';if((pageEl.dataset.foil||'')!==fo)pageFoil(fo)}   /* a card from the ticket machine keeps its foil on the page */
-  pageEl.classList.toggle('dead',!!G.failed);   /* a page that lost all its hearts to mistakes goes grey and lifeless */
+  pageEl.classList.toggle('dead',!!G.failed&&!deathHold);   /* a page that lost all its hearts to mistakes goes grey and lifeless */
   const bad=conflicts(),sel=G.sel,sv=sel>=0?G.vals[sel]:0,hv=sv||G.hl;
   const counts=new Array(10).fill(0);
   for(let i=0;i<81;i++){
@@ -16188,7 +16226,7 @@ function render(){{const tb=typeBook(),de=document.documentElement;if(de.dataset
   $('#notesBtn').setAttribute('aria-pressed',G.notesMode);
   $('#undoBtn').disabled=!G.hist.length||G.done;$('#redoBtn').disabled=!G.fut.length||G.done;
   $('#eraseBtn').disabled=G.done;$('#eraseBtn').setAttribute('aria-pressed',!!G.rub);$('#hintBtn').disabled=G.done;{const hc=hintCost(),hb=$('#hintBtn'),t=hb.querySelector('.hint-tag b');if(t&&t.textContent!==String(hc)){t.textContent=hc>=10000?Math.round(hc/1000)+'k':hc;hb.querySelector('.hint-tag').classList.toggle('dear',hc>S.coins);hb.setAttribute('aria-label',`Hint, costs ${hc} coin${hc>1?'s':''}`);hb.title=`Hint · ${hc} coin${hc>1?'s':''}`}else if(t)hb.querySelector('.hint-tag').classList.toggle('dear',hc>S.coins)}$('#hintBtn').classList.toggle('armed',!!G.bulb);gridEl.classList.toggle('hinting',!!G.bulb);
-  const lives=$('#lives');lives.hidden=playMode==='book'&&!!block().noLives;lives.classList.toggle('flown',!!G.blind);if(!HEARTS_UP)lives.innerHTML=G.blind?'':Array.from({length:MAX_LIVES},(_,i)=>`<i class="${i<G.lives?(G.done&&!G.failed&&!payingHearts?'gold':G.crk&&G.crk===G.puz&&i===G.lives-1?'cracked':''):'lost'}">♥</i>`).join('');   /* a solved page: the hearts that paid are golden (18 Dec) */lives.setAttribute('aria-label',G.blind?'A quiet page: the hearts have flown':`${G.lives} ${G.lives===1?'life':'lives'} left`);
+  const lives=$('#lives');lives.hidden=playMode==='book'&&!!block().noLives;lives.classList.toggle('flown',!!G.blind);if(!HEARTS_UP)lives.innerHTML=G.blind?'':Array.from({length:MAX_LIVES},(_,i)=>`<i class="${i===breakingHeart?'breaking':i<G.lives?(G.done&&!G.failed&&!payingHearts?'gold':G.crk&&G.crk===G.puz&&i===G.lives-1?'cracked':''):'lost'}">♥</i>`).join('');   /* a solved page: the hearts that paid are golden (18 Dec) */lives.setAttribute('aria-label',G.blind?'A quiet page: the hearts have flown':`${G.lives} ${G.lives===1?'life':'lives'} left`);
   const mult=Math.max(1,G.combo),combo=$('#combo');{const off=true;if(combo.hidden!==off){combo.hidden=off;if(!off&&!reduced)combo.animate([{transform:'scale(.2) rotate(-20deg)',opacity:0},{transform:'scale(1.25) rotate(6deg)',opacity:1,offset:.6},{transform:'rotate(3deg)'}],{duration:380,easing:'ease-out'})}}   /* the combo shows from the first right number and goes at the first mistake */
   combo.textContent=`×${mult}`;combo.setAttribute('aria-label',`Combo ×${mult}`);combo.classList.toggle('hot',mult>1);
   setHint(S.hc);
@@ -16301,7 +16339,14 @@ function buzz(kind){padRumble(kind==='saved'?'damage':kind);try{if(reduced||!nav
 const pageHearts=()=>playMode==='book'?(stk().pages[(S.block||'nines')+'/'+(S.page??1)]||[]).filter(x=>x.id==='heart').length:0;
 const spareHearts=()=>Math.max(0,pageHearts()-(G.sh|0));
 function heartStuck(){if(playMode!=='book'||!G.puz||!spareHearts())return;
-  if(G.failed){G.failed=false;disc('revive');$('#gridwrap').querySelectorAll('.lost-stamp,.px-cap').forEach(n=>n.remove());render();save();sfx.coin?.();
+  if(G.failed){
+    /* 19 Dec (the owner): the colour comes back from where the heart was stuck, spreading as the grey once did, a soft chime and a heartbeat */
+    const hs=(stk().pages[(S.block||'nines')+'/'+(S.page??1)]||[]).filter(x=>x.id==='heart').pop();
+    if(hs&&!reduced){pageEl.style.setProperty('--rx',hs.x+'%');pageEl.style.setProperty('--ry',hs.y+'%');pageEl.classList.add('reviving');void pageEl.offsetWidth;
+      requestAnimationFrame(()=>requestAnimationFrame(()=>pageEl.classList.add('rv-go')));setTimeout(()=>{pageEl.classList.add('rv-done');pageEl.classList.remove('reviving','rv-go');setTimeout(()=>pageEl.classList.remove('rv-done'),80)},2300);
+      try{navigator.vibrate&&navigator.vibrate([30,90,30,400,30,90,30])}catch(e){}
+      if(S.sound&&ac())[523.25,659.25,783.99,1046.5].forEach((f,k)=>tone({f,t:k*.16,d:1.1,g:.035,type:'sine',wet:.7}))}
+    G.failed=false;disc('revive');$('#gridwrap').querySelectorAll('.lost-stamp,.px-cap').forEach(n=>n.remove());render();save();sfx.coin?.();
     if(G.done){showArt(true,'brought back to life');toast('The heart sticker brought this page back to life.')}else toast('The heart sticker brought this page back to life: one more mistake is allowed.',4000)}
   else toast('A heart sticker: the next mistake on this page costs no heart.',3600)}
 /* a quiet page (its hearts have flown): nothing says whether a number is right. No hearts lost, no combo, no coins on the way;
@@ -16311,13 +16356,30 @@ const quietCount=()=>{let n=0;for(let k=0;k<81;k++)if(G.bl[k]&&!G.hint[k]&&!G.pu
 const quietPay=bonus=>3*quietCount()+bonus;   /* three coins for every square filled in without help, plus the page's own bonus: more empty squares, more coins */
 function goQuiet(){if(G.blind||G.done||G.failed||playMode==='multi'||!G.puz)return false;G.blind=true;G.bl=new Array(81).fill(0);G.combo=0;disc('quiet');render();save();
   toast('The hearts have flown: this page keeps quiet now. Nothing is marked right or wrong until it is finished, and the coins come at the end.',6200);return true}
+let breakingHeart=-1,deathHold=false;
+function heartBreak(idx,dead,done){const he=()=>$('#lives')?.children[idx];if(!he()){buzz(dead?'destroyed':'heart');done();return}   /* the hearts are drawn afresh on every render: always the current one */
+  if(S.sound&&ac()){tone({f:220,f2:440,d:.5,g:.05,type:'sawtooth',wet:.25});tone({f:233,f2:466,d:.5,g:.03,type:'square',wet:.2})}   /* the tense rise */
+  setTimeout(()=>{const el=he()||document.body,r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,sz=Math.max(14,r.height*1.1),col=getComputedStyle(el).color;
+    buzz(dead?'destroyed':'heart');
+    if(S.sound&&ac()){noise({d:.18,g:.09,type:'highpass',f:3200,wet:.3});noise({t:.02,d:.12,g:.06,type:'bandpass',f:1800,q:2,wet:.3});tone({f:110,f2:48,d:.28,g:.2,wet:.15});tone({t:.05,f:1760,f2:900,d:.2,g:.025,type:'triangle',wet:.5})}
+    const fx=document.createElement('div');fx.className='hb-fx';fx.style.cssText=`left:${cx}px;top:${cy}px;--s:${sz}px;color:${col}`;
+    fx.innerHTML='<i class="hb-h hb-l">♥</i><i class="hb-h hb-r">♥</i>'+Array.from({length:9},(_,k)=>`<b style="--a:${(k/9*360+Math.random()*30)|0}deg;--d:${(20+Math.random()*26)|0}px;--r:${(Math.random()*720-360)|0}deg"></b>`).join('');
+    document.body.append(fx);setTimeout(()=>fx.remove(),1100);
+    done();
+    /* the page jolts and its edges flush red */
+    pageEl.animate([{translate:'0 0'},{translate:'-5px 2px'},{translate:'4px -2px'},{translate:'-3px 1px'},{translate:'2px 0'},{translate:'0 0'}],{duration:320,easing:'ease-out'});
+    const pr=pageEl.getBoundingClientRect(),fl=document.createElement('div');fl.className='hb-flush';fl.style.cssText=`left:${pr.left}px;top:${pr.top}px;width:${pr.width}px;height:${pr.height}px`;document.body.append(fl);setTimeout(()=>fl.remove(),700)},520)}
 function afterPlace(i,v,hinted){
   G.lastPut=i;popCell(i);   /* the square written last: the finishing drop falls on it, wherever the selection is (17 Dec) */
   if(G.blind){if(!hinted)G.bl[i]=1;hinted?sfx.coin():sfx.ink();render();save();
     if(isSolved())solved();else if(G.vals.every(x=>x))toast('Every square is full, but the page is not finished: something is not right yet.');return}
   if(v!==G.sol[i]){
     if(spareHearts()&&!(playMode==='book'&&block().noLives)){G.sh=(G.sh|0)+1;G.clean=false;G.combo=0;buzz('saved');sfx.bad();render();save();Drama.go('oops');return}   /* a heart sticker takes the mistake */
-    G.clean=false;G.combo=0;if(!(playMode==='book'&&block().noLives)){G.lives=Math.max(0,G.lives-1);if(!G.lives){G.failed=true;disc('dead')}}
+    G.clean=false;G.combo=0;const lose=!(playMode==='book'&&block().noLives);if(lose){G.lives=Math.max(0,G.lives-1);if(!G.lives){G.failed=true;disc('dead')}}
+    /* 19 Dec (the owner): a lost heart is felt. The heart about to go swells and trembles (a tense note), then breaks: it splits and
+       its shards fall, with a crack and a thud, a buzz, the page jolting and its edges flushing red. Only then does a dead page go grey */
+    if(lose&&!reduced){const dead=G.failed;breakingHeart=G.lives;deathHold=dead;sfx.bad();render();save();
+      heartBreak(G.lives,dead,()=>{breakingHeart=-1;deathHold=false;render();Drama.go(dead?'lost':'oops');if(dead)showLost()});return}
     buzz(G.failed?'destroyed':'heart');sfx.bad();render();save();Drama.go(G.failed?'lost':'oops');if(G.failed)showLost();return;
   }
   if(!hinted)G.combo++;
@@ -16641,7 +16703,10 @@ const TURNS=[['classic','Classic'],['curl','Page curl'],['bend','Soft bend'],['e
 const TURN_DEF=/[?&]test\b/.test(location.search)&&!window.__turnDef?'classic':'lite';
 const turnStyle=()=>TURNS.some(t=>t[0]===S.turn)?S.turn:(window.__turnDef||TURN_DEF);
 /* the weighted sheets: [follow spring, damping, lag, speed lag, gravity, air drag] */
-const HEAVY={heavy:[.00009,.017,46,70,14,1.6],lite:[.00011,.019,41,60,12.6,1.85]};
+/* 19 Dec (the owner): more responsive. [follow stiffness, follow damping, bend, bend by speed, weight, air, the button's push (rad/s)]:
+   the page keeps closer to the finger, falls with more weight, and the page-turn button sends it over in about half the time
+   (Light heavy 1.4 s to 0.57 s, Heavy page 1.3 s to 0.69 s); a flick carries on at the speed it was given */
+const HEAVY={heavy:[.00016,.022,46,70,15,1.6,8.6],lite:[.00022,.026,41,60,16,1.7,9.6]};
 let TURN=null;
 const RAD=Math.PI/180,tclamp=(x,a,b)=>Math.max(a,Math.min(b,x)),tdiv=(c,p)=>{const d=document.createElement('div');d.className=c;if(p)p.appendChild(d);return d};
 const turnCopy=()=>{const n=pageEl.cloneNode(true);n.removeAttribute('id');n.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));n.style.visibility='';n.classList.add('turn-page');return n};
@@ -16749,7 +16814,7 @@ function bendMove(T,p,now){const aim=bendAim(T,T.fwd?Math.min(0,p.x-T.g.x):Math.
     bendDraw(T,T.th,T.om);T.raf=requestAnimationFrame(f)};T.raf=requestAnimationFrame(f)}
 /* let go: the bend runs to the nearer side; the heavy page falls by its own weight */
 function bendEnd(T,vx){T.loop=false;cancelAnimationFrame(T.raf);const flick=Math.abs(vx)>.45;
-  if(HEAVY[T.style]){const hv=HEAVY[T.style];let th=T.th*RAD,w=tclamp((T.om*1000)*RAD+(flick?(vx<0?5:-5):0),-10,10),last=performance.now(),hit=0;if(Math.abs(th-Math.PI/2)<.07&&Math.abs(w)<.4)w=(T.fwd?1:-1)*.8;
+  if(HEAVY[T.style]){const hv=HEAVY[T.style];let th=T.th*RAD,w=tclamp((T.om*1000)*RAD+(flick?-vx*7:0),-16,16),last=performance.now(),hit=0;if(Math.abs(th-Math.PI/2)<.07&&Math.abs(w)<.4)w=(T.fwd?1:-1)*.8;
     const f=n=>{if(T.done)return;const dt=tclamp((n-last)/1000,.004,.04);last=n;
       for(let i=0;i<4;i++){w+=(-hv[4]*Math.cos(th)-hv[5]*w)*dt/4;th+=w*dt/4;
         if(th<=0||th>=Math.PI){const end=th<=0?0:Math.PI;th=end;if(Math.abs(w)>1.1){if(!hit++)sfx.thud();w=-w*.3}else{bendDraw(T,end/RAD,0);turnClose(T,T.fwd?end>0:end===0);return}}}
@@ -16759,7 +16824,7 @@ function bendEnd(T,vx){T.loop=false;cancelAnimationFrame(T.raf);const flick=Math
 /* a sheet that lands on the right flutters once before it lies still */
 function bendSettle(T,to,commit,page){if(to!==0||T.fwd){turnClose(T,commit,page);return}turnRun(T,300,s=>bendDraw(T,0,0,-11*Math.exp(-s*4.2)*Math.sin(s*15)),()=>turnClose(T,commit,page))}
 function bendAuto(T){const a=T.fwd?0:180,b=T.fwd?180:0;
-  if(HEAVY[T.style]){T.th=a;T.om=(T.fwd?1:-1)*7.05/RAD/1000;bendEnd(T,0);return}
+  if(HEAVY[T.style]){T.th=a;T.om=(T.fwd?1:-1)*HEAVY[T.style][6]/RAD/1000;bendEnd(T,0);return}
   sfx.leaf('bend');let prev=a,pt=performance.now();turnRun(T,T.style==='riffle'?560:760,s=>{const th=a+(b-a)*easeIO(s),n=performance.now(),om=(th-prev)/Math.max(8,n-pt);prev=th;pt=n;bendDraw(T,th,om)},()=>bendSettle(T,b,true))}
 
 /* ---- riffle: the first leaf is the real page; more leaves follow it as the drag goes on ---- */
@@ -20576,7 +20641,7 @@ function bkSpread(open){const B=backCover.getBoundingClientRect(),C0=coverEl.get
   bc.querySelector('#cover')?.remove();bc.querySelectorAll('.bk3d,.bk-spread').forEach(e=>e.remove());
   bc.querySelectorAll('textarea').forEach(t=>{const o=document.getElementById(t.id);if(o)t.value=o.value});bc.style.visibility='visible';
   {const src=[...board.querySelectorAll('canvas')],dst=[...bc.querySelectorAll('canvas')],cp=()=>{if(!bc.isConnected)return;dst.forEach((cv,k)=>{try{const o=src[k];if(cv.width!==o.width||cv.height!==o.height){cv.width=o.width;cv.height=o.height}cv.getContext('2d').clearRect(0,0,cv.width,cv.height);cv.getContext('2d').drawImage(o,0,0)}catch(e){}});requestAnimationFrame(cp)};requestAnimationFrame(cp)}   /* the toy as it plays */
-  Object.assign(bc.style,{position:'absolute',left:(B.left-C.left)+'px',top:(B.top-C.top)+'px',width:B.width+'px',height:B.height+'px',margin:0,transform:'none',translate:'none'});inn.append(bc);
+  {const z=bookZoom||1;Object.assign(bc.style,{position:'absolute',left:(B.left-C.left)/z+'px',top:(B.top-C.top)/z+'px',width:B.width/z+'px',height:B.height/z+'px',margin:0,transform:'none',translate:'none'})}inn.append(bc);   /* the copy keeps the book's zoom: its place and size in the book's own units */
   /* the back cover is a board, with its thickness: the outside a little above the hinge line, the record a little below, its three free edges */
   const ow=document.createElement('div');ow.className='bk-ow';ow.style.transform='translateZ(2px)';ow.append(out);inn.style.transform='rotateY(180deg) translateZ(1px)';   /* the cover's own styles keep its transform; the wrapper lifts it */
   const lidE=`<i class="bk-le" style="left:0;top:0;width:3px;height:100%;transform-origin:0 50%;transform:translateZ(-1px) rotateY(-90deg)"></i><i class="bk-le" style="left:0;top:0;width:100%;height:3px;transform-origin:50% 0;transform:translateZ(-1px) rotateX(90deg)"></i><i class="bk-le" style="left:0;top:100%;width:100%;height:3px;transform-origin:50% 0;transform:translateZ(-1px) rotateX(90deg)"></i>`;
@@ -20597,7 +20662,7 @@ function bkSpread(open){const B=backCover.getBoundingClientRect(),C0=coverEl.get
 function bkInside(W,H,B,C){const blk=document.createElement('div');blk.className='bk-blk';
   const T=Math.max(16,Math.round(W*.15)),bx=B.left-C.left,by=B.top-C.top;   /* the closed book's thickness, as when it turns over (bookBack) */
   const pc=$('.pcell'),tc=$('.tcell'),tl=$('#tools');
-  const r=(x,y,w,h)=>({x:W-(bx+x+w),y:by+y,w,h});   /* where it lies on the board, mirrored left to right */
+  const z=bookZoom||1,r=(x,y,w,h)=>(x*=z,y*=z,w*=z,h*=z,{x:W-(bx+x+w),y:by+y,w,h});   /* where it lies on the board, mirrored left to right (offsets are in the book's own units: zoomed to the screen's) */
   const P=pc?r(pc.offsetLeft,pc.offsetTop,pc.offsetWidth,pc.offsetHeight):r(W*.08,H*.06,W*.84,H*.58),I=tc&&tl?r(tc.offsetLeft+tl.offsetLeft,tc.offsetTop+tl.offsetTop,tl.offsetWidth,tl.offsetHeight):r(W*.08,H*.68,W*.84,H*.26);
   const cube=(cls,q,d,face,side,top)=>`<div class="bk-cube ${cls}" style="left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px">
     <i class="bk-cf" style="transform:translateZ(${d}px)">${face}</i>
@@ -20729,8 +20794,10 @@ function placeVerso(){
   vCover.className='board vcover'+(board.classList.contains('col')?' col':'')+(board.classList.contains('leather-grain')?' leather-grain':'');
   for(const k of ['cover','page','acc','lth'])if(board.dataset[k])vCover.dataset[k]=board.dataset[k];else delete vCover.dataset[k];
   const b=board.getBoundingClientRect(),pg=pageEl.getBoundingClientRect(),tc=$('.tcell').getBoundingClientRect(),sl=b.right-pg.right;
-  Object.assign(verso.style,{left:board.offsetLeft+'px',top:board.offsetTop+'px',width:b.width+'px',height:b.height+'px'});
-  for(const [k,v] of Object.entries({sl,st:pg.top-b.top,sw:pg.width,sh:pg.height,so:b.width-sl,cl:b.right-tc.right,ct:tc.top-b.top,cw:tc.width,ch:tc.height}))verso.style.setProperty('--'+k,Math.round(v)+'px');
+  /* the book may be zoomed as a whole (19 Dec): the backs of the pages are zoomed with it, so they are laid out in the book's own units */
+  const z=bookZoom||1;verso.style.zoom=z===1?'':String(z);
+  const pr=(verso.offsetParent||verso.parentElement).getBoundingClientRect();Object.assign(verso.style,{left:(b.left-pr.left)/z+'px',top:(b.top-pr.top)/z+'px',width:b.width/z+'px',height:b.height/z+'px'});
+  for(const [k,v] of Object.entries({sl,st:pg.top-b.top,sw:pg.width,sh:pg.height,so:b.width-sl,cl:b.right-tc.right,ct:tc.top-b.top,cw:tc.width,ch:tc.height}))verso.style.setProperty('--'+k,Math.round(v/z)+'px');
 }
 /* a long quote on a short page: the type steps down until the body fits between the running head and the page number */
 function fitVerso(face){const body=face.querySelector('.vbody'),q=face.querySelector('.vq');if(!body||!q)return;q.style.fontSize='';
@@ -20919,6 +20986,14 @@ function devTap(v){if(devOn)return;devTyped=(devTyped+v).slice(-DEV_CODE.length)
 handEl.addEventListener('click',e=>{const b=e.target.closest('.key');if(!b)return;if(b.dataset.v)devTap(b.dataset.v);if(S.sound&&ac()){noise({f:2400,q:1.5,d:.03,g:.16,wet:0});tone({f:180,f2:90,g:.12,d:.06,wet:0})}b.classList.add('tap');setTimeout(()=>b.classList.remove('tap'),110);press(+b.dataset.v)});
 $('#undoBtn').onclick=undo;$('#redoBtn').onclick=redo;$('#eraseBtn').onclick=erase;$('#hintBtn').onclick=hint;
 $('#notesBtn').onclick=()=>{G.notesMode=!G.notesMode;sfx.toggle();render()};
+/* 19 Dec (the owner): the instrument answers a finger at once. A touch press counts the moment the finger lands, so a finger that
+   moves a little, or slides off the key, is never taken for a drag and dropped; the click the browser sends afterwards is swallowed
+   so nothing is pressed twice. A mouse and the keyboard go by the click as before */
+{const tl=$('#tools');
+  tl.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary||e.button>0)return;const b=e.target.closest('.key,button.tool');if(!b||b.disabled||!tl.contains(b))return;
+    b._fast=Infinity;tl._fastB=b;b.click()},true);
+  const lift=()=>{const b=tl._fastB;if(b){b._fast=performance.now()+450;tl._fastB=null}};addEventListener('pointerup',lift,true);addEventListener('pointercancel',lift,true);
+  tl.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('.key,button.tool');if(b&&b._fast&&performance.now()<b._fast){b._fast=0;e.stopImmediatePropagation();e.preventDefault()}},true)}
 $('#sndBtn').onclick=()=>{S.sound=!S.sound;if(S.sound){ac();sfx.toggle()}render();save()};
 $('#tocBtn').onclick=openToc;
 document.querySelector('[data-pop="set"]').innerHTML=spr('palette');
@@ -21095,6 +21170,7 @@ applyHand();
 function applyTvg(){document.querySelectorAll('#tvgChoice button').forEach(b=>b.classList.toggle('selected',b.dataset.tvg===(S.tvgLook==='3d'?'3d':'pixel')))}
 $('#tvgChoice').addEventListener('click',e=>{const b=e.target.closest('[data-tvg]');if(!b)return;if(b.dataset.tvg==='3d')S.tvgLook='3d';else delete S.tvgLook;applyTvg();sfx.toggle();save()});
 applyTvg();setTimeout(()=>TVGame.sweep(),0);
+{const v=document.getElementById('sVer');if(v)v.textContent='Version '+(NINES_BUILD||'test edition')+(typeof NinesApp!=='undefined'?' · Android app':'')}   /* 18 Dec: which one this is, at a glance */
 function applyShape(){document.querySelectorAll('#shapeChoice button').forEach(b=>b.classList.toggle('selected',b.dataset.shape===(S.shape||'auto')));fit()}
 $('#shapeChoice').addEventListener('click',e=>{const b=e.target.closest('[data-shape]');if(!b)return;S.shape=b.dataset.shape;applyShape();sfx.toggle();save()});
 function applyMpUi(){document.querySelectorAll('#mpUiChoice button').forEach(b=>b.classList.toggle('selected',b.dataset.mpui===(S.mpUi==='fax'?'fax':'window')))}
@@ -21365,6 +21441,7 @@ const stageRect=()=>{const e=$('#stage'),k1=e.style.translate,k2=e.style.rotate;
 const stageFit=()=>{const r=stageRect(),w=Math.round(r.width),bar=Math.max(170,(fit.h||0)*.22);
   if(fit.w!==w||!fit.h||Math.abs(r.height-fit.h)>bar){fit.w=w;fit.h=r.height}else if(r.height<fit.h)fit.h=r.height;
   if(r.height>fit.h){const d=r.height-fit.h;r.top+=d/2;r.y=r.top;r.bottom-=d/2;r.height=fit.h}return r};
+let bookZoom=1;   /* how much the whole book is zoomed (19 Dec); 1 outside the Fit-the-screen shape */
 function fit(){if(root.classList.contains('ov-fly'))return;   /* the book is flying in or out of the widget: measured when it lands */
   let st=stageFit();
   const phone=st.width<=600,spill=immersed?0:(phone?36:58)-(S.wide||S.flowers?0:4);   /* 4: the upright book's page block and bookmarks sit that much left of the board's middle; with the vase out, its corner keeps the old room */
@@ -21383,14 +21460,19 @@ function fit(){if(root.classList.contains('ov-fly'))return;   /* the book is fly
   // The grid is as large as the screen allows. A wide shape is then reached by widening the page around the
   // grid (and the instrument with it); a tall shape by making the instrument taller. The grid shrinks only
   // when the screen is too short for it.
-  const size=(W,H)=>{let gs=Math.min(W-ex-PX,H-ex-PY-THMIN-6-RIMB,603);gs=Math.max(GMIN,Math.floor(gs/9)*9);
+  const size=(W,H,ref)=>{let gs=Math.min(W-ex-PX,H-ex-PY-THMIN-6-RIMB,603);gs=Math.max(GMIN,Math.floor(gs/9)*9);
     let pw,ph,tw,th;
     for(;;){
       ph=gs+PY;const pwMin=gs+PX;
       let th0=Math.max(THMIN,Math.min(240,Math.round(pwMin*.6),H-ex-ph-6-RIMB));
       const outerH0=ph+th0+6+RIM+RIMB,pwT=Math.round(rT*outerH0-RIM);
       if(pwT>=pwMin){pw=Math.min(pwT,W-ex);th=th0;
-        if(pw<pwT){const t=Math.round((pw+RIM)/rT-ph-6-RIM-RIMB);th=Math.max(THMIN,Math.min(th0,t))}}   // 18 Dec: held to the width, the instrument shortens too, so the book keeps its one shape (as near as the instrument's least height allows: the grid is never made smaller for it)
+        if(pw<pwT&&!ref&&S.shape!=='phone'){   /* the owner (18 Dec, night): too narrow for the book at full size: a scaled-down copy of the book on the Fold's
+            inner screen, page and instrument shrinking together, so the grid keeps its share of the page and the book its one shape */
+          const R0=size(632,813,true),k=(pw+RIM)/(R0.pw+RIM),oh=Math.round((pw+RIM)/rT);
+          gs=Math.max(81,Math.min(pw-PX,Math.floor(R0.gs*k/9)*9));ph=gs+PY;th=oh-ph-6-RIM-RIMB;
+          while(th<Math.round(R0.th*k*.85)&&gs>81){gs-=9;ph=gs+PY;th=oh-ph-6-RIM-RIMB}tw=pw;return{gs,pw,ph,tw,th}}
+        if(pw<pwT){const t=Math.round((pw+RIM)/rT-ph-6-RIM-RIMB);th=Math.max(THMIN,Math.min(th0,t))}}   /* the owner (18 Dec, evening): the shape is kept exactly, a narrow screen gets a smaller grid rather than a taller book */   // 18 Dec: held to the width, the instrument shortens too, so the book keeps its one shape (as near as the instrument's least height allows: the grid is never made smaller for it)
       else{pw=pwMin;th=Math.max(THMIN,Math.round((pwMin+RIM)/rT-ph-6-RIM-RIMB))}     // a tall shape: a taller instrument
       tw=pw;
       if(ph+th+6+RIMB<=H-ex||gs<=GMIN)break;
@@ -21407,6 +21489,24 @@ function fit(){if(root.classList.contains('ov-fly'))return;   /* the book is fly
   if(!immersed&&!foldSeam()){const b=size(innerWidth-2*(6+(S.flowers?40:36)),between);if(b.gs>gs)({gs,pw,ph,tw,th}=b)}   /* 40 on both sides: the bookmarks past the right edge, and as much on the left so the book stays in the middle */
   /* a screen wider than it is tall (a phone on its side, the Flip's cover screen, a laptop): the book lies sideways, the instrument to the left of the page,
      so the grid can be as tall as the screen instead of being squeezed under it. The instrument stacks its tools over the keys when its column is narrow */
+  /* the owner (18 Dec, night), from his own picture of the book on his Fold: one model of the book, scaled to every screen. Taking the book's
+     outer width as 1: the grid 0.857, the page and the instrument the width less the rim, the instrument 0.415 tall, the whole book 1.576 tall;
+     the page takes what is left of the height (the grid near its top, its line of links below). Only for the Fit-the-screen shape */
+  if(!immersed&&!tvg&&(S.shape||'auto')==='auto'){const MW=.857,MT=.415,MH=1.576;
+    const fitM=(Wk,Hk)=>{const Bw=Math.floor(Math.min(Wk-ex+RIM,(Hk-ex+RIM)/MH,603/MW+RIM)),p=Bw-RIM,oh=Math.round(Bw*MH),t=Math.round(Bw*MT);let g=Math.max(81,Math.floor(Math.min(Bw*MW,p-PX)/9)*9);
+      /* the page's head and foot are text of a fixed size, so on a small book they take more of it: there the instrument gives way first
+         (down to 0.3), so the grid keeps its share of the width */
+      let h=Math.max(g+PY,oh-t-6-RIM-RIMB),tt=oh-h-6-RIM-RIMB;while(tt<Math.round(Bw*.3)&&g>81){g-=9;h=Math.max(g+PY,oh-t-6-RIM-RIMB);tt=oh-h-6-RIM-RIMB}
+      return{gs:g,pw:p,ph:h,tw:p,th:tt}};
+    /* the owner (19 Dec): not only the boxes but everything in the book, its words, hearts, keys and icons, in proportion: the book is laid out
+       once as on the Fold's inner screen (the reference) and the whole of it zoomed to the room there is */
+    const m0=fitM(405,2000),   /* the reference: the book 405 wide, as big as its type and hearts are in the owner's picture */
+    room=(Wk,Hk)=>Math.min(Wk-ex+RIM,(Hk-ex+RIM)/MH);let r=room(W,H);if(!foldSeam()&&phone)r=Math.max(r,room(innerWidth-2*(6+(S.flowers?40:36)),between));
+    bookZoom=Math.max(.4,Math.min(r/(m0.pw+RIM),603/m0.gs));
+    /* the bookmarks past the right edge grow with the book: a bigger book keeps their bigger reach free on both sides */
+    if(bookZoom>1&&!immersed){const W2=st.width-2*(spill*bookZoom+4);bookZoom=Math.max(1,Math.min(bookZoom,room(W2,H)/(m0.pw+RIM)))}({gs,pw,ph,tw,th}=m0)}
+  else bookZoom=1;
+  board.style.zoom=bookZoom===1?'':bookZoom.toFixed(4);root.style.setProperty('--bz',bookZoom.toFixed(4));
   const row=!!S.wide&&!foldSeam()&&st.width>st.height*1.02&&st.width>=560;let narrow=false;   /* the sideways book: only when switched on in Design, for now */
   if(row){const TW0=Math.max(176,Math.min(300,Math.round(st.width*.3)));
     /* two ways to lie: between the corner buttons (the full width, a little shorter), or past them (narrower, as tall as the screen); the larger grid wins */
@@ -21417,6 +21517,7 @@ function fit(){if(root.classList.contains('ov-fly'))return;   /* the book is fly
     const bw=pw+tw+2*RIM,left=(innerWidth-bw)/2,lband=Math.max(66,...['dateBtn','faxBtn','tvBtn','radioBtn'].map(id=>{const e=$('#'+id);return e&&!e.hidden?e.getBoundingClientRect().right+6:0})),shutx=c===b?tw/2:Math.max(0,Math.min(tw/2,left-lband));root.style.setProperty('--shutx',Math.round(shutx)+'px')}
   /* folded: the page fills the upper half down to the hinge, the instrument the lower half from just below it */
   let seam=row?null:foldSeam();if(seam&&(seam.top-st.top<220||st.bottom-seam.bottom<150))seam=null;
+  if(row||seam){bookZoom=1;board.style.zoom='';root.style.setProperty('--bz','1')}   /* the sideways and the folded book are laid out at their own size */
   if(seam){const topRes=14+(immersed?8:48),botRes=14+RIMB+12+(immersed?6:10);
     gs=Math.max(162,Math.floor(Math.min(603,W-ex-PX,seam.top-st.top-topRes-PY-8)/9)*9);ph=gs+PY;
     pw=Math.min(W-ex,gs+PX+64);tw=pw;th=Math.max(THMIN,Math.min(Math.round(tw*.7),Math.round(st.bottom-seam.bottom-botRes)))}   /* keys kept near square rather than stretched to fill the lower half */
@@ -25780,7 +25881,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 /* ================= boot ================= */
 function start(data){
   window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{bkInside:(...a)=>bkInside(...a),tkReveal:(...a)=>tkReveal(...a),couponSVG:(...a)=>couponSVG(...a),get S(){return S},render:()=>render(),pageSticker,get RANK_UP(){return RANK_UP},backToSave,bookBack,get STK(){return STK},Duck,closeBook,enterStickering,endEdit,cgOpen,cgGive,cgApply,cgDone,cgHoles,cgSol,cgFly,giftSticker,get mdry(){return mdry},startCard,cardView,cardSolved,UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,gachaBoost,starShow,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,tvOpen,tvUnlock,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{heartStuck:()=>heartStuck(),stk:()=>stk(),bkInside:(...a)=>bkInside(...a),tkReveal:(...a)=>tkReveal(...a),couponSVG:(...a)=>couponSVG(...a),get S(){return S},render:()=>render(),pageSticker,get RANK_UP(){return RANK_UP},backToSave,bookBack,get STK(){return STK},Duck,closeBook,enterStickering,endEdit,cgOpen,cgGive,cgApply,cgDone,cgHoles,cgSol,cgFly,giftSticker,get mdry(){return mdry},startCard,cardView,cardSolved,UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,gachaBoost,starShow,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,tvOpen,tvUnlock,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{unbindCards()}catch(e){}try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
