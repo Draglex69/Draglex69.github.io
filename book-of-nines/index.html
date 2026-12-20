@@ -4475,7 +4475,7 @@ html .puzzle.daily-page.daily-card .head .ch{color:#e9c46a;font:600 12px/1 Georg
 .tvs-derby button{font:11px "Nines Pixel",ui-monospace,monospace;border:0;border-radius:6px;padding:3px 10px;cursor:pointer;background:linear-gradient(#fff1b8,#e9b83a);color:#2a1a08;box-shadow:0 2px 0 rgba(0,0,0,.45)}
 .tvs-derby span{font:10px "Nines Pixel",ui-monospace,monospace;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:4px}
 /* ===== the cover's grid and what it unlocks (17 Dec) ===== */
-.lk-shop #shopBtn,.lk-tv #tvBtn,.lk-shelf #libBtn,.lk-daynight #dayBtn,.lk-gift #giftBtn,.lk-fax #faxBtn,.lk-cal #dateBtn,.lk-console .tvg-rig,.lk-toy .shop-gacha{display:none!important}
+.lk-mag #zoomBtn,.lk-walltv .shop-wtv,.lk-shop #shopBtn,.lk-tv #tvBtn,.lk-shelf #libBtn,.lk-daynight #dayBtn,.lk-gift #giftBtn,.lk-fax #faxBtn,.lk-cal #dateBtn,.lk-console .tvg-rig,.lk-toy .shop-gacha{display:none!important}
 .lk-credits #creditsPage .cr-in{visibility:hidden}
 /* new: glitter and a glow until first tapped */
 .cg-new{animation:cgNewGlow 2s ease-in-out infinite}   /* no position of its own: these buttons are already placed (fixed) where they belong */
@@ -4923,6 +4923,13 @@ html .puzzle:not(.daily-card) .head:not(.lv-flow)>#lives{position:absolute;left:
 /* 19 Dec: the tally's burst of gold light as it rises */
 .pay-burst{position:fixed;z-index:454;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,236,170,.75),rgba(242,200,74,.3) 35%,rgba(242,200,74,0) 65%),repeating-conic-gradient(rgba(255,230,150,.35) 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:payBurst .9s ease-out forwards}
 @keyframes payBurst{0%{transform:scale(.2) rotate(0);opacity:0}25%{opacity:1}100%{transform:scale(1.3) rotate(40deg);opacity:0}}
+
+/* the bookstore's level (20 Dec): a small brass plate under the slogan, the bar filling with what has been spent there */
+.shop .shop-lv{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px auto 8px;font:600 12px/1 var(--serif,Georgia,serif);color:#6a4a2a;letter-spacing:.04em}
+.shop .shop-lv b{font:700 11px/1 Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:#7a4a1e}
+.shop .shop-lv .lv-bar{position:relative;display:block;width:110px;height:7px;border-radius:4px;background:rgba(90,60,30,.18);box-shadow:inset 0 1px 2px rgba(60,30,10,.35);overflow:hidden}
+.shop .shop-lv .lv-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(#f2cf72,#c8922e);transition:width .8s cubic-bezier(.2,.8,.3,1)}
+.shop .shop-lv small{font-size:11px;color:#8a6a4a}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -5086,7 +5093,7 @@ html .puzzle:not(.daily-card) .head:not(.lv-flow)>#lives{position:absolute;left:
    <div class="sgrp"><b>Your own page</b><div class="mag-choice"><button type="button" id="openEditor">Make a Sudoku</button></div><p class="pid-note" id="pidNote"></p></div>
    <div class="sgrp"><b>Ink</b><div class="row" id="pals"></div><span class="nm" id="nm-pal"></span>
      <div class="mag-choice daynight" id="dayNight"><button type="button" data-dark="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Day</button><button type="button" data-dark="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>Night</button></div></div>
-   <div class="sgrp" id="unlockGrp"><b>The rooms of the book</b><div class="mag-choice" id="unlockChoice"><button type="button" data-unl="0">As earned</button><button type="button" data-unl="1">All open</button></div><p class="pid-note">All open: the bookstore, television, commode shelf, day and night lamp, gift box, fax, toy machine, game console and credits, at once. As earned: back to what your cover grid has opened; nothing of it is lost.</p></div>
+   <div class="sgrp" id="unlockGrp"><b>The rooms of the book</b><div class="mag-choice" id="unlockChoice"><button type="button" data-unl="0">As earned</button><button type="button" data-unl="1">All open</button></div><p class="pid-note">All open: the bookstore, the magnifier, the day and night lamp, the gift box, the television, the commode shelf, the fax, the bookstore’s television, the toy machine, the game console and the credits, at once. As earned: back to what your cover grid has opened; nothing of it is lost.</p></div>
    <div class="sgrp"><b>Page turning</b><div class="mag-choice turn-choice" id="turnChoice"><button type="button" data-turn="classic">Classic</button><button type="button" data-turn="curl">Page curl</button><button type="button" data-turn="bend">Soft bend</button><button type="button" data-turn="ear">Dog-ear peek</button><button type="button" data-turn="heavy">Heavy page</button><button type="button" data-turn="lite">Light heavy</button><button type="button" data-turn="riffle">Riffle</button></div><p class="pid-note" id="turnNote"></p></div>
    <div class="sgrp" id="cutGrp"><b>After a solve</b><div class="mag-choice turn-choice cut-choice" id="cutChoice"></div><p class="pid-note">The scene that takes the screen when a page is finished. A tap on a choice plays it.</p></div>
    <div class="sgrp cur-grp"><b>Cursor</b><div class="mag-choice" id="curChoice"><button type="button" data-cur="usual">Usual</button><button type="button" data-cur="gilt">Gold and ink</button><button type="button" data-cur="frost" hidden>Hearth and Frost</button></div><p class="pid-note">On a computer with a mouse: the game’s own pointers, from the Book of Nines cursor packs.</p></div>
@@ -13042,7 +13049,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.97 · built 2026-12-19 21:30 UTC';
+const NINES_BUILD='1.0.97 · built 2026-12-20 16:03 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -15822,9 +15829,14 @@ const VEC={
    A finished box opens one more thing round the book, in this order: the bookstore (with a free calendar), the television (no console
    yet), the commode shelf, the day and night lamp, the gift box (out anyway over Christmas), the fax machine (multiplayer), the toy
    machine, the game console, and last the credits with the reckoning fish. Every new thing glitters until it is first tapped. */
-const CG_ORDER=[4,1,5,7,3,0,2,8,6],CG_UNL=['shop','tv','shelf','daynight','gift','fax','toy','console','credits'];
-const CG_NAME={shop:'The bookstore',tv:'The television',shelf:'The commode shelf',daynight:'The day and night lamp',gift:'The gift box',fax:'The fax machine',toy:'The toy machine',console:'The game console',credits:'The credits'};
-const CG_SEL={shop:'#shopBtn',tv:'#tvBtn',shelf:'#libBtn',daynight:'#dayBtn',gift:'#giftBtn',fax:'#faxBtn',console:null,toy:null,credits:'#saveBtn'};
+/* 20 Dec, the owner: a new order. The cover's grid opens the bookstore, the magnifier, the day and night lamp, the gift box, four
+   boxes still to be given something (they open nothing yet), and last the credits. The television, the commode shelf and the fax
+   machine are bought in the bookstore now (its Home shelf, with the calendar), and the bookstore grows with what is spent there:
+   at level 2 its own television and the toy machine, at level 3 the Super Ninetendo 9-Bit on sale. A book from before keeps
+   everything it had opened (unlMig) */
+const CG_ORDER=[4,1,5,7,3,0,2,8,6],CG_UNL=['shop','mag','daynight','gift','s5','s6','s7','s8','credits'],BK_UNL=['tv','shelf','fax','console','toy','walltv'];
+const CG_NAME={shop:'The bookstore',mag:'The magnifier',s5:'Still to come',s6:'Still to come',s7:'Still to come',s8:'Still to come',walltv:'The bookstore’s television',tv:'The television',shelf:'The commode shelf',daynight:'The day and night lamp',gift:'The gift box',fax:'The fax machine',toy:'The toy machine',console:'The game console',credits:'The credits'};
+const CG_SEL={shop:'#shopBtn',mag:'#zoomBtn',tv:'#tvBtn',shelf:'#libBtn',daynight:'#dayBtn',gift:'#giftBtn',fax:'#faxBtn',console:'.tvg-rig',toy:'.shop-gacha',walltv:'.shop-wtv',credits:'#saveBtn'};
 const CG_HEART=['#ff3a64','#ff8a2a','#ffd23a','#5ad04a','#2ac8c0','#3a8aff','#9a5aff','#ff5ac8','#f4f4ff'];   /* the hearts, in the order the boxes open: the first a pink-red */
 const CG_GEM={1:'#ffd86a',2:'#8ad8ff',3:'#7ae0a0',4:'#c8a8ff',5:'#ffb07a',6:'#a8c8ff',7:'#fff07a',9:'#ff9ab0'};
 /* the cover's own nine symbols: as the book's, but a thicker star, an X for the plus, a T for the square, a crescent for the hexagon */
@@ -15872,7 +15884,16 @@ function cgFinale(board,k){const sv=board.querySelector('svg');if(!sv||reduced)r
 function cgSeal(b){const c=cg(),sol=cgSol(),H=cgHoles().filter(k=>cgBox(k)===b);if(!H.every(k=>c.p[k]||c.q[k]))return false;if(!H.every(k=>c.p[k]||c.q[k]===sol[k]))return false;
   let n=0;for(const k of H)if(c.q[k]){delete c.q[k];c.p[k]=1;n++}S.hc=(S.hc|0)+n;return true}   /* a box whole and right is sealed: its pieces stay for good (17 Dec) */
 const cgDone=()=>{const H=cgHoles(),c=cg();let n=0;for(const b of CG_ORDER)if(H.filter(k=>cgBox(k)===b).every(k=>c.p[k]))n++;return n};
-function cgUnlocked(key){if(cgTest()||S.unlockAll)return true;if(key==='gift'&&new Date().getMonth()===11)return true;const i=CG_UNL.indexOf(key);return i<0||i<cgDone()}
+function cgUnlocked(key){if(cgTest()||S.unlockAll||S.own?.[key])return true;if(key==='gift'&&new Date().getMonth()===11)return true;
+  if(key==='toy'||key==='walltv')return shopLevel()>=2;if(BK_UNL.includes(key))return false;const i=CG_UNL.indexOf(key);return i<0||i<cgDone()}
+/* the bookstore's level: what has been spent there (20 Dec). 150 coins: level 2 (its television, the toy machine); 400: level 3 (the
+   Super Ninetendo 9-Bit on sale). Each level also brings plushies and dolls sooner */
+const SHOP_LV=[0,150,400];
+function shopLevel(){const v=S.shopSpent|0;let l=0;for(const t of SHOP_LV)if(v>=t)l++;return l}
+function shopSpend(n){const before=shopLevel();S.shopSpent=(S.shopSpent|0)+Math.max(0,n|0);const after=shopLevel();if(after>before){const c=cg();
+    if(after>=2&&before<2){c.nw.toy=1;c.nw.walltv=1}save();setTimeout(()=>{toast(after>=3?'The bookstore grows: level 3. The Super Ninetendo 9-Bit is on its Home shelf.':'The bookstore grows: level 2. Its own television and the toy machine are in.',4200);cgApply();shopLvPaint()},1400)}}
+function shopLvPaint(){const e=document.querySelector('.shop .shop-lv');if(!e)return;const l=shopLevel(),v=S.shopSpent|0,nx=SHOP_LV[l];
+  e.innerHTML=`<b>Level ${l}</b>`+(nx!=null?`<i class="lv-bar"><i style="width:${Math.min(100,Math.round((v-SHOP_LV[l-1])/(nx-SHOP_LV[l-1])*100))}%"></i></i><small>${v} of ${nx} coins</small>`:`<small>${v} coins spent here</small>`)}
 /* a solved page of the 99 sheets: the next piece, while there are pieces left */
 function cgGive(){const c=cg(),H=cgHoles();if(c.g>=H.length)return null;const sym=cgSol()[H[c.g]];c.g++;c.inv.push(sym);save();cgApply();return sym}
 /* the gem for symbol v (a heart takes its box's colour), drawn in a 24-unit box */
@@ -15915,14 +15936,14 @@ function cgSVG(big){const gid=big?'cglB':'cglS',sol=cgSol(),c=cg(),H=new Set(cgH
   return`<svg viewBox="-4 -4 98 98" style="width:100%;height:100%;overflow:visible" aria-hidden="true"><defs><radialGradient id="${gid}w"><stop offset="0" stop-color="#ffe7a0" stop-opacity=".26"/><stop offset=".7" stop-color="#ffcf6a" stop-opacity=".08"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0bf"/><stop offset=".5" stop-color="#e9c46a"/><stop offset="1" stop-color="#a07a2a"/></linearGradient></defs>
     <rect x="-4" y="-4" width="98" height="98" fill="none" stroke="url(#${gid})" stroke-width=".8"/><rect x="0" y="0" width="90" height="90" fill="rgba(0,0,0,.22)" stroke="url(#${gid})" stroke-width="2"/>${lit}${ln}${slots}<g fill="url(#${gid})" stroke="none">${gld}</g>${gems}</svg>`}
 /* what is locked shows as classes on the page (the CSS hides those things); the lamp turns itself by the clock until it is there */
-function cgApply(){clearTimeout(cgApply.t);cgApply.t=setTimeout(shopTabsCheck,60);const R=document.documentElement;for(const k of CG_UNL)R.classList.toggle('lk-'+k,!cgUnlocked(k));R.classList.toggle('lk-cal',!cgTest()&&!S.calOwned);
+function cgApply(){clearTimeout(cgApply.t);cgApply.t=setTimeout(shopTabsCheck,60);const R=document.documentElement;for(const k of [...CG_UNL,...BK_UNL])R.classList.toggle('lk-'+k,!cgUnlocked(k));R.classList.toggle('lk-cal',!cgTest()&&!S.calOwned);
   const c=cg();R.classList.toggle('cg-has',!cgTest()&&c.inv.length>0);const e=$('#emblem');if(e)e.innerHTML=cgSVG();
-  for(const k of CG_UNL){const sel=CG_SEL[k],el=sel&&$(sel);if(el)el.classList.toggle('cg-new',!!c.nw[k])}
+  for(const k of [...CG_UNL,...BK_UNL]){const sel=CG_SEL[k],el=sel&&$(sel);if(el)el.classList.toggle('cg-new',!!c.nw[k])}
   if(!cgUnlocked('daynight')){const h=new Date().getHours(),dk=h>=19||h<6;if(S.bgNight!=null){delete S.bgNight;buildScene?.()}if(!!S.dark!==dk){S.dark=dk;applyDark?.();if(G?.puz)render?.();buildScene?.()}}
   discTopShow()}
 setInterval(()=>{if(!cgUnlocked('daynight'))cgApply()},60000);
 /* first tap on something new: its glitter goes */
-document.addEventListener('click',e=>{const c=S.cg;if(!c||!c.nw)return;for(const k of CG_UNL){const sel=CG_SEL[k];if(sel&&c.nw[k]&&e.target.closest(sel)){delete c.nw[k];save();$(sel)?.classList.remove('cg-new')}}},true);
+document.addEventListener('click',e=>{const c=S.cg;if(!c||!c.nw)return;for(const k of [...CG_UNL,...BK_UNL]){const sel=CG_SEL[k];if(sel&&c.nw[k]&&e.target.closest(sel)){delete c.nw[k];save();$(sel)?.classList.remove('cg-new')}}},true);
 /* the discovery book in the top right corner while there is no commode shelf to keep it */
 function discTopShow(){let b=$('#discTop');const want=!cgTest()&&!cgUnlocked('shelf')&&Object.keys(discState().f||{}).length>0;
   if(!want){b?.remove();return}if(b)return;const lib=$('#libBtn');if(!lib)return;b=document.createElement('button');b.type='button';b.id='discTop';b.className='libbtn disctop';b.setAttribute('aria-label','The Book of Discoveries');b.title='Book of Discoveries';
@@ -16087,7 +16108,8 @@ function cgBeam(from,el){const r=el.getBoundingClientRect(),to={x:r.left+r.width
     if(t<1){requestAnimationFrame(step);return}
     orb.remove();const ring=document.createElement('i');ring.className='cg-orbhalo big';ring.style.left=to.x+'px';ring.style.top=to.y+'px';document.body.appendChild(ring);
     ring.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale(3)',opacity:0}],{duration:700,easing:'cubic-bezier(.2,.8,.3,1)'}).finished.then(()=>ring.remove());
-    el.style.opacity='';el.animate([{transform:'scale(0)',filter:'brightness(4) saturate(0)',opacity:0},{transform:'scale(1.25)',filter:'brightness(2.2) saturate(.4)',opacity:1,offset:.45},{transform:'scale(1)',filter:'brightness(1) saturate(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.2,1.2,.4,1)'});
+    /* it stays hidden until its pop-in has really started: cleared a frame early, it flashed up whole and then popped in again (20 Dec) */
+    {const an=el.animate([{transform:'scale(0)',filter:'brightness(4) saturate(0)',opacity:0},{transform:'scale(1.25)',filter:'brightness(2.2) saturate(.4)',opacity:1,offset:.45},{transform:'scale(1)',filter:'brightness(1) saturate(1)',opacity:1}],{duration:900,easing:'cubic-bezier(.2,1.2,.4,1)',fill:'backwards'});an.ready.then(()=>{el.style.opacity=''},()=>{el.style.opacity=''})}
     el.classList.add('cg-arrive');setTimeout(()=>el.classList.remove('cg-arrive'),1600);
     if(S.sound&&ac())[1046.5,1318.5,1568,2093].forEach((f,i)=>tone({f,t:i*.06,d:.7,g:.04,type:'triangle',wet:.6}));
     for(let i=0;i<22;i++){const sp=document.createElement('i');sp.className='shop-spark';sp.style.left=to.x+'px';sp.style.top=to.y+'px';document.body.appendChild(sp);const a=Math.random()*Math.PI*2,d=30+Math.random()*60;
@@ -18494,9 +18516,22 @@ function shopCat(){const L=[],k=stk(),ps=plushState(),fs=floraState(),btn=(a,t,d
     k3:'plush',art:`<div class="art"><img class="plush-art" data-plush="${C.id}" src="${plushArt(C.id)}" alt=""></div>`,
     give:()=>{ps.own[C.id]=C.startBond;ps.life=ps.life||{};ps.life[C.id]=C.startLife||0;if(!ps.lifeAt)ps.lifeAt=Date.now();ps.cur=C.id;ps.tvEmpty=0},use:()=>btn(`data-hold-plush="${C.id}"`,'Hold')}));
   /* the bookstore's welcome (17 Dec): a calendar, for nothing */
-  L.push({key:'cal:free',tab:'decor',nodeal:1,name:'A calendar',price:0,blurb:'A welcome present from the bookstore: the calendar of daily puzzles, to hang above the book. Free.',own:!!S.calOwned,hid:!!S.calOwned||cgTest(),
+  /* the Home shelf (20 Dec): what the book's room is furnished with is bought here now, in this order; the shelf is gone once all is
+     bought. The Super Ninetendo 9-Bit joins it at the bookstore's level 3 */
+  {const btnArt=sel=>{const b=document.querySelector(sel);return`<div class="art hm-art">${b?b.innerHTML.replace(/\sid="[^"]*"/g,''):''}</div>`},
+     arrive=(sel,key)=>{if(key){cg().nw[key]=1}save();setTimeout(()=>{cgApply();const d=sel&&$(sel);if(d){d.classList.add('cg-arrive');setTimeout(()=>d.classList.remove('cg-arrive'),1600)}},600)},
+     own=k=>{const o=S.own||(S.own={});o[k]=1};
+   L.push({key:'hm:cal',tab:'home',nodeal:1,name:'The Almanac Calendar',price:9,blurb:'The calendar of daily puzzles, to hang above the book.',own:!!S.calOwned,hid:!!S.calOwned||cgTest(),
     art:`<div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="30" rx="3" fill="#fffaf0" stroke="#8a5a3a" stroke-width="2"/><rect x="8" y="10" width="32" height="9" rx="3" fill="#c8302a"/><path d="M16 7v7M32 7v7" stroke="#5a3a2a" stroke-width="2.4" stroke-linecap="round"/><text x="24" y="35" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="13" fill="#2a1a12">${new Date().getDate()}</text></svg></div>`,
-    give:()=>{S.calOwned=1;setTimeout(()=>{cgApply();const d=$('#dateBtn');if(d){d.classList.add('cg-arrive');setTimeout(()=>d.classList.remove('cg-arrive'),1600)}},600)}});
+    give:()=>{S.calOwned=1;arrive('#dateBtn')}});
+   L.push({key:'hm:tv',tab:'home',nodeal:1,name:'Old Television',price:49,blurb:'A walnut set with a round screen, for the shelf by the book: the shows, the carols, and one day a console.',own:!!S.own?.tv,hid:!!S.own?.tv||cgTest(),art:btnArt('#tvBtn'),
+    give:()=>{own('tv');arrive('#tvBtn','tv')}});
+   L.push({key:'hm:shelf',tab:'home',nodeal:1,name:'Refurbished Commode Shelf',price:99,blurb:'Sanded, oiled and its drawers running true again: a home for the ornaments, the books and the dolls.',own:!!S.own?.shelf,hid:!!S.own?.shelf||cgTest(),art:btnArt('#libBtn'),
+    give:()=>{own('shelf');arrive('#libBtn','shelf')}});
+   L.push({key:'hm:fax',tab:'home',nodeal:1,name:'Classic Fax Machine',price:199,blurb:'Pages to and from friends: play together, the same page or a race.',own:!!S.own?.fax,hid:!!S.own?.fax||cgTest(),art:btnArt('#faxBtn'),
+    give:()=>{own('fax');arrive('#faxBtn','fax')}});
+   L.push({key:'hm:console',tab:'home',nodeal:1,name:'Super Ninetendo 9-Bit',price:299,blurb:'A console for the television, with its first game in it: the Winter King.',own:!!S.own?.console,hid:!!S.own?.console||cgTest()||shopLevel()<3,art:`<div class="art"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="17" width="38" height="20" rx="4" fill="#c9c6d2" stroke="#4a4458" stroke-width="2"/><rect x="5" y="31" width="38" height="6" rx="3" fill="#8e88a0"/><rect x="13" y="10" width="22" height="11" rx="1.5" fill="#2a2440" stroke="#4a4458" stroke-width="1.6"/><rect x="16" y="12.5" width="16" height="4" fill="#9ad0ff"/><circle cx="12" cy="26" r="2.4" fill="#7a3ac0"/><circle cx="36" cy="26" r="2.4" fill="#7a3ac0"/><rect x="19" y="24.5" width="10" height="3" rx="1.5" fill="#4a4458"/><text x="24" y="35.6" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="4.6" fill="#f2efff">9-BIT</text></svg></div>`,
+    give:()=>{own('console');S.tvgFoe='king';arrive('#tvBtn','console')}})}
   {const left=tkLeft();L.push({key:'tk:day',tab:'tickets',nodeal:1,hid:!cgUnlocked('toy'),name:left===TK_DAY||left===0?'A ticket':`A ticket · ${left} left today`,price:TICKET_PRICE,blurb:`A red admit-one, up to ${TK_DAY} a day. For the ticket machine in the corner of the bookstore.`,
     many:left>0?1:0,own:left===0,max:left,have:S.tickets|0,art:`<div class="art tk-art">${ticketSVG('shop',(S.tickets|0)*37+1009)}</div>`,
     give:()=>{if(tkLeft()<1)return;S.tkN=TK_DAY-tkLeft()+1;S.tkDay=day5();S.tickets=(S.tickets|0)+1},use:()=>'<span class="price tk-again">again tomorrow</span>'})}   /* three a day; sold out it stays on the shelf */
@@ -18586,6 +18621,10 @@ const RELEASE_FIXED=new Set(['bk:nines2','pl:pengu',   /* prices set by hand (No
   ...['rat','ox','tiger','rabbit','dragon','snake','horse','goat','monkey','rooster','dog','pig'].map(a=>'stk:a-'+a)]);
 const REL_SLOT={};RELEASE_START.forEach(k=>REL_SLOT[k]=0);RELEASES.forEach(([k],i)=>REL_SLOT[k]=i+1);
 const REL_NEED={};RELEASES.forEach(([k,n])=>{if(n)REL_NEED[k]=n});
+/* plushies come sooner as the bookstore grows (20 Dec): three arrivals earlier, and a fifth fewer pages, for each level past the first */
+const relPl=k=>/^pl:/.test(k||'')?Math.max(0,shopLevel()-1):0;
+const relSlotOf=k=>{const s=REL_SLOT[k];return s==null?s:Math.max(0,s-relPl(k)*3)};
+const relNeed=k=>Math.round((REL_NEED[k]||0)*Math.pow(.8,relPl(k)));
 let releaseOn=!SHOP_TEST;   /* the tests see the whole shop unless they ask for the calendar */
 const relSolved=()=>{const cur=S.block||'nines',cnt=o=>Object.keys(o||{}).length;let n=cnt(S.solved);for(const [b,v] of Object.entries(S.shelf||{}))if(b!==cur)n+=cnt(v?.solved);return n};
 const relToday=()=>adDay();
@@ -18602,8 +18641,8 @@ const relFriendly=v=>v<20?Math.round(v):v<100?Math.round(v/5)*5:v<1000?Math.roun
 function relPrice(key,base){const slot=REL_SLOT[key];if(!releaseOn||slot==null||RELEASE_FIXED.has(key)||(S.relKnown&&slot<=S.relKnown))return base;const se=relSeason(slot);return se?relFriendly(base*Math.pow(RELEASE_RISE,se)):base}
 /* the planets keep to no Monday: all eleven come in together once a book is four days old (a book begun before the calendar has them at once) */
 const REL_LATE={};['sun','mercury','venus','earth','moon','mars','jupiter','saturn','uranus','neptune','pluto'].forEach(n=>REL_LATE['stk:p-'+n]=4);
-function relIn(key){if(!releaseOn)return true;const late=REL_LATE[key];if(late!=null)return !!S.relKnown||S.relSeen?.[key]!=null||relToday()-(S.relT0??relToday())>=late;const slot=REL_SLOT[key];if(slot==null)return true;if(S.relKnown&&slot<=S.relKnown)return true;if(S.relSeen?.[key]!=null)return true;
-  return slot<=relSlots()&&relSolved()>=(REL_NEED[key]||0)}
+function relIn(key){if(!releaseOn)return true;const late=REL_LATE[key];if(late!=null)return !!S.relKnown||S.relSeen?.[key]!=null||relToday()-(S.relT0??relToday())>=late;const slot=relSlotOf(key);if(slot==null)return true;if(S.relKnown&&slot<=S.relKnown)return true;if(S.relSeen?.[key]!=null)return true;
+  return slot<=relSlots()&&relSolved()>=relNeed(key)}
 /* the shop's stock for this book: unreleased things stay in the back room (a thing already owned is always shown) */
 function relApply(L){const today=relToday(),fresh=[];
   for(const it of L){it.base=it.price;it.price=relPrice(it.key,it.price);const owned=it.own||(it.have|0)>0;
@@ -18620,7 +18659,7 @@ const gzDate=d=>new Date(d*864e5).toLocaleDateString('en-GB',{weekday:'short',da
 function relWhen(D,k){const it=D.by[k];if(!it)return['',''];if(!it.hid)return['in','In the shop'];if(k==='in:gilt4')return['gate','At 999 coins'];
   if(it.xm&&!it.soon)return['soon',`From ${it.xm} December`];
   if(!it.soon)return['gate',REL_GATE[k]?REL_GATE[k].replace('also needs','Needs').replace(/^when/,'When'):'Waiting'];
-  const slot=REL_SLOT[k],pages=Math.max(0,(REL_NEED[k]||0)-D.have);let n=0;for(;n<900&&!(slot<=Math.min(relShopSlots(D.today+n),relOwnSlots(D.today+n)));n++);
+  const slot=relSlotOf(k),pages=Math.max(0,relNeed(k)-D.have);let n=0;for(;n<900&&!(slot<=Math.min(relShopSlots(D.today+n),relOwnSlots(D.today+n)));n++);
   const d=n===0?'':n===1?'Tomorrow':gzDate(D.today+n);return['soon',pages?(d?d+', once ':'Once ')+pages+' more page'+(pages===1?'':'s'):d||'Any moment']}
 
 /* ================= the shop catalogue: a magazine to leaf through =================
@@ -18637,7 +18676,7 @@ function gzPages(){const L=shopCat(),by=Object.fromEntries(L.map(it=>[it.key,it]
   for(let w=0;w<weeks.length;w++)weeks[w]=weeks[w]||[];
   const dm=d=>new Date(d*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),mon=w=>DROP_FROM+7*w,dropDay=i=>DROP_FROM+DROPS[i][0];
   const words=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'],nw=n=>words[n]||String(n);
-  const item=(n,k,fri)=>{const it=by[k];if(!it)return'';const [wc,wt]=relWhen(D,k),need=REL_NEED[k];
+  const item=(n,k,fri)=>{const it=by[k];if(!it)return'';const [wc,wt]=relWhen(D,k),need=relNeed(k);
     return`<div class="gz-it${it.hid?'':' got'}${fri?' fri':''}"><div class="gz-pic" ${gzi(k,it.name)}>${it.art||''}</div><div class="gz-tx">${n?`<span class="gz-no">No. ${n}</span>`:''}<b>${escH(it.name)}</b><i>${REL_KIND(k)}${need?` · ${need} pages`:''}</i><span class="gz-pr"><i class="coin"></i>${it.base!=null&&it.price!==it.base?`<s>${it.base}</s>`:''}${it.price}</span><span class="gz-when ${wc}">${escH(wt)}</span></div></div>`};
   const art=k=>by[k]?.art||'',gzi=(k,n)=>`data-gzi="${k}" role="button" tabindex="0" aria-label="${escH(n||by[k]?.name||'')}: look closer"`;
   const inShop=L.filter(it=>!it.hid).length,first=RELEASES.find(([k])=>by[k]?.hid);
@@ -18757,7 +18796,7 @@ function gzxOpen(key,src,over){
   let body=x3?'<div class="obj plush x3d"></div>':kind==='flat'?`<div class="obj flat">${it.art}</div>`:obj3(orn?{...it,k3:'cut'}:it);
   if(live)body=body.replace(/<span class="scene-swatch[^"]*"[^>]*><\/span>/,'<canvas class="scene-swatch gzx-scn" aria-hidden="true"></canvas>');
   if(kind==='slab'||kind==='book')body=body.replace(/(<div class="fc fr"[^>]*>)/,'$1<i class="gzx-gl" aria-hidden="true"></i>');
-  const [wc,wt]=it.given?['adv','Given to poets']:it.adv?['adv','Advent gift']:it.set?[it.on()?'in':'',it.on()?'In use':'Put away']:relWhen(GZ.D,key),need=REL_NEED[key],kd=it.kd||REL_KIND(key)||shopKind(it);
+  const [wc,wt]=it.given?['adv','Given to poets']:it.adv?['adv','Advent gift']:it.set?[it.on()?'in':'',it.on()?'In use':'Put away']:relWhen(GZ.D,key),need=relNeed(key),kd=it.kd||REL_KIND(key)||shopKind(it);
   const v=document.createElement('div');v.className='gzx';v.setAttribute('role','dialog');v.setAttribute('aria-label',it.name);
   v.innerHTML=`<div class="gzx-dim"></div><div class="gzx-card"><div class="gzx-stage k-${kind}${orn?' orn':''}"><i class="gzx-floor" aria-hidden="true"></i><div class="gzx-obj">${body}</div></div>
     <div class="gzx-cap"><span class="gzx-kind">${escH(kd)}${need?` · ${need} pages`:''}</span><b>${escH(it.name)}</b><p>${escH(shopDesc(it))}</p>
@@ -19351,7 +19390,7 @@ function tutPlay(){gzClose();const id=addPage({title:'Practice: First Steps',by:
  gzBook.addEventListener('pointerup',e=>up(e,false));gzBook.addEventListener('pointercancel',e=>up(e,true))}
 /* the next arrival: when (in days), or the pages it waits for */
 function relNext(){const L=shopCat(),hidden=new Set(L.filter(it=>it.soon).map(it=>it.key)),d=relToday(),have=relSolved(),due=relSlots();let days=null,wait=null;
-  for(const [k] of RELEASES){if(!hidden.has(k))continue;const slot=REL_SLOT[k],pages=Math.max(0,(REL_NEED[k]||0)-have);
+  for(const [k] of RELEASES){if(!hidden.has(k))continue;const slot=relSlotOf(k),pages=Math.max(0,relNeed(k)-have);
     if(pages){if(!wait&&slot<=due)wait={key:k,name:L.find(it=>it.key===k).name,pages};continue}
     if(days==null){days=0;for(;days<400&&!(slot<=Math.min(relShopSlots(d+days),relOwnSlots(d+days)));days++);}
     if(days!=null&&wait)break}
@@ -19702,7 +19741,7 @@ const bskCap=it=>!it?0:it.max!=null?Math.max(0,it.max|0):99;   /* how many of a 
 /* a coupon from the television for this thing: what it takes off one of them */
 function couponOff(it,D=shopDeals()){const c=(S.coupons||[]).find(c=>c.k===it.key);return c?Math.round(priceOf(it,D)*c.off):0}
 function shopGive(lines){const D=shopDeals(),L=lines.map(([key,n])=>{const it=shopItem(key);return[it,it&&it.max!=null?Math.min(n,it.max):n]}).filter(([it,n])=>canHave(it)&&n>0);   /* a thing with a day's limit: no more than is left */const cut=L.reduce((a,[it])=>a+couponOff(it,D),0),total=L.reduce((a,[it,n])=>a+priceOf(it,D)*n,0)-cut;
-  if(!L.length||S.coins<total)return null;S.coins-=total;if(cut)S.coupons=(S.coupons||[]).filter(c=>!L.some(([it])=>it.key===c.k));   /* coupons used up */let plush=null,vase=0;const books=[];
+  if(!L.length||S.coins<total)return null;S.coins-=total;shopSpend(total);if(cut)S.coupons=(S.coupons||[]).filter(c=>!L.some(([it])=>it.key===c.k));   /* coupons used up */let plush=null,vase=0;const books=[];
   for(const [it,n] of L){for(let i=0;i<n;i++)it.give();if(it.plush)plush=it.plush;if(it.vase)vase=1;if(it.book)books.push(it.book)}
   const bonus=Math.floor(total/BONUS_PER);if(bonus)S.tickets=(S.tickets|0)+bonus;   /* a free ticket for every 99 coins of one purchase; what is left over does not carry */
   S.rcNo=(S.rcNo|0)+1;const rc={id:'rc'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),when:Date.now(),no:S.rcNo,rows:[...L.map(([it,n])=>[it.name,n,priceOf(it,D)*n]),...(bonus?[[`Free ticket${bonus>1?'s':''} (every ${BONUS_PER} coins)`,bonus,0]]:[])],total,left:S.coins,st:RECEIPTS[S.receiptStyle]?S.receiptStyle:'thermal'};
@@ -19714,8 +19753,8 @@ function shopGive(lines){const D=shopDeals(),L=lines.map(([key,n])=>{const it=sh
 /* which of the bookstore's tabs have anything on them just now (17 Dec): an empty one stays hidden. The Daily offer always shows */
 /* what the bookstore can sell just now: ornaments and books wait for the commode shelf (the calendar excepted), plushies for the TV
    (there is nowhere for them till then; 17 Dec). What a player already has stays theirs */
-const shopOnSale=it=>!it.hid&&(cgUnlocked('shelf')||!/^(decor|books)$/.test(it.tab)||it.key==='cal:free')&&(cgUnlocked('tv')||!(it.tab==='plush'||/^pl:/.test(it.key||'')));
-function shopTabsNow(){const L=shopCat().filter(shopOnSale),has=new Set(L.filter(it=>it.key!=='cal:free'||cgUnlocked('shelf')).map(it=>it.tab));   /* the free calendar alone does not make an Ornaments tab: it waits in Today’s selection */
+const shopOnSale=it=>!it.hid&&(cgUnlocked('shelf')||!/^(decor|books)$/.test(it.tab))&&(cgUnlocked('tv')||!(it.tab==='plush'||/^pl:/.test(it.key||'')));
+function shopTabsNow(){const L=shopCat().filter(shopOnSale),has=new Set(L.filter(it=>it.tab!=='home').map(it=>it.tab));   /* the free calendar alone does not make an Ornaments tab: it waits in Today’s selection */
   if(L.some(it=>shopIsNew(it.key)&&canHave(it)))has.add('new');return SHOP_TABS.filter(t=>(!t[3]||S.flowers)&&(t[0]==='offer'||t[0]==='patron'||has.has(t[0]))).map(t=>t[0])}
 /* new tabs since the bookstore was last open (the commode shelf brings Ornaments and Sudoku books): the bookstore's door blinks till it is opened */
 function shopTabsCheck(){const b=$('#shopBtn');if(!b)return;let fresh=[];try{if(Array.isArray(S.shopTabs)&&cgUnlocked('shop'))fresh=shopTabsNow().filter(id=>!S.shopTabs.includes(id))}catch(e){}b.classList.toggle('tabs-new',fresh.length>0)}
@@ -19734,7 +19773,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
     /* the shop window slides back out to the right; it stops being a .veil at once, so nothing waits on it */
     if(reduced){rm();return}v.classList.remove('veil');v.classList.add('shop-leave');setTimeout(rm,300)}}
   if(shopTuneNow()!=='off'){const t=shopTuneNow();ShopTunes.play(t,{delay:door?1.1:.9,fade:1.6,shop:true,...shopTuneOpts(t)})}   /* the music comes up once the bell has rung */
-  v.innerHTML=`<div class="toc shop${shopXmasOn()?' xmas':''}" role="dialog" aria-label="Bookstore"><div class="awning" aria-hidden="true"></div>${shopXmasOn()?shopXmas():''}${gachaBtn()}${wallTvBtn()}<h2>Bookstore</h2><p class="slogan">More than just Books!</p>
+  v.innerHTML=`<div class="toc shop${shopXmasOn()?' xmas':''}" role="dialog" aria-label="Bookstore"><div class="awning" aria-hidden="true"></div>${shopXmasOn()?shopXmas():''}${gachaBtn()}${wallTvBtn()}<h2>Bookstore</h2><p class="slogan">More than just Books!</p><p class="shop-lv" aria-label="The bookstore’s level"></p>
     <div class="shop-tabs" data-tabstrip><b class="padhint" data-tabstep="-1" aria-hidden="true"></b><div class="tabs-row" role="tablist"></div><b class="padhint" data-tabstep="1" aria-hidden="true"></b></div>
     <div class="shop-body"></div>
     <div class="shop-foot"><button class="px close" aria-label="Back to the book">${spr('undo')}<span>Back</span></button>
@@ -19851,12 +19890,12 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
       (app&&!(own&&kOwn)?'<button type="button" class="pc-restore pc-privacy" data-restore>Already bought something? Restore</button>':'')+
       (privacy?'<button type="button" class="pc-restore pc-privacy" data-adprivacy>Ad privacy choices</button>':'')};
   const shelfView=()=>{const L=shopCat().filter(shopOnSale),D=shopDeals(),by=t=>L.filter(it=>it.tab===t);   /* no shelf yet: nothing that would stand on it */
-    if(cur==='offer'){const pick=shopSelection(L,D),inPick=new Set(pick.map(it=>it.key)),fresh=L.filter(it=>shopIsNew(it.key)&&canHave(it)&&!inPick.has(it.key));
+    if(cur==='offer'){const pick=shopSelection(L,D),inPick=new Set(pick.map(it=>it.key)),fresh=L.filter(it=>it.tab!=='home'&&shopIsNew(it.key)&&canHave(it)&&!inPick.has(it.key));
       const m=new Date().toLocaleString('en-GB',{month:'long'}),ya=yearAnimal(),fresh4=fresh.slice(0,9),shown=new Set([...inPick,...fresh4.map(it=>it.key)]);
       /* a peek at every shelf: what is on sale there first, then what the player has not got, four at most; the sign goes to the whole shelf */
       const peek=t=>{const all=by(t),R=mulberry(dayNo()*53+t.length*101),mix=all.map(it=>[(D[it.key]?0:canHave(it)?1:2)+R()*.9,it]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return mix.filter(it=>!shown.has(it.key)).slice(0,9)};
       return`<p class="offer-note"><b>${m}</b> · ${SEASON_NOTE[new Date().getMonth()]} · the Year of the ${ya[0].toUpperCase()+ya.slice(1)}</p>`+
-        sec('Today’s selection','',strip([L.find(it=>it.key==='cal:free'),L.find(it=>it.key==='tk:day'),...pick].filter(Boolean),D,'','sel'))+(adsOff()?'':sec('Commercials','',adShelf()))+
+        (home=>home.length?sec('Home','for the room',strip(home,D,'','sel')):'')(L.filter(it=>it.tab==='home'&&canHave(it)))+sec('Today’s selection','',strip([L.find(it=>it.key==='tk:day'),...pick].filter(Boolean),D,'','sel'))+(adsOff()?'':sec('Commercials','',adShelf()))+
         (fresh.length?secTo('New arrivals','just in','new',strip(fresh4,D,'new')):'')+
         tabs().filter(([id])=>id!=='offer'&&id!=='new').map(([id,label])=>{const list=peek(id);return list.length?secTo(label,'','',strip(list,D,id),id):''}).join('')}
     if(cur==='new'){const fresh=L.filter(it=>shopIsNew(it.key)),nx=releaseOn?relNext():null,
@@ -19880,7 +19919,7 @@ function openShop(tab,door){window.shopOpenedAt=performance.now();PerfWatch.watc
   const paint=(keep)=>{const y=keep?body.scrollTop:0;{const g=v.querySelector('.shop-gacha');if(g&&g.querySelector('.sg-n')?.textContent!==String(S.tickets|0||''))g.outerHTML=gachaBtn()}   /* the machine's count follows a ticket bought just now */
     retab();row.innerHTML=tabs().map(([id,label,ico])=>`<button class="shop-tab t-${id}${id===cur&&view==='shelf'?' on':''}${tabFresh.includes(id)?' t-fresh':''}" style="${tabFresh.includes(id)?`--fd:${(600+tabFresh.indexOf(id)*260)}ms`:''}" role="tab" aria-selected="${id===cur&&view==='shelf'}" data-tab="${id}" aria-label="${label}" title="${label}">${spr(ico)}<span>${label}</span></button>`).join('');
     v.querySelectorAll('[data-tabstep]').forEach(b=>b.textContent=typeof PadSets!=='undefined'?PadSets.label(b.dataset.tabstep<0?'LB':'RB',PAD.fam):'');
-    body.innerHTML=view==='basket'?basketView():shelfView();fitAds();body.scrollTop=y;if(keep&&desc)openDesc(desc);else closeDesc();
+    body.innerHTML=view==='basket'?basketView():shelfView();fitAds();shopLvPaint();body.scrollTop=y;if(keep&&desc)openDesc(desc);else closeDesc();
     const n=basket().filter(l=>canHave(shopItem(l.k))).reduce((a,l)=>a+l.n,0);v.querySelector('.bsk-n').textContent=n||'';v.querySelector('.bsk-btn').classList.toggle('on',view==='basket');
     v.querySelector('.purse b').textContent=S.coins;
     if(!keep)row.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'center'})};
@@ -20620,7 +20659,7 @@ function normaliseSave(d){
   n.adsOn=d.adsOn===1?1:0;   /* with No ads bought: 1 = the player switched the ads back on */
   {const w=obj(d.tvWatch);n.tvWatch=Number.isInteger(w.d)&&Number.isInteger(w.n)?{d:w.d,n:Math.max(0,Math.min(99,w.n))}:null}   /* the television's paid broadcasts today */
   {const c=obj(d.cg),p={};for(const [k,v] of Object.entries(obj(c.p)))if(+k>=0&&+k<81&&v)p[k]=1;const q={};for(const [k,v] of Object.entries(obj(c.q)))if(+k>=0&&+k<81&&Number.isInteger(v)&&v>=1&&v<=9&&!p[k])q[k]=v;n.cg={g:Math.max(0,Math.min(45,c.g|0)),p,q,inv:arr(c.inv).filter(x=>Number.isInteger(x)&&x>=1&&x<=9).slice(0,45),nw:{},first:c.first?1:0,credRev:c.credRev?1:0,saveGlow:c.saveGlow?1:0,tn:Math.max(0,Math.min(45,c.tn|0)),mig:Math.max(0,Math.min(9,c.mig|0)),wb:Number.isInteger(c.wb)?Math.max(-1,Math.min(45,c.wb)):0};for(const k of Object.keys(obj(c.nw)))if(['shop','tv','shelf','daynight','gift','fax','toy','console','credits'].includes(k))n.cg.nw[k]=1;if(!d.cg)delete n.cg}   /* the cover's grid */
-  if(d.calOwned)n.calOwned=1;if(Number.isFinite(d.wtvT))n.wtvT=d.wtvT;if(Array.isArray(d.shopTabs))n.shopTabs=d.shopTabs.filter(x=>typeof x==='string'&&x.length<12).slice(0,20);if(typeof d.bgNight==='boolean')n.bgNight=d.bgNight;n.coupons=arr(d.coupons).filter(x=>x&&typeof x.k==='string'&&(x.off===.5||x.off===1)).slice(-12).map(x=>({k:x.k,off:x.off,n:String(x.n||'').slice(0,40)}));
+  if(d.calOwned)n.calOwned=1;if(d.unlockAll)n.unlockAll=1;if(d.unlMig)n.unlMig=d.unlMig|0;if(Number.isFinite(d.shopSpent))n.shopSpent=Math.max(0,Math.min(1e7,Math.round(d.shopSpent)));if(d.own&&typeof d.own==='object'){n.own={};for(const k of ['tv','shelf','fax','console','toy','walltv','mag'])if(d.own[k])n.own[k]=1}if(Number.isFinite(d.wtvT))n.wtvT=d.wtvT;if(Array.isArray(d.shopTabs))n.shopTabs=d.shopTabs.filter(x=>typeof x==='string'&&x.length<12).slice(0,20);if(typeof d.bgNight==='boolean')n.bgNight=d.bgNight;n.coupons=arr(d.coupons).filter(x=>x&&typeof x.k==='string'&&(x.off===.5||x.off===1)).slice(-12).map(x=>({k:x.k,off:x.off,n:String(x.n||'').slice(0,40)}));
   {const u=obj(d.tvU);n.tvU={};for(let k=1;k<=9;k++){const t=+u[k];if(Number.isFinite(t)&&t>0&&t<Date.now()+13*3600e3)n.tvU[k]=t}}   /* each channel open until then (the 12-hour hourglass) */
   if(SHOP_TEST&&d.noAdsTest)n.noAdsTest=1;
   n.tvm=['walnut','trinitron','portable','console','teletext','arcade','dream','deco'].includes(d.tvm)?d.tvm:'walnut';
@@ -25729,7 +25768,7 @@ function starShow(st,ds){if(/[?&]test\b/.test(location.search)&&!window.__sfOn)r
     land:()=>{if(!ok())return;tone({f:150,f2:70,d:.12,g:.05,wet:.15});noise({d:.05,g:.035,type:'lowpass',f:1500,wet:.1})},
     flip:id=>{try{GachaFX.reveal(id)}catch(e){}}};
   return Starfall.play({stars:st,cards,skip:!!S.sfSeen,snd}).then(()=>{clearInterval(ambT);Duck.free('sf');S.sfSeen=1;save()})}
-function gachaDraw(want){const w=gachaWheel(),t=want?gachaHave(w,want):Gacha.roll(Math.random(),w.left),nL=w.left[t.id]|0,dl=t.coins?Math.random()*Math.max(1,nL)<(w.dolls[t.id]|0):true;w.left[t.id]=Math.max(0,nL-1);if(t.coins&&dl)w.dolls[t.id]=Math.max(0,(w.dolls[t.id]|0)-1);   /* a doll or not: drawn from what is left on this wheel */const R=mulberry((Date.now()^(Math.random()*1e9))|0),d=t.diff[0]+Math.floor(R()*(t.diff[1]-t.diff[0]+1)),{puz}=generatedPuzzle((Date.now()+Math.random()*1e6)|0,d);
+function gachaDraw(want){const w=gachaWheel(),t=want?gachaHave(w,want):Gacha.roll(Math.random(),w.left),nL=w.left[t.id]|0,dl=t.coins?Math.random()*Math.max(1,nL)<(w.dolls[t.id]|0)*Math.pow(1.2,Math.max(0,shopLevel()-1)):true;w.left[t.id]=Math.max(0,nL-1);if(t.coins&&dl)w.dolls[t.id]=Math.max(0,(w.dolls[t.id]|0)-1);   /* a doll or not: drawn from what is left on this wheel */const R=mulberry((Date.now()^(Math.random()*1e9))|0),d=t.diff[0]+Math.floor(R()*(t.diff[1]-t.diff[0]+1)),{puz}=generatedPuzzle((Date.now()+Math.random()*1e6)|0,d);
   S.gachaNo=(S.gachaNo|0)+1;const title=`Card No ${String(S.gachaNo).padStart(4,'0')}`,grid=puz.map(x=>x||'.').join('');
   const id=addPage({title,by:'The Toy Machine',grid,rar:t.id,w:0,d:dl?1:0},'gacha');return{t,grid,title,id}}   /* whether a coin card pays is settled here, and shown only once it is solved */
 /* ================= the Toy Machine's music: premium gacha fanfares, all made here (no sound files) =================
@@ -26005,6 +26044,9 @@ function start(data){
     c.p={};keep.forEach(k=>c.p[k]=1);for(const k of H){if(Object.keys(c.p).length>=was.length||H.indexOf(k)>=(c.g|0))break;if(!c.p[k])c.p[k]=1}   /* the ones whose square moved go to the next open squares already handed out */
     const given=H.slice(0,c.g|0).map(k=>sol[k]),used=Object.keys(c.p).map(k=>sol[k]);for(const v of used){const i=given.indexOf(v);if(i>=0)given.splice(i,1)}c.inv=given;   /* in the tray: what was handed out and is not set */
     const owed=Math.max(0,n-(c.g|0));for(let i=0;i<owed;i++)cgGive();if(owed||n)c.first=1;c.mig=2;if(n&&(owed||n>=3))c.wb=owed||-1;save()}
+  if(!S.unlMig){const n=cgDone(),old=['shop','tv','shelf','daynight','gift','fax','toy','console','credits'],o=S.own||(S.own={});   /* 20 Dec: the old order's things stay where they were */
+    for(let i=0;i<n;i++)if(BK_UNL.includes(old[i]))o[old[i]]=1;if(n>0||relSolved()>0||(cg().g|0)>0)o.mag=1;
+    if(!S.shopSpent)S.shopSpent=(S.receipts||[]).reduce((a,r)=>a+(r.total|0),0);S.unlMig=1;save()}
   if((cg().mig|0)<3){const c=cg(),H=cgHoles(),sol=cgSol();for(const b of CG_ORDER){const hb=H.filter(k=>cgBox(k)===b);if(hb.every(k=>c.p[k]))continue;for(const k of hb)if(c.p[k]){delete c.p[k];c.q[k]=sol[k]}}c.mig=3;save()}
   if(cg().wb&&!cgTest())setTimeout(cgWelcome,900);
   cgApply();
