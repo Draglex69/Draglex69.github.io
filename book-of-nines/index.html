@@ -2420,7 +2420,7 @@ body.tc-picking .app,body.tc-picking .veil,body.tc-picking .toast{cursor:crossha
 :root.overlay.ov-in body::before,:root.overlay.ov-out body::before{opacity:0}
 :root.overlay #stage{transform-origin:50% 50%;will-change:transform}
 /* over the home screen it is only the book: none of the things that stand around it */
-:root.overlay :is(#dateBtn,#faxBtn,#tvBtn,#sproutBtn,#vaseBtn,#plushBtn,#radioBtn,#shopBtn,#mediaBar,#vinylBig,#cornerui,#dayBtn,#libBtn,#giftBtn,#setBtn,#matchHud){display:none!important}
+:root.overlay :is(#xgBtn,#dateBtn,#faxBtn,#tvBtn,#sproutBtn,#vaseBtn,#plushBtn,#radioBtn,#shopBtn,#mediaBar,#vinylBig,#cornerui,#dayBtn,#libBtn,#giftBtn,#setBtn,#matchHud){display:none!important}
 .art.it-art{width:52px!important;height:75px!important}
 .art.it-art .it-img{width:100%;height:100%;object-fit:contain;filter:none}
 :root.overlay #publisherIntro,:root.overlay #quietLoader{display:none!important}
@@ -4520,7 +4520,7 @@ html .puzzle.daily-page.daily-card .head .ch{color:#e9c46a;font:600 12px/1 Georg
 @keyframes cgCred{0%{opacity:0;filter:sepia(1) saturate(4) brightness(1.6)}40%{opacity:1;filter:sepia(1) saturate(3) brightness(1.4) drop-shadow(0 0 10px #ffd86a)}100%{filter:none}}
 .disctop svg{width:100%;height:100%}
 /* ===== sticker mode (17 Dec): everything round the book steps away, the book moves up, and a wide box below holds the stickers in drawers ===== */
-body.stickering :is(.tvbtn,.plushbtn,.shopbtn,.vasebtn,.sproutbtn,.datebtn,.faxbtn,.libbtn,.giftbtn,.setbtn,.daybtn,.ratebtn,.appmini,.radiobtn,.cornerui,#discTop,.tvg-rig,.wallet,.radio){opacity:0!important;pointer-events:none!important;transition:opacity .3s}
+body.stickering :is(.tvbtn,.plushbtn,.shopbtn,.vasebtn,.sproutbtn,.datebtn,.faxbtn,.libbtn,.giftbtn,.setbtn,.xgbtn,.daybtn,.ratebtn,.appmini,.radiobtn,.cornerui,#discTop,.tvg-rig,.wallet,.radio){opacity:0!important;pointer-events:none!important;transition:opacity .3s}
 body.stickering .app{padding-bottom:min(40vh,300px)!important;transition:padding .35s}
 body.stickering .placebar[data-side="bottom"]{left:8px;right:8px;transform:none;max-width:none;width:auto;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px;border-radius:16px 16px 12px 12px;max-height:min(38vh,290px)}
 .pb-cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.pb-cats::-webkit-scrollbar{display:none}
@@ -4789,7 +4789,10 @@ body.immersed #drift,body.tvgame #drift{display:none}
 .alb-cv svg{width:30%;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
 .alb-cv b{font:700 26px var(--title,var(--deco));letter-spacing:.08em;text-shadow:0 1px 0 #0a1a0e,0 0 8px rgba(233,196,106,.35)}.alb-cv small{font:italic 13px var(--fell);color:#d8c08a}
 .alb-page h3,.alb-face h3{margin:0 0 8px;text-align:center;font:700 15px var(--deco);letter-spacing:.06em;color:#4a2a14}.alb-page h3 small,.alb-face h3 small{font:italic 12px var(--fell);opacity:.7}
-.alb-grid{grid-template-columns:repeat(3,1fr);gap:9px}
+.alb-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows,3),minmax(0,1fr));gap:10px 12px;height:calc(100% - 62px)}
+.sa-cell{width:100%;height:100%;container-type:size;display:grid;place-items:center}
+.sa-cell:last-child:nth-child(odd){grid-column:1/-1}
+.sa-cell>.sa-st,.sa-cell>.sa-gap{max-width:none;aspect-ratio:var(--r);width:min(100cqw,100cqh*var(--r),190px)}
 .alb-no{position:absolute;bottom:6px;left:0;right:0;text-align:center;font:italic 11px var(--fell);opacity:.55}
 .alb-sum{margin:-4px 0 8px;text-align:center;font:italic 12px var(--fell);opacity:.75}
 .alb-toc{list-style:none;margin:0;padding:0}.alb-toc button{display:flex;align-items:baseline;gap:6px;width:100%;padding:4px 2px;border:0;background:none;color:#3a2614;font:13px/1.2 var(--fell);text-align:left;cursor:pointer}
@@ -4861,7 +4864,7 @@ body.immersed #drift,body.tvgame #drift{display:none}
 .bk-lid>.bk-in{overflow:visible}
 /* 18 Dec (the owner): the hearts in the exact middle of the page, and a little lower, halfway between the page's top edge and the grid */
 html .puzzle:not(.daily-card) .head{position:relative}
-html .puzzle:not(.daily-card) .head:not(.lv-flow)>#lives{position:absolute;left:50%;top:0;translate:-50% 3.5px}
+html .puzzle:not(.daily-card) .head:not(.lv-flow)>.lives{position:absolute;left:50%;top:0;translate:-50% 3.5px}
 
 .cg-veil .cg-card,.cg-veil .cg-board,.cg-veil .cg-tray{touch-action:none}   /* 18 Dec: a drag is never taken for a scroll */
 
@@ -4930,6 +4933,18 @@ html .puzzle:not(.daily-card) .head:not(.lv-flow)>#lives{position:absolute;left:
 .shop .shop-lv .lv-bar{position:relative;display:block;width:110px;height:7px;border-radius:4px;background:rgba(90,60,30,.18);box-shadow:inset 0 1px 2px rgba(60,30,10,.35);overflow:hidden}
 .shop .shop-lv .lv-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(#f2cf72,#c8922e);transition:width .8s cubic-bezier(.2,.8,.3,1)}
 .shop .shop-lv small{font-size:11px;color:#8a6a4a}
+/* Christmas morning: Father Christmas's parcels, on the main screen and under the tree */
+.xgbtn{position:fixed;z-index:45;left:0;top:0;width:calc(var(--store-h) * .98);height:calc(var(--store-h) * .85);padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.xgbtn svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .15s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%}.xgbtn:hover svg,.xgbtn:focus-visible svg{transform:scale(1.06) rotate(-2deg)}.xgbtn:active svg{transform:translateY(2px)}
+.xgbtn .gf-badge{top:-3px;right:-6px;font:700 12px/1 var(--title)}.xgbtn.new svg{animation:xgHop 2.6s ease-in-out 3}
+@keyframes xgHop{0%,30%,100%{transform:none}8%{transform:translateY(-7px) rotate(-5deg)}16%{transform:scale(1.05,.93)}23%{transform:translateY(-3px) rotate(3deg)}}
+.xt-say{margin:0 0 2px;text-align:center;font:italic 15px/1.35 var(--fell);color:#f3e6c4;text-shadow:0 1px 0 rgba(0,0,0,.6)}.xt-say[hidden]{display:none}
+.xt-gb{position:absolute;left:0;top:0;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;pointer-events:none}.xt-gb:focus-visible{outline:2px solid #fff3c4;outline-offset:2px}
+.xg-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px;margin:8px 0 12px}.xg-one{width:62px;height:62px;padding:0;border:0;background:none;cursor:pointer}.xg-one.xg-r1{width:74px;height:74px}.xg-one.xg-r2{width:90px;height:90px}.xg-one svg{width:100%;height:100%;display:block}
+.xg-stp{display:grid;place-items:center;width:100%;height:100%}.xg-stp svg{width:auto;height:auto;max-width:100%;max-height:100%}.xg-coin,.xg-coin svg{display:block;width:100%;height:100%}
+/* a stamp from a parcel is shown large enough to be looked at */
+.gf-big .gf-th:has(.xg-stp) .gf-art{--a:96px}.gf-big .gf-th:has(.xg-stp){flex-direction:column;text-align:center;max-width:220px;padding:8px 12px}.gf-art .xg-stp svg{width:auto;height:auto;max-width:96px;max-height:96px}.gf-jump:has(.xg-stp){width:84px;height:84px}
+@media (prefers-reduced-motion:reduce){.xgbtn.new svg{animation:none}}
 </style>
 
 <div class="publisher-intro" id="publisherIntro" role="status" aria-label="Tea Story">
@@ -9468,7 +9483,8 @@ const XShows=(()=>{
    Xmas.treeArt(state)  the tree as it is decorated, as a picture
    Xmas.draw(cv,state,pose)  the tree, live, into a 2D canvas (pose: yaw, shake, t for the twinkle, lights)
    Xmas.SLOTS           how many things the tree holds (the star has its own place on top)
-   state: {on:{id:slot}, pl:{plushId:slot}, star:bool, lights:bool, plushSrc:id=>url} */
+   Xmas.giftSpots(pose,w,h,gifts)  where each parcel under the tree is on the picture: {k,x,y,r}
+   state: {on:{id:slot}, pl:{plushId:slot}, star:bool, lights:bool, plushSrc:id=>url, gifts:[{k,at,s,c,rb,pt}]} (gifts: Christmas morning's parcels) */
 const Xmas=(()=>{
 const TAU=Math.PI*2,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),dk=(c,k)=>c.map(v=>v*(1-k)),lt=(c,k)=>c.map(v=>v+(1-v)*k);
 const GOLD=hex('#e8b84a'),GOLD_D=hex('#b98a2c'),SILVER=hex('#cfd6de');
@@ -9585,15 +9601,30 @@ function texOf(src){let t=TEX.get(src);if(t)return t.ok?t.tex:null;t={ok:false};
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);t.ok=true;ART.clear();onLoad&&onLoad()};
   im.src=src;return null}
 function begin(w,h){const {gl,cv}=GL;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)}
-const FOV=.44,baseOf=pose=>mul(tr4(0,-1.24+(pose.hop||0),-6.6),mul(rx4(.2+(pose.pitch||0)),mul(ry4(pose.yaw??-.35),rz4(pose.shake||0))));
+/* a parcel: a box with a shallow lid, a ribbon both ways and a bow, a few diamonds of the paper's pattern. One unit wide, standing on 0 */
+function parcelMesh(c,rb,pt){const m=Mesh(),P=hex(c),R=hex(rb),T=hex(pt),RD=dk(R,.16);
+  box(m,-.46,0,-.46,.46,.62,.46,k=>k===4?P:k===5?dk(P,.4):dk(P,k%2*.07));box(m,-.5,.6,-.5,.5,.82,.5,k=>k===4?lt(P,.08):k===5?dk(P,.35):lt(P,k%2*.05));
+  const w=.085,e=.012;box(m,-w,0,-.46-e,w,.62,.46+e,R);box(m,-.46-e,0,-w,.46+e,.62,w,R);box(m,-w,.6,-.5-e,w,.82+e,.5+e,lt(R,.1));box(m,-.5-e,.6,-w,.5+e,.82+e*1.6,w,lt(R,.1));
+  for(const [a,y] of [[-.28,.14],[.28,.14],[-.28,.44],[.28,.44]])for(let s=0;s<4;s++){const c0=Math.cos(s*Math.PI/2),s0=Math.sin(s*Math.PI/2),z=.466,q=(u,v)=>[u*c0+z*s0,v,-u*s0+z*c0],h=.075;m.quad(q(a,y-h),q(a+h,y),q(a,y+h),q(a-h,y),T)}
+  /* the bow: two loops and two tails */
+  for(const sd of [-1,1]){const Y=.835;m.quad([0,Y,0],[sd*.2,Y+.24,-.1],[sd*.36,Y+.16,0],[sd*.2,Y+.24,.1],lt(R,.14));m.quad([0,Y,0],[sd*.2,Y+.24,.1],[sd*.36,Y+.16,0],[sd*.22,Y+.03,.09],R);m.quad([0,Y,0],[sd*.2,Y+.24,-.1],[sd*.36,Y+.16,0],[sd*.22,Y+.03,-.09],RD);
+    m.quad([0,Y+.01,.03],[sd*.12,Y+.01,.34],[sd*.24,Y+.01,.3],[sd*.05,Y+.02,-.02],RD)}
+  m.ball([0,.87,0],.06,6,3,lt(R,.2));return m.pack()}
+/* where the parcels stand round the pot, as seen from the front (x to the right, z towards you): the biggest nearest the pot, the small ones before them */
+const PARCEL_AT=[[-.52,.42],[.54,.38],[.03,.66],[-.78,.02],[.78,-.04],[-.34,.88],[.38,.86],[-.72,.60],[.72,.62]],PARCEL_S=[.24,.30,.38];   /* small, middle, best */
+const parcelM=g=>{const [X,Z]=PARCEL_AT[g.at%9],a=-.35,c=Math.cos(a),s=Math.sin(a),k=PARCEL_S[g.s|0];return{p:[c*X-s*Z,0,s*X+c*Z],k,M:mul(tr4(c*X-s*Z,0,s*X+c*Z),mul(ry4(.35+[.3,-.35,.12,.5,-.5,-.2,.28,-.42,.4][g.at%9]),sc4(k)))}};
+function giftSpots(pose,w,h,L){pose={...(pose||{}),g:1};const M=baseOf(pose),P=persp(FOV,w/h,.1,30),ap=(m,v)=>[0,1,2,3].map(i=>m[i]*v[0]+m[4+i]*v[1]+m[8+i]*v[2]+m[12+i]*v[3]);
+  return(L||[]).map(g=>{const q=parcelM(g),e=ap(M,[q.p[0],q.k*.45,q.p[2],1]),c=ap(P,e),u=ap(P,[e[0]+q.k*.62,e[1],e[2],1]);return{k:g.k,x:(c[0]/c[3]*.5+.5)*w,y:(1-(c[1]/c[3]*.5+.5))*h,r:Math.abs(u[0]/u[3]-c[0]/c[3])*.5*w,z:e[2]}})}
+const FOV=.44,baseOf=pose=>mul(tr4(0,(pose.g?-1.06:-1.24)+(pose.hop||0),pose.g?-7.15:-6.6),mul(rx4(.2+(pose.pitch||0)),mul(ry4(pose.yaw??-.35),rz4(pose.shake||0))));
 /* where each hanging place is on the picture (px of a w x h canvas), and whether it is on the side turned to you */
 function spots(pose,w,h){pose=pose||{};const M=baseOf(pose),P=persp(FOV,w/h,.1,30),ap=(m,v)=>[m[0]*v[0]+m[4]*v[1]+m[8]*v[2]+m[12]*v[3],m[1]*v[0]+m[5]*v[1]+m[9]*v[2]+m[13]*v[3],m[2]*v[0]+m[6]*v[1]+m[10]*v[2]+m[14]*v[3],m[3]*v[0]+m[7]*v[1]+m[11]*v[2]+m[15]*v[3]];
   return SLOTS.map((s,i)=>{const e=ap(M,[s.p[0],s.p[1]-.1,s.p[2],1]),c=ap(P,e),t=ap(M,[0,s.p[1],0,1]);return{slot:i,x:(c[0]/c[3]*.5+.5)*w,y:(1-(c[1]/c[3]*.5+.5))*h,front:e[2]>t[2]-.12,z:e[2]}})}
 /* the tree and everything on it */
-function renderTree(st,pose,w,h){if(!gl0())return null;const {gl}=GL;begin(w,h);st=st||{};pose=pose||{};const t=pose.t||0,yaw=(pose.yaw??-.35),sh=pose.shake||0,on=st.lights!==false;
+function renderTree(st,pose,w,h){if(!gl0())return null;const {gl}=GL;begin(w,h);st=st||{};pose=pose||{};const t=pose.t||0,yaw=(pose.yaw??-.35),sh=pose.shake||0,on=st.lights!==false;if(st.gifts?.length)pose={...pose,g:1};   /* with parcels the camera steps back, so they all fit under the tree */
   gl.uniformMatrix4fv(GL.Pm,false,persp(FOV,w/h,.1,30));
   const base=baseOf(pose);
   drawBuf(bufOf('tree',treeMesh),base);
+  for(const g of st.gifts||[])drawBuf(bufOf('pcl:'+g.c+g.rb+g.pt,()=>parcelMesh(g.c,g.rb,g.pt)),mul(base,mul(tr4(0,0,0),parcelM(g).M)));
   const tw=g=>pose.still?.8:.55+.45*(0.5+0.5*Math.sin(t*2.1+g*2.1));for(let g=0;g<3;g++)drawBuf(lightsBuf(g,on),base,on?.45:0);
   /* things swing a little on their hooks when the tree is shaken or turned */
   const sw=(k)=>sh*2.2+(pose.swing||0)*Math.sin(t*5+k);
@@ -10092,7 +10123,7 @@ const FLAT={pen:()=>'<path d="M6 54C22 30 40 14 58 8c-4 16-18 32-40 42z" fill="#
 const flatURL=(kind,c)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${FLAT[kind](c)}</svg>`);
 function art(id){if(ART.has(id))return ART.get(id);const h=HANG[id];if(!h)return'';const W=h.w*7,H=h.hpx*7,cv=renderOne(id,{},W,H),u=cv?snap(cv,W,H):flatURL(h.kind,h.col);ART.set(id,u);return u}
 const TREE_W=420,TREE_H=640;
-const stateKey=st=>JSON.stringify([st.on||{},Object.keys(st.pl||{}).map(p=>[p,st.pl[p],!!(st.plushSrc&&texOf(st.plushSrc(p)))]),!!st.star,st.lights!==false]);
+const stateKey=st=>JSON.stringify([st.on||{},Object.keys(st.pl||{}).map(p=>[p,st.pl[p],!!(st.plushSrc&&texOf(st.plushSrc(p)))]),!!st.star,st.lights!==false,(st.gifts||[]).map(g=>[g.at,g.s,g.c,g.rb])]);
 function treeArt(st){st=st||{};const k='tree:'+stateKey(st);if(ART.has(k))return ART.get(k);const cv=renderTree(st,{still:1},TREE_W,TREE_H),u=cv?snap(cv,TREE_W,TREE_H):flatURL('tree');ART.set(k,u);return u}
 function draw(cv,st,pose){const src=renderTree(st,pose,cv.width,cv.height),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);if(src)g.drawImage(src,0,0);return !!src}
 /* any of these things, live, in a 2D canvas, turned as the hand turns it (pose: yaw, pitch, t in seconds; smoke: seconds since the chimney began to smoke) */
@@ -10109,7 +10140,7 @@ function live(cv,key,pose){if(!gl0())return false;const p=pose||{},w=cv.width,h=
 const PENKEY=key=>key==='pens'||key==='inkpot'||key==='penrest'||!!PEN[key];
 const LIVE=key=>key==='xtree'||!!HANG[key]||PENKEY(key)||!!TOYF[key]||['xcandle','xkey','snowglobe','xhouse','hat'].includes(key);
 function drawOne(cv,id,pose){const src=renderOne(id,pose,cv.width,cv.height),g=cv.getContext('2d');g.clearRect(0,0,cv.width,cv.height);if(src)g.drawImage(src,0,0);return !!src}
-return{HANG,BALLS,SLOTS:SLOTS.length,art,treeArt,draw,drawOne,live,isLive:k=>LIVE(k)&&!!gl0(),spots,objArt,penArt,penFrame,pens:null,toyArt,toyLive,toy:null,TOYF,drawGlobe,drawDoll,hatCanvas,ok:()=>!!gl0(),state:null,candle:null,look:null,set onLoad(f){onLoad=f},_slots:SLOTS,_lights:LIGHTS}})();   /* state: set by the game, how the tree is decorated just now */
+return{HANG,BALLS,SLOTS:SLOTS.length,art,treeArt,draw,drawOne,live,isLive:k=>LIVE(k)&&!!gl0(),spots,objArt,penArt,penFrame,pens:null,toyArt,toyLive,toy:null,TOYF,drawGlobe,drawDoll,hatCanvas,giftSpots,ok:()=>!!gl0(),state:null,candle:null,look:null,set onLoad(f){onLoad=f},_slots:SLOTS,_lights:LIGHTS}})();   /* state: set by the game, how the tree is decorated just now */
 /* the tree and its hangings are ornaments of the commode like the others; their pictures are taken from the models (the tree's: as it is decorated) */
 (()=>{if(typeof Commode==='undefined')return;const O=Commode.ORN,pic=(u,w,h)=>`<image href="${u}" x="${30-w/2}" y="${64-h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMax meet"/>`;
   const T=O.xtree;if(T){delete T.svg;Object.assign(T,{name:'Christmas tree',w:78,tall:118,blurb:'A little fir in a red pot, its lights already on. It comes bare, to be decorated: glass balls, bells, a star, even a plushie.'});
@@ -13049,7 +13080,7 @@ const $=s=>document.querySelector(s);
    The last 400 events, kept on this device only (its own key, apart from the save). The Design panel's "Cut the log"
    copies it and clears it in one tap, so each log sent covers only what happened since the last one. Nothing personal
    goes in: no name, no place, no ad or account IDs; only what the game did, the screen, and errors. */
-const NINES_BUILD='1.0.97 · built 2026-12-20 16:03 UTC';
+const NINES_BUILD='1.0.97 · built 2026-12-22 00:55 UTC';
 const NLOG={k:'bookOfNines.log',max:400,a:null,t:0,
   load(){if(this.a)return this.a;try{const a=JSON.parse(localStorage.getItem(this.k)||'[]');this.a=Array.isArray(a)?a:[]}catch(e){this.a=[]}return this.a},
   add(kind,msg){const a=this.load(),d=new Date(),p=n=>String(n).padStart(2,'0');
@@ -17884,7 +17915,7 @@ const xtOut=()=>ornOwned('xtree')&&!ornState().off.xtree;   /* the tree stands o
 function xtState(){const t=xt(),os=ornState(),ps=plushState(),on={},pl={},used=new Set();
   for(const [id,s] of Object.entries(t.on))if(Xmas.HANG[id]&&!Xmas.HANG[id].top&&ornOwned(id)&&os.off[id]&&s>=0&&s<Xmas.SLOTS&&!used.has(s)){on[id]=s;used.add(s)}
   for(const [p,s] of Object.entries(t.pl))if(ps.own[p]!=null&&ps.away?.[p]==='xtree'&&ps.cur!==p&&s>=0&&s<Xmas.SLOTS&&!used.has(s)){pl[p]=s;used.add(s)}
-  return{on,pl,star:!!t.star&&ornOwned('xstar')&&!!os.off.xstar,lights:t.lights!==0,plushSrc:p=>plushArt(p)}}
+  return{on,pl,star:!!t.star&&ornOwned('xstar')&&!!os.off.xstar,lights:t.lights!==0,plushSrc:p=>plushArt(p),gifts:xgUnder()}}
 /* plushies come down with the tree: when it is put away or given, they go back to the shelf */
 function xtSane(){const ps=plushState();if(!ps.away)return;if(!xtOut())for(const p of Object.keys(ps.away))if(ps.away[p]==='xtree'){delete ps.away[p];if(S.xt?.pl)delete S.xt.pl[p]}}
 const xtHung=key=>{const st=xtState(),id=key.slice(2);return key[0]==='o'?(Xmas.HANG[id]?.top?st.star:st.on[id]!=null):st.pl[id]!=null};
@@ -17906,8 +17937,8 @@ Xmas.state=()=>xtState();Xmas.candle=()=>xcNow();Xmas.look=()=>S.nutLook==='sold
 {let tm=0;Xmas.onLoad=()=>{clearTimeout(tm);tm=setTimeout(()=>{xtRefresh();document.querySelector('.xt-veil')?._paint?.()},80)}}
 /* the tree, taken up close: it turns under the finger, a tap shakes it (the bells ring), and whatever can hang is in the tray below it */
 function openTree(){if(!xtOut())return;document.querySelector('.xt-veil')?.remove();const t=xt();
-  const v=document.createElement('div');v.className='veil gf-veil xt-veil';
-  v.innerHTML=`<div class="toc paper gf-card xt-card" role="dialog" aria-label="The Christmas tree"><h2>The Christmas tree</h2>
+  const v=document.createElement('div');v.className='veil gf-veil xt-veil';let stage=null;
+  v.innerHTML=`<div class="toc paper gf-card xt-card" role="dialog" aria-label="The Christmas tree"><h2>The Christmas tree</h2><p class="xt-say" id="xtSay" hidden></p>
     <div class="xt-stage"><canvas class="xt-cv" role="img" aria-label="The Christmas tree"></canvas>
       <button type="button" class="gf-cn xt-light" id="xtLight" aria-label="The lights" title="The lights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.800c.7.600 1.100 1.300 1.100 2.200h5c0-.900.400-1.600 1.100-2.200A6 6 0 0 0 12 3z"/></svg></button></div>
     <div class="xt-tray" id="xtTray" role="group" aria-label="What can hang on the tree"></div>
@@ -17919,15 +17950,17 @@ function openTree(){if(!xtOut())return;document.querySelector('.xt-veil')?.remov
     ...plushIds(ps).filter(p=>p!==ps.cur&&(!ps.away?.[p]||ps.away[p]==='xtree')).map(p=>({key:'p:'+p,name:PlushCast.get(p).name,art:`<img src="${plushArt(p)}" alt="" draggable="false">`}))]};
   const paint=()=>{const L=things();tray.innerHTML=L.length?L.map(x=>{const on=xtHung(x.key);return`<button type="button" class="xt-th${on?' on':''}" data-xt="${x.key}" aria-pressed="${on}" aria-label="${escH(x.name)}: ${on?'take it off the tree':'hang it on the tree'}" title="${escH(x.name)}">${x.art}</button>`}).join(''):'<p class="gf-note">Nothing to hang yet.</p>';
     const st=xtState(),n=Object.keys(st.on).length+Object.keys(st.pl).length+(st.star?1:0);cv.setAttribute('aria-label',`The Christmas tree, ${st.lights?'its lights on':'its lights off'}, ${n?`with ${n} thing${n>1?'s':''} on it`:'bare'}`);
+    const G=xgLeft(),say=v.querySelector('#xtSay'),d=xmasNow();say.textContent=G.length?`${G.length===1?'One parcel lies':G.length+' parcels lie'} under the tree. Tap one.`:!S.xg&&d.getMonth()===11&&d.getDate()<=25?'On Christmas morning, someone will look at how it is decorated.':'';say.hidden=!say.textContent;
+    stage.querySelectorAll('.xt-gb').forEach(b=>b.remove());G.forEach((g,k)=>{const b=document.createElement('button');b.type='button';b.className='xt-gb';b.dataset.xgb=g.id;b.setAttribute('aria-label',`Parcel ${k+1} of ${G.length}, wrapped in a ${gfWrapName(g.d).toLowerCase()} puzzle`);b.onclick=()=>xgOpen(g.id);stage.appendChild(b)});
     v.querySelector('#xtLight').classList.toggle('on',st.lights);v.querySelector('#xtLight').setAttribute('aria-pressed',st.lights)};
-  v._paint=paint;paint();
+  stage=v.querySelector('.xt-stage');v._paint=paint;paint();
   const ringOf=k=>{const r=k[0]==='o'&&Xmas.HANG[k.slice(2)].ring;if(r&&S.sound){ac();bell(r,0,.08)}};
   const quick=k=>{if(xtHung(k)){xtTake(k);sfx.tick()}else if(xtHang(k)){U.hop=(performance.now()-t0)/1000;sfx.tick();ringOf(k)}else{toast('The tree is full.');return}paint()};   /* a tap: onto the first free bough, or off again */
   /* carrying: out of the tray onto a bough of one's choosing, from bough to bough, or off the tree (let go beside it) */
-  const stage=v.querySelector('.xt-stage'),mark=document.createElement('i');mark.className='xt-mark';mark.hidden=true;stage.appendChild(mark);let C=null,pose={yaw:-.35},carried=false;
+  const mark=document.createElement('i');mark.className='xt-mark';mark.hidden=true;stage.appendChild(mark);let C=null,pose={yaw:-.35},carried=false;
   const artOf=k=>k[0]==='o'?Xmas.art(k.slice(2)):plushArt(k.slice(2));
   const taken=()=>{const st=xtState();return new Set([...Object.values(st.on),...Object.values(st.pl)])};
-  const near=(cx,cy,free,reach)=>{const r=cv.getBoundingClientRect(),used=taken();let best=null,bd=reach;for(const s of Xmas.spots(pose,r.width,r.height)){if(!s.front||used.has(s.slot)===free)continue;const d=Math.hypot(r.left+s.x-cx,r.top+s.y-cy);if(d<bd){bd=d;best=s}}return best};
+  const near=(cx,cy,free,reach)=>{const r=cv.getBoundingClientRect(),used=taken();let best=null,bd=reach;for(const s of Xmas.spots({...pose,g:xgLeft().length?1:0},r.width,r.height)){if(!s.front||used.has(s.slot)===free)continue;const d=Math.hypot(r.left+s.x-cx,r.top+s.y-cy);if(d<bd){bd=d;best=s}}return best};
   const slotKey=n=>{const st=xtState();for(const [id,s] of Object.entries(st.on))if(s===n)return'o:'+id;for(const [p,s] of Object.entries(st.pl))if(s===n)return'p:'+p;return null};
   const carry=(k,e,from)=>{const g=document.createElement('img');g.className='xt-ghost';g.src=artOf(k);g.alt='';v.appendChild(g);C={k,g,from,id:e.pointerId};carried=true;moveC(e);try{navigator.vibrate?.(8)}catch(x){}};
   const moveC=e=>{const vr=v.getBoundingClientRect();C.g.style.transform=`translate(${Math.round(e.clientX-vr.left-22)}px,${Math.round(e.clientY-vr.top-(C.k[0]==='o'&&!Xmas.HANG[C.k.slice(2)].top?6:30))}px)`;
@@ -17948,19 +17981,22 @@ function openTree(){if(!xtOut())return;document.querySelector('.xt-veil')?.remov
   v.querySelector('#xtLight').onclick=()=>{t.lights=t.lights===0?1:0;sfx.toggle();save();paint()};
   v.querySelector('#xtBack').onclick=shut;
   /* on the tree itself: a thing under the finger is carried; anywhere else the tree turns, and a tap shakes it */
-  cv.addEventListener('pointerdown',e=>{if(C)return;const s=near(e.clientX,e.clientY,false,26),k=s&&slotKey(s.slot);
+  /* the parcel under a finger: the nearest to the eye of those it touches */
+  const parcelAt=(x,y)=>{const r=cv.getBoundingClientRect();return Xmas.giftSpots(pose,r.width,r.height,xgUnder()).filter(g=>Math.hypot(r.left+g.x-x,r.top+g.y-y)<Math.max(20,g.r*1.25)).sort((a,b)=>b.z-a.z)[0]?.k||null};
+  cv.addEventListener('pointerdown',e=>{if(C)return;const pc=parcelAt(e.clientX,e.clientY),s=pc?null:near(e.clientX,e.clientY,false,26),k=s&&slotKey(s.slot);U.pc=pc;
     if(k){U.pick={k,e,x:e.clientX,y:e.clientY,id:e.pointerId};return}
     U.drag={x:e.clientX,t:performance.now(),lx:e.clientX,lt:performance.now(),moved:false};U.vel=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}});
   cv.addEventListener('pointermove',e=>{if(U.pick&&e.pointerId===U.pick.id&&Math.hypot(e.clientX-U.pick.x,e.clientY-U.pick.y)>7){const p=U.pick;U.pick=null;try{v.setPointerCapture(e.pointerId)}catch(x){}carry(p.k,e,'tree');return}
     const d=U.drag;if(!d)return;const dx=e.clientX-d.lx,now=performance.now();if(Math.abs(e.clientX-d.x)>6)d.moved=true;U.yaw+=dx*.012;U.vel=dx*.012/Math.max(8,now-d.lt)*16;d.lx=e.clientX;d.lt=now});
   const shakeIt=()=>{disc('tree');U.shook=(performance.now()-t0)/1000;try{sfx.thud()}catch(x){}try{navigator.vibrate?.(12)}catch(x){}xtRing()};
-  const up=()=>{if(U.pick){U.pick=null;shakeIt();return}const d=U.drag;U.drag=null;if(!d)return;if(!d.moved&&performance.now()-d.t<350)shakeIt()};
+  const up=()=>{if(U.pick){U.pick=null;shakeIt();return}const d=U.drag;U.drag=null;if(!d)return;if(!d.moved&&performance.now()-d.t<350){if(U.pc)xgOpen(U.pc);else shakeIt()}};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',()=>{U.drag=null;U.pick=null});
   const frame=now=>{if(!v.isConnected)return;const k=liteDPR(2),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}
     const tt=(now-t0)/1000;if(!U.drag&&Math.abs(U.vel)>.0005){U.yaw+=U.vel;U.vel*=.94}else if(!U.drag)U.vel=0;
     const ts=tt-U.shook,shake=ts>=0&&ts<.6?Math.sin(ts*34)*.06*(1-ts/.6):0,th=tt-U.hop,hop=th>=0&&th<.35?Math.sin(th/.35*Math.PI)*.05:0,swing=Math.min(.5,Math.abs(U.vel)*6)+(ts>=0&&ts<1.4?(1-ts/1.4)*.35:0);
     if(!C&&!U.pick)U.sway=reduced?0:Math.sin(tt*.5)*.12;   /* it holds still while something is carried to it */
     pose={yaw:-.35+U.yaw+(U.sway||0),shake,hop,swing,t:tt,still:reduced};if(cv.width)Xmas.draw(cv,xtState(),pose);
+    if(stage.querySelector('.xt-gb')){const W=cv.clientWidth,H=cv.clientHeight,x0=cv.offsetLeft,y0=cv.offsetTop;for(const g of Xmas.giftSpots(pose,W,H,xgUnder())){const b=stage.querySelector(`[data-xgb="${g.k}"]`);if(b)b.style.transform=`translate(${(x0+g.x-22).toFixed(1)}px,${(y0+g.y-22).toFixed(1)}px)`}}
     raf=requestAnimationFrame(frame)};
   raf=requestAnimationFrame(frame);return v}
 /* ---- the Advent candle: an ornament that is used up. Lit, it burns in real time (also while the book is shut), a few hours in all; burnt down, it is gone.
@@ -20640,17 +20676,18 @@ function normaliseSave(d){
     for(const [k,x] of Object.entries(obj(g.sent)).slice(0,2000))if(bid.test(k)&&x&&+x.at>0&&typeof x.code==='string'&&x.code.length<12000&&/^NG[123]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(x.code)){n.gift.sent[k]={at:+x.at,n:Math.max(0,Math.min(9999,x.n|0)),code:x.code,m:String(x.m||'').slice(0,600),w:Number.isInteger(x.w)?x.w:-1};if(x.out===0)n.gift.sent[k].out=0;if(typeof x.sl==='string'&&x.sl.length<200&&/^https?:\/\/[^\s#]+\/g\/[A-HJ-NP-Z2-9]{8}#[A-Za-z0-9_-]{22}$/.test(x.sl))n.gift.sent[k].sl=x.sl;const pg=gPgClean(x.p);if(pg)n.gift.sent[k].p=pg}
     for(const [k,w] of Object.entries(obj(g.wait)).slice(0,100))if(bid.test(k)&&w&&typeof w.code==='string'&&w.code.length<16000&&/^NG[23]\.[A-Za-z0-9_-]+\.[a-z0-9]{7}$/.test(w.code))n.gift.wait[k]={code:w.code};
     for(const [k,c] of Object.entries(obj(g.spare)).slice(0,400))if(/^[opc]:[A-Za-z0-9_-]{1,30}$/.test(k)&&(c|0)>0)n.gift.spare[k]=Math.min(999,c|0);
-    for(const r of (Array.isArray(g.got)?g.got:[]).slice(0,200))if(r&&bid.test(r.id||'')&&+r.at>0&&Array.isArray(r.items))n.gift.got.push({id:r.id,from:String(r.from||'').replace(/[|<>"&]/g,'').slice(0,18)||'A friend',at:+r.at,opened:+r.opened||0,items:r.items.slice(0,80).filter(i=>Array.isArray(i)&&/^[sfopc]$/.test(i[0])&&/^[A-Za-z0-9_-]{1,30}$/.test(i[1]||'')).map(i=>[i[0],i[1],Math.max(1,Math.min(99,i[2]|0))]),msg:String(r.msg||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,'').slice(0,600),w:Number.isInteger(r.w)?r.w:-1,...(gPgClean(r.pg)?{pg:gPgClean(r.pg)}:{})})}
+    for(const r of (Array.isArray(g.got)?g.got:[]).slice(0,200))if(r&&bid.test(r.id||'')&&+r.at>0&&Array.isArray(r.items))n.gift.got.push({id:r.id,from:String(r.from||'').replace(/[|<>"&]/g,'').slice(0,18)||'A friend',at:+r.at,opened:+r.opened||0,items:r.items.slice(0,80).filter(i=>Array.isArray(i)&&/^[sfopcmt]$/.test(i[0])&&/^[A-Za-z0-9_-]{1,30}$/.test(i[1]||'')).map(i=>[i[0],i[1],Math.max(1,Math.min(99,i[2]|0))]),msg:String(r.msg||'').replace(/[\u0000-\u0009\u000b-\u001f]/g,'').slice(0,600),w:Number.isInteger(r.w)?r.w:-1,...(gPgClean(r.pg)?{pg:gPgClean(r.pg)}:{})})}
   {const w=obj(d.gwheel);if(Number.isInteger(w.no)&&w.no>=0&&Gacha.WHEELS[w.no]){const L={};for(const t of Gacha.TIERS)L[t.id]=Math.max(0,Math.min(Gacha.WHEELS[w.no][t.id]|0,Number.isInteger(w.left?.[t.id])?w.left[t.id]:Gacha.WHEELS[w.no][t.id]|0));n.gwheel={no:w.no,left:L};if(w.dolls&&typeof w.dolls==='object'){n.gwheel.dolls={};for(const k of ['N','R','SR'])n.gwheel.dolls[k]=Math.max(0,Math.min(L[k]|0,Number.isInteger(w.dolls[k])?w.dolls[k]:0))}}}   /* the wheel, the cards left on it, and the dolls among them */
   n.dolls=(Array.isArray(d.dolls)?d.dolls:[]).filter(x=>x&&typeof x.p==='string'&&/^[a-z]{2,20}$/.test(x.p)&&['N','R','SR','S','SS','SSS'].includes(x.r)).slice(0,5000).map(x=>({p:x.p,r:x.r,at:+x.at||0}));   /* the dolls won */
   if(Number.isInteger(d.freeDay))n.freeDay=d.freeDay;n.gtray=arr(d.gtray).filter(x=>typeof x==='string'&&x.length<16).slice(0,9);if(d.sfSeen)n.sfSeen=1;   /* the free ticket's day; the cards waiting in the tray */
   n.tickets=Number.isInteger(d.tickets)&&d.tickets>0?Math.min(9999,d.tickets):0;if(Number.isInteger(d.tkDay))n.tkDay=d.tkDay;if(Number.isInteger(d.tkN)&&d.tkN>=0)n.tkN=Math.min(TK_DAY,d.tkN);n.gachaNo=Number.isInteger(d.gachaNo)&&d.gachaNo>0?d.gachaNo:0;   /* tickets, the day's ticket bought, the machine's capsule numbers */
   n.gachaPrizes=arr(d.gachaPrizes).filter(x=>x&&Gacha.TIERS.some(t=>t.id===x.tier&&(t.prize||t.id==='SR'))).slice(0,500).map(x=>({tier:x.tier,page:String(x.page||'').slice(0,12),at:+x.at||0}));   /* one-of-a-kind prizes won, waiting to be made */
-  {const st={};for(const[id,o]of Object.entries(obj(d.stamps)).slice(0,2000)){if(!/^[a-z0-9]{1,40}$/.test(id)||!o||typeof o!=='object')continue;let left=9;const e={};for(const f of ['SR','R','N']){const c=Math.min(left,Number.isInteger(o[f])&&o[f]>0?o[f]:0);if(c){e[f]=c;left-=c}}if(Object.keys(e).length)st[id]=e}if(Object.keys(st).length)n.stamps=st;
+  {const st={};for(const[id,o]of Object.entries(obj(d.stamps)).slice(0,2000)){if(!/^[a-z0-9-]{1,40}$/.test(id)||!o||typeof o!=='object')continue;let left=9;const e={};for(const f of ['SR','R','N']){const c=Math.min(left,Number.isInteger(o[f])&&o[f]>0?o[f]:0);if(c){e[f]=c;left-=c}}if(Object.keys(e).length)st[id]=e}if(Object.keys(st).length)n.stamps=st;
    const nw=arr(d.stampNew).filter(x=>typeof x==='string'&&st[x]).slice(0,24);if(nw.length)n.stampNew=nw;if(typeof d.stampSer==='string'&&/^[a-z]{1,24}$/.test(d.stampSer))n.stampSer=d.stampSer}   /* the stamps won: at most 9 of any one, by the card they came from */
   n.hats=Number.isInteger(d.hats)&&d.hats>0?Math.min(99,d.hats):0;n.hatOn={};for(const id of Object.keys(obj(d.hatOn)))if(PlushCast.CAST.some(C=>C.id===id)&&Object.keys(n.hatOn).length<n.hats)n.hatOn[id]=1;
   if(typeof d.keyDay==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.keyDay))n.keyDay=d.keyDay;
   {const c=obj(d.xc);if(Number.isFinite(c.left)&&c.left>0&&c.left<=1)n.xc={left:c.left,lit:Number.isFinite(c.lit)&&c.lit>0?c.lit:0}}
+  n.xg=xgClean(d.xg);if(!n.xg)delete n.xg;
   if(Number.isInteger(d.advC)&&d.advC>0)n.advC=Math.min(4,d.advC);if(Number.isInteger(d.advLit)&&d.advLit>0)n.advLit=d.advLit&15;if(d.xgNight)n.xgNight=1;
   {const h=obj(d.hg);if(Number.isFinite(h.a)&&h.a>=0&&h.a<=1&&Number.isFinite(h.at))n.hg={a:h.a,at:h.at,...(h.rang?{rang:1}:{})}}
   {const x=obj(d.xt),slot=v=>Number.isInteger(v)&&v>=0&&v<Xmas.SLOTS;n.xt={on:{},pl:{},lights:x.lights===0?0:1,star:x.star?1:0};for(const [id,v] of Object.entries(obj(x.on)))if(Xmas.HANG[id]&&slot(v))n.xt.on[id]=v;for(const [id,v] of Object.entries(obj(x.pl)))if(PlushCast.CAST.some(C=>C.id===id)&&slot(v))n.xt.pl[id]=v}   /* what hangs on the Christmas tree */
@@ -21043,8 +21080,15 @@ verso.addEventListener('click',e=>{if(e.target.closest('[data-vclose]'))closeVer
 {const again=()=>{if(atFront&&!versoMoving)requestAnimationFrame(()=>requestAnimationFrame(()=>{if(atFront&&!versoMoving)placeVerso()}))};addEventListener('resize',again);if(window.ResizeObserver)new ResizeObserver(again).observe($('#stage'))}
 
 /* ================= events ================= */
+/* 21 Dec (the owner): a swipe that starts on the grid is a page turn, not a tap. A finger's touch on a square counts only when it
+   lifts again within a few pixels of where it landed; a mouse still picks at once. A picked-up number still glides from the start */
+let gridTap=null;
+const gridAct=i=>{if(G.bulb&&!G.done){if(editable(i)&&!G.hint[i])hintAt(i);else sfx.tick();return}if(G.rub&&!G.done){eraseAt(i);return}select(i)};
 gridEl.addEventListener('pointerdown',e=>{e._inside=true;const c=e.target.closest('.cell');if(!c)return;if(S.sound&&!G.failed)ac();
-  const i=+c.dataset.i;if(G.bulb&&!G.done){if(editable(i)&&!G.hint[i])hintAt(i);else sfx.tick();return}if(G.rub&&!G.done){eraseAt(i);return}if(G.arm&&!G.done){slideStart(e,i);return}select(i)});
+  const i=+c.dataset.i;if(G.arm&&!G.done&&!G.bulb&&!G.rub){slideStart(e,i);return}if(e.pointerType==='mouse'){gridAct(i);return}gridTap={i,x:e.clientX,y:e.clientY,id:e.pointerId}});
+addEventListener('pointermove',e=>{if(gridTap&&e.pointerId===gridTap.id&&Math.hypot(e.clientX-gridTap.x,e.clientY-gridTap.y)>10)gridTap=null},true);
+addEventListener('pointerup',e=>{const t=gridTap;if(!t||e.pointerId!==t.id)return;gridTap=null;if(Math.hypot(e.clientX-t.x,e.clientY-t.y)>10)return;gridAct(t.i)},true);
+addEventListener('pointercancel',e=>{if(gridTap&&e.pointerId===gridTap.id)gridTap=null},true);
 /* a picked-up number glides: a finger on the grid shows it faintly in the square underneath, it follows the finger from square
    to square, and it is only written where the finger lets go. Letting go off the grid (or on a printed number) writes nothing */
 let SLIDE=null;
@@ -21127,9 +21171,13 @@ $('#notesBtn').onclick=()=>{G.notesMode=!G.notesMode;sfx.toggle();render()};
    moves a little, or slides off the key, is never taken for a drag and dropped; the click the browser sends afterwards is swallowed
    so nothing is pressed twice. A mouse and the keyboard go by the click as before */
 {const tl=$('#tools');
+  /* 21 Dec: pressed when the finger lifts (still before the browser's own click), and only if it stayed within 20 px: a finger that
+     drifts a little still presses, a swipe across the keys presses nothing */
   tl.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary||e.button>0)return;const b=e.target.closest('.key,button.tool');if(!b||b.disabled||!tl.contains(b))return;
-    b._fast=Infinity;tl._fastB=b;b.click()},true);
-  const lift=()=>{const b=tl._fastB;if(b){b._fast=performance.now()+450;tl._fastB=null}};addEventListener('pointerup',lift,true);addEventListener('pointercancel',lift,true);
+    b._fast=Infinity;tl._fastB=b;tl._fastP={x:e.clientX,y:e.clientY,id:e.pointerId}},true);
+  addEventListener('pointermove',e=>{const P=tl._fastP;if(P&&e.pointerId===P.id&&Math.hypot(e.clientX-P.x,e.clientY-P.y)>20)P.gone=1},true);
+  const lift=e=>{const b=tl._fastB,P=tl._fastP;if(!b)return;tl._fastB=null;tl._fastP=null;b._fast=performance.now()+450;if(e.type==='pointerup'&&P&&!P.gone&&!b.disabled)b.click()};
+  addEventListener('pointerup',lift,true);addEventListener('pointercancel',lift,true);
   tl.addEventListener('click',e=>{if(!e.isTrusted)return;const b=e.target.closest('.key,button.tool');if(b&&b._fast&&performance.now()<b._fast){b._fast=0;e.stopImmediatePropagation();e.preventDefault()}},true)}
 $('#sndBtn').onclick=()=>{S.sound=!S.sound;if(S.sound){ac();sfx.toggle()}render();save()};
 $('#tocBtn').onclick=openToc;
@@ -23469,7 +23517,11 @@ function giftInfo(t,id){if(!GIFT_ID.test(id||''))return null;
   if(t==='o'){const o=Commode.ORN[id];return o&&!o.free?{name:o.name,art:()=>ornBare(id)}:null}
   if(t==='p'){const C=PlushCast.CAST.find(x=>x.id===id);return C&&plushShown(id)?{name:C.name,art:()=>`<img src="${plushArt(id)}" alt="">`}:null}
   if(t==='c'){const st=STYLES.find(x=>x.id===id&&x.cat==='cover');return st?{name:st.name,art:()=>`<span class="style-swatch ${id}"></span>`}:null}
+  if(t==='m')return id==='coins'?{name:'coins',art:()=>`<span class="xg-coin">${coinSVG('xgc')}</span>`}:null;   /* m and t: only in Father Christmas's parcels (giftItems takes them from no one else) */
+  if(t==='t'){const x=/^(R|SR)(?:_([a-z0-9-]+))?$/.exec(id);if(!x)return null;const s=x[2]&&typeof Stamps!=='undefined'&&Stamps.get(x[2]);return{name:s?`${s.name}, a ${STAMP_FIN[x[1]]} stamp`:`A ${STAMP_FIN[x[1]]} stamp`,art:()=>xgStamp(x[2],x[1])}}
   return null}
+/* a stamp's picture comes from a file of its own: it is put in its place when it is here */
+let xgStampN=0;function xgStamp(id,fin){const k='xgs'+(++xgStampN);if(id)stampGet(id).then(({St,s})=>{if(s)document.querySelectorAll(`[data-xgs="${k}"]`).forEach(e=>{e.innerHTML=St.svg(s,{finish:fin})})}).catch(()=>{});return`<span class="xg-stp" data-xgs="${k}"></span>`}
 const gs=()=>{const g=S.gift||(S.gift={});g.opened=g.opened||{};g.sent=g.sent||{};g.spare=g.spare||{};g.got=g.got||[];g.wait=g.wait||{};return g};
 /* how many of a thing there are to give: the ones in stock, and for a thing one has only once, the one and its spares */
 function giftHave(t,id){const sp=gs().spare[t+':'+id]||0;
@@ -23494,6 +23546,7 @@ function giftTake(t,id,n){const g=gs(),k=t+':'+id;
 function giftGive(t,id,n){const g=gs(),k=t+':'+id;
   if(t==='s'){const o=stk().owned;o[id]=(o[id]||0)+n;return 0}
   if(t==='f'){const f=floraState().fl;f[id]=(f[id]||0)+n;return 0}
+  if(t==='m'){S.coins+=n;return 0}if(t==='t')return 0;   /* the stamp went into the album when the parcel was opened (xgDraw) */
   const has=t==='o'?ornOwned(id):t==='p'?plushState().own[id]!=null:!!S.styles?.[id];
   if(!has){
     if(t==='o'){const os=ornState(),full=!Commode.ORN[id].pen&&ornOnTop().filter(x=>!Commode.ORN[x].pen).length>=ORN_TOP;os.own[id]=1;if(full)os.off[id]=1;else delete os.off[id]}
@@ -23510,8 +23563,8 @@ const gName=s=>String(s||'').replace(/[|<>"&\u0000-\u001f]/g,'').trim().slice(0,
 const giftDate=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 function giftCode(box){const p=[box.id,box.from,box.at.toString(36),box.items.map(i=>i.t+':'+i.id+':'+i.n).join(',')].join('|');return'NG1.'+gB64(p)+'.'+gSum(p)}
 /* the items of a box, as written in a code: 's:star:2,p:pookie:1'; {items} or {err:'newer'} or null */
-function giftItems(str){const items=[],seen=new Set();let newer=false;if(!str)return{items};
-  for(const e of str.split(',')){const [t,id,n]=e.split(':'),c=Math.floor(+n);if(!(c>=1&&c<=99)||seen.has(t+id)||items.length>=80||!GIFT_ID.test(id||''))return null;seen.add(t+id);if(!giftInfo(t,id)){newer=true;continue}items.push({t,id,n:c})}
+function giftItems(str,own){const items=[],seen=new Set();let newer=false;if(!str)return{items};
+  for(const e of str.split(',')){const [t,id,n]=e.split(':'),c=Math.floor(+n);if(!(c>=1&&c<=99)||seen.has(t+id)||items.length>=80||!GIFT_ID.test(id||''))return null;seen.add(t+id);if(!giftInfo(t,id)||(!own&&(t==='m'||t==='t'))){newer=true;continue}items.push({t,id,n:c})}
   return newer?{err:'newer'}:{items}}
 const gMsg=s=>String(s||'').replace(/\r\n?/g,'\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g,'').replace(/\n{3,}/g,'\n\n').trim().slice(0,GIFT_MSG);
 const GIFT_MSG=500;
@@ -23541,7 +23594,7 @@ function giftRead(raw){const RX=/NG([123])\.([A-Za-z0-9_-]{8,12000})\.([a-z0-9]{
   return{id:a[0],from,at,diff:+a[3],puz,sol:z.sol,lock:a[5],wrapped:true,v:+m[1],look:m[1]==='3'?gLook({p:+a[6][0],r:+a[6][1],c:+a[6][2],n:a[2].includes('~~')?1:0,to:a[2].includes('~')?a[2].slice(a[2].indexOf('~')+1):''}):gLook(null),code}}
 /* what is inside a wrapped box, once its puzzle is solved: {items,msg}, {err:'newer'}, or null */
 function giftUnlock(box){if(!box?.wrapped)return box?{items:box.items,msg:''}:null;const t=gOpen(box.lock,box.sol,box.id);if(t==null)return null;const k=t.indexOf('|');if(k<0)return null;
-  const r=giftItems(t.slice(0,k));if(!r)return null;if(r.err)return r;
+  const r=giftItems(t.slice(0,k),xgOwn(box.id));if(!r)return null;if(r.err)return r;
   if(box.v===3){const rest=t.slice(k+1),m3=/^([0-2])\|([^|]*)\|/.exec(rest);if(!m3)return null;const pg={g:gGrid(rest.slice(m3[0].length)),s:gStkRead(m3[2]),f:+m3[1]};return{items:r.items,msg:'',pg:pg.g.trim()||pg.s.length?pg:null}}
   return{items:r.items,msg:gMsg(t.slice(k+1))}}
 function giftCode2(box,sol){const lock=gLock(box.items.map(i=>i.t+':'+i.id+':'+i.n).join(',')+'|'+box.msg,sol,box.id),p=[box.id,box.from,box.at.toString(36),box.diff,box.puz.join(''),lock].join('|');return'NG2.'+gB64(p)+'.'+gSum(p)}
@@ -23653,10 +23706,10 @@ function giftSeal(picks,{msg='',diff=1,pg=null,look=null,seed=null}={}){const it
 function giftOpenBox(box){const g=gs();if(!box||g.opened[box.id]||g.sent[box.id])return null;
   if(box.wrapped&&!S.daily?.['gift:'+box.id]?.d)return null;
   const u=giftUnlock(box);if(!u||u.err)return u&&u.err?u:null;
-  const res=u.items.map(i=>({...i,extra:giftGive(i.t,i.id,i.n)}));
+  const res=u.items.map(xgDraw).map(i=>({...i,extra:giftGive(i.t,i.id,i.n)}));
   g.opened[box.id]=Date.now();delete g.wait[box.id];
-  g.got.unshift({id:box.id,from:box.from,at:box.at,opened:g.opened[box.id],items:u.items.map(i=>[i.t,i.id,i.n]),msg:u.msg,w:box.wrapped?box.diff:-1,...(u.pg?{pg:u.pg}:{})});if(g.got.length>200)g.got.length=200;
-  applyStyle();applyCommode();renderPlushIcon();save();res.msg=u.msg;res.pg=u.pg||null;return res}
+  g.got.unshift({id:box.id,from:box.from,at:box.at,opened:g.opened[box.id],items:res.map(i=>[i.t,i.id,i.n]),msg:u.msg,w:box.wrapped?box.diff:-1,...(u.pg?{pg:u.pg}:{})});if(g.got.length>200)g.got.length=200;
+  applyStyle();applyCommode();renderPlushIcon();save();xgPaint();res.msg=u.msg;res.pg=u.pg||null;return res}
 /* a wrapped box being solved: kept (its code) until it is unwrapped, so it can be gone on with from the Gift Box */
 const giftKey=k=>typeof k==='string'&&k.startsWith('gift:');
 /* ================= a Toy Machine card, played on its own (the owner, 15 Dec 2026) =================
@@ -24107,7 +24160,7 @@ function giftDialog(html){closePops();const had=!!document.querySelector('.gf-ve
   v.innerHTML=`<div class="toc paper gf-card" role="dialog" aria-label="The Gift Box">${html}</div>`;document.body.appendChild(v);if(had)sfx.rustle();
   /* every button of the Gift Box clicks (those with a sound of their own, the lever and Generate, keep theirs) */
   v.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled&&!b.closest('.gf-lever')&&b.id!=='gfGen')sfx.tick()},true);v.addEventListener('click',e=>{if(e.target===v)v.remove()});return v}
-const gfThings=(items,extra)=>items.map((i,x)=>{const I=giftInfo(i[0]||i.t,i[1]||i.id);if(!I)return'';const n=i[2]??i.n;return`<li class="gf-th${extra?.[x]?' gf-sp':''}"><span class="gf-art">${I.art()}</span><b>${escH(I.name)}</b>${n>1?`<i>×${n}</i>`:''}${extra?.[x]?'<i class="gf-s">spare</i>':''}</li>`}).join('');
+const gfThings=(items,extra)=>items.map((i,x)=>{const I=giftInfo(i[0]||i.t,i[1]||i.id);if(!I)return'';const n=i[2]??i.n;return`<li class="gf-th${extra?.[x]?' gf-sp':''}"><span class="gf-art">${I.art()}</span><b>${(i[0]||i.t)==='m'?n+' ':''}${escH(I.name)}</b>${n>1&&(i[0]||i.t)!=='m'?`<i>×${n}</i>`:''}${extra?.[x]?'<i class="gf-s">spare</i>':''}</li>`}).join('');
 const gfCard=(msg,from,pg)=>pg?gfPage(pg,from):msg?`<div class="gf-letter"><p>${escH(msg)}</p><i>${escH(from)}</i></div>`:'';
 /* the card page: an empty grid with what was written in it, a letter to a square, and the stickers on top */
 const gfStk=(x,i,live)=>{const st=STK.find(t=>t.id===x[0]);return st?`<div class="gf-st${st.tape?' tapebit':''}${live&&i===live.sel?' sel':''}" data-gs="${i}" style="left:${x[1]}%;top:${x[2]}%;--rot:${x[3]}deg">${stickSVG(st)}${live&&i===live.sel?'<button type="button" class="gf-stx" aria-label="Peel it off">×</button>':''}</div>`:''};
@@ -24151,7 +24204,7 @@ function giftShelf(k){const g=gs();let body='';
   else if(k==='hist'){const L=[...Object.entries(g.sent).filter(([,s])=>s.out!==0).map(([id,s])=>({at:s.at,sent:1,id,s})),...g.got.map((r,x)=>({at:r.opened||r.at,x,r}))].sort((a,b)=>b.at-a.at).slice(0,40);
     const n=q=>q?`${q} thing${q>1?'s':''}`:'a card';
     body=`<h2>History</h2>${L.length?`<ul class="gf-rows gf-hist">${L.map(e=>e.sent?`<li><span><i class="gf-tagw out">Sent</i>${(()=>{const to=gfBoxOf(e.id,e.s)?.look?.to;return to?`to ${escH(to)} · `:''})()}${giftDate(e.at)} · ${n(e.s.n)}</span><button type="button" class="linkish" data-gfshow="${e.id}">Look at it</button></li>`
-      :`<li><span><i class="gf-tagw in">Received</i>from ${escH(e.r.from)} · ${giftDate(e.at)} · ${n(e.r.items.reduce((a,i)=>a+(i[2]||1),0))}</span>${e.r.msg||e.r.pg?`<button type="button" class="linkish" data-gfread="${e.x}">Read the card</button>`:''}</li>`).join('')}</ul>`:'<p class="gf-lead">No gift sent or received yet.</p>'}`}
+      :`<li><span><i class="gf-tagw in">Received</i>from ${escH(e.r.from)} · ${giftDate(e.at)} · ${n(e.r.items.reduce((a,i)=>a+(i[0]==='m'?1:i[2]||1),0))}</span>${e.r.msg||e.r.pg?`<button type="button" class="linkish" data-gfread="${e.x}">Read the card</button>`:''}</li>`).join('')}</ul>`:'<p class="gf-lead">No gift sent or received yet.</p>'}`}
   else{const got=g.got.slice(0,12),spare=Object.entries(g.spare).filter(([,n])=>n>0),wait=Object.keys(g.wait).map(giftWaitBox).filter(Boolean);
     body=`<h2>Received</h2>${!got.length&&!wait.length&&!spare.length?'<p class="gf-lead">No gift has come yet.</p>':''}
     ${wait.length?`<h3 class="gf-h">Still wrapped</h3><ul class="gf-rows">${wait.map(b=>`<li><span>From ${escH(b.from)} · a ${gfWrapName(b.diff).toLowerCase()} puzzle</span><button type="button" class="linkish" data-gfgo="${b.id}">${S.daily?.['gift:'+b.id]?.d?(b.look?.n?'Read the card':'Untie the ribbon'):'Go on with the puzzle'}</button></li>`).join('')}</ul>`:''}
@@ -24427,14 +24480,14 @@ function giftPreview(box){const g=gs(),mine=!!g.sent[box.id],done=g.opened[box.i
 function giftUntie(box){const res=giftOpenBox(box);if(res&&res.err){giftAsk('This box holds something from a newer Book of Nines. Update the app, and the box will be waiting for you here.');return}if(!res){giftPreview(box);return}giftReveal(box,res)}
 function giftReveal(box,res){sfx.jingle();const sp=res.filter(r=>r.extra);
   const v=giftDialog(`<h2>From ${escH(box.from)}</h2>${res.length?`<div class="gf-hero gf-big3 gf-open" id="gfOpenBox">${giftArt(box.look)}</div>`:''}${gfCard(res.msg,box.from,res.pg)}${res.length?`<ul class="gf-things gf-big">${gfThings(res,res.map(r=>r.extra))}</ul>`:''}
-    <p class="gf-note">${res.length?`${sp.length?'What you already had is kept as a spare copy, in your Gift Box. ':''}Everything else is in your commode now.`:''}${res.msg||res.pg?' The card is kept in your Gift Box.':''}</p><div class="gf-acts"><button type="button" class="px close" id="gfDone">Thank you</button></div>`);
+    <p class="gf-note">${res.length?`${sp.length?'What you already had is kept as a spare copy, in your Gift Box. ':''}${xgOwn(box.id)?xgNote(res):'Everything else is in your commode now.'}`:''}${res.msg||res.pg?' The card is kept in your Gift Box.':''}</p><div class="gf-acts"><button type="button" class="px close" id="gfDone">Thank you</button></div>`);
   /* the lid pops off, and what was inside jumps out of the box (then waits in the list below) */
   const hero=v.querySelector('#gfOpenBox');if(!hero){v.querySelector('#gfDone').onclick=()=>v.remove();return}   /* only a card: there is no box to open */v.classList.add('gf-opening');
   const jump=()=>{v.classList.remove('gf-opening');if(!hero.isConnected)return;res.slice(0,8).forEach((r,k)=>{const I=giftInfo(r.t,r.id);if(!I)return;const j=document.createElement('span');j.className='gf-jump';j.innerHTML=I.art();
       const side=k%2?1:-1;j.style.setProperty('--dx',`${side*(50+((k*37)%60))}px`);j.style.setProperty('--dy',`${-120-((k*23)%50)}px`);j.style.animationDelay=`${k*90}ms`;hero.appendChild(j);setTimeout(()=>j.remove(),1700+k*90)});
     if(res.length)sfx.tick()};
   const ok3=Gift3D.mount(hero,{...gLook(box.look),c:0},{open:true,onOpen:jump});if(!ok3)setTimeout(jump,reduced?0:300);
-  v.querySelector('#gfDone').onclick=()=>v.remove()}
+  v.querySelector('#gfDone').onclick=()=>{v.remove();if(xgOwn(box.id))xgAfter(res)}}
 /* the puzzle round a box is a page of its own, on wrapping paper, played like a daily page (its progress is kept as S.daily['gift:<id>']) */
 function startGiftPuzzle(id){const box=giftWaitBox(id);if(!box)return;if(playMode==='multi'){toast('Leave the multiplayer match before unwrapping a gift.');return}
   document.querySelectorAll('.veil').forEach(v=>v.remove());placeSpecial(()=>{stash();loadDailyNow('gift:'+id)})}
@@ -24460,6 +24513,81 @@ function giftPresent(box){if(gs().opened[box.id]){giftPreview(box);return}const 
   h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});return v}
 /* the button, the link, and the book opening on a gift */
 $('#giftBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();giftHome()});giftBtnPaint();
+/* ================= Christmas morning (the owner, 22 Dec 2026) =================
+   From five o'clock on the 25th parcels from Father Christmas lie under the Christmas tree. How the tree is decorated when the book is first
+   opened that morning settles what there is, once: the more hangs on it the more parcels (1 to 9), the more kinds of things (balls, a bell,
+   the heart, the cane, a plushie, the star, the lights) the rarer some of them. No tree: one small parcel beside the commode. Each is wrapped
+   in a puzzle, as a friend's gift is, and goes the same way (giftPreview, startGiftPuzzle, giftOpenBox); a rarer one in a harder puzzle.
+   They lie there until 6 January; what is left then waits in the Gift Box, under Received.
+   S.xg = {y: the year, b:[{id, r: 0 small 1 middle 2 best, d: difficulty, s: its puzzle's seed, i:[[kind,thing,count]], l:[paper,ribbon], g: a card}], old:[ids]} */
+const XG_HOUR=5,xgYear=(d=xmasNow())=>{const m=d.getMonth(),n=d.getDate();return m===11&&(n>25||(n===25&&d.getHours()>=XG_HOUR))?d.getFullYear():m===0&&n<=6?d.getFullYear()-1:0};
+function xgOwn(id){return!!S.xg&&(S.xg.b.some(b=>b.id===id)||(S.xg.old||[]).includes(id))}
+function xgLeft(){return S.xg&&S.xg.y===xgYear()?S.xg.b.filter(b=>!gs().opened[b.id]):[]}
+/* as the tree draws them: its own place each, kept when another is taken away */
+function xgUnder(){try{return xtOut()?xgLeft().map(b=>({k:b.id,at:S.xg.b.indexOf(b),s:b.r,c:GIFT_PAPERS[b.l[0]][1],rb:GIFT_RIBBONS[b.l[1]][1],pt:['#3f9a5e','#e2b448','#dfe9fb'][b.l[0]]})):[]}catch(e){return[]}}   /* (asked for while the book is still being read in: none yet) */
+/* how many, and how rare: {n, best, mid, hung, well: 0 to 8} */
+function xgJudge(){if(!xtOut())return{n:1,best:0,mid:0,hung:0,well:0,tree:0};
+  const st=xtState(),ids=Object.keys(st.on),kind=k=>ids.filter(i=>Xmas.HANG[i].kind===k).length,pl=Object.keys(st.pl).length,hung=ids.length+pl+(st.star?1:0),
+    well=!hung?0:[kind('ball')>=3,kind('ball')>=7,kind('bell'),kind('heart'),kind('cane'),pl>0,st.star,st.lights].filter(Boolean).length,
+    n=1+Math.round(Math.min(14,hung)*8/14),best=Math.min(well>=7?2:well>=5?1:0,Math.floor(n/3));
+  return{n,best,mid:Math.min(n-best,Math.round((n-best)*well/12)),hung,well,tree:1}}
+const XG_SAY=j=>!j.tree?'There was no tree to put this under, so I have left it here. A merry Christmas to you.':!j.hung?'A bare tree has its own quiet beauty. A merry Christmas to you.':j.well>=7?'I have seen a great many trees tonight. I stood before yours a little longer. A merry Christmas to you.':j.well>=4?'What a fine tree. I turned it round once, to see all of it. A merry Christmas to you.':'A tree in the making is a fine thing. A merry Christmas to you.';
+function xgMake(y,seed=(Math.random()*4294967296)>>>0){const j=xgJudge(),R=mulberry(seed),pick=a=>a[Math.floor(R()*a.length)],used=new Set(),take=(t,ids)=>{const L=ids.filter(id=>!used.has(t+id)&&giftInfo(t,id));if(!L.length)return null;const id=pick(L);used.add(t+id);return[t,id,1]};
+  const coins=(a,b)=>['m','coins',9*(a+Math.floor(R()*(b-a+1)))],
+    sticker=()=>take('s',STK.filter(x=>x.page==null&&!x.solo&&/^[wx]-/.test(x.id)).map(x=>x.id)),
+    flower=()=>S.flowers?take('f',Flora.FLOWERS.map(f=>f.id)):null,
+    orn=()=>take('o',Object.entries(Commode.ORN).filter(([id,o])=>o.price>0&&!o.free&&!o.adv&&!o.pen&&!o.given&&!o.use&&id!=='xtree'&&!ornOwned(id)).map(([id])=>id)),
+    cover=()=>take('c',STYLES.filter(s=>s.cat==='cover'&&!s.adv&&s.price>0&&s.price<=120&&!S.styles?.[s.id]).map(s=>s.id)),
+    plush=()=>{const own=plushState().own,L=PlushCast.CAST.filter(C=>C.price<=1000&&plushShown(C.id)&&own[C.id]==null),X=L.filter(C=>C.xmas);return take('p',(X.length?X:L).map(C=>C.id))};
+  const mids=[orn,()=>['t','R',1],cover],off=Math.floor(R()*3);let m=0,pl=0;
+  const fill=r=>{if(r===2){const p=pl++?null:plush();return[p||['t','SR',1],coins(11,11)]}
+    if(r===1){let it=null;for(let k=0;k<3&&!it;k++)it=mids[(off+m+k)%3]();m++;return[it||['t','R',1],coins(6,9)]}
+    const it=R()<.4&&flower()||sticker()||['s','w-star',1];return[it,coins(3,6)]};
+  const looks=[[[0,0],[2,0],[0,1]],[[2,2],[0,2],[2,1]],[[1,2],[1,2],[1,2]]],b=[];
+  for(let k=0;k<j.n;k++){const r=k<j.best?2:k<j.best+j.mid?1:0;b.push({id:gNewId(),r,d:r===2?3+(k%2):r===1?2+(k%2):!j.tree?0:k%2,s:(R()*4294967296)>>>0,i:fill(r),l:looks[r][k%3],...(k?{}:{g:XG_SAY(j)})})}
+  S.xg={y,b,old:[...(S.xg?.old||[]),...(S.xg?.b||[]).map(x=>x.id)].slice(-60),j:j.tree};save();nlog('daily',`Christmas morning: ${j.n} parcels (${j.best} best, ${j.mid} middle) for ${j.hung} things, ${j.well} of 8`);return j}
+/* a parcel as a gift box: its puzzle is made when it is first taken up (the same one again each time) */
+const XG_BOX={};function xgBox(id){const b=S.xg?.b.find(x=>x.id===id);if(!b)return null;if(XG_BOX[id])return XG_BOX[id];const w=giftWaitBox(id);if(w)return XG_BOX[id]=w;
+  const z=generatedPuzzle(b.s,b.d),box={id,from:'Father Christmas',at:new Date(S.xg.y,11,24,20).getTime(),diff:b.d,puz:z.puz,items:b.i.map(([t,i,n])=>({t,id:i,n})),pg:{g:b.g||'',s:[],f:2},look:gLook({p:b.l[0],r:b.l[1],to:gTo(S.owner)||'you'})};
+  return XG_BOX[id]=giftRead(giftCode3(box,z.sol))}
+function xgOpen(id){const box=xgBox(id);if(!box)return;if(playMode==='multi'){toast('Leave the multiplayer match before unwrapping a gift.');return}sfx.tick();if(S.xg.b.find(b=>b.id===id)?.i.some(i=>i[0]==='t'))stampsReady().catch(()=>{});document.querySelectorAll('.xt-veil,.cm-veil').forEach(v=>v.remove());
+  if(S.daily?.['gift:'+id]?.d)giftPresent(box);else giftPreview(box)}
+/* opened: a stamp is drawn now, so what is new to the album comes first; a full album gives coins instead */
+function xgDraw(i){if(i.t!=='t'||i.id.includes('_'))return i;const id=stampGive(i.id==='SR'?'SR':'R');return id?{t:'t',id:i.id+'_'+id,n:1}:{t:'m',id:'coins',n:99}}
+function xgNote(res){const s=res.some(i=>i.t==='t'),o=res.some(i=>i.t!=='t'&&i.t!=='m'&&!i.extra),c=res.some(i=>i.t==='m'),L=[...(s?['the stamp is in your Stamp Album']:[]),...(o?[(s?'the rest':'it')+' is in your commode']:[]),...(c?['the coins go into your purse']:[])];return L.length?L.join(', ').replace(/^./,x=>x.toUpperCase())+'.':''}
+function xgAfter(res){const c=res.filter(i=>i.t==='m').reduce((a,i)=>a+i.n,0),go=()=>{if(!document.querySelector('.veil')&&xgLeft().length&&xtOut())openTree()};
+  if(c){coinsToWallet({x:innerWidth/2,y:innerHeight*.45},S.coins-c,c);setTimeout(go,reduced?60:1700)}else setTimeout(go,reduced?0:250)}
+function xgClean(d){if(!d||typeof d!=='object'||!Number.isInteger(d.y)||!Array.isArray(d.b))return null;const I=/^[a-z0-9]{8,16}$/,int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+  const b=d.b.slice(0,9).filter(x=>x&&I.test(x.id||'')&&int(x.r,0,2)&&int(x.d,0,5)&&int(x.s,0,4294967295)&&Array.isArray(x.i)&&Array.isArray(x.l)&&int(x.l[0],0,2)&&int(x.l[1],0,2))
+    .map(x=>({id:x.id,r:x.r,d:x.d,s:x.s,i:x.i.slice(0,4).filter(i=>Array.isArray(i)&&/^[sfopcmt]$/.test(i[0])&&/^[A-Za-z0-9_-]{1,30}$/.test(i[1]||'')&&int(i[2],1,99)).map(i=>[i[0],i[1],i[2]]),l:[x.l[0],x.l[1]],...(typeof x.g==='string'&&x.g?{g:x.g.slice(0,300)}:{})}));
+  return{y:d.y,b,old:(Array.isArray(d.old)?d.old:[]).filter(x=>I.test(x)).slice(-60),j:d.j?1:0,...(d.told?{told:1}:{}),...(d.put?{put:1}:{}),...(d.t?{t:1}:{})}}
+/* the pile on the main screen: beside the commode, or the first clear spot (a short screen, a wide one) */
+const xgArt=()=>`<svg viewBox="0 0 60 52" aria-hidden="true"><g stroke="#2a1608" stroke-width="1.6" stroke-linejoin="round"><path d="M4 26h25v22H4z" fill="#2b4f9a"/><path d="M14 26h5v22h-5z" fill="#e8b84a"/><path d="M2.500 21h28v6h-28z" fill="#3a62b4"/><path d="M14 21h5v6h-5z" fill="#f3cf74"/><path d="M16.500 21c-3-6-9-6-8-2 .6 2 4 2.500 8 2zM16.500 21c3-6 9-6 8-2-.6 2-4 2.500-8 2z" fill="#e8b84a"/>
+  <path d="M27 18h29v30H27z" fill="#b0272f"/><path d="M38.500 18h6v30h-6z" fill="#e8b84a"/><path d="M27 30h29v5H27z" fill="#e8b84a" stroke-width="1.100"/><path d="M25 12h33v7H25z" fill="#c43a42"/><path d="M38.500 12h6v7h-6z" fill="#f3cf74"/><path d="M41.500 12c-4-8-12-8-10.500-3 .8 2.600 5 3.500 10.500 3zM41.500 12c4-8 12-8 10.500-3-.8 2.600-5 3.500-10.500 3z" fill="#e8b84a"/></g></svg>`;
+function xgPlace(b){const ok=r=>r.left>=4&&r.right<=innerWidth-4&&r.top>=4&&r.bottom<=innerHeight-4,w=b.offsetWidth,h=b.offsetHeight,busy=[...document.querySelectorAll('#board,#cover,#board .tab,#dateBtn,#faxBtn,#tvBtn,#plushBtn,#sproutBtn,#vaseBtn,#radioBtn,#shopBtn,#libBtn,#giftBtn,#setBtn,#dayBtn,#zoomBtn,.wallet,.radio,#cornerui button')].filter(e=>e.offsetWidth&&getComputedStyle(e).visibility!=='hidden').map(e=>e.getBoundingClientRect());
+  const at=e=>{const q=$(e);if(!q)return null;const r=q.getBoundingClientRect();return r.width?r:null},cm=at('#libBtn'),gf=at('#giftBtn'),sh=at('#shopBtn'),tv=at('#tvBtn'),C=[];
+  if(cm)C.push([cm.right-w,cm.bottom+8],[cm.left-w-8,cm.top+4]);if(gf)C.push([gf.left-w-8,gf.top+2],[gf.right-w,gf.bottom+8]);if(!cm&&!gf)C.push([innerWidth-w-10,10]);
+  if(sh)C.push([sh.left-w-10,sh.bottom-h],[sh.right-w,sh.top-h-10]);if(tv)C.push([tv.right+10,tv.bottom-h]);C.push([innerWidth/2-w/2,innerHeight-h-12],[innerWidth-w-10,innerHeight-h-12],[10,innerHeight-h-12]);
+  const hit=(x,y)=>busy.reduce((a,r)=>a+Math.max(0,Math.min(x+w+3,r.right)-Math.max(x-3,r.left))*Math.max(0,Math.min(y+h+3,r.bottom)-Math.max(y-3,r.top)),0);
+  let best=null,bv=1e9;for(const [x,y] of C){if(!ok({left:x,right:x+w,top:y,bottom:y+h}))continue;const v=hit(x,y);if(v<bv-1){bv=v;best=[x,y]}if(!v)break}
+  if(best){b.style.left=Math.round(best[0])+'px';b.style.top=Math.round(best[1])+'px'}}
+let xgSeen=false;function xgPaint(){const L=xgLeft();let b=$('#xgBtn');if(L.length&&!xgSeen){xgSeen=true;applyCommode()}if(!L.length){b?.remove();return}
+  if(!b){b=document.createElement('button');b.type='button';b.id='xgBtn';b.className='xgbtn';b.innerHTML=xgArt()+'<b class="gf-badge"></b>';$('#giftBtn').after(b);b.addEventListener('click',e=>{e.stopPropagation();sfx.tick();xgShow()})}
+  b.querySelector('b').textContent=L.length;b.setAttribute('aria-label',`${L.length===1?'A parcel':L.length+' parcels'} from Father Christmas`);b.title='From Father Christmas';xgPlace(b)}
+function xgShow(){const L=xgLeft();if(!L.length)return;if(xtOut()){openTree();return}if(L.length===1){xgOpen(L[0].id);return}
+  const v=giftDialog(`<h2>From Father Christmas</h2><p class="gf-lead">${L.length} parcels are waiting.</p><div class="xg-row">${L.map((b,k)=>`<button type="button" class="xg-one xg-r${b.r}" data-xgo="${b.id}" aria-label="Parcel ${k+1}, wrapped in a ${gfWrapName(b.d).toLowerCase()} puzzle">${giftArt({p:b.l[0],r:b.l[1]})}</button>`).join('')}</div><div class="gf-acts gf-ends"><button type="button" class="px close" id="gfBack">Later</button></div>`);
+  v.querySelectorAll('[data-xgo]').forEach(b=>b.onclick=()=>xgOpen(b.dataset.xgo));v.querySelector('#gfBack').onclick=()=>v.remove()}
+/* is it time? Looked at when the book is there, when it is come back to, and every minute */
+let xgT=0;function xgTick(){if(S.xg?.t&&!window.__xgTry)delete S.xg;const y=xgYear();   /* t: a morning only tried out (below); the real one is still to come */
+  if(y&&S.xg?.y!==y){if(introOn()){clearTimeout(xgT);xgT=setTimeout(xgTick,800);return}if(playMode==='multi')return;xgMake(y);applyCommode()}
+  if(!y&&S.xg&&!S.xg.put&&S.xg.b.length){S.xg.put=1;const g=gs();for(const b of S.xg.b)if(!g.opened[b.id]){const x=xgBox(b.id);if(x)g.wait[b.id]={code:x.code}}save();applyCommode()}   /* Epiphany is over: the rest waits in the Gift Box */
+  xgPaint();
+  if(y&&xgLeft().length&&!S.xg.told&&!introOn()&&opened&&!document.querySelector('.veil,.gift3d')){S.xg.told=1;save();const n=S.xg.b.length;try{sfx.jingle?.()}catch(e){}$('#xgBtn')?.classList.add('new');toast(xtOut()?`Someone was here in the night. ${n===1?'A parcel lies':n+' parcels lie'} under the tree.`:'Someone was here in the night, and left a parcel.',5200)}}
+/* the Claude edition only: Christmas morning can be tried out before it is there (Design, under The rooms of the book). Each time it looks at the tree again */
+function xgTryRow(){if(!window.claude&&!window.__xgTryRow||$('#xgTryGrp'))return;const g=document.createElement('div');g.className='sgrp';g.id='xgTryGrp';g.innerHTML='<b>Christmas morning (test edition only)</b><div class="mag-choice"><button type="button" data-xgtry="1">Try it now</button><button type="button" data-xgtry="0">Back to today</button></div><p class="pid-note">Counts the tree as it is decorated now and lays out the parcels. What is unwrapped is kept in this test book.</p>';$('#unlockGrp')?.after(g);
+  g.addEventListener('click',e=>{const b=e.target.closest('[data-xgtry]');if(!b)return;sfx.tick();delete S.xg;const d=new Date();if(b.dataset.xgtry==='1'){window.__xgTry=1;window.__xmasDate=new Date(d.getMonth()===0?d.getFullYear()-1:d.getFullYear(),11,25,7).getTime();xgMake(xgYear());S.xg.t=1;toast(`Christmas morning: ${S.xg.b.length===1?'one parcel':S.xg.b.length+' parcels'}. Close this window to see.`)}else{delete window.__xgTry;delete window.__xmasDate;toast('It is today again.')}save();applyCommode();xgPaint()})}
+setTimeout(xgTryRow,2500);
+setTimeout(xgTick,1200);coverEl.addEventListener('click',()=>setTimeout(xgTick,reduced?300:2400));setInterval(()=>{if(!document.hidden)xgTick()},reduced?4000:9000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(xgTick,600)});addEventListener('resize',()=>{const b=$('#xgBtn');if(b)requestAnimationFrame(()=>xgPlace(b))});
 function giftArrive(raw){const sh=GiftShort.find(raw);if(sh){giftOpenShort(sh[0],sh[1],giftArrive);return}const b=giftRead(raw);if(!b){giftAsk('That gift link could not be read. Paste the code that came with it.');return}if(b.err){giftAsk('This box holds something from a newer Book of Nines. Update the app and try again.');return}giftPreview(b)}
 let giftWant=(/[#&]gift=([A-Za-z0-9._-]+)/.exec(location.hash)||[])[1]||'';
 function giftTry(){if(!giftWant)return;if(introOn()){setTimeout(giftTry,400);return}const c=giftWant;giftWant='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(()=>giftArrive(c),500)}
@@ -25404,7 +25532,7 @@ function toWallet(el){const pu=document.querySelector('.shop .purse');if(!el||!p
   f.animate([{transform:'none',opacity:1},{transform:`translate(${(to.left+to.width/2-r.left-r.width/2)*.4}px,${(to.top-r.top)*.3-60}px) scale(.8) rotate(-10deg)`,opacity:1,offset:.4},{transform:`translate(${to.left+to.width/2-r.left-r.width/2}px,${to.top+to.height/2-r.top-r.height/2}px) scale(${18/r.width}) rotate(15deg)`,opacity:.6}],{duration:850,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>{f.remove();pu.classList.remove('gain');void pu.offsetWidth;pu.classList.add('gain');if(S.sound&&ac()){noise({d:.06,g:.05,type:'bandpass',f:1800,q:1.5,wet:.1});tone({f:1568,t:.03,d:.25,g:.03,type:'triangle',wet:.4})}}}
 /* the wallet (18 Dec): a tap on the purse opens it: the coins, the toy machine's tickets, and the coupons: coupon-shaped (notched sides,
    a tear line before the stub), each painted with a little scene of its own (the stamps' paintings). A tap beside it, or its red button, closes it: the bookstore stays */
-const CPN_SERIES=['mountains','valleys','winter','trains','ships','monuments','theatres','campfires','reef','roses','butterflies','tea'];
+const CPN_SERIES=['mountains','valleys','landscapes','trains','ships','monuments','theatres','alpinelife','ipswich','birdsofamerica'];
 function walletWin(from){document.querySelector('.wl-veil')?.remove();const cps=S.coupons||[],tk=S.tickets|0;
   const w=document.createElement('div');w.className='wl-veil';
   w.innerHTML=`<div class="wl-card" role="dialog" aria-label="Your wallet"><button type="button" class="wl-x" aria-label="Close the wallet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
@@ -25414,7 +25542,7 @@ function walletWin(from){document.querySelector('.wl-veil')?.remove();const cps=
   const close=()=>{if(w._c)return;w._c=1;if(reduced){w.remove();return}card.animate([{transform:'none',opacity:1},{transform:'translateY(30px) scale(.9)',opacity:0}],{duration:220,fill:'forwards'});w.animate([{opacity:1},{opacity:0}],{duration:240,fill:'forwards'}).onfinish=()=>w.remove()};
   w.addEventListener('click',e=>{e.stopPropagation();if(e.target===w||e.target.closest('.wl-x')){sfx.tick();close()}});w.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});w.tabIndex=-1;w.focus();
   if(!reduced){const r=from?.getBoundingClientRect();card.animate([{transform:r?`translate(${r.left+r.width/2-innerWidth/2}px,${r.top-innerHeight/2}px) scale(.2)`:'scale(.8)',opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,1.2,.4,1)'})}
-  if(cps.length)stampsReady().then(St=>{const L=St.LIST.filter(x=>CPN_SERIES.includes(x.series));w.querySelectorAll('.wl-art').forEach(a=>{const c=cps[+a.dataset.i];let h=7;for(const ch of (c.k||'')+(c.n||''))h=(h*31+ch.charCodeAt(0))>>>0;const st=L[h%L.length];if(st)a.innerHTML=St.artOnly(st,220)})}).catch(()=>{})}
+  if(cps.length)stampsReady().then(St=>{const L=St.LIST.filter(x=>CPN_SERIES.includes(x.series));w.querySelectorAll('.wl-art').forEach(a=>{const c=cps[+a.dataset.i];let h=7;for(const ch of (c.k||'')+(c.n||''))h=(h*31+ch.charCodeAt(0))>>>0;const st=L[h%L.length];if(st)stampGet(st.id).then(()=>{a.innerHTML=St.artOnly(st,220)}).catch(()=>{})})}).catch(()=>{})}
 function gachaBtn(){const n=S.tickets|0;return`<button type="button" class="shop-gacha" data-gacha aria-label="The Toy Machine${n?`: ${n} ticket${n>1?'s':''}`:''}" title="The Toy Machine">
   <img src="${GACHA_ICON}" alt="" draggable="false">${n?`<b class="sg-n">${n>99?'99+':n}</b>`:''}</button>`}
 /* ---- the ticket machine: a ticket in, the handle turned, a capsule out with a page in it (gacha.js draws it) ----
@@ -25427,14 +25555,20 @@ function freeTicketSVG(){return`<svg viewBox="0 0 120 56" aria-hidden="true"><de
   <rect x="7" y="6" width="106" height="44" rx="2" fill="none" stroke="#7a4a10" stroke-width="1" stroke-dasharray="3 2" opacity=".8"/>
   <text x="60" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#4a2a08">FREE</text>
   <text x="60" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="#4a2a08">TICKET</text></svg>`}
-/* ---- the stamps (source/stamps.js with flags.js and microflags.js): a coin card from the ticket machine that does not pay gives a stamp instead.
+/* ---- the stamps (source/stamps.js with the pictures in pdstamps.js; the drawn ones before 21 Dec 2026 are in art/stamps-archive, and their ids stay in S.stamps): a coin card from the ticket machine that does not pay gives a stamp instead.
    The drawings are a file of their own beside the book (stamps/stamps.js, with their lettering), fetched the first time one is shown; the Claude
    edition has them built in. Any stamp can come, the same one again too (more likely the fuller the album), up to 9 of any one stamp.
    S.stamps = {id:{N:k,R:k,SR:k}}: how many of a stamp, by the card it came from, which gives it its gloss (Rare a silver sheen, Super Rare a rainbow foil) ---- */
-const STAMP_IDS=["siamese","mainecoon","persian","calico","russianblue","robin","kingfisher","swallow","bluetit","hoopoe","eth","oxford","cambridge","harvard","tokyo","starrynight","greatwave","monalisa","pearl","scream","pythagoras","euclid","euler","gauss","lovelace","turing","socrates","aristotle","confucius","laozi","descartes","diogenes","leonardo","michelangelo","marcusaurelius","adler","relativity","enso","silentfilm","lofi","yinyang","swallowtail","monarch","peacock","morpho","apollo","shirleytemple","virginmojito","pinacolada","arnoldpalmer","virginmary","cola","rootbeer","gingerale","creamsoda","lemonade","jasmine","oolong","englishbreakfast","rooibos","peppermint","chamomile","hibiscus","espresso","cappuccino","mocha","lattemacchiato","doppio","hotchocolate","caramelmacchiato","pizza","fries","fondue","sushi","ramen","pho","croissant","mango","pomegranate","lychee","durian","kiwi","redrose","damask","tearose","whiterose","dogrose","climbing","blackbaccara","rugosa","rocket","flyingscotsman","orientexpress","glacierexpress","shinkansen","transsiberian","darjeeling","ghan","bigboy","berninaexpress","wrightflyer","dawnbiplane","seaplane","nightmail","jumbo","supersonic","glider","bushplane","cropduster","aerobatic","takeoff","storm","bizjet","islandhopper","propliner","spiritstlouis","racer","arcticcargo","cityjet","paperplane","eiffel","tokyotower","twintowers","pyramids","pisa","colosseum","louvre","siamesekitten","mainecoonkitten","persiankitten","calicokitten","russianbluekitten","pineapple","seastar","sponge","candybarphone","perch","pike","browntrout","whitefish","grayling","rollerskates","inlineskates","skateboard","heelwheels","sidewheel","iceskates","waveboard","ketchup","mayonnaise","mustard","soysauce","saltmill","peppermill","lemonjuice","sriracha","peppersauce","sydneyopera","palaisgarnier","lascala","bolshoi","globe","viennaopera","epidaurus","kabukiza","teatrocolon","alberthall","bbqsauce","garlicsauce","monobloc","tzatziki","edisonbulb","fireplace","oliveoil","hawaii","napoletana","marinara","quattroformaggi","quattrostagioni","diavola","capricciosa","prosciuttofunghi","calzone","deepdish","cinderella","redhood","snowwhite","hanselgretel","rapunzel","sleepingbeauty","beanstalk","threepigs","goldilocks","frogprince","rumpelstiltskin","pussinboots","littlemermaid","uglyduckling","snowqueen","thumbelina","princesspea","emperorclothes","tinsoldier","matchgirl","piedpiper","bremen","saci","elvesshoemaker","bravetailor","beautybeast","pinocchio","aladdin","alibaba","sinbad","maui","firebird","babayaga","kolobok","goldenfish","mitten","waweldragon","momotaro","urashima","cranewife","bamboocutter","issunboshi","cowherdweaver","whitesnake","heungbu","monkeycroc","anansi","billygoats","eastofthesun","childrenoflir","valaisblacknose","merino","suffolk","jacob","herdwick","icelandic","racka","saanen","blackneck","chamoisgoat","nubian","angora","boer","pygmygoat","advent","sleigh","snowman","iceskating","mulledwine","gingerbreadman","christmasmarket","sledging","samichlaus","grittibaenz","christmastree","nutcracker","windowcandle","snowflake","chestnuts","skiing","raclette","robinsnow","auroracabin","reindeer","stockings","baubles","mistletoe","herrnhutstar","titanic","santamaria","mayflower","victory","cuttysark","endeavour","vasa","oseberg","treasureship","queenmary","beagle","endurance","kontiki","goldenhind","greateastern","campstars","beachbonfire","augustfire","midsummer","cervelat","terracepit","lohri","desertfire","cowboyfire","guyfawkes","asado","snowfirepit","beachfish","scoutcamp","easterfire","matterhorn","eigermoenchjungfrau","everest","k2","fuji","kilimanjaro","denali","montblanc","tablemountain","uluru","huaynapicchu","aconcagua","olympus","kinabalu","saentis","pilatus","ararat","kirkjufell","aoraki","trecime","lauterbrunnen","yosemite","valleykings","deathvalley","grandcanyon","riftvalley","monumentvalley","douro","verzasca","jiuzhaigou","glencoe","assemblyline","bournville","meissen","valleedejoux","wolfsburg","kilchberg","stjamesgate","fagus","vannelle","lingotto","zollverein","tomioka","newlanark","clownfishpair","clownfisheggs","babyclownfish","regalbluetang","bluetangschool","moorishidol","yellowtang","royalgramma","humbugdamsel","porcupinefish","cleanershrimp","seastar","pelican","greenseaturtle","turtlehatchlings","moonjelly","greatwhite","hammerheads","mako","anglerfish","eagleray","barracuda","bluewhale","seahorse","flapjackoctopus","reefpack","scubadiver","dboatroll","danchorline","dshipwreck","dkelp","dcave","dwhaleshark","dwall","dnightdive","trbear","trportrait","trsanjuan","trbigstick","trmuir","trsteamshovel","trbullmoose","trriverofdoubt","trnobel","trrushmore","arthur","guinevere","merlin","lancelot","gawain","galahad","percival","tristan","bedivere","kay","gareth","bors","lamorak","ywain","greenknight","morganlefay","mordred","morgause","nimue","ladylake","swordstone","camelot","holygrail","roundtable","avalon","dragons","excalibur","durendal","joyeuse","kusanagi","zulfiqar","goujian","honjomasamune","tizona","wallacesword","ulfberht","gram","sevenbranched","damocles","firstsmiley","loading","filmcamera","clapperboard","marquee","projector","filmreel","redcarpet","popcorn","goldenstar","boxoffice","tango","flamenco","charleston","cancan","breakdance","waltz","laendler","haka","liondance","flag-af","flag-al","flag-dz","flag-ad","flag-ao","flag-ag","flag-ar","flag-am","flag-au","flag-at","flag-az","flag-bs","flag-bh","flag-bd","flag-bb","flag-by","flag-be","flag-bz","flag-bj","flag-bt","flag-bo","flag-ba","flag-bw","flag-br","flag-bn","flag-bg","flag-bf","flag-bi","flag-cv","flag-kh","flag-cm","flag-ca","flag-cf","flag-td","flag-cl","flag-cn","flag-co","flag-km","flag-cg","flag-cr","flag-ci","flag-hr","flag-cu","flag-cy","flag-cz","flag-dk","flag-dj","flag-dm","flag-do","flag-cd","flag-ec","flag-eg","flag-sv","flag-gq","flag-er","flag-ee","flag-sz","flag-et","flag-fj","flag-fi","flag-fr","flag-ga","flag-gm","flag-ge","flag-de","flag-gh","flag-gr","flag-gd","flag-gt","flag-gn","flag-gw","flag-gy","flag-ht","flag-hn","flag-hu","flag-is","flag-in","flag-id","flag-ir","flag-iq","flag-ie","flag-il","flag-it","flag-jm","flag-jp","flag-jo","flag-kz","flag-ke","flag-ki","flag-xk","flag-kw","flag-kg","flag-la","flag-lv","flag-lb","flag-ls","flag-lr","flag-ly","flag-li","flag-lt","flag-lu","flag-mg","flag-mw","flag-my","flag-mv","flag-ml","flag-mt","flag-mh","flag-mr","flag-mu","flag-mx","flag-fm","flag-md","flag-mc","flag-mn","flag-me","flag-ma","flag-mz","flag-mm","flag-na","flag-nr","flag-np","flag-nl","flag-nz","flag-ni","flag-ne","flag-ng","flag-kp","flag-mk","flag-no","flag-om","flag-pk","flag-pw","flag-ps","flag-pa","flag-pg","flag-py","flag-pe","flag-ph","flag-pl","flag-pt","flag-qa","flag-ro","flag-ru","flag-rw","flag-kn","flag-lc","flag-vc","flag-ws","flag-sm","flag-st","flag-sa","flag-sn","flag-rs","flag-sc","flag-sl","flag-sg","flag-sk","flag-si","flag-sb","flag-so","flag-za","flag-kr","flag-ss","flag-es","flag-lk","flag-sd","flag-sr","flag-se","flag-ch","flag-sy","flag-tw","flag-tj","flag-tz","flag-th","flag-tl","flag-tg","flag-to","flag-tt","flag-tn","flag-tr","flag-tm","flag-tv","flag-ug","flag-ua","flag-ae","flag-gb","flag-us","flag-uy","flag-uz","flag-vu","flag-va","flag-ve","flag-vn","flag-ye","flag-zm","flag-zw","flag-ax","flag-as","flag-ai","flag-aq","flag-aw","flag-sh-ac","flag-pt-20","flag-es-pv","flag-bm","flag-bq-bo","flag-bv","flag-io","flag-vg","flag-ic","flag-bq","flag-es-ct","flag-ky","flag-cx","flag-cp","flag-cc","flag-ck","flag-cw","flag-dg","flag-gb-eng","flag-fk","flag-fo","flag-gf","flag-pf","flag-tf","flag-es-ga","flag-gi","flag-gl","flag-gp","flag-gu","flag-gg","flag-hm","flag-hk","flag-im","flag-je","flag-iq-kr","flag-mo","flag-pt-30","flag-mq","flag-yt","flag-ms","flag-nc","flag-nu","flag-nf","flag-gb-nir","flag-mp","flag-pn","flag-pr","flag-re","flag-bl","flag-sh-hl","flag-sh","flag-mf","flag-pm","flag-gb-sct","flag-bq-se","flag-sx","flag-gs","flag-sj","flag-tk","flag-sh-ta","flag-tc","flag-um","flag-vi","flag-gb-wls","flag-wf","flag-abkhazia","flag-northcyprus","flag-somaliland","flag-southossetia","flag-transnistria","flag-eh","flag-akhzivland","flag-asgardia","flag-christiania","flag-conch","flag-huttriver","flag-kugelmugel","flag-ladonia","flag-liberland","flag-molossia","flag-northsudan","flag-baldonia","flag-redonda","flag-saugeais","flag-sealand","flag-seborga","flag-talossa","flag-uzupis"],STAMP_CAP=9,STAMP_FIN={N:'Normal',R:'Rare',SR:'Super Rare'};let stampsP=null;
+const STAMP_IDS=["pd-cardinal","pd-heron","pd-spoonbill","pd-marshes","pd-lotus","pd-chrysanthemum","pd-postercat","pd-xmascat","pd-schoolgarden","pd-geyser","pd-quartermoon","pd-villageroofs","pd-matterhorn","pd-eiger","pd-pilatus","pd-montblanc","pd-trecime","pd-elbrus","pd-vesuvius","pd-titlis","pd-fuji","pd-lauterbrunnen","pd-yellowstone","pd-geiranger","pd-rheinfall","pd-aletsch","pd-eiffel","pd-colosseum","pd-louvre","pd-pisa","pd-notredame","pd-towerbridge","pd-sighs","pd-chillon","pd-kapellbruecke","pd-fingal","pd-opera","pd-burgtheater","pd-zuerichopera","pd-alexandrinsky","pd-odessa","pd-magdalen","pd-kings","pd-glasgow","pd-gornergrat","pd-hmsvictory","pd-impregnable","pd-hohenzollern","pd-wright","pd-trportrait","pd-trmuir","pd-trriders","pd-bernhardiner","pd-haywagon","pd-leysin","pd-gothicroom","pd-greatwave","pd-poplars","pd-pourville","pd-redkerchief","pd-turnerfire","pd-rousseautiger","pd-victoire","pd-agapanthus","pd-twilight","pd-schroon","pd-redfuji","pd-shower","pd-kambara","pd-fireworks","pd-drumbridge","pd-asuka","pd-tsukuda","pd-dancingfox","pd-kingfisher2","pd-swallowcherry","pd-falcons","pd-pasturerose","pd-bengalrose","pd-dogrose2","pd-whiterose2","pd-velvetrose","pd-cabbagerose","pd-lilies","pd-homestead","pd-skatingpond","pd-strawyard","pd-newengland","pd-homerskating","pd-palaisdeglace","pd-maymilton","pd-janeavril","pd-revueblanche","pd-grovegreen","pd-greendragon","pd-squirrelcrow","pd-rhinoceros","pd-stgeorge","pd-rembrandt","pd-michelangelo2","pd-leonardo2","pd-marcus2","pd-franklin","pd-goethe","pd-laozi2","pd-bodhidharma","pd-erasmus","pd-calicos","pd-blackcats","pd-motherkitten","pd-catassembly","pd-fluffycat","pd-bedroom","pd-vangogh","pd-grandejatte","pd-parisstreet","pd-sainteadresse","pd-twosisters","pd-stacks","pd-arlesiennes","pd-saintlazare","pd-railroadyard","pd-locomotive","pd-arcueil","pd-bleriot","pd-cushioncat","pd-balustradecat","pd-snowsparrows","pd-whiteeye","pd-camelliasparrows","pd-snowcranes","pd-roosterfamily","pd-bellflower","pd-harlequin","pd-gull","pd-floridajay","pd-swallowtail2","pd-dragonfly2","pd-fivebutterflies","pd-hawkmoth","pd-pepper","pd-garzoni","pd-greenparrot","pd-nest","pd-blackbass","pd-leapingtrout","pd-conus","pd-waterfan","pd-gulfstream","pd-stormmorning","pd-seascape","pd-hucksters","pd-bostonharbor","pd-deauville","pd-honfleur","pd-sirbors","pd-lancelot2","pd-captiveprincess","pd-giants","pd-fairyland","pd-saintmartin","pd-moonflute","pd-urashima2","pd-demonking","pd-heronmaiden","pd-kintaro","pd-nitanshiro","pd-beachdance","pd-geesegirl","pd-bonnets","pd-gauss2","pd-euler2","pd-pythagoras2","pd-descartes2","pd-dalembert","pd-leibniz","pd-seba","pd-mishima","pd-lovewinter","pd-yorkharbor"],STAMP_CAP=9,STAMP_FIN={N:'Normal',R:'Rare',SR:'Super Rare'};let stampsP=null;
+/* the files of stamps/: stamps.js (the engine and the list), art-SERIES.js (a series' pictures), archive.js (StampsOld: the drawn stamps up to
+   20 Dec 2026; none can be won any more, those a player has are in the album's Archive chapter). Each is fetched once, when first needed */
+const stampFileP={};function stampFile(f){return stampFileP[f]=stampFileP[f]||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=`stamps/${f}.js`;sc.async=true;
+  sc.onload=()=>ok();sc.onerror=()=>{delete stampFileP[f];sc.remove();no(new Error('the stamps did not load'))};document.head.appendChild(sc)})}
 function stampsReady(){if(typeof Stamps!=='undefined')return Promise.resolve(Stamps);if(stampsP)return stampsP;
-  stampsP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='stamps/stamps.js';sc.async=true;
-    sc.onload=()=>{if(typeof Stamps!=='undefined')ok(Stamps);else{stampsP=null;no(new Error('no stamps in the file'))}};sc.onerror=()=>{stampsP=null;sc.remove();no(new Error('the stamps did not load'))};document.head.appendChild(sc)});return stampsP}
+  stampsP=stampFile('stamps').then(()=>{if(typeof Stamps==='undefined')throw new Error('no stamps in the file');return Stamps}).catch(e=>{stampsP=null;throw e});return stampsP}
+const stampOldIds=()=>Object.keys(S.stamps||{}).filter(id=>!STAMP_IDS.includes(id)&&stampN(id)>0);
+/* a stamp with its picture: {St, s}, St being the module that draws it; s is undefined for an id no one knows */
+async function stampGet(id){const St=await stampsReady();let s=St.get(id);if(s){if(!s.art)await stampFile('art-'+s.series);return{St,s}}await stampFile('archive');return{St:StampsOld,s:StampsOld.get(id)}}
 const stampN=id=>{const o=S.stamps?.[id];return o?(o.N|0)+(o.R|0)+(o.SR|0):0};
 const stampBest=id=>{const o=S.stamps?.[id]||{};return o.SR?'SR':o.R?'R':o.N?'N':''};
 const stampOwned=()=>STAMP_IDS.filter(id=>stampN(id)>0).length;
@@ -25551,7 +25685,7 @@ function gachaReveal(t,won,id){document.querySelector('.g-scratch')?.remove();if
   d.addEventListener('click',e=>{if(e.target.closest('.gs-album')){end();openStampAlbum(id);return}end()});
   const go=()=>{if(gone)return;d.classList.add('go');try{sfx.tick()}catch(e){}setTimeout(()=>{try{sfx.solve()}catch(e){}},1000)};
   if(!id){setTimeout(go,500);setTimeout(end,6500);return}
-  stampsReady().then(St=>{const s=St.get(id);if(!s||gone)return;d.querySelector('.gs-stamp').innerHTML=St.svg(s,{finish:t.id});
+  stampGet(id).then(({St,s})=>{if(!s||gone)return;d.querySelector('.gs-stamp').innerHTML=St.svg(s,{finish:t.id});
     d.querySelector('.gs-sn').textContent=`${s.name} · ${n>1?`you have ${n} of it now`:'new in your album'}`;setTimeout(go,350);setTimeout(end,9000)})
    .catch(()=>{if(gone)return;d.querySelector('.gs-stamp').innerHTML='<small>A stamp for your album. It shows once you are online.</small>';setTimeout(go,350);setTimeout(end,6500)})}
 const gachaReward=(t,pg)=>{if(pg?.d!=null||!pg)return t.coins?'Solve it: a stamp, or one of the dolls':`Solve it for an ${t.id} doll`;const old=pg&&pg.w==null;if(old&&t.id==='N')return'Solve it for 99 coins';if(old&&t.id==='R')return'Solve it for 999 coins';
@@ -25563,7 +25697,7 @@ function stamp3d(id,o={}){document.querySelector('.s3-veil')?.remove();const v=d
   v.innerHTML=`<div class="s3-stage"><div class="s3-wait">A stamp…</div></div><div class="s3-info"></div>`;document.body.appendChild(v);requestAnimationFrame(()=>v.classList.add('on'));
   let gone=false,raf=0,dragged=false;const end=()=>{if(gone)return;gone=true;cancelAnimationFrame(raf);v.classList.remove('on');v.classList.add('out');setTimeout(()=>v.remove(),320)};
   v.addEventListener('click',e=>{if(e.target.closest('.s3-album')){end();openStampAlbum(id);return}if(dragged){dragged=false;return}if(!e.target.closest('.s3-card')){sfx.tick();end()}});
-  stampsReady().then(St=>{const s=St.get(id);if(!s||gone)return;const fin=o.fin||stampBest(id)||'N',n=stampN(id),own=S.stamps?.[id]||{};
+  stampGet(id).then(({St,s})=>{if(!s||gone)return;const fin=o.fin||stampBest(id)||'N',n=stampN(id),own=S.stamps?.[id]||{};
     const W=Math.min(innerWidth*.66,300,innerHeight*.5*s.w/s.h),H=W*s.h/s.w,back=St.svg(s,{back:1}),edge=St.svg(s,{back:'edge'}),mask=`url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(back.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
     const st=v.querySelector('.s3-stage');st.innerHTML=`<div class="s3-shadow"></div><div class="s3-card f-${fin}" style="width:${W.toFixed(0)}px;height:${H.toFixed(0)}px;--mask:${mask}">
       ${[3,2,1].map(i=>`<div class="s3-face s3-edge" style="transform:translateZ(${-i*.7}px)">${edge}</div>`).join('')}
@@ -25589,8 +25723,9 @@ function stampAlbumIcon(){return`<svg viewBox="0 0 40 44" aria-hidden="true"><re
   <rect x="2.4" y="2.4" width="12.2" height="16.2" fill="#c2352c"/><circle cx="8.5" cy="9" r="3.2" fill="#f0cf70"/><path d="M2.4 18.6l4-5 3 3 2-2 3.2 4z" fill="#7a1f18"/></g></svg>`}
 /* the Stamp Album as a real album (the owner, 18 Dec): a green leather book in 3D that opens before you; its leaves turn over the spine with a
    swipe, or a tap at a page's edge. The first page is the contents (each series, how many of it one has: a tap goes there); then each series
-   on as many pages as it needs (12 stamps to a page). A tap on a stamp brings it up close. A tap beside the album, or the red button, puts it
+   on as many pages as it needs (ALB_PP stamps to a page). A tap on a stamp brings it up close. A tap beside the album, or the red button, puts it
    away: what was under it (the commode shelf) is still there */
+const ALB_PP=6;   /* stamps to an album page (21 Dec: the pictures are finely drawn, so they are shown larger; it was 12) */
 function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;const v=document.createElement('div');v.className='stamp-veil alb-veil';v.setAttribute('role','dialog');v.setAttribute('aria-label','Stamp Album');
   v.innerHTML=`<button type="button" class="alb-x" aria-label="Close the album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button>
     <div class="alb-stage"><div class="alb-book"><i class="alb-board"></i><i class="alb-edge"></i><div class="alb-page alb-lp alb-marble" aria-hidden="true"></div><div class="alb-page alb-cur"><p class="sa-wait">Fetching the stamps…</p></div>
@@ -25606,10 +25741,10 @@ function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;c
   if(!reduced){book.animate([{transform:'rotateX(24deg) translateY(40px) scale(.7)',opacity:0},{transform:'rotateX(10deg)',opacity:1}],{duration:520,easing:'cubic-bezier(.2,1.1,.4,1)'})}
   let pages=[],at=0,busy=false,St=null;
   const pageHTML=n=>{const P=pages[n];if(!P)return'';const foot=`<span class="alb-no">${n||''}</span>`;
-    if(P.toc)return`<h3>Contents</h3><p class="alb-sum">${stampOwned()} of ${STAMP_IDS.length} stamps</p><ol class="alb-toc">${P.toc.map(t=>`<li><button type="button" data-go="${t.p}"><span>${escH(t.n)}</span><i></i><em>${t.h}/${t.of}</em></button></li>`).join('')}</ol>${foot}`;
-    return`<h3>${escH(St.SERIES[P.ser])}${P.of>1?` <small>${P.k+1} / ${P.of}</small>`:''}</h3><div class="sa-grid alb-grid">${P.L.map(([s,i])=>{const c=stampN(s.id),r=`aspect-ratio:${s.w}/${s.h}`;
-      return c?`<button type="button" class="sa-st${S.stampNew?.includes(s.id)?' new':''}" data-st="${s.id}" style="${r}" aria-label="${escH(s.name)}${c>1?', '+c+' of them':''}">${St.svg(s,{finish:stampBest(s.id)})}${c>1?`<b>×${c}</b>`:''}</button>`
-        :`<span class="sa-gap" style="${r}"><i>${i+1}</i></span>`}).join('')}</div>${foot}`};
+    if(P.toc)return`<h3>Contents${P.of>1?` <small>${P.k+1} / ${P.of}</small>`:''}</h3><p class="alb-sum">${stampOwned()} of ${STAMP_IDS.length} stamps</p><ol class="alb-toc">${P.toc.map(t=>`<li><button type="button" data-go="${t.p}"><span>${escH(t.n)}</span><i></i><em>${t.of?`${t.h}/${t.of}`:t.h}</em></button></li>`).join('')}</ol>${foot}`;
+    return`<h3>${escH(P.ser==='archive'?'Archive':St.SERIES[P.ser])}${P.of>1?` <small>${P.k+1} / ${P.of}</small>`:''}</h3><div class="sa-grid alb-grid" style="--rows:${Math.max(2,Math.ceil(P.L.length/2))}">${P.L.map(([s,i])=>{const c=stampN(s.id),r=`--r:${(s.w/s.h).toFixed(4)}`;
+      return'<div class="sa-cell">'+(c?`<button type="button" class="sa-st${S.stampNew?.includes(s.id)?' new':''}" data-st="${s.id}" style="${r}" aria-label="${escH(s.name)}${c>1?', '+c+' of them':''}">${s.art?(P.ser==='archive'?StampsOld:St).svg(s,{finish:stampBest(s.id)}):''}${c>1?`<b>×${c}</b>`:''}</button>`
+        :`<span class="sa-gap" style="${r}"><i>${i+1}</i></span>`)+'</div>'}).join('')}</div>${foot}`};
   /* a leaf turned: forward, the current page lifts at its right edge and goes over the spine to the left (the next one is under it); back, the
      page before comes over from the left onto this one */
   const turn=d=>{if(two)d*=2;const to=at+d;if(busy||!pages.length||to<0||(two?to-1:to)>=pages.length)return;busy=true;if(S.sound&&ac())sfx.flip?.();
@@ -25628,6 +25763,9 @@ function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;c
     else{fr.innerHTML=pageHTML(to);
       leaf.animate([{transform:'rotateY(-180deg)',opacity:0},{transform:'rotateY(-85deg) translateZ(6px)',opacity:1,offset:.5},{transform:'rotateY(0deg)',opacity:1}],{duration:620,easing:'cubic-bezier(.4,.1,.3,1)'}).onfinish=()=>{at=to;cur.innerHTML=pageHTML(at);leaf.remove();busy=false}}
     hint.textContent=''};
+  /* a series' pictures come in their own file: a stamp drawn on a page before they are here is filled in when they arrive */
+  const fill=()=>book.querySelectorAll('.sa-st:not(:has(svg)):not([data-w])').forEach(b=>{b.dataset.w=1;stampGet(b.dataset.st).then(({St,s})=>{if(s&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',St.svg(s,{finish:stampBest(s.id)}))}).catch(()=>{delete b.dataset.w})});
+  new MutationObserver(fill).observe(book,{childList:true,subtree:true});
   /* swipes and taps on the book */
   let px=null;
   book.addEventListener('pointerdown',e=>{px={x:e.clientX,y:e.clientY,t:performance.now()}});
@@ -25644,10 +25782,14 @@ function openStampAlbum(focus){if(document.querySelector('.stamp-veil'))return;c
   const openCover=()=>{if(book.classList.contains('open')||!pages.length)return;book.classList.add('open');if(S.sound&&ac()){noise({d:.25,g:.04,type:'lowpass',f:500,wet:.2});sfx.flip?.()}
     const cv=v.querySelector('.alb-cover');if(reduced){cv.remove();return}cv.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-100deg) translateZ(10px)',offset:.55},{transform:'rotateY(-180deg)',opacity:0}],{duration:900,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'}).onfinish=()=>cv.remove();
     hint.textContent='Swipe, or tap a page’s edge, to turn the leaves'};
-  stampsReady().then(X=>{if(!v.isConnected)return;St=X;const ser=Object.keys(St.SERIES).filter(k=>St.of(k).length),toc={toc:[]};pages=[toc];
-    for(const k of ser){const L=St.of(k).map((s,i)=>[s,i]),n=Math.ceil(L.length/12);toc.toc.push({n:St.SERIES[k],p:pages.length,h:L.filter(([s])=>stampN(s.id)).length,of:L.length});for(let q=0;q<n;q++)pages.push({ser:k,k:q,of:n,L:L.slice(q*12,q*12+12)})}
+  stampsReady().then(async X=>{let old=stampOldIds();if(old.length)await stampFile('archive').then(()=>{old=old.map(id=>StampsOld.get(id)).filter(Boolean)}).catch(()=>{old=[]});if(!v.isConnected)return;St=X;const ser=Object.keys(St.SERIES).filter(k=>St.of(k).length),toc={toc:[]};pages=[];
+    for(const k of ser){const L=St.of(k).map((s,i)=>[s,i]),n=Math.ceil(L.length/ALB_PP);toc.toc.push({n:St.SERIES[k],p:pages.length,h:L.filter(([s])=>stampN(s.id)).length,of:L.length});for(let q=0;q<n;q++)pages.push({ser:k,k:q,of:n,L:L.slice(q*ALB_PP,q*ALB_PP+ALB_PP)})}
+    /* the old stamps one has, at the very back */
+    if(old.length){old.sort((a,b)=>StampsOld.LIST.indexOf(a)-StampsOld.LIST.indexOf(b));const n=Math.ceil(old.length/ALB_PP);toc.toc.push({n:'Archive',p:pages.length,h:old.length});for(let q=0;q<n;q++)pages.push({ser:'archive',k:q,of:n,L:old.slice(q*ALB_PP,q*ALB_PP+ALB_PP).map(s=>[s,0])})}
+    /* the contents run over as many pages as the chapters need, evenly filled (21 Dec: with 30 series they ran off the page) */
+    {const T=toc.toc,m=Math.max(5,Math.floor((cur.clientHeight-92)/23.6)),n=Math.max(1,Math.ceil(T.length/m)),q=Math.ceil(T.length/n);T.forEach(t=>t.p+=n);pages.unshift(...Array.from({length:n},(_,k)=>({toc:T.slice(k*q,k*q+q),k,of:n})))}
     v.querySelector('.alb-cnt').textContent=`${stampOwned()} of ${STAMP_IDS.length} stamps`;
-    const fs=focus?St.get(focus)?.series:S.stampSer;at=0;if(fs){const p=pages.findIndex(P=>P.ser===fs&&P.L.some(([s])=>!focus||s.id===focus));if(p>0)at=p}
+    const fs=focus?St.get(focus)?.series||'archive':S.stampSer;at=0;if(fs){const p=pages.findIndex(P=>P.ser===fs&&P.L.some(([s])=>!focus||s.id===focus));if(p>0)at=p}
     two=isTwo();v.classList.toggle('two',two);at=toAt(at);cur.innerHTML=pageHTML(at);fillL();if(focus)openCover();
     /* turned on its side or back while open: spreads or single pages, keeping the page in view */
     const re=()=>{if(!v.isConnected){removeEventListener('resize',re);return}const t=isTwo();if(t===two||busy)return;two=t;v.classList.toggle('two',two);at=toAt(at);cur.innerHTML=pageHTML(at);fillL()};addEventListener('resize',re)})
@@ -26021,7 +26163,7 @@ $('#radioBtn').addEventListener('click',e=>{e.stopPropagation();sfx.tick();openR
 /* ================= boot ================= */
 function start(data){
   window.ninesGbaHost={generate:(seed,diff)=>generatedPuzzle(seed,diff),name:()=>(S.owner||'').replace(/[<>"&]/g,'').trim().slice(0,18)};   /* for the Game Boy link (gbalink.js): the match pages and the player's name */
-  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{heartStuck:()=>heartStuck(),stk:()=>stk(),bkInside:(...a)=>bkInside(...a),tkReveal:(...a)=>tkReveal(...a),couponSVG:(...a)=>couponSVG(...a),get S(){return S},render:()=>render(),pageSticker,get RANK_UP(){return RANK_UP},backToSave,bookBack,get STK(){return STK},Duck,closeBook,enterStickering,endEdit,cgOpen,cgGive,cgApply,cgDone,cgHoles,cgSol,cgFly,giftSticker,get mdry(){return mdry},startCard,cardView,cardSolved,UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,gachaBoost,starShow,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,tvOpen,tvUnlock,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
+  if(/[?&]test\b/.test(location.search))window.__nines={ENV:{xgTryRow:()=>xgTryRow(),xgMake:(...a)=>xgMake(...a),xgJudge:()=>xgJudge(),xgLeft:()=>xgLeft(),xgTick:()=>xgTick(),xgBox:id=>xgBox(id),xgOpen:id=>xgOpen(id),xgUnder:()=>xgUnder(),xgClean:d=>xgClean(d),giftItems:(...a)=>giftItems(...a),heartStuck:()=>heartStuck(),stk:()=>stk(),bkInside:(...a)=>bkInside(...a),tkReveal:(...a)=>tkReveal(...a),couponSVG:(...a)=>couponSVG(...a),get S(){return S},render:()=>render(),pageSticker,get RANK_UP(){return RANK_UP},backToSave,bookBack,get STK(){return STK},Duck,closeBook,enterStickering,endEdit,cgOpen,cgGive,cgApply,cgDone,cgHoles,cgSol,cgFly,giftSticker,get mdry(){return mdry},startCard,cardView,cardSolved,UNITS,getBlock,pageGroups,addPage,gachaPay,dollGive,dollHTML,dollReveal,openDollShelf,toyPoster,gachaWheel,DOLL_POOL,gachaDraw,gachaBoost,starShow,openGacha,gachaReveal,stamp3d,stampGive,stampN,stampDupChance,stampOwned,stampsReady,openStampAlbum,STAMP_IDS,pageFoil,day5,NinesAds,switchBlock,PageMusic,TVGame,XShows,Cutscenes,playCut,cutNext,giftPresent,shopGive,get xmDraft(){return P.draft},get dpr(){return DPR},get G(){return G},solved,get playMode(){return playMode},get dailyKey(){return dailyKey},giftUnlock,giftWaitBox,gfPic,loadMultiPage,renderMatchHUD,leaveMatch,Net,startMPLoop,posterWindow,pwOpenable,PW,fireStand,fireChop,BLOCK,firePhys,fireRay,fireNewLog,fireStep,fireMicRead,FIRE,fireHit,fireAdd,BRK,B3,brkTap,raiseBook,lowerBook,startBreak,endBreak,botAdd,botRemove,botTick,disc,discNote,DISC,giftFilm,GifEnc,giftGifFor,startGiftPuzzle,giftFromPage,giftCardStep,giftPuzzleStep,giftWrapStep,gLook,gTo,giftCode3,giftConfirm,get GIFT_DRAFT(){return GIFT_DRAFT},gzOpen,gzShow,get GZ(){return GZ},xmasShelf,XMAS_KEYS,shopCat,PlushCast,setRelease:on=>{releaseOn=on},ShopTunes,shopTuneNow,xmasTime,Carols,carolTime,carolSeason,openToy,Drama,XADS,WALL_XMAS,adsNow,advSundays,adventOpen,hgNow,stickDrop,dropKind,adventInfo,adventGive,adventGift,loadDailyNow,leaveDaily,dateKey,STK,stickSVG,GiftShort,giftShortFor,giftAsk,applyTune,Flora,Commode,stk,floraState,ornState,ornOwned,plushState,plushShown,wearOf,applyStyle,save,STK,STYLES,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftHome,giftArrive,giftUntie,gfPage,Gift3D,gs,gfUnsent,giftShelf,xt,xtState,xtHang,xtTake,xtMove,xtHung,openTree,Xmas,openGlobe,xcNow,xcToggle,xcTick,hatToggle,hatsFree,keyFits,keyUse,dayLocked,plushArt,openPlush,ornState,ornOwned,ornOnTop,plushState,cmLayout,calDeco,calIconSvg,updateDateIcon,shopXmasOn,applyNutLook,stashList,stashToggle,stashedOut,advPeek,x3Of,sfx,MP,openCalendar,mpLobby,giftSealed,slimSave,giftLetter,giftPreview,appBar,appBarWanted,Flate,codeSeal,openQuill,quillTake,quillPaint,penHomes,penSet,moveOffer,moveArrive,INVITE_BASE},inviteUrl,inviteCode,giftHave,giftStock,giftSeal,giftRead,giftOpenBox,giftCode,giftLink,giftInfo,giftHome,giftPack,giftArrive,giftUntie,gfPage,gs,get G(){return G},solved,rateAsk,NLOG,logCut,gzxOpen,gzxClose,get GZX(){return GZX},ADVENT,adventGiftOf,adventDay,shopCat,adsOff,noAdsOwned,tvLeft,tvOpen,tvUnlock,TV_DAILY,TV_COINS,bookSnap,drawWidgetBook,polyBuild,polyDraw,polyPose,get POLY(){return POLY},overlayEnter,overlayLeave,certOpen,certDraw,ownerPlate,tutPlay,TUT_P,solve,gzOpen,gzGo,gzClose,GZ,setCoins,setHint,renderOwner,fxRender,GachaFX,Wallet,payPage,hcSpot,hcFound,heartMult,PAGE_BASE,saveNow,giltOn,RELEASES,RELEASE_START,REL_SLOT,relNext,relSlots,relShopSlots,relOwnSlots,relPrice,setRelease:on=>{releaseOn=!!on},get TURN(){return TURN},get flipping(){return flipping},turnAuto,turnStyle,TURNS,flipTo,flipBack,PerfWatch,quietJobs,pageTurn,get typeDraft(){return TYPE_DRAFT},openTypeCase,typeApply,typeCode,typeRead,typeClean,typeUse,typeSaveAs,typeCurrent,typeProfiles,typeRoleAt,typeNow,typeBook,TYPE_DEFAULT,TYPE_ROLES,TYPE_SEL,TYPE_HOUSE,openCommode,openTV,openToc,openVerso,bookSane,get verso(){return{atFront,versoMoving}},get KOI(){return KOI},koiLive,koiSnap,goQuiet,quietPay,adDay,pageCard,versoFace,fitVerso,PixArt,wallArt,wallSlot,ripSound,WALL_ART,switchBlock,puzzle,loadPage,vol1Done,cmMiniLive,applyCommode,faxPrint,setScene,get ROSES(){return ROSES},playBells:()=>{ac();for(const b of Object.values(BELLS))b.play(0);return Object.keys(BELLS).length},get tune(){return ShopTunes.now()},endReceipt:()=>{if(rcEnd){rcEnd();return true}return false},audio:()=>({c:ac(),master,ShopTunes,sfx}),playTunes:()=>ShopTunes.ids.map(id=>{const ok=ShopTunes.play(id);ShopTunes.stop(.05);return ok}),get S(){return S},MP,get mode(){return playMode},makeSaveCode,readSaveCode,askName,normaliseSave,pollMP,acceptMP,mpPutAway,mpGiveUp,readPageCode,pageCode,BLOCKS,solve,dailyPuzzle,singlesLeft,target,chapterOf,fit,get PAD(){return PAD},padSet,setFold:f=>{foldTest=f;fit()},plushSpot,plushBox,PlushCast,TVS,tvModel,applyTV,moonDisc,shopCat,shopDeals,priceOf,openShop,setDeals:on=>{shopDealsOn=on},lifeStage,plushLife,lifeMult,lifeAdd,
     puzzleIn(id,p){const was=S.block;S.block=id;try{return puzzle(p)}finally{S.block=was}}};
   load();try{unbindCards()}catch(e){}try{if(sessionStorage.getItem('nines.bound')){sessionStorage.removeItem('nines.bound');setTimeout(()=>toast('Save state loaded. Your book is ready.'),900)}}catch(e){}if(saveLost)setTimeout(()=>toast('The book’s record could not be read, so a fresh book was opened. The old record is kept aside.'+(S.savePage?' A save code from the Binder’s Record can bring a book back.':'')),2500);
   devUnlocked();
